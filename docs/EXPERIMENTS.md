@@ -1,3 +1,117 @@
 # Experiments
 
-Every number here comes from code that ran.
+Every number here comes from `eval/run_eval.py` (`data/processed/eval_report.json`, shown on the
+Evaluation page) or from the scripts named in each section. Truth files were written with the
+simulator, before the agent ran, and were not changed after seeing results.
+
+## E1. What each brain adds (ablation)
+
+Scored against `data/scenarios/day*.truth.json`. A hit is the right alert kind within the expected window
+(−60 s / +120 s).
+
+| Day 1 (11 expected alerts) | Found | Missed | False + | Precision | Recall | F1 |
+|---|---|---|---|---|---|---|
+| Rules + strong-Flash reasoner (shipped) | 10 | 1 | 1 | 0.91 | 0.91 | 0.91 |
+| Rules + Flash-Lite reasoner | 9 | 2 | 0 | 1.00 | 0.82 | 0.90 |
+| Rules only (LLM perception) | 9 | 2 | 0 | 1.00 | 0.82 | 0.90 |
+| No LLM at all (regex perception) | 9 | 2 | 0 | 1.00 | 0.82 | 0.90 |
+
+Day 2 (3 expected alerts): every variant finds all 3 with no false positives.
+
+What it shows:
+- Rules catch every single-moment alert with any perception, including the regex fallback. They cannot see
+  the two patterns that unfold over time: a parcel delivered and later taken by a stranger, and a car
+  passing slowly again and again.
+- The strong reasoner catches the package theft. It also flags the grey car, but **earlier than the truth
+  window**: after the second slow pass (15:06, 15:23), not the third (15:48). The strict scorer counts
+  that as one miss plus one false positive. I kept the strict score rather than widening the window after
+  the fact. Whether two slow passes should already count as casing is a policy question for the owner.
+- Severity agreement on day 1 is 0.7. All three differences are cases where the system rated an alert
+  higher than my truth file did: GPS loss and geofence breach are CRITICAL in the reviewed rules
+  (WARNING in the truth file), and the reasoner rated the package theft CRITICAL.
+
+## E2. Does the reasoner need the strongest model?
+
+Same day, same memory, same prompt; only the model changes.
+
+| Reasoner model | Median latency per call (real calls) | Pattern alerts found (day 1) |
+|---|---|---|
+| gemini-3.8-flash | 80.0 s (n=11) | package theft, casing (early) |
+| gemini-3.6-flash (fallback when 3.8 was overloaded or out of quota) | 19.9 s (n=15) | same |
+| gemini-3.1-flash-lite | 1.2 s (n=12) | none |
+
+Flash-Lite answers 17–67× faster and returns valid JSON, but it found neither pattern. The
+reasoner runs once per patrol, offline, so its latency doesn't matter and the stronger model is worth it.
+For live chat the opposite holds, so the agent uses Flash-Lite.
+
+## E3. Vision prompt v1 (free text) vs v2 (structured checklist)
+
+`scripts/exp_vlm_prompts.py`: 18 real frames from the Oak Park clip (6 where DETR sees people, 6 with
+vehicles only, 6 with nothing), `gemini-3.1-flash-lite`, 6 images per call. There are no hand labels, so
+DETR is the reference. This measures agreement, not accuracy.
+
+| | v1 caption + regex parse | v2 structured |
+|---|---|---|
+| Person present, agrees with DETR | 0.67 | 0.83 |
+| Vehicle present, agrees with DETR | 0.50 | 0.78 |
+| Vehicle count, mean absolute difference | 1.11 | 1.00 |
+| Vehicles with a colour | 1.00 | 1.00 |
+
+v2 is shipped. Asking for a checklist per object made the model look for each person and vehicle instead of
+writing a scene sentence, and it removed the step of parsing free text back into objects.
+
+## E4. Video cascade: how many frames need the vision model
+
+1 fps over 141 s of footage. A frame goes to the VLM if 8 s have passed since the last description, the DETR
+counts changed with real pixel change (> 0.03), or the CLIP image distance is > 0.12.
+Result: **65 of 141 frames sent, 53.9% of vision calls saved**, in 11 batched calls. Frames not sent reuse
+the last description, and the Real video page shows which is which and why.
+
+## E5. Perception: Flash-Lite vs the regex fallback
+
+Per-frame truth objects from the simulator (day 1: 524 objects).
+
+| Day 1 | Object found | Colour | Make | Clothing | Extra objects |
+|---|---|---|---|---|---|
+| Flash-Lite (batches of 25 unique descriptions) | 1.00 | 0.92 | 0.62 | 1.00 | 123 |
+| Regex fallback | 1.00 | 0.93 | 0.76 | 0.94 | 74 |
+
+The LLM is not better on these scripted sentences. They are short and regular, which is exactly what a regex
+handles well. I haven't broken down its lower "make" score yet. "Extra objects" counts things the truth file doesn't list (the gate,
+garage door, dock lid), which are harmless. The LLM is kept because real descriptions won't be this
+regular. Batching 25 unique descriptions per call turned 1,846 frames into 7 calls for day 1.
+
+## E6. Fixes found by looking at the output, measured before and after
+
+| Problem | Before | After |
+|---|---|---|
+| F150 arrival described as "moving through the gate" was not counted as an entry | 1 entry (expected 2) | 2 |
+| Reasoner re-alerted an intruder already caught by a rule; flagged the handyman's truck | day 2 precision 0.60 (2 false +) | 1.00 |
+| "Furniture in place" became a tracked object, giving "new furniture" alert | 1 extra INFO alert | 0 |
+| Agent fallback model rejected the first model's function-call history (HTTP 400) | 2 of 15 answers fell back to raw search | 0 of 15 |
+| Agent wrote frame ids built from times ([day1-08:14]) that the citation check missed | 2 unchecked ids | caught and removed (tested) |
+| Agent said "two vehicles entered" beside a list showing one | wrong count | totals alone: still wrong; a sentence written by code ("1 of the 3 listed entered…"): correct |
+| Agent cited the F150's *last* sighting (22:23, parked) as evidence for its 17:38 entry | real id, wrong evidence | each entry/exit carries the frame of its ENTER/EXIT event; correct frame cited |
+
+Outputs from before each fix are kept in `data/processed/experiments/`.
+
+The last two rows share a lesson: Flash-Lite at temperature 0 reliably makes the same slip given the same
+input, so retrying doesn't help. What fixed it was changing what the tools return, so that counting and
+evidence-picking happen in code and the model only has to phrase them.
+
+## E7. Model latency and free-tier behaviour
+
+Median latency of real calls, cache hits excluded:
+
+| Job | Model | Median | Calls |
+|---|---|---|---|
+| Perception (25 descriptions per call) | gemini-3.1-flash-lite | 4.4 s | 14 |
+| Agent turn | gemini-3.1-flash-lite | 4.3 s | 71 |
+| Rule compiler | gemini-3.1-flash-lite | 7.8 s | 4 |
+| Vision, 6 frames per call | gemini-3.1-flash-lite | 7.5 s | 11 |
+| Video summary | gemini-3.6-flash | 29.4 s | 1 |
+| Rule drafting | gemini-3.6-flash | 59.5 s | 1 |
+
+`gemini-3.8-flash` was often overloaded (503) and used its 20 requests for the day during the second run
+(429). The fallback chain moved to `gemini-3.6-flash` without any change to the code. Without LLM calls, the
+pipeline costs 0.08–0.15 ms per frame on a laptop CPU.

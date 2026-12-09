@@ -144,6 +144,29 @@ def latency_by_model() -> list[dict]:
             for (j, m), v in sorted(groups.items())]
 
 
+def experiments() -> dict:
+    """Before/after scores for fixes found while building, from outputs saved before each fix."""
+    exp = PROCESSED / "experiments"
+    out = {}
+    before = [("day2", "day2_alerts_before_owner_note_and_dedup.json",
+               "Day 2 before reasoner de-dup by entity and the handyman owner note")]
+    for day, name, label in before:
+        if (exp / name).exists():
+            truth = json.loads((SCEN / f"{day}.truth.json").read_text())["expected_alerts"]
+            s = score_alerts(json.loads((exp / name).read_text()), truth)
+            out[label] = {k: s[k] for k in ("tp", "fn", "fp", "precision", "recall", "f1")} | {
+                "false_positives": [x["message"] for x in s["false_positives"]]}
+    if (exp / "day1_entities_before_entry_fix.json").exists():
+        f150 = next(e for e in json.loads((exp / "day1_entities_before_entry_fix.json").read_text())
+                    if e["name"].startswith("Blue Ford"))
+        out["Blue F150 entries on day 1 before the entry fix (expected 2)"] = len(f150["entries"])
+    if (exp / "vlm_prompts.json").exists():
+        v = json.loads((exp / "vlm_prompts.json").read_text())
+        out["Vision prompt v1 vs v2 (agreement with DETR, 18 real frames)"] = {
+            k: {m: x for m, x in v[k].items() if m != "examples"} for k in ("v1", "v2")}
+    return out
+
+
 def run_pytest() -> dict:
     xml = PROCESSED / "pytest.xml"
     t0 = time.time()
@@ -202,6 +225,7 @@ def main():
     video = PROCESSED / "video_oakpark" / "meta.json"
     if video.exists():
         report["video"] = json.loads(video.read_text())
+    report["experiments"] = experiments()
     report["pytest"] = run_pytest()
     print("pytest:", report["pytest"]["summary_line"])
     (PROCESSED / "eval_report.json").write_text(json.dumps(report, indent=1, default=list))

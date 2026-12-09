@@ -1,5 +1,6 @@
 """Tools the analyst agent can call. Each returns small, plain JSON so answers stay grounded and cheap."""
 import json
+from functools import lru_cache
 import random
 from pathlib import Path
 
@@ -10,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 PROCESSED = ROOT / "data" / "processed"
 
 
+@lru_cache(maxsize=64)
 def _load(scenario: str, name: str):
     return json.loads((PROCESSED / scenario / f"{name}.json").read_text())
 
@@ -39,6 +41,12 @@ def semantic_search(scenario: str, text: str) -> dict:
                         for r in index.semantic_search(scenario, text, k=8)]}
 
 
+def moves(scenario: str, entity_id: str, kind: str) -> list[dict]:
+    """Entries or exits with the frame that shows each one, so citations match the claim."""
+    return [{"time": ev["ts"][11:16], "frame": ev["frame_ids"][0]} for ev in _load(scenario, "events")
+            if ev["entity_id"] == entity_id and ev["type"] == kind]
+
+
 def list_entities(scenario: str, kind: str = "") -> dict:
     out = []
     for e in _load(scenario, "entities"):
@@ -47,14 +55,17 @@ def list_entities(scenario: str, kind: str = "") -> dict:
         out.append({"id": e["entity_id"], "name": e["name"], "kind": e["kind"], "status": e.get("known_as") or
                     (f"expected: {e['expected']}" if e.get("expected") else "unknown"),
                     "first_seen": e["first_seen"][11:16], "last_seen": e["last_seen"][11:16],
-                    "entries_at": [t[11:16] for t in e["entries"]], "exits_at": [t[11:16] for t in e["exits"]],
+                    "entries": moves(scenario, e["entity_id"], "ENTER"), "exits": moves(scenario, e["entity_id"], "EXIT"),
                     "zones": e["zones_visited"], "frames_seen": len(e["sightings"]),
-                    "first_frame": e["sightings"][0], "last_frame": e["sightings"][-1]})
+                    "first_seen_frame": e["sightings"][0]})
     # Counted here so the model reports totals instead of counting a list (Flash-Lite once said
     # "two vehicles entered" next to a list showing one).
-    totals = {"listed": len(out), "with_entries": sum(1 for x in out if x["entries_at"]),
-              "total_entries": sum(len(x["entries_at"]) for x in out),
-              "total_exits": sum(len(x["exits_at"]) for x in out)}
+    totals = {"listed": len(out), "with_entries": sum(1 for x in out if x["entries"]),
+              "total_entries": sum(len(x["entries"]) for x in out),
+              "total_exits": sum(len(x["exits"]) for x in out)}
+    entered = [f'{x["name"]} ({len(x["entries"])}x)' for x in out if x["entries"]]
+    totals["in_words"] = (f'{len(entered)} of the {len(out)} listed entered the property today: {", ".join(entered)}.'
+                          if entered else f"None of the {len(out)} listed entered the property today.")
     return {"totals": totals, "entities": out}
 
 
@@ -65,7 +76,7 @@ def get_entity(scenario: str, entity_id: str) -> dict:
     eps = index.episodes(index.search(scenario, entity=e["entity_id"], limit=1000))
     return {"id": e["entity_id"], "name": e["name"], "kind": e["kind"], "signature": e["signature"],
             "status": e.get("known_as") or e.get("expected") or "unknown",
-            "entries_at": [t[11:16] for t in e["entries"]], "exits_at": [t[11:16] for t in e["exits"]],
+            "entries": moves(scenario, e["entity_id"], "ENTER"), "exits": moves(scenario, e["entity_id"], "EXIT"),
             "sightings": [{"from": x["from"], "to": x["to"], "zone": x["zone"], "frames": x["frames"][:2]} for x in eps[:30]]}
 
 

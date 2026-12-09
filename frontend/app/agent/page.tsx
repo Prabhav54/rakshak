@@ -52,7 +52,9 @@ function Chat() {
     fetch("/snapshot/agent_cache.json").then((r) => (r.ok ? r.json() : {})).then(setCache).catch(() => {});
     fetch("/snapshot/agent_questions.json").then((r) => (r.ok ? r.json() : {})).then(setQuestions).catch(() => {});
   }, []);
-  useEffect(() => bottom.current?.scrollIntoView({ behavior: "smooth", block: "end" }), [turns]);
+  useEffect(() => {
+    bottom.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+  }, [turns]);
 
   async function ask(question: string) {
     if (!question.trim() || busy) return;

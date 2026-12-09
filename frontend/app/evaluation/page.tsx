@@ -41,6 +41,15 @@ interface Report {
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 
+/** Plain "key: value" lines for the small experiment records. */
+function describe(v: unknown, indent = ""): string {
+  if (v === null || typeof v !== "object") return String(v);
+  if (Array.isArray(v)) return v.map((x) => `${indent}- ${describe(x)}`).join("\n");
+  return Object.entries(v)
+    .map(([k, x]) => (x !== null && typeof x === "object" ? `${indent}${k}:\n${describe(x, indent + "  ")}` : `${indent}${k}: ${x}`))
+    .join("\n");
+}
+
 export default function EvaluationPage() {
   const [r, setR] = useState<Report | null>(null);
   const [day, setDay] = useState("day1");
@@ -251,6 +260,25 @@ export default function EvaluationPage() {
           (model overloaded) on the free tier; the adapter falls back to the next model in the chain.
         </p>
       </section>
+
+      {r.experiments && Object.keys(r.experiments).length > 0 && (
+        <section className="mt-10">
+          <div className="eyebrow">Experiments and fixes, measured</div>
+          <p className="mt-2 max-w-3xl text-sm text-text-2">
+            Problems found while building, scored on outputs saved before each fix. The write-up is in docs/EXPERIMENTS.md.
+          </p>
+          <div className="mt-3 grid gap-3 md:grid-cols-2">
+            {Object.entries(r.experiments).map(([name, v]) => (
+              <div key={name} className="card p-4">
+                <div className="text-sm font-medium">{name}</div>
+                <pre className="mono mt-2 overflow-x-auto text-[11px] leading-relaxed whitespace-pre-wrap text-text-2">
+                  {describe(v)}
+                </pre>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="mt-10">
         <div className="eyebrow">Test suite · {r.pytest.summary_line}</div>
