@@ -1,6 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
-    "app.py": { "maxDuration": 120 }
+    "app.py": {
+      "maxDuration": 120,
+      "excludeFiles": "{frontend/**,docs/**,tests/**,scripts/**,eval/**,data/videos/**,data/processed/media/**,data/processed/clip_vectors.json,.claude/**}"
+    }
   }
 }
