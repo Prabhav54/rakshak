@@ -1,0 +1,51 @@
+{
+ "frame_ids": [
+  "video_oakpark-0001",
+  "video_oakpark-0002",
+  "video_oakpark-0003",
+  "video_oakpark-0004",
+  "video_oakpark-0005",
+  "video_oakpark-0006",
+  "video_oakpark-0013",
+  "video_oakpark-0015",
+  "video_oakpark-0016",
+  "video_oakpark-0017",
+  "video_oakpark-0018",
+  "video_oakpark-0025",
+  "video_oakpark-0029",
+  "video_oakpark-0042",
+  "video_oakpark-0060",
+  "video_oakpark-0078",
+  "video_oakpark-0099",
+  "video_oakpark-0116"
+ ],
+ "reference": "DETR detections on the same frames",
+ "v1": {
+  "frames": 18,
+  "person_presence_agrees": 0.667,
+  "vehicle_presence_agrees": 0.5,
+  "vehicle_count_mean_abs_error": 1.11,
+  "vehicles_with_colour": 1.0,
+  "model": "gemini-3.1-flash-lite",
+  "examples": [
+   "A dark-colored vehicle is parked on the street in the lower right corner of the frame.",
+   "A dark-colored vehicle is parked on the street in the lower right corner of the frame.",
+   "A dark-colored vehicle is parked on the street in the lower right corner of the frame.",
+   "A dark-colored vehicle is parked on the street in the lower right corner of the frame."
+  ]
+ },
+ "v2": {
+  "frames": 18,
+  "person_presence_agrees": 0.833,
+  "vehicle_presence_agrees": 0.778,
+  "vehicle_count_mean_abs_error": 1.0,
+  "vehicles_with_colour": 1.0,
+  "model": "gemini-3.1-flash-lite",
+  "examples": [
+   "Aerial view of a residential neighborhood with houses, trees, and a few parked cars on the street.",
+   "Aerial view of a residential neighborhood with houses, trees, and a few parked cars on the street.",
+   "Aerial view of a residential neighborhood with houses, trees, and a few parked cars on the street.",
+   "Aerial view of a residential neighborhood with houses, trees, and a few parked cars on the street."
+  ]
+ }
+}

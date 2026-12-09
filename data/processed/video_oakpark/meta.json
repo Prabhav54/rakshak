@@ -1,0 +1,20 @@
+{
+ "scenario": "video_oakpark",
+ "date": "2026-12-08",
+ "frames_in": 141,
+ "frames_processed": 141,
+ "vlm_frames": 65,
+ "cascade_sent": 65,
+ "vlm_models": [
+  "gemini-3.1-flash-lite"
+ ],
+ "calls_saved_pct": 53.9,
+ "source": "Wikimedia Commons, CC BY 3.0, JeffSq (see data/videos/SOURCES.md)",
+ "object_counts": {
+  "car": 119,
+  "person": 16,
+  "van": 5
+ },
+ "use_llm": true,
+ "use_reasoner": false
+}

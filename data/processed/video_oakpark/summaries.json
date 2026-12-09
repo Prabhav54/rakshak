@@ -1,0 +1,9 @@
+{
+ "windows": [],
+ "missions": [],
+ "day": {
+  "digest": "",
+  "one_sentence": "An aerial drone survey captures a residential neighborhood showing houses, tree-lined streets with light vehicular traffic, and backyards during the autumn season.",
+  "model": "gemini-3.6-flash"
+ }
+}

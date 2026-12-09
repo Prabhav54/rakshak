@@ -1,0 +1,1604 @@
+{
+ "generated_at": "2026-12-10 01:19",
+ "days": {
+  "day1": {
+   "truth_alerts": 11,
+   "variants": {
+    "rules + LLM reasoner (shipped)": {
+     "tp": 10,
+     "fn": 1,
+     "fp": 1,
+     "duplicates": 0,
+     "precision": 0.909,
+     "recall": 0.909,
+     "f1": 0.909,
+     "severity_agreement": 0.7,
+     "mean_time_to_alert_s": 130.0,
+     "details": [
+      {
+       "kind": "after_hours_person",
+       "expected_window": "00:00-00:02",
+       "via": "rule",
+       "expected_severity": "WARNING",
+       "found": true,
+       "alert_id": "A-001",
+       "at": "00:00",
+       "severity": "WARNING",
+       "source": "rule",
+       "delay_s": 10,
+       "message": "Unknown person at main gate after hours, 00:00."
+      },
+      {
+       "kind": "loitering",
+       "expected_window": "00:02-00:07",
+       "via": "rule",
+       "expected_severity": "CRITICAL",
+       "found": true,
+       "alert_id": "A-002",
+       "at": "00:03",
+       "severity": "CRITICAL",
+       "source": "rule",
+       "delay_s": 70,
+       "message": "Person loitering at main gate, 00:03."
+      },
+      {
+       "kind": "package_theft",
+       "expected_window": "15:20-15:45",
+       "via": "llm",
+       "expected_severity": "WARNING",
+       "found": true,
+       "alert_id": "L-001",
+       "at": "15:29",
+       "severity": "CRITICAL",
+       "source": "llm",
+       "delay_s": 585,
+       "message": "Package taken from front porch by unknown person, 15:21."
+      },
+      {
+       "kind": "low_battery",
+       "expected_window": "15:27-15:34",
+       "via": "rule",
+       "expected_severity": "WARNING",
+       "found": true,
+       "alert_id": "A-003",
+       "at": "15:29",
+       "severity": "WARNING",
+       "source": "rule",
+       "delay_s": 150,
+       "message": "Battery at 24.9%, drone returning to dock, 15:29."
+      },
+      {
+       "kind": "casing",
+       "expected_window": "15:48-16:05",
+       "via": "llm",
+       "expected_severity": "WARNING",
+       "found": false,
+       "alert_id": null,
+       "at": null,
+       "severity": null,
+       "source": null,
+       "delay_s": null,
+       "message": null
+      },
+      {
+       "kind": "gps_loss",
+       "expected_window": "15:53-15:55",
+       "via": "rule",
+       "expected_severity": "WARNING",
+       "found": true,
+       "alert_id": "A-004",
+       "at": "15:53",
+       "severity": "CRITICAL",
+       "source": "rule",
+       "delay_s": 0,
+       "message": "GPS signal lost, drone holding position, 15:53."
+      },
+      {
+       "kind": "geofence_breach",
+       "expected_window": "21:38-21:40",
+       "via": "rule",
+       "expected_severity": "WARNING",
+       "found": true,
+       "alert_id": "A-005",
+       "at": "21:38",
+       "severity": "CRITICAL",
+       "source": "rule",
+       "delay_s": 0,
+       "message": "Drone left the geofence, 21:38."
+      },
+      {
+       "kind": "low_visibility",
+       "expected_window": "21:37-21:43",
+       "via": "rule",
+       "expected_severity": "INFO",
+       "found": true,
+       "alert_id": "A-006",
+       "at": "21:39",
+       "severity": "INFO",
+       "source": "rule",
+       "delay_s": 160,
+       "message": "Low visibility at north fence, 21:39; re-scanning with spotlight."
+      },
+      {
+       "kind": "gate_open_after_hours",
+       "expected_window": "22:10-22:16",
+       "via": "rule",
+       "expected_severity": "WARNING",
+       "found": true,
+       "alert_id": "A-007",
+       "at": "22:10",
+       "severity": "WARNING",
+       "source": "rule",
+       "delay_s": 10,
+       "message": "Main gate open after hours, 22:10."
+      },
+      {
+       "kind": "smoke_fire",
+       "expected_window": "22:17-22:24",
+       "via": "rule",
+       "expected_severity": "EMERGENCY",
+       "found": true,
+       "alert_id": "A-008",
+       "at": "22:18",
+       "severity": "EMERGENCY",
+       "source": "rule",
+       "delay_s": 115,
+       "message": "Smoke near the garage, 22:18."
+      },
+      {
+       "kind": "high_wind",
+       "expected_window": "22:20-22:26",
+       "via": "rule",
+       "expected_severity": "WARNING",
+       "found": true,
+       "alert_id": "A-009",
+       "at": "22:23",
+       "severity": "WARNING",
+       "source": "rule",
+       "delay_s": 200,
+       "message": "Wind 10.1 m/s, patrol aborted and drone returning to dock, 22:23."
+      }
+     ],
+     "false_positives": [
+      {
+       "id": "L-002",
+       "at": "15:29",
+       "kind": "casing",
+       "message": "Unknown grey car passing repeatedly along street, 15:27.",
+       "source": "llm"
+      }
+     ],
+     "duplicate_alerts": []
+    },
+    "rules + Flash-Lite reasoner": {
+     "tp": 9,
+     "fn": 2,
+     "fp": 0,
+     "duplicates": 0,
+     "precision": 1.0,
+     "recall": 0.818,
+     "f1": 0.9,
+     "severity_agreement": 0.778,
+     "mean_time_to_alert_s": 79.4,
+     "details": [
+      {
+       "kind": "after_hours_person",
+       "expected_window": "00:00-00:02",
+       "via": "rule",
+       "expected_severity": "WARNING",
+       "found": true,
+       "alert_id": "A-001",
+       "at": "00:00",
+       "severity": "WARNING",
+       "source": "rule",
+       "delay_s": 10,
+       "message": "Unknown person at main gate after hours, 00:00."
+      },
+      {
+       "kind": "loitering",
+       "expected_window": "00:02-00:07",
+       "via": "rule",
+       "expected_severity": "CRITICAL",
+       "found": true,
+       "alert_id": "A-002",
+       "at": "00:03",
+       "severity": "CRITICAL",
+       "source": "rule",
+       "delay_s": 70,
+       "message": "Person loitering at main gate, 00:03."
+      },
+      {
+       "kind": "package_theft",
+       "expected_window": "15:20-15:45",
+       "via": "llm",
+       "expected_severity": "WARNING",
+       "found": false,
+       "alert_id": null,
+       "at": null,
+       "severity": null,
+       "source": null,
+       "delay_s": null,
+       "message": null
+      },
+      {
+       "kind": "low_battery",
+       "expected_window": "15:27-15:34",
+       "via": "rule",
+       "expected_severity": "WARNING",
+       "found": true,
+       "alert_id": "A-003",
+       "at": "15:29",
+       "severity": "WARNING",
+       "source": "rule",
+       "delay_s": 150,
+       "message": "Battery at 24.9%, drone returning to dock, 15:29."
+      },
+      {
+       "kind": "casing",
+       "expected_window": "15:48-16:05",
+       "via": "llm",
+       "expected_severity": "WARNING",
+       "found": false,
+       "alert_id": null,
+       "at": null,
+       "severity": null,
+       "source": null,
+       "delay_s": null,
+       "message": null
+      },
+      {
+       "kind": "gps_loss",
+       "expected_window": "15:53-15:55",
+       "via": "rule",
+       "expected_severity": "WARNING",
+       "found": true,
+       "alert_id": "A-004",
+       "at": "15:53",
+       "severity": "CRITICAL",
+       "source": "rule",
+       "delay_s": 0,
+       "message": "GPS signal lost, drone holding position, 15:53."
+      },
+      {
+       "kind": "geofence_breach",
+       "expected_window": "21:38-21:40",
+       "via": "rule",
+       "expected_severity": "WARNING",
+       "found": true,
+       "alert_id": "A-005",
+       "at": "21:38",
+       "severity": "CRITICAL",
+       "source": "rule",
+       "delay_s": 0,
+       "message": "Drone left the geofence, 21:38."
+      },
+      {
+       "kind": "low_visibility",
+       "expected_window": "21:37-21:43",
+       "via": "rule",
+       "expected_severity": "INFO",
+       "found": true,
+       "alert_id": "A-006",
+       "at": "21:39",
+       "severity": "INFO",
+       "source": "rule",
+       "delay_s": 160,
+       "message": "Low visibility at north fence, 21:39; re-scanning with spotlight."
+      },
+      {
+       "kind": "gate_open_after_hours",
+       "expected_window": "22:10-22:16",
+       "via": "rule",
+       "expected_severity": "WARNING",
+       "found": true,
+       "alert_id": "A-007",
+       "at": "22:10",
+       "severity": "WARNING",
+       "source": "rule",
+       "delay_s": 10,
+       "message": "Main gate open after hours, 22:10."
+      },
+      {
+       "kind": "smoke_fire",
+       "expected_window": "22:17-22:24",
+       "via": "rule",
+       "expected_severity": "EMERGENCY",
+       "found": true,
+       "alert_id": "A-008",
+       "at": "22:18",
+       "severity": "EMERGENCY",
+       "source": "rule",
+       "delay_s": 115,
+       "message": "Smoke near the garage, 22:18."
+      },
+      {
+       "kind": "high_wind",
+       "expected_window": "22:20-22:26",
+       "via": "rule",
+       "expected_severity": "WARNING",
+       "found": true,
+       "alert_id": "A-009",
+       "at": "22:23",
+       "severity": "WARNING",
+       "source": "rule",
+       "delay_s": 200,
+       "message": "Wind 10.1 m/s, patrol aborted and drone returning to dock, 22:23."
+      }
+     ],
+     "false_positives": [],
+     "duplicate_alerts": []
+    },
+    "rules only (LLM perception)": {
+     "tp": 9,
+     "fn": 2,
+     "fp": 0,
+     "duplicates": 0,
+     "precision": 1.0,
+     "recall": 0.818,
+     "f1": 0.9,
+     "severity_agreement": 0.778,
+     "mean_time_to_alert_s": 79.4,
+     "details": [
+      {
+       "kind": "after_hours_person",
+       "expected_window": "00:00-00:02",
+       "via": "rule",
+       "expected_severity": "WARNING",
+       "found": true,
+       "alert_id": "A-001",
+       "at": "00:00",
+       "severity": "WARNING",
+       "source": "rule",
+       "delay_s": 10,
+       "message": "Unknown person at main gate after hours, 00:00."
+      },
+      {
+       "kind": "loitering",
+       "expected_window": "00:02-00:07",
+       "via": "rule",
+       "expected_severity": "CRITICAL",
+       "found": true,
+       "alert_id": "A-002",
+       "at": "00:03",
+       "severity": "CRITICAL",
+       "source": "rule",
+       "delay_s": 70,
+       "message": "Person loitering at main gate, 00:03."
+      },
+      {
+       "kind": "package_theft",
+       "expected_window": "15:20-15:45",
+       "via": "llm",
+       "expected_severity": "WARNING",
+       "found": false,
+       "alert_id": null,
+       "at": null,
+       "severity": null,
+       "source": null,
+       "delay_s": null,
+       "message": null
+      },
+      {
+       "kind": "low_battery",
+       "expected_window": "15:27-15:34",
+       "via": "rule",
+       "expected_severity": "WARNING",
+       "found": true,
+       "alert_id": "A-003",
+       "at": "15:29",
+       "severity": "WARNING",
+       "source": "rule",
+       "delay_s": 150,
+       "message": "Battery at 24.9%, drone returning to dock, 15:29."
+      },
+      {
+       "kind": "casing",
+       "expected_window": "15:48-16:05",
+       "via": "llm",
+       "expected_severity": "WARNING",
+       "found": false,
+       "alert_id": null,
+       "at": null,
+       "severity": null,
+       "source": null,
+       "delay_s": null,
+       "message": null
+      },
+      {
+       "kind": "gps_loss",
+       "expected_window": "15:53-15:55",
+       "via": "rule",
+       "expected_severity": "WARNING",
+       "found": true,
+       "alert_id": "A-004",
+       "at": "15:53",
+       "severity": "CRITICAL",
+       "source": "rule",
+       "delay_s": 0,
+       "message": "GPS signal lost, drone holding position, 15:53."
+      },
+      {
+       "kind": "geofence_breach",
+       "expected_window": "21:38-21:40",
+       "via": "rule",
+       "expected_severity": "WARNING",
+       "found": true,
+       "alert_id": "A-005",
+       "at": "21:38",
+       "severity": "CRITICAL",
+       "source": "rule",
+       "delay_s": 0,
+       "message": "Drone left the geofence, 21:38."
+      },
+      {
+       "kind": "low_visibility",
+       "expected_window": "21:37-21:43",
+       "via": "rule",
+       "expected_severity": "INFO",
+       "found": true,
+       "alert_id": "A-006",
+       "at": "21:39",
+       "severity": "INFO",
+       "source": "rule",
+       "delay_s": 160,
+       "message": "Low visibility at north fence, 21:39; re-scanning with spotlight."
+      },
+      {
+       "kind": "gate_open_after_hours",
+       "expected_window": "22:10-22:16",
+       "via": "rule",
+       "expected_severity": "WARNING",
+       "found": true,
+       "alert_id": "A-007",
+       "at": "22:10",
+       "severity": "WARNING",
+       "source": "rule",
+       "delay_s": 10,
+       "message": "Main gate open after hours, 22:10."
+      },
+      {
+       "kind": "smoke_fire",
+       "expected_window": "22:17-22:24",
+       "via": "rule",
+       "expected_severity": "EMERGENCY",
+       "found": true,
+       "alert_id": "A-008",
+       "at": "22:18",
+       "severity": "EMERGENCY",
+       "source": "rule",
+       "delay_s": 115,
+       "message": "Smoke near the garage, 22:18."
+      },
+      {
+       "kind": "high_wind",
+       "expected_window": "22:20-22:26",
+       "via": "rule",
+       "expected_severity": "WARNING",
+       "found": true,
+       "alert_id": "A-009",
+       "at": "22:23",
+       "severity": "WARNING",
+       "source": "rule",
+       "delay_s": 200,
+       "message": "Wind 10.1 m/s, patrol aborted and drone returning to dock, 22:23."
+      }
+     ],
+     "false_positives": [],
+     "duplicate_alerts": []
+    },
+    "no LLM at all (regex perception)": {
+     "tp": 9,
+     "fn": 2,
+     "fp": 0,
+     "duplicates": 0,
+     "precision": 1.0,
+     "recall": 0.818,
+     "f1": 0.9,
+     "severity_agreement": 0.778,
+     "mean_time_to_alert_s": 79.4,
+     "details": [
+      {
+       "kind": "after_hours_person",
+       "expected_window": "00:00-00:02",
+       "via": "rule",
+       "expected_severity": "WARNING",
+       "found": true,
+       "alert_id": "A-001",
+       "at": "00:00",
+       "severity": "WARNING",
+       "source": "rule",
+       "delay_s": 10,
+       "message": "Unknown person at main gate after hours, 00:00."
+      },
+      {
+       "kind": "loitering",
+       "expected_window": "00:02-00:07",
+       "via": "rule",
+       "expected_severity": "CRITICAL",
+       "found": true,
+       "alert_id": "A-002",
+       "at": "00:03",
+       "severity": "CRITICAL",
+       "source": "rule",
+       "delay_s": 70,
+       "message": "Person loitering at main gate, 00:03."
+      },
+      {
+       "kind": "package_theft",
+       "expected_window": "15:20-15:45",
+       "via": "llm",
+       "expected_severity": "WARNING",
+       "found": false,
+       "alert_id": null,
+       "at": null,
+       "severity": null,
+       "source": null,
+       "delay_s": null,
+       "message": null
+      },
+      {
+       "kind": "low_battery",
+       "expected_window": "15:27-15:34",
+       "via": "rule",
+       "expected_severity": "WARNING",
+       "found": true,
+       "alert_id": "A-003",
+       "at": "15:29",
+       "severity": "WARNING",
+       "source": "rule",
+       "delay_s": 150,
+       "message": "Battery at 24.9%, drone returning to dock, 15:29."
+      },
+      {
+       "kind": "casing",
+       "expected_window": "15:48-16:05",
+       "via": "llm",
+       "expected_severity": "WARNING",
+       "found": false,
+       "alert_id": null,
+       "at": null,
+       "severity": null,
+       "source": null,
+       "delay_s": null,
+       "message": null
+      },
+      {
+       "kind": "gps_loss",
+       "expected_window": "15:53-15:55",
+       "via": "rule",
+       "expected_severity": "WARNING",
+       "found": true,
+       "alert_id": "A-004",
+       "at": "15:53",
+       "severity": "CRITICAL",
+       "source": "rule",
+       "delay_s": 0,
+       "message": "GPS signal lost, drone holding position, 15:53."
+      },
+      {
+       "kind": "geofence_breach",
+       "expected_window": "21:38-21:40",
+       "via": "rule",
+       "expected_severity": "WARNING",
+       "found": true,
+       "alert_id": "A-005",
+       "at": "21:38",
+       "severity": "CRITICAL",
+       "source": "rule",
+       "delay_s": 0,
+       "message": "Drone left the geofence, 21:38."
+      },
+      {
+       "kind": "low_visibility",
+       "expected_window": "21:37-21:43",
+       "via": "rule",
+       "expected_severity": "INFO",
+       "found": true,
+       "alert_id": "A-006",
+       "at": "21:39",
+       "severity": "INFO",
+       "source": "rule",
+       "delay_s": 160,
+       "message": "Low visibility at north fence, 21:39; re-scanning with spotlight."
+      },
+      {
+       "kind": "gate_open_after_hours",
+       "expected_window": "22:10-22:16",
+       "via": "rule",
+       "expected_severity": "WARNING",
+       "found": true,
+       "alert_id": "A-007",
+       "at": "22:10",
+       "severity": "WARNING",
+       "source": "rule",
+       "delay_s": 10,
+       "message": "Main gate open after hours, 22:10."
+      },
+      {
+       "kind": "smoke_fire",
+       "expected_window": "22:17-22:24",
+       "via": "rule",
+       "expected_severity": "EMERGENCY",
+       "found": true,
+       "alert_id": "A-008",
+       "at": "22:18",
+       "severity": "EMERGENCY",
+       "source": "rule",
+       "delay_s": 115,
+       "message": "Smoke near the garage, 22:18."
+      },
+      {
+       "kind": "high_wind",
+       "expected_window": "22:20-22:26",
+       "via": "rule",
+       "expected_severity": "WARNING",
+       "found": true,
+       "alert_id": "A-009",
+       "at": "22:23",
+       "severity": "WARNING",
+       "source": "rule",
+       "delay_s": 200,
+       "message": "Wind 10.1 m/s, patrol aborted and drone returning to dock, 22:23."
+      }
+     ],
+     "false_positives": [],
+     "duplicate_alerts": []
+    }
+   },
+   "perception": {
+    "LLM (gemini-3.1-flash-lite)": {
+     "spurious objects": 123,
+     "object found": 1.0,
+     "clothing": 1.0,
+     "color": 0.922,
+     "make": 0.616,
+     "truth_objects": 524
+    },
+    "regex fallback": {
+     "spurious objects": 74,
+     "object found": 1.0,
+     "clothing": 0.939,
+     "color": 0.934,
+     "make": 0.761,
+     "truth_objects": 540
+    }
+   },
+   "entity_facts": [
+    {
+     "fact": "Blue F150 entries",
+     "expected": 2,
+     "got": 2,
+     "ok": true
+    },
+    {
+     "fact": "Grey sedan tracked as one entity",
+     "expected": 1,
+     "got": 1,
+     "ok": true
+    }
+   ],
+   "must_not_alert": [
+    "Resident white Tesla Model 3 (allowlisted)",
+    "Blue F150 entries are logged, not alerted",
+    "Pool maintenance worker 11:00-12:00 (expected visitor)",
+    "Deer in the backyard at night (wildlife)",
+    "Resident Rahul in the backyard",
+    "Courier delivery at 14:10",
+    "Plastic bag on the lawn",
+    "Passing street traffic"
+   ],
+   "pipeline_ms_per_frame_without_llm": 0.198,
+   "frames": 1846
+  },
+  "day2": {
+   "truth_alerts": 3,
+   "variants": {
+    "rules + LLM reasoner (shipped)": {
+     "tp": 3,
+     "fn": 0,
+     "fp": 0,
+     "duplicates": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "severity_agreement": 1.0,
+     "mean_time_to_alert_s": 96.7,
+     "details": [
+      {
+       "kind": "intrusion",
+       "expected_window": "02:02-02:10",
+       "via": "rule",
+       "expected_severity": "CRITICAL",
+       "found": true,
+       "alert_id": "A-001",
+       "at": "02:02",
+       "severity": "CRITICAL",
+       "source": "rule",
+       "delay_s": 0,
+       "message": "Intruder at west fence, 02:02."
+      },
+      {
+       "kind": "low_battery",
+       "expected_window": "13:08-13:14",
+       "via": "rule",
+       "expected_severity": "WARNING",
+       "found": true,
+       "alert_id": "A-002",
+       "at": "13:12",
+       "severity": "WARNING",
+       "source": "rule",
+       "delay_s": 280,
+       "message": "Battery at 24.9%, drone returning to dock, 13:12."
+      },
+      {
+       "kind": "gate_open_after_hours",
+       "expected_window": "23:00-23:05",
+       "via": "rule",
+       "expected_severity": "WARNING",
+       "found": true,
+       "alert_id": "A-003",
+       "at": "23:00",
+       "severity": "WARNING",
+       "source": "rule",
+       "delay_s": 10,
+       "message": "Main gate open after hours, 23:00."
+      }
+     ],
+     "false_positives": [],
+     "duplicate_alerts": []
+    },
+    "rules + Flash-Lite reasoner": {
+     "tp": 3,
+     "fn": 0,
+     "fp": 0,
+     "duplicates": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "severity_agreement": 1.0,
+     "mean_time_to_alert_s": 96.7,
+     "details": [
+      {
+       "kind": "intrusion",
+       "expected_window": "02:02-02:10",
+       "via": "rule",
+       "expected_severity": "CRITICAL",
+       "found": true,
+       "alert_id": "A-001",
+       "at": "02:02",
+       "severity": "CRITICAL",
+       "source": "rule",
+       "delay_s": 0,
+       "message": "Intruder at west fence, 02:02."
+      },
+      {
+       "kind": "low_battery",
+       "expected_window": "13:08-13:14",
+       "via": "rule",
+       "expected_severity": "WARNING",
+       "found": true,
+       "alert_id": "A-002",
+       "at": "13:12",
+       "severity": "WARNING",
+       "source": "rule",
+       "delay_s": 280,
+       "message": "Battery at 24.9%, drone returning to dock, 13:12."
+      },
+      {
+       "kind": "gate_open_after_hours",
+       "expected_window": "23:00-23:05",
+       "via": "rule",
+       "expected_severity": "WARNING",
+       "found": true,
+       "alert_id": "A-003",
+       "at": "23:00",
+       "severity": "WARNING",
+       "source": "rule",
+       "delay_s": 10,
+       "message": "Main gate open after hours, 23:00."
+      }
+     ],
+     "false_positives": [],
+     "duplicate_alerts": []
+    },
+    "rules only (LLM perception)": {
+     "tp": 3,
+     "fn": 0,
+     "fp": 0,
+     "duplicates": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "severity_agreement": 1.0,
+     "mean_time_to_alert_s": 96.7,
+     "details": [
+      {
+       "kind": "intrusion",
+       "expected_window": "02:02-02:10",
+       "via": "rule",
+       "expected_severity": "CRITICAL",
+       "found": true,
+       "alert_id": "A-001",
+       "at": "02:02",
+       "severity": "CRITICAL",
+       "source": "rule",
+       "delay_s": 0,
+       "message": "Intruder at west fence, 02:02."
+      },
+      {
+       "kind": "low_battery",
+       "expected_window": "13:08-13:14",
+       "via": "rule",
+       "expected_severity": "WARNING",
+       "found": true,
+       "alert_id": "A-002",
+       "at": "13:12",
+       "severity": "WARNING",
+       "source": "rule",
+       "delay_s": 280,
+       "message": "Battery at 24.9%, drone returning to dock, 13:12."
+      },
+      {
+       "kind": "gate_open_after_hours",
+       "expected_window": "23:00-23:05",
+       "via": "rule",
+       "expected_severity": "WARNING",
+       "found": true,
+       "alert_id": "A-003",
+       "at": "23:00",
+       "severity": "WARNING",
+       "source": "rule",
+       "delay_s": 10,
+       "message": "Main gate open after hours, 23:00."
+      }
+     ],
+     "false_positives": [],
+     "duplicate_alerts": []
+    },
+    "no LLM at all (regex perception)": {
+     "tp": 3,
+     "fn": 0,
+     "fp": 0,
+     "duplicates": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "severity_agreement": 1.0,
+     "mean_time_to_alert_s": 96.7,
+     "details": [
+      {
+       "kind": "intrusion",
+       "expected_window": "02:02-02:10",
+       "via": "rule",
+       "expected_severity": "CRITICAL",
+       "found": true,
+       "alert_id": "A-001",
+       "at": "02:02",
+       "severity": "CRITICAL",
+       "source": "rule",
+       "delay_s": 0,
+       "message": "Intruder at west fence, 02:02."
+      },
+      {
+       "kind": "low_battery",
+       "expected_window": "13:08-13:14",
+       "via": "rule",
+       "expected_severity": "WARNING",
+       "found": true,
+       "alert_id": "A-002",
+       "at": "13:12",
+       "severity": "WARNING",
+       "source": "rule",
+       "delay_s": 280,
+       "message": "Battery at 24.9%, drone returning to dock, 13:12."
+      },
+      {
+       "kind": "gate_open_after_hours",
+       "expected_window": "23:00-23:05",
+       "via": "rule",
+       "expected_severity": "WARNING",
+       "found": true,
+       "alert_id": "A-003",
+       "at": "23:00",
+       "severity": "WARNING",
+       "source": "rule",
+       "delay_s": 10,
+       "message": "Main gate open after hours, 23:00."
+      }
+     ],
+     "false_positives": [],
+     "duplicate_alerts": []
+    }
+   },
+   "perception": {
+    "LLM (gemini-3.1-flash-lite)": {
+     "spurious objects": 71,
+     "object found": 1.0,
+     "color": 0.926,
+     "make": 0.534,
+     "clothing": 1.0,
+     "truth_objects": 269
+    },
+    "regex fallback": {
+     "spurious objects": 54,
+     "object found": 1.0,
+     "color": 0.928,
+     "make": 0.77,
+     "clothing": 0.667,
+     "truth_objects": 289
+    }
+   },
+   "entity_facts": [
+    {
+     "fact": "Blue F150 entries",
+     "expected": 1,
+     "got": 1,
+     "ok": true
+    }
+   ],
+   "must_not_alert": [
+    "Resident Anita collecting the package (not theft)",
+    "Fox in the backyard (wildlife)",
+    "Single grey sedan pass (not casing)",
+    "Blue F150 single entry"
+   ],
+   "pipeline_ms_per_frame_without_llm": 0.093,
+   "frames": 1158
+  }
+ },
+ "llm_usage": {
+  "rules_draft": {
+   "calls": 1,
+   "cache_hits": 0,
+   "errors": 2,
+   "models": [
+    "gemini-3.6-flash"
+   ],
+   "median_latency_ms": 59541,
+   "max_latency_ms": 59541,
+   "input_tokens": 1834,
+   "output_tokens": 1225
+  },
+  "perception": {
+   "calls": 14,
+   "cache_hits": 170,
+   "errors": 0,
+   "models": [
+    "gemini-3.1-flash-lite"
+   ],
+   "median_latency_ms": 4429,
+   "max_latency_ms": 9336,
+   "input_tokens": 10486,
+   "output_tokens": 16640
+  },
+  "reasoner": {
+   "calls": 38,
+   "cache_hits": 77,
+   "errors": 56,
+   "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.6-flash",
+    "gemini-3.8-flash"
+   ],
+   "median_latency_ms": 19854,
+   "max_latency_ms": 178529,
+   "input_tokens": 105021,
+   "output_tokens": 5853
+  },
+  "digest": {
+   "calls": 6,
+   "cache_hits": 7,
+   "errors": 12,
+   "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.6-flash",
+    "gemini-3.8-flash"
+   ],
+   "median_latency_ms": 14061,
+   "max_latency_ms": 123136,
+   "input_tokens": 8918,
+   "output_tokens": 1480
+  },
+  "vlm_v2": {
+   "calls": 14,
+   "cache_hits": 11,
+   "errors": 0,
+   "models": [
+    "gemini-3.1-flash-lite"
+   ],
+   "median_latency_ms": 7471,
+   "max_latency_ms": 19634,
+   "input_tokens": 95826,
+   "output_tokens": 13830
+  },
+  "video_summary": {
+   "calls": 1,
+   "cache_hits": 1,
+   "errors": 2,
+   "models": [
+    "gemini-3.6-flash"
+   ],
+   "median_latency_ms": 29355,
+   "max_latency_ms": 29355,
+   "input_tokens": 9173,
+   "output_tokens": 34
+  },
+  "agent": {
+   "calls": 111,
+   "cache_hits": 0,
+   "errors": 5,
+   "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "median_latency_ms": 4261,
+   "max_latency_ms": 42517,
+   "input_tokens": 182443,
+   "output_tokens": 7851
+  },
+  "rule_compiler": {
+   "calls": 4,
+   "cache_hits": 0,
+   "errors": 0,
+   "models": [
+    "gemini-3.1-flash-lite"
+   ],
+   "median_latency_ms": 7831,
+   "max_latency_ms": 10772,
+   "input_tokens": 2252,
+   "output_tokens": 886
+  },
+  "vlm_v1": {
+   "calls": 3,
+   "cache_hits": 0,
+   "errors": 0,
+   "models": [
+    "gemini-3.1-flash-lite"
+   ],
+   "median_latency_ms": 4630,
+   "max_latency_ms": 4694,
+   "input_tokens": 20184,
+   "output_tokens": 423
+  }
+ },
+ "latency_by_model": [
+  {
+   "job": "agent",
+   "model": "gemini-3.1-flash-lite",
+   "calls": 110,
+   "median_ms": 4261
+  },
+  {
+   "job": "agent",
+   "model": "gemini-3.5-flash-lite",
+   "calls": 1,
+   "median_ms": 11203
+  },
+  {
+   "job": "digest",
+   "model": "gemini-3.1-flash-lite",
+   "calls": 3,
+   "median_ms": 2289
+  },
+  {
+   "job": "digest",
+   "model": "gemini-3.6-flash",
+   "calls": 2,
+   "median_ms": 21083
+  },
+  {
+   "job": "digest",
+   "model": "gemini-3.8-flash",
+   "calls": 1,
+   "median_ms": 123136
+  },
+  {
+   "job": "perception",
+   "model": "gemini-3.1-flash-lite",
+   "calls": 14,
+   "median_ms": 4429
+  },
+  {
+   "job": "reasoner",
+   "model": "gemini-3.1-flash-lite",
+   "calls": 12,
+   "median_ms": 1201
+  },
+  {
+   "job": "reasoner",
+   "model": "gemini-3.6-flash",
+   "calls": 15,
+   "median_ms": 19854
+  },
+  {
+   "job": "reasoner",
+   "model": "gemini-3.8-flash",
+   "calls": 11,
+   "median_ms": 80044
+  },
+  {
+   "job": "rule_compiler",
+   "model": "gemini-3.1-flash-lite",
+   "calls": 4,
+   "median_ms": 7831
+  },
+  {
+   "job": "rules_draft",
+   "model": "gemini-3.6-flash",
+   "calls": 1,
+   "median_ms": 59541
+  },
+  {
+   "job": "video_summary",
+   "model": "gemini-3.6-flash",
+   "calls": 1,
+   "median_ms": 29355
+  },
+  {
+   "job": "vlm_v1",
+   "model": "gemini-3.1-flash-lite",
+   "calls": 3,
+   "median_ms": 4630
+  },
+  {
+   "job": "vlm_v2",
+   "model": "gemini-3.1-flash-lite",
+   "calls": 14,
+   "median_ms": 7471
+  }
+ ],
+ "video": {
+  "scenario": "video_oakpark",
+  "date": "2026-12-08",
+  "frames_in": 141,
+  "frames_processed": 141,
+  "vlm_frames": 65,
+  "cascade_sent": 65,
+  "vlm_models": [
+   "gemini-3.1-flash-lite"
+  ],
+  "calls_saved_pct": 53.9,
+  "source": "Wikimedia Commons, CC BY 3.0, JeffSq (see data/videos/SOURCES.md)",
+  "object_counts": {
+   "car": 119,
+   "person": 16,
+   "van": 5
+  },
+  "use_llm": true,
+  "use_reasoner": false
+ },
+ "experiments": {
+  "Day 2 before reasoner de-dup by entity and the handyman owner note": {
+   "tp": 3,
+   "fn": 0,
+   "fp": 2,
+   "precision": 0.6,
+   "recall": 1.0,
+   "f1": 0.75,
+   "false_positives": [
+    "Unknown person in black crouching in backyard, 02:09.",
+    "Unknown vehicle parked in garage, 09:38."
+   ]
+  },
+  "Blue F150 entries on day 1 before the entry fix (expected 2)": 1,
+  "Vision prompt v1 vs v2 (agreement with DETR, 18 real frames)": {
+   "v1": {
+    "frames": 18,
+    "person_presence_agrees": 0.667,
+    "vehicle_presence_agrees": 0.5,
+    "vehicle_count_mean_abs_error": 1.11,
+    "vehicles_with_colour": 1.0,
+    "model": "gemini-3.1-flash-lite"
+   },
+   "v2": {
+    "frames": 18,
+    "person_presence_agrees": 0.833,
+    "vehicle_presence_agrees": 0.778,
+    "vehicle_count_mean_abs_error": 1.0,
+    "vehicles_with_colour": 1.0,
+    "model": "gemini-3.1-flash-lite"
+   }
+  }
+ },
+ "pytest": {
+  "passed": 56,
+  "failed": 0,
+  "skipped": 0,
+  "duration_s": 3.8,
+  "summary_line": "56 passed in 1.66s",
+  "tests": [
+   {
+    "file": "test_robustness",
+    "name": "test_out_of_order_frames_give_same_alerts",
+    "status": "passed",
+    "time_s": 0.241,
+    "message": ""
+   },
+   {
+    "file": "test_robustness",
+    "name": "test_missing_gps_does_not_crash",
+    "status": "passed",
+    "time_s": 0.039,
+    "message": ""
+   },
+   {
+    "file": "test_robustness",
+    "name": "test_typos_and_paraphrases_in_fallback_parser",
+    "status": "passed",
+    "time_s": 0.001,
+    "message": ""
+   },
+   {
+    "file": "test_robustness",
+    "name": "test_burst_of_500_frames_is_fast",
+    "status": "passed",
+    "time_s": 0.043,
+    "message": ""
+   },
+   {
+    "file": "test_scenarios",
+    "name": "test_truck_logged_correctly",
+    "status": "passed",
+    "time_s": 0.541,
+    "message": ""
+   },
+   {
+    "file": "test_scenarios",
+    "name": "test_alert_raised_at_midnight",
+    "status": "passed",
+    "time_s": 0.001,
+    "message": ""
+   },
+   {
+    "file": "test_scenarios",
+    "name": "test_verification_flight_confirms_loiterer",
+    "status": "passed",
+    "time_s": 0.001,
+    "message": ""
+   },
+   {
+    "file": "test_scenarios",
+    "name": "test_f150_entered_twice",
+    "status": "passed",
+    "time_s": 0.001,
+    "message": ""
+   },
+   {
+    "file": "test_scenarios",
+    "name": "test_resident_tesla_logged_not_alerted",
+    "status": "passed",
+    "time_s": 0.0,
+    "message": ""
+   },
+   {
+    "file": "test_scenarios",
+    "name": "test_animal_does_not_alert",
+    "status": "passed",
+    "time_s": 0.0,
+    "message": ""
+   },
+   {
+    "file": "test_scenarios",
+    "name": "test_expected_visitor_not_alerted",
+    "status": "passed",
+    "time_s": 0.0,
+    "message": ""
+   },
+   {
+    "file": "test_scenarios",
+    "name": "test_low_battery_triggers_rth",
+    "status": "passed",
+    "time_s": 0.001,
+    "message": ""
+   },
+   {
+    "file": "test_scenarios",
+    "name": "test_smoke_raises_emergency",
+    "status": "passed",
+    "time_s": 0.0,
+    "message": ""
+   },
+   {
+    "file": "test_scenarios",
+    "name": "test_low_visibility_requests_rescan",
+    "status": "passed",
+    "time_s": 0.001,
+    "message": ""
+   },
+   {
+    "file": "test_scenarios",
+    "name": "test_flight_safety_alerts",
+    "status": "passed",
+    "time_s": 0.0,
+    "message": ""
+   },
+   {
+    "file": "test_scenarios",
+    "name": "test_package_theft_detected_by_reasoner",
+    "status": "passed",
+    "time_s": 0.121,
+    "message": ""
+   },
+   {
+    "file": "test_scenarios",
+    "name": "test_casing_detected_by_reasoner",
+    "status": "passed",
+    "time_s": 0.0,
+    "message": ""
+   },
+   {
+    "file": "test_scenarios",
+    "name": "test_resident_package_pickup_is_not_theft",
+    "status": "passed",
+    "time_s": 0.078,
+    "message": ""
+   },
+   {
+    "file": "test_scenarios",
+    "name": "test_day2_intrusion_and_gate",
+    "status": "passed",
+    "time_s": 0.0,
+    "message": ""
+   },
+   {
+    "file": "test_scenarios",
+    "name": "test_no_alert_cites_missing_frames",
+    "status": "passed",
+    "time_s": 0.001,
+    "message": ""
+   },
+   {
+    "file": "test_units",
+    "name": "test_zone_lookup_points",
+    "status": "passed",
+    "time_s": 0.0,
+    "message": ""
+   },
+   {
+    "file": "test_units",
+    "name": "test_camera_footprint_lands_in_target_zone[main_gate]",
+    "status": "passed",
+    "time_s": 0.0,
+    "message": ""
+   },
+   {
+    "file": "test_units",
+    "name": "test_camera_footprint_lands_in_target_zone[street]",
+    "status": "passed",
+    "time_s": 0.0,
+    "message": ""
+   },
+   {
+    "file": "test_units",
+    "name": "test_camera_footprint_lands_in_target_zone[driveway]",
+    "status": "passed",
+    "time_s": 0.0,
+    "message": ""
+   },
+   {
+    "file": "test_units",
+    "name": "test_camera_footprint_lands_in_target_zone[garage]",
+    "status": "passed",
+    "time_s": 0.0,
+    "message": ""
+   },
+   {
+    "file": "test_units",
+    "name": "test_camera_footprint_lands_in_target_zone[front_porch]",
+    "status": "passed",
+    "time_s": 0.0,
+    "message": ""
+   },
+   {
+    "file": "test_units",
+    "name": "test_camera_footprint_lands_in_target_zone[front_lawn]",
+    "status": "passed",
+    "time_s": 0.0,
+    "message": ""
+   },
+   {
+    "file": "test_units",
+    "name": "test_camera_footprint_lands_in_target_zone[dock]",
+    "status": "passed",
+    "time_s": 0.001,
+    "message": ""
+   },
+   {
+    "file": "test_units",
+    "name": "test_camera_footprint_lands_in_target_zone[pool]",
+    "status": "passed",
+    "time_s": 0.0,
+    "message": ""
+   },
+   {
+    "file": "test_units",
+    "name": "test_camera_footprint_lands_in_target_zone[backyard]",
+    "status": "passed",
+    "time_s": 0.0,
+    "message": ""
+   },
+   {
+    "file": "test_units",
+    "name": "test_camera_footprint_lands_in_target_zone[perimeter_fence_north]",
+    "status": "passed",
+    "time_s": 0.0,
+    "message": ""
+   },
+   {
+    "file": "test_units",
+    "name": "test_camera_footprint_lands_in_target_zone[perimeter_fence_south]",
+    "status": "passed",
+    "time_s": 0.0,
+    "message": ""
+   },
+   {
+    "file": "test_units",
+    "name": "test_camera_footprint_lands_in_target_zone[perimeter_fence_west]",
+    "status": "passed",
+    "time_s": 0.0,
+    "message": ""
+   },
+   {
+    "file": "test_units",
+    "name": "test_camera_footprint_lands_in_target_zone[perimeter_fence_east]",
+    "status": "passed",
+    "time_s": 0.001,
+    "message": ""
+   },
+   {
+    "file": "test_units",
+    "name": "test_no_gps_means_unknown_zone",
+    "status": "passed",
+    "time_s": 0.0,
+    "message": ""
+   },
+   {
+    "file": "test_units",
+    "name": "test_flight_flags",
+    "status": "passed",
+    "time_s": 0.0,
+    "message": ""
+   },
+   {
+    "file": "test_units",
+    "name": "test_time_window_wraps_midnight",
+    "status": "passed",
+    "time_s": 0.0,
+    "message": ""
+   },
+   {
+    "file": "test_units",
+    "name": "test_regex_parses_paraphrased_f150",
+    "status": "passed",
+    "time_s": 0.0,
+    "message": ""
+   },
+   {
+    "file": "test_units",
+    "name": "test_regex_person_walking_to_car_is_a_person",
+    "status": "passed",
+    "time_s": 0.0,
+    "message": ""
+   },
+   {
+    "file": "test_units",
+    "name": "test_regex_flags_poor_visibility",
+    "status": "passed",
+    "time_s": 0.0,
+    "message": ""
+   },
+   {
+    "file": "test_units",
+    "name": "test_reid_matches_f150_with_fewer_details",
+    "status": "passed",
+    "time_s": 0.001,
+    "message": ""
+   },
+   {
+    "file": "test_units",
+    "name": "test_reid_rejects_different_colour",
+    "status": "passed",
+    "time_s": 0.001,
+    "message": ""
+   },
+   {
+    "file": "test_units",
+    "name": "test_grey_jacket_is_not_the_resident_in_red_jacket",
+    "status": "passed",
+    "time_s": 0.0,
+    "message": ""
+   },
+   {
+    "file": "test_units",
+    "name": "test_allowlist_by_plate_and_by_looks",
+    "status": "passed",
+    "time_s": 0.001,
+    "message": ""
+   },
+   {
+    "file": "test_units",
+    "name": "test_expected_visitor_only_inside_time_window",
+    "status": "passed",
+    "time_s": 0.001,
+    "message": ""
+   },
+   {
+    "file": "test_units",
+    "name": "test_person_at_gate_after_hours_then_loitering",
+    "status": "passed",
+    "time_s": 0.013,
+    "message": ""
+   },
+   {
+    "file": "test_units",
+    "name": "test_cooldown_stops_repeat_alerts",
+    "status": "passed",
+    "time_s": 0.014,
+    "message": ""
+   },
+   {
+    "file": "test_units",
+    "name": "test_resident_at_night_is_suppressed_not_alerted",
+    "status": "passed",
+    "time_s": 0.012,
+    "message": ""
+   },
+   {
+    "file": "test_units",
+    "name": "test_animal_is_suppressed",
+    "status": "passed",
+    "time_s": 0.015,
+    "message": ""
+   },
+   {
+    "file": "test_units",
+    "name": "test_intrusion_in_restricted_zone",
+    "status": "passed",
+    "time_s": 0.03,
+    "message": ""
+   },
+   {
+    "file": "test_units",
+    "name": "test_gate_open_only_after_hours",
+    "status": "passed",
+    "time_s": 0.032,
+    "message": ""
+   },
+   {
+    "file": "test_units",
+    "name": "test_smoke_is_emergency",
+    "status": "passed",
+    "time_s": 0.02,
+    "message": ""
+   },
+   {
+    "file": "test_units",
+    "name": "test_flight_rules_are_edge_triggered",
+    "status": "passed",
+    "time_s": 0.024,
+    "message": ""
+   },
+   {
+    "file": "test_units",
+    "name": "test_first_sighting_moving_through_gate_counts_as_entry",
+    "status": "passed",
+    "time_s": 0.023,
+    "message": ""
+   },
+   {
+    "file": "test_units",
+    "name": "test_scenery_is_not_tracked",
+    "status": "passed",
+    "time_s": 0.002,
+    "message": ""
+   },
+   {
+    "file": "test_units",
+    "name": "test_made_up_citations_are_removed",
+    "status": "passed",
+    "time_s": 0.258,
+    "message": ""
+   }
+  ]
+ }
+}

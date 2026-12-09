@@ -1,0 +1,86 @@
+[
+ {
+  "ts": "2026-12-08T16:30:00",
+  "sec": 59400,
+  "text": "Car spotted at street, 16:30.",
+  "entity_id": "V-001",
+  "frame_id": "video_oakpark-0001"
+ },
+ {
+  "ts": "2026-12-08T16:30:00",
+  "sec": 59400,
+  "text": "Car spotted at street, 16:30.",
+  "entity_id": "V-002",
+  "frame_id": "video_oakpark-0001"
+ },
+ {
+  "ts": "2026-12-08T16:30:05",
+  "sec": 59405,
+  "text": "Car spotted at street, 16:30.",
+  "entity_id": "V-003",
+  "frame_id": "video_oakpark-0006"
+ },
+ {
+  "ts": "2026-12-08T16:30:10",
+  "sec": 59410,
+  "text": "Black car spotted at street, 16:30.",
+  "entity_id": "V-004",
+  "frame_id": "video_oakpark-0011"
+ },
+ {
+  "ts": "2026-12-08T16:30:10",
+  "sec": 59410,
+  "text": "White car spotted at street, 16:30.",
+  "entity_id": "V-005",
+  "frame_id": "video_oakpark-0011"
+ },
+ {
+  "ts": "2026-12-08T16:30:10",
+  "sec": 59410,
+  "text": "White car spotted at street, 16:30.",
+  "entity_id": "V-006",
+  "frame_id": "video_oakpark-0011"
+ },
+ {
+  "ts": "2026-12-08T16:30:16",
+  "sec": 59416,
+  "text": "Person spotted at street, 16:30.",
+  "entity_id": "P-001",
+  "frame_id": "video_oakpark-0017"
+ },
+ {
+  "ts": "2026-12-08T16:30:16",
+  "sec": 59416,
+  "text": "Person spotted at street, 16:30.",
+  "entity_id": "P-002",
+  "frame_id": "video_oakpark-0017"
+ },
+ {
+  "ts": "2026-12-08T16:30:34",
+  "sec": 59434,
+  "text": "Blue car spotted at street, 16:30.",
+  "entity_id": "V-007",
+  "frame_id": "video_oakpark-0035"
+ },
+ {
+  "ts": "2026-12-08T16:31:30",
+  "sec": 59490,
+  "text": "White van spotted at street, 16:31.",
+  "entity_id": "V-008",
+  "frame_id": "video_oakpark-0091"
+ },
+ {
+  "ts": "2026-12-08T16:31:42",
+  "sec": 59502,
+  "text": "Black car spotted at yard, 16:31.",
+  "entity_id": "V-003",
+  "frame_id": "video_oakpark-0103"
+ },
+ {
+  "ts": "2026-12-08T16:32:07",
+  "sec": 59527,
+  "text": "Yellow car spotted at street, 16:32.",
+  "entity_id": "V-009",
+  "frame_id": "video_oakpark-0128"
+ }
+]

@@ -1,0 +1,4482 @@
+[
+ {
+  "frame_id": "video_oakpark-0001",
+  "ts": "2026-12-08T16:30:00",
+  "sec": 59400,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars on the street.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 92.0,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0001.jpg",
+  "detector": {
+   "car": 1
+  },
+  "cascade": {
+   "send": true,
+   "why": "first frame",
+   "pixel": null,
+   "clip": null
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0002",
+  "ts": "2026-12-08T16:30:01",
+  "sec": 59401,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars on the street.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 92.0,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0002.jpg",
+  "detector": {
+   "car": 1
+  },
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.009,
+   "clip": 0.002
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0003",
+  "ts": "2026-12-08T16:30:02",
+  "sec": 59402,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars on the street.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 91.9,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0003.jpg",
+  "detector": {
+   "car": 1
+  },
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.121,
+   "clip": 0.023
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0004",
+  "ts": "2026-12-08T16:30:03",
+  "sec": 59403,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars on the street.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 91.9,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0004.jpg",
+  "detector": {
+   "car": 1
+  },
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.194,
+   "clip": 0.04
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0005",
+  "ts": "2026-12-08T16:30:04",
+  "sec": 59404,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars on the street.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 91.9,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0005.jpg",
+  "detector": {
+   "car": 1
+  },
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.221,
+   "clip": 0.05
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0006",
+  "ts": "2026-12-08T16:30:05",
+  "sec": 59405,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars on the street.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 91.8,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0006.jpg",
+  "detector": {
+   "car": 9
+  },
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 1} -> {'car': 9}",
+   "pixel": 0.243,
+   "clip": 0.068
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0007",
+  "ts": "2026-12-08T16:30:06",
+  "sec": 59406,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars on the street.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 91.8,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0007.jpg",
+  "detector": {
+   "car": 8,
+   "truck": 1
+  },
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 9} -> {'car': 8, 'truck': 1}",
+   "pixel": 0.195,
+   "clip": 0.034
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0008",
+  "ts": "2026-12-08T16:30:07",
+  "sec": 59407,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars on the street.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 91.8,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0008.jpg",
+  "detector": {
+   "car": 5
+  },
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 8, 'truck': 1} -> {'car': 5}",
+   "pixel": 0.187,
+   "clip": 0.093
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0009",
+  "ts": "2026-12-08T16:30:08",
+  "sec": 59408,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars on the street.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 91.8,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0009.jpg",
+  "detector": {
+   "car": 10,
+   "truck": 1
+  },
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 5} -> {'car': 10, 'truck': 1}",
+   "pixel": 0.18,
+   "clip": 0.046
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0010",
+  "ts": "2026-12-08T16:30:09",
+  "sec": 59409,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars on the street.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 91.7,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0010.jpg",
+  "detector": {
+   "car": 8,
+   "truck": 1,
+   "bus": 1
+  },
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 10, 'truck': 1} -> {'car': 8, 'truck': 1, 'bus': 1}",
+   "pixel": 0.168,
+   "clip": 0.043
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0011",
+  "ts": "2026-12-08T16:30:10",
+  "sec": 59410,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential street with several parked cars and a few moving vehicles.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 91.7,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0011.jpg",
+  "detector": {
+   "car": 3
+  },
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 8, 'truck': 1, 'bus': 1} -> {'car': 3}",
+   "pixel": 0.161,
+   "clip": 0.057
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0012",
+  "ts": "2026-12-08T16:30:11",
+  "sec": 59411,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential street with several parked cars and a few moving vehicles.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 91.7,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0012.jpg",
+  "detector": {
+   "car": 4
+  },
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 3} -> {'car': 4}",
+   "pixel": 0.159,
+   "clip": 0.061
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0013",
+  "ts": "2026-12-08T16:30:12",
+  "sec": 59412,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential street with several parked cars and a few moving vehicles.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 91.6,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0013.jpg",
+  "detector": {
+   "person": 2,
+   "car": 3
+  },
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 4} -> {'person': 2, 'car': 3}",
+   "pixel": 0.149,
+   "clip": 0.068
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0014",
+  "ts": "2026-12-08T16:30:13",
+  "sec": 59413,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential street with several parked cars and a few moving vehicles.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 91.6,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0014.jpg",
+  "detector": {
+   "car": 1
+  },
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {'person': 2, 'car': 3} -> {'car': 1}",
+   "pixel": 0.149,
+   "clip": 0.041
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0015",
+  "ts": "2026-12-08T16:30:14",
+  "sec": 59414,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential street with several parked cars and a few moving vehicles.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 91.6,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0015.jpg",
+  "detector": {
+   "person": 6,
+   "car": 1
+  },
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 1} -> {'person': 6, 'car': 1}",
+   "pixel": 0.149,
+   "clip": 0.02
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0016",
+  "ts": "2026-12-08T16:30:15",
+  "sec": 59415,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential street with several parked cars and a few moving vehicles.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 91.5,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0016.jpg",
+  "detector": {
+   "person": 5
+  },
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {'person': 6, 'car': 1} -> {'person': 5}",
+   "pixel": 0.158,
+   "clip": 0.028
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0017",
+  "ts": "2026-12-08T16:30:16",
+  "sec": 59416,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential street with two parked cars and two people walking on the sidewalk.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 91.5,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0017.jpg",
+  "detector": {
+   "person": 4,
+   "truck": 1,
+   "car": 1
+  },
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {'person': 5} -> {'person': 4, 'truck': 1, 'car': 1}",
+   "pixel": 0.159,
+   "clip": 0.034
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0018",
+  "ts": "2026-12-08T16:30:17",
+  "sec": 59417,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential street with two parked cars and two people walking on the sidewalk.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 91.5,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0018.jpg",
+  "detector": {},
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {'person': 4, 'truck': 1, 'car': 1} -> {}",
+   "pixel": 0.159,
+   "clip": 0.043
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0019",
+  "ts": "2026-12-08T16:30:18",
+  "sec": 59418,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential street with two parked cars and two people walking on the sidewalk.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 91.5,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0019.jpg",
+  "detector": {
+   "truck": 1
+  },
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {} -> {'truck': 1}",
+   "pixel": 0.166,
+   "clip": 0.046
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0020",
+  "ts": "2026-12-08T16:30:19",
+  "sec": 59419,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential street with two parked cars and two people walking on the sidewalk.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 91.4,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0020.jpg",
+  "detector": {
+   "car": 1,
+   "truck": 1
+  },
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {'truck': 1} -> {'car': 1, 'truck': 1}",
+   "pixel": 0.188,
+   "clip": 0.065
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0021",
+  "ts": "2026-12-08T16:30:20",
+  "sec": 59420,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential street with two parked cars and two people walking on the sidewalk.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 91.4,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0021.jpg",
+  "detector": {},
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 1, 'truck': 1} -> {}",
+   "pixel": 0.204,
+   "clip": 0.037
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0022",
+  "ts": "2026-12-08T16:30:21",
+  "sec": 59421,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential street with two parked cars.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 91.4,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0022.jpg",
+  "detector": {
+   "car": 1
+  },
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {} -> {'car': 1}",
+   "pixel": 0.211,
+   "clip": 0.036
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0023",
+  "ts": "2026-12-08T16:30:22",
+  "sec": 59422,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "An aerial view of a residential street with a red car driving and several houses visible.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 91.3,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0023.jpg",
+  "detector": {
+   "car": 2,
+   "truck": 1
+  },
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 1} -> {'car': 2, 'truck': 1}",
+   "pixel": 0.188,
+   "clip": 0.023
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0024",
+  "ts": "2026-12-08T16:30:23",
+  "sec": 59423,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "An aerial view of a residential street with a red car driving and several houses visible.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 91.3,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0024.jpg",
+  "detector": {},
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 2, 'truck': 1} -> {}",
+   "pixel": 0.2,
+   "clip": 0.042
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0025",
+  "ts": "2026-12-08T16:30:24",
+  "sec": 59424,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "An aerial view of a residential street with a red car driving and several houses visible.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 91.3,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0025.jpg",
+  "detector": {
+   "person": 1
+  },
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {} -> {'person': 1}",
+   "pixel": 0.197,
+   "clip": 0.04
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0026",
+  "ts": "2026-12-08T16:30:25",
+  "sec": 59425,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "An aerial view of a residential street with a red car driving and several houses visible.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 91.2,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0026.jpg",
+  "detector": {},
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {'person': 1} -> {}",
+   "pixel": 0.201,
+   "clip": 0.032
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0027",
+  "ts": "2026-12-08T16:30:26",
+  "sec": 59426,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "An aerial view of a residential street with a red car driving and several houses visible.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 91.2,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0027.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.195,
+   "clip": 0.055
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0028",
+  "ts": "2026-12-08T16:30:27",
+  "sec": 59427,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "An aerial view of a residential street with a red car driving and several houses visible.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 91.2,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0028.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.22,
+   "clip": 0.028
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0029",
+  "ts": "2026-12-08T16:30:28",
+  "sec": 59428,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "An aerial view of a quiet residential street with houses and trees.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 91.2,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0029.jpg",
+  "detector": {
+   "person": 1
+  },
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {} -> {'person': 1}",
+   "pixel": 0.224,
+   "clip": 0.044
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0030",
+  "ts": "2026-12-08T16:30:29",
+  "sec": 59429,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "An aerial view of a quiet residential street with houses and trees.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 91.1,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0030.jpg",
+  "detector": {},
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {'person': 1} -> {}",
+   "pixel": 0.189,
+   "clip": 0.028
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0031",
+  "ts": "2026-12-08T16:30:30",
+  "sec": 59430,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "An aerial view of a quiet residential street with houses and trees.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 91.1,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0031.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.197,
+   "clip": 0.047
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0032",
+  "ts": "2026-12-08T16:30:31",
+  "sec": 59431,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "An aerial view of a quiet residential street with houses and trees.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 91.1,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0032.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.234,
+   "clip": 0.054
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0033",
+  "ts": "2026-12-08T16:30:32",
+  "sec": 59432,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "An aerial view of a quiet residential street with houses and trees.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 91.0,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0033.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.228,
+   "clip": 0.065
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0034",
+  "ts": "2026-12-08T16:30:33",
+  "sec": 59433,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "An aerial view of a quiet residential street with houses and trees.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 91.0,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0034.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.237,
+   "clip": 0.092
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0035",
+  "ts": "2026-12-08T16:30:34",
+  "sec": 59434,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "An aerial view of a residential street with a car driving and a person working in a yard.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 91.0,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0035.jpg",
+  "detector": {
+   "person": 1
+  },
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {} -> {'person': 1}",
+   "pixel": 0.253,
+   "clip": 0.125
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0036",
+  "ts": "2026-12-08T16:30:35",
+  "sec": 59435,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "An aerial view of a residential street with a car driving and a person working in a yard.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 91.0,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0036.jpg",
+  "detector": {
+   "person": 1
+  },
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.195,
+   "clip": 0.041
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0037",
+  "ts": "2026-12-08T16:30:36",
+  "sec": 59436,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "A car driving down a residential street with a person working in a nearby yard.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 90.9,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0037.jpg",
+  "detector": {},
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {'person': 1} -> {}",
+   "pixel": 0.233,
+   "clip": 0.081
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0038",
+  "ts": "2026-12-08T16:30:37",
+  "sec": 59437,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "A car driving down a residential street with a person working in a nearby yard.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 90.9,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0038.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.18,
+   "clip": 0.033
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0039",
+  "ts": "2026-12-08T16:30:38",
+  "sec": 59438,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "A car driving down a residential street with a person working in a nearby yard.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 90.9,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0039.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.221,
+   "clip": 0.071
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0040",
+  "ts": "2026-12-08T16:30:39",
+  "sec": 59439,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "A car driving down a residential street with a person working in a nearby yard.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 90.8,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0040.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.231,
+   "clip": 0.05
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0041",
+  "ts": "2026-12-08T16:30:40",
+  "sec": 59440,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "A car driving down a residential street with a person working in a yard.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 90.8,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0041.jpg",
+  "detector": {
+   "truck": 1
+  },
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {} -> {'truck': 1}",
+   "pixel": 0.236,
+   "clip": 0.055
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0042",
+  "ts": "2026-12-08T16:30:41",
+  "sec": 59441,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "A car driving down a residential street with a person working in a yard.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 90.8,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0042.jpg",
+  "detector": {},
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {'truck': 1} -> {}",
+   "pixel": 0.223,
+   "clip": 0.031
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0043",
+  "ts": "2026-12-08T16:30:42",
+  "sec": 59442,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "A car driving down a residential street with a person working in a yard.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 90.7,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0043.jpg",
+  "detector": {
+   "person": 1
+  },
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {} -> {'person': 1}",
+   "pixel": 0.231,
+   "clip": 0.028
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0044",
+  "ts": "2026-12-08T16:30:43",
+  "sec": 59443,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "A car driving down a residential street with a person working in a yard.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 90.7,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0044.jpg",
+  "detector": {
+   "person": 1
+  },
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.223,
+   "clip": 0.065
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0045",
+  "ts": "2026-12-08T16:30:44",
+  "sec": 59444,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "A residential street scene with a person working in a yard.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 90.7,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0045.jpg",
+  "detector": {},
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {'person': 1} -> {}",
+   "pixel": 0.229,
+   "clip": 0.06
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0046",
+  "ts": "2026-12-08T16:30:45",
+  "sec": 59445,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "A residential street scene with a person working in a yard.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 90.7,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0046.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.231,
+   "clip": 0.03
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0047",
+  "ts": "2026-12-08T16:30:46",
+  "sec": 59446,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "A residential street scene with a person working in a yard.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 90.6,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0047.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.252,
+   "clip": 0.052
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0048",
+  "ts": "2026-12-08T16:30:47",
+  "sec": 59447,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "A residential street scene with a person working in a yard.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 90.6,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0048.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.251,
+   "clip": 0.08
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0049",
+  "ts": "2026-12-08T16:30:48",
+  "sec": 59448,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "A residential street scene with a person working in a yard.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 90.6,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0049.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.244,
+   "clip": 0.077
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0050",
+  "ts": "2026-12-08T16:30:49",
+  "sec": 59449,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "A residential street scene with a person working in a yard.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 90.5,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0050.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.236,
+   "clip": 0.087
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0051",
+  "ts": "2026-12-08T16:30:50",
+  "sec": 59450,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars in driveways and on the street.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 90.5,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0051.jpg",
+  "detector": {
+   "truck": 1,
+   "car": 3
+  },
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {} -> {'truck': 1, 'car': 3}",
+   "pixel": 0.237,
+   "clip": 0.098
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0052",
+  "ts": "2026-12-08T16:30:51",
+  "sec": 59451,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars in driveways and on the street.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 90.5,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0052.jpg",
+  "detector": {},
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {'truck': 1, 'car': 3} -> {}",
+   "pixel": 0.222,
+   "clip": 0.068
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0053",
+  "ts": "2026-12-08T16:30:52",
+  "sec": 59452,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars in driveways and on the street.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 90.4,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0053.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.22,
+   "clip": 0.074
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0054",
+  "ts": "2026-12-08T16:30:53",
+  "sec": 59453,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars in driveways and on the street.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 90.4,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0054.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.22,
+   "clip": 0.074
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0055",
+  "ts": "2026-12-08T16:30:54",
+  "sec": 59454,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars in driveways and on the street.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 90.4,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0055.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.212,
+   "clip": 0.06
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0056",
+  "ts": "2026-12-08T16:30:55",
+  "sec": 59455,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars in driveways and on the street.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 90.3,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0056.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.213,
+   "clip": 0.08
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0057",
+  "ts": "2026-12-08T16:30:56",
+  "sec": 59456,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars in driveways and on the street.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 90.3,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0057.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.212,
+   "clip": 0.108
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0058",
+  "ts": "2026-12-08T16:30:57",
+  "sec": 59457,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars in driveways and on the street.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 90.3,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0058.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.222,
+   "clip": 0.098
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0059",
+  "ts": "2026-12-08T16:30:58",
+  "sec": 59458,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars in driveways and on the street.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 90.3,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0059.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.226,
+   "clip": 0.08
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0060",
+  "ts": "2026-12-08T16:30:59",
+  "sec": 59459,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars in driveways and on the street.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 90.2,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0060.jpg",
+  "detector": {},
+  "cascade": {
+   "send": true,
+   "why": "8s since last description",
+   "pixel": 0.213,
+   "clip": 0.096
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0061",
+  "ts": "2026-12-08T16:31:00",
+  "sec": 59460,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars in driveways and on the street.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 90.2,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0061.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.157,
+   "clip": 0.027
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0062",
+  "ts": "2026-12-08T16:31:01",
+  "sec": 59461,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars in driveways and on the street.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 90.2,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0062.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.187,
+   "clip": 0.032
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0063",
+  "ts": "2026-12-08T16:31:02",
+  "sec": 59462,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars in driveways and on the street.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 90.1,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0063.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.184,
+   "clip": 0.049
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0064",
+  "ts": "2026-12-08T16:31:03",
+  "sec": 59463,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars in driveways and on the street.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 90.1,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0064.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.198,
+   "clip": 0.061
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0065",
+  "ts": "2026-12-08T16:31:04",
+  "sec": 59464,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars in driveways and on the street.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 90.1,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0065.jpg",
+  "detector": {
+   "person": 1
+  },
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {} -> {'person': 1}",
+   "pixel": 0.201,
+   "clip": 0.073
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0066",
+  "ts": "2026-12-08T16:31:05",
+  "sec": 59465,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars in driveways and on the street.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 90.0,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0066.jpg",
+  "detector": {},
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {'person': 1} -> {}",
+   "pixel": 0.183,
+   "clip": 0.057
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0067",
+  "ts": "2026-12-08T16:31:06",
+  "sec": 59466,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars in driveways and on the street.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 90.0,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0067.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.192,
+   "clip": 0.026
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0068",
+  "ts": "2026-12-08T16:31:07",
+  "sec": 59467,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars in driveways and on the street.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 90.0,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0068.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.204,
+   "clip": 0.041
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0069",
+  "ts": "2026-12-08T16:31:08",
+  "sec": 59468,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars in driveways and on the street.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 90.0,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0069.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.203,
+   "clip": 0.074
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0070",
+  "ts": "2026-12-08T16:31:09",
+  "sec": 59469,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars in driveways and on the street.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 89.9,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0070.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.212,
+   "clip": 0.07
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0071",
+  "ts": "2026-12-08T16:31:10",
+  "sec": 59470,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars in driveways and on the street.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 89.9,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0071.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.214,
+   "clip": 0.071
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0072",
+  "ts": "2026-12-08T16:31:11",
+  "sec": 59471,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars in driveways and on the street.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 89.9,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0072.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.228,
+   "clip": 0.076
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0073",
+  "ts": "2026-12-08T16:31:12",
+  "sec": 59472,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars in driveways and on the street.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 89.8,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0073.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.24,
+   "clip": 0.11
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0074",
+  "ts": "2026-12-08T16:31:13",
+  "sec": 59473,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars in driveways and on the street.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 89.8,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0074.jpg",
+  "detector": {},
+  "cascade": {
+   "send": true,
+   "why": "8s since last description",
+   "pixel": 0.24,
+   "clip": 0.064
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0075",
+  "ts": "2026-12-08T16:31:14",
+  "sec": 59474,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars in driveways and on the street.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 89.8,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0075.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.215,
+   "clip": 0.037
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0076",
+  "ts": "2026-12-08T16:31:15",
+  "sec": 59475,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars on the street and driveways.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 89.8,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0076.jpg",
+  "detector": {
+   "car": 1
+  },
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {} -> {'car': 1}",
+   "pixel": 0.246,
+   "clip": 0.062
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0077",
+  "ts": "2026-12-08T16:31:16",
+  "sec": 59476,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars on the street and driveways.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 89.7,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0077.jpg",
+  "detector": {
+   "car": 1
+  },
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.23,
+   "clip": 0.051
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0078",
+  "ts": "2026-12-08T16:31:17",
+  "sec": 59477,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars on the street and driveways.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 89.7,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0078.jpg",
+  "detector": {},
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 1} -> {}",
+   "pixel": 0.227,
+   "clip": 0.049
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0079",
+  "ts": "2026-12-08T16:31:18",
+  "sec": 59478,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars on the street and driveways.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 89.7,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0079.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.195,
+   "clip": 0.06
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0080",
+  "ts": "2026-12-08T16:31:19",
+  "sec": 59479,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars on the street and driveways.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 89.6,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0080.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.204,
+   "clip": 0.051
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0081",
+  "ts": "2026-12-08T16:31:20",
+  "sec": 59480,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars on the street and driveways.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 89.6,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0081.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.216,
+   "clip": 0.105
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0082",
+  "ts": "2026-12-08T16:31:21",
+  "sec": 59481,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars on the street and driveways.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 89.6,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0082.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.199,
+   "clip": 0.051
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0083",
+  "ts": "2026-12-08T16:31:22",
+  "sec": 59482,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars on the street and driveways.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 89.5,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0083.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.214,
+   "clip": 0.039
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0084",
+  "ts": "2026-12-08T16:31:23",
+  "sec": 59483,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars on the street and driveways.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 89.5,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0084.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.235,
+   "clip": 0.036
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0085",
+  "ts": "2026-12-08T16:31:24",
+  "sec": 59484,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars on the street and driveways.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 89.5,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0085.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.228,
+   "clip": 0.063
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0086",
+  "ts": "2026-12-08T16:31:25",
+  "sec": 59485,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars on the street and driveways.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 89.5,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0086.jpg",
+  "detector": {},
+  "cascade": {
+   "send": true,
+   "why": "8s since last description",
+   "pixel": 0.225,
+   "clip": 0.042
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0087",
+  "ts": "2026-12-08T16:31:26",
+  "sec": 59486,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars on the street and driveways.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 89.4,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0087.jpg",
+  "detector": {
+   "car": 1
+  },
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {} -> {'car': 1}",
+   "pixel": 0.185,
+   "clip": 0.077
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0088",
+  "ts": "2026-12-08T16:31:27",
+  "sec": 59487,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars on the street and driveways.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 89.4,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0088.jpg",
+  "detector": {
+   "car": 1
+  },
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.173,
+   "clip": 0.109
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0089",
+  "ts": "2026-12-08T16:31:28",
+  "sec": 59488,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars on the street and driveways.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 89.4,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0089.jpg",
+  "detector": {},
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 1} -> {}",
+   "pixel": 0.187,
+   "clip": 0.11
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0090",
+  "ts": "2026-12-08T16:31:29",
+  "sec": 59489,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars on the street and driveways.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 89.3,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0090.jpg",
+  "detector": {
+   "car": 2
+  },
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {} -> {'car': 2}",
+   "pixel": 0.171,
+   "clip": 0.036
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0091",
+  "ts": "2026-12-08T16:31:30",
+  "sec": 59490,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "An aerial view of a residential street with several parked cars and a white van driving.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 89.3,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0091.jpg",
+  "detector": {},
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 2} -> {}",
+   "pixel": 0.187,
+   "clip": 0.041
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0092",
+  "ts": "2026-12-08T16:31:31",
+  "sec": 59491,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "An aerial view of a residential street with several parked cars and a white van driving.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 89.3,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0092.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.205,
+   "clip": 0.028
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0093",
+  "ts": "2026-12-08T16:31:32",
+  "sec": 59492,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "A white van continues driving down the street with parked cars visible.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 89.2,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0093.jpg",
+  "detector": {
+   "car": 6,
+   "truck": 1
+  },
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {} -> {'car': 6, 'truck': 1}",
+   "pixel": 0.225,
+   "clip": 0.06
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0094",
+  "ts": "2026-12-08T16:31:33",
+  "sec": 59493,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "A white van moves along the street past parked vehicles.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 89.2,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0094.jpg",
+  "detector": {
+   "car": 4
+  },
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 6, 'truck': 1} -> {'car': 4}",
+   "pixel": 0.191,
+   "clip": 0.063
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0095",
+  "ts": "2026-12-08T16:31:34",
+  "sec": 59494,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "A white van continues moving on the street.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 89.2,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0095.jpg",
+  "detector": {
+   "car": 8,
+   "truck": 1
+  },
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 4} -> {'car': 8, 'truck': 1}",
+   "pixel": 0.185,
+   "clip": 0.049
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0096",
+  "ts": "2026-12-08T16:31:35",
+  "sec": 59495,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "A white van moves along the street.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 89.2,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0096.jpg",
+  "detector": {},
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 8, 'truck': 1} -> {}",
+   "pixel": 0.182,
+   "clip": 0.052
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0097",
+  "ts": "2026-12-08T16:31:36",
+  "sec": 59496,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "A white van moves along the street.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 89.1,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0097.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.187,
+   "clip": 0.031
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0098",
+  "ts": "2026-12-08T16:31:37",
+  "sec": 59497,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "A white van moves along the street.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 89.1,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0098.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.209,
+   "clip": 0.05
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0099",
+  "ts": "2026-12-08T16:31:38",
+  "sec": 59498,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "A white van moves along the street.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 89.1,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0099.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.214,
+   "clip": 0.029
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0100",
+  "ts": "2026-12-08T16:31:39",
+  "sec": 59499,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "A white van moves along the street.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 89.0,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0100.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.218,
+   "clip": 0.067
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0101",
+  "ts": "2026-12-08T16:31:40",
+  "sec": 59500,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "A white van moves along the street.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 89.0,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0101.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.215,
+   "clip": 0.07
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0102",
+  "ts": "2026-12-08T16:31:41",
+  "sec": 59501,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "yard",
+  "description": "An aerial view of a residential area with a swimming pool in a backyard.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 89.0,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0102.jpg",
+  "detector": {
+   "car": 2
+  },
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {} -> {'car': 2}",
+   "pixel": 0.218,
+   "clip": 0.134
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0103",
+  "ts": "2026-12-08T16:31:42",
+  "sec": 59502,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "yard",
+  "description": "An aerial view of a residential property with a swimming pool and a parked car in the driveway.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 88.9,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0103.jpg",
+  "detector": {},
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 2} -> {}",
+   "pixel": 0.182,
+   "clip": 0.057
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0104",
+  "ts": "2026-12-08T16:31:43",
+  "sec": 59503,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "yard",
+  "description": "An aerial view of a residential property with a swimming pool and a parked car in the driveway.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 88.9,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0104.jpg",
+  "detector": {
+   "car": 1
+  },
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {} -> {'car': 1}",
+   "pixel": 0.169,
+   "clip": 0.04
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0105",
+  "ts": "2026-12-08T16:31:44",
+  "sec": 59504,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "yard",
+  "description": "An aerial view of a residential property with a swimming pool and a parked car in the driveway.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 88.9,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0105.jpg",
+  "detector": {},
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 1} -> {}",
+   "pixel": 0.185,
+   "clip": 0.024
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0106",
+  "ts": "2026-12-08T16:31:45",
+  "sec": 59505,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "yard",
+  "description": "An aerial view of a residential property with a swimming pool and a parked car in the driveway.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 88.8,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0106.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.174,
+   "clip": 0.059
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0107",
+  "ts": "2026-12-08T16:31:46",
+  "sec": 59506,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "yard",
+  "description": "An aerial view of a residential property with a swimming pool and a parked car in the driveway.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 88.8,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0107.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.215,
+   "clip": 0.069
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0108",
+  "ts": "2026-12-08T16:31:47",
+  "sec": 59507,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "yard",
+  "description": "An aerial view of a residential property with a swimming pool and a parked car in the driveway.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 88.8,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0108.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.221,
+   "clip": 0.077
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0109",
+  "ts": "2026-12-08T16:31:48",
+  "sec": 59508,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "yard",
+  "description": "An aerial view of a residential property with a swimming pool and a parked car in the driveway.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 88.8,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0109.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.203,
+   "clip": 0.091
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0110",
+  "ts": "2026-12-08T16:31:49",
+  "sec": 59509,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "yard",
+  "description": "An aerial view of a residential property with a swimming pool and a parked car in the driveway.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 88.7,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0110.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.188,
+   "clip": 0.082
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0111",
+  "ts": "2026-12-08T16:31:50",
+  "sec": 59510,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "yard",
+  "description": "An aerial view of a residential property with a swimming pool and a parked car in the driveway.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 88.7,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0111.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.185,
+   "clip": 0.08
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0112",
+  "ts": "2026-12-08T16:31:51",
+  "sec": 59511,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "yard",
+  "description": "An aerial view of a residential property with a swimming pool and a parked car in the driveway.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 88.7,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0112.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.21,
+   "clip": 0.06
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0113",
+  "ts": "2026-12-08T16:31:52",
+  "sec": 59512,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "yard",
+  "description": "An aerial view of a residential property with a swimming pool and a parked car in the driveway.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 88.6,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0113.jpg",
+  "detector": {},
+  "cascade": {
+   "send": true,
+   "why": "8s since last description",
+   "pixel": 0.225,
+   "clip": 0.074
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0114",
+  "ts": "2026-12-08T16:31:53",
+  "sec": 59513,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "yard",
+  "description": "An aerial view of a residential property with a swimming pool and a parked car in the driveway.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 88.6,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0114.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.215,
+   "clip": 0.065
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0115",
+  "ts": "2026-12-08T16:31:54",
+  "sec": 59514,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "yard",
+  "description": "An aerial view of a residential property with a swimming pool and a parked car in the driveway.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 88.6,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0115.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.211,
+   "clip": 0.067
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0116",
+  "ts": "2026-12-08T16:31:55",
+  "sec": 59515,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "yard",
+  "description": "An aerial view of a residential property with a swimming pool and a parked car in the driveway.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 88.5,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0116.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.224,
+   "clip": 0.086
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0117",
+  "ts": "2026-12-08T16:31:56",
+  "sec": 59516,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "yard",
+  "description": "An aerial view of a residential property with a swimming pool and a parked car in the driveway.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 88.5,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0117.jpg",
+  "detector": {
+   "car": 1
+  },
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {} -> {'car': 1}",
+   "pixel": 0.224,
+   "clip": 0.122
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0118",
+  "ts": "2026-12-08T16:31:57",
+  "sec": 59517,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "yard",
+  "description": "An aerial view of a residential property with a swimming pool and a parked car in the driveway.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 88.5,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0118.jpg",
+  "detector": {
+   "person": 2
+  },
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 1} -> {'person': 2}",
+   "pixel": 0.19,
+   "clip": 0.069
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0119",
+  "ts": "2026-12-08T16:31:58",
+  "sec": 59518,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars on the street.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 88.5,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0119.jpg",
+  "detector": {},
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {'person': 2} -> {}",
+   "pixel": 0.178,
+   "clip": 0.082
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0120",
+  "ts": "2026-12-08T16:31:59",
+  "sec": 59519,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars on the street.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 88.4,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0120.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.171,
+   "clip": 0.1
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0121",
+  "ts": "2026-12-08T16:32:00",
+  "sec": 59520,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars on the street.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 88.4,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0121.jpg",
+  "detector": {
+   "car": 1
+  },
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {} -> {'car': 1}",
+   "pixel": 0.171,
+   "clip": 0.082
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0122",
+  "ts": "2026-12-08T16:32:01",
+  "sec": 59521,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars on the street.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 88.4,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0122.jpg",
+  "detector": {},
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 1} -> {}",
+   "pixel": 0.148,
+   "clip": 0.044
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0123",
+  "ts": "2026-12-08T16:32:02",
+  "sec": 59522,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars on the street.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 88.3,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0123.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.134,
+   "clip": 0.024
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0124",
+  "ts": "2026-12-08T16:32:03",
+  "sec": 59523,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars on the street.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 88.3,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0124.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.137,
+   "clip": 0.038
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0125",
+  "ts": "2026-12-08T16:32:04",
+  "sec": 59524,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars on the street.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 88.3,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0125.jpg",
+  "detector": {
+   "car": 1
+  },
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {} -> {'car': 1}",
+   "pixel": 0.137,
+   "clip": 0.035
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0126",
+  "ts": "2026-12-08T16:32:05",
+  "sec": 59525,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars on the street.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 88.2,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0126.jpg",
+  "detector": {
+   "car": 3
+  },
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 1} -> {'car': 3}",
+   "pixel": 0.141,
+   "clip": 0.046
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0127",
+  "ts": "2026-12-08T16:32:06",
+  "sec": 59526,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential neighborhood with several parked cars on the street.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 88.2,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0127.jpg",
+  "detector": {
+   "car": 1
+  },
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 3} -> {'car': 1}",
+   "pixel": 0.145,
+   "clip": 0.065
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0128",
+  "ts": "2026-12-08T16:32:07",
+  "sec": 59527,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential street with several parked cars and a park area.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 88.2,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0128.jpg",
+  "detector": {},
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 1} -> {}",
+   "pixel": 0.136,
+   "clip": 0.052
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0129",
+  "ts": "2026-12-08T16:32:08",
+  "sec": 59528,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential street with several parked cars and a park area.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 88.2,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0129.jpg",
+  "detector": {
+   "car": 4
+  },
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {} -> {'car': 4}",
+   "pixel": 0.126,
+   "clip": 0.068
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0130",
+  "ts": "2026-12-08T16:32:09",
+  "sec": 59529,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential street with several parked cars and a park area.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 88.1,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0130.jpg",
+  "detector": {
+   "car": 2
+  },
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 4} -> {'car': 2}",
+   "pixel": 0.122,
+   "clip": 0.018
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0131",
+  "ts": "2026-12-08T16:32:10",
+  "sec": 59530,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential street with several parked cars and a park area.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 88.1,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0131.jpg",
+  "detector": {},
+  "cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 2} -> {}",
+   "pixel": 0.125,
+   "clip": 0.068
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0132",
+  "ts": "2026-12-08T16:32:11",
+  "sec": 59531,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential street with several parked cars and a park area.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 88.1,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0132.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.113,
+   "clip": 0.049
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0133",
+  "ts": "2026-12-08T16:32:12",
+  "sec": 59532,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential street with several parked cars and a park area.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 88.0,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0133.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.129,
+   "clip": 0.056
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0134",
+  "ts": "2026-12-08T16:32:13",
+  "sec": 59533,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential street with several parked cars and a park area.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 88.0,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0134.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.137,
+   "clip": 0.037
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0135",
+  "ts": "2026-12-08T16:32:14",
+  "sec": 59534,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential street with several parked cars and a park area.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 88.0,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0135.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.139,
+   "clip": 0.095
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0136",
+  "ts": "2026-12-08T16:32:15",
+  "sec": 59535,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential street with several parked cars and a park area.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 88.0,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0136.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.138,
+   "clip": 0.108
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0137",
+  "ts": "2026-12-08T16:32:16",
+  "sec": 59536,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential street with several parked cars and a park area.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 87.9,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0137.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.145,
+   "clip": 0.093
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0138",
+  "ts": "2026-12-08T16:32:17",
+  "sec": 59537,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "street",
+  "description": "Aerial view of a residential street with several parked cars and a park area.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 87.9,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0138.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.151,
+   "clip": 0.073
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0139",
+  "ts": "2026-12-08T16:32:18",
+  "sec": 59538,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "other",
+  "description": "Aerial view of a residential neighbourhood with trees and houses.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 87.9,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0139.jpg",
+  "detector": {},
+  "cascade": {
+   "send": true,
+   "why": "8s since last description",
+   "pixel": 0.15,
+   "clip": 0.092
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0140",
+  "ts": "2026-12-08T16:32:19",
+  "sec": 59539,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "other",
+  "description": "Aerial view of a residential neighbourhood with trees and houses.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 87.8,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0140.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.141,
+   "clip": 0.039
+  }
+ },
+ {
+  "frame_id": "video_oakpark-0141",
+  "ts": "2026-12-08T16:32:20",
+  "sec": 59540,
+  "mission_id": "VID1",
+  "parent_mission": "VID1",
+  "zone": "other",
+  "description": "Aerial view of a residential neighbourhood with trees and houses.",
+  "telemetry": {
+   "mission_id": "VID1",
+   "phase": "PATROL",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 40.0,
+   "heading_deg": 90.0,
+   "gimbal_pitch_deg": -45.0,
+   "battery_pct": 87.8,
+   "wind_mps": 3.2,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_oakpark/f0141.jpg",
+  "detector": {},
+  "cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.139,
+   "clip": 0.07
+  }
+ }
+]

@@ -1,0 +1,392 @@
+[
+ {
+  "entity_id": "V-001",
+  "kind": "vehicle",
+  "label": "car",
+  "signature": {
+   "color": "red"
+  },
+  "first_seen": "2026-12-08T16:30:00",
+  "last_seen": "2026-12-08T16:32:06",
+  "sightings": [
+   "video_oakpark-0001",
+   "video_oakpark-0006",
+   "video_oakpark-0007",
+   "video_oakpark-0008",
+   "video_oakpark-0009",
+   "video_oakpark-0010",
+   "video_oakpark-0011",
+   "video_oakpark-0012",
+   "video_oakpark-0013",
+   "video_oakpark-0014",
+   "video_oakpark-0015",
+   "video_oakpark-0016",
+   "video_oakpark-0017",
+   "video_oakpark-0018",
+   "video_oakpark-0019",
+   "video_oakpark-0020",
+   "video_oakpark-0021",
+   "video_oakpark-0022",
+   "video_oakpark-0023",
+   "video_oakpark-0024",
+   "video_oakpark-0025",
+   "video_oakpark-0026",
+   "video_oakpark-0074",
+   "video_oakpark-0119",
+   "video_oakpark-0125",
+   "video_oakpark-0126",
+   "video_oakpark-0127"
+  ],
+  "zones_visited": [
+   "street"
+  ],
+  "known": false,
+  "known_as": null,
+  "expected": null,
+  "entries": [],
+  "exits": [],
+  "on_site": false,
+  "notes": "",
+  "name": "Red car"
+ },
+ {
+  "entity_id": "V-002",
+  "kind": "vehicle",
+  "label": "car",
+  "signature": {
+   "color": "white"
+  },
+  "first_seen": "2026-12-08T16:30:00",
+  "last_seen": "2026-12-08T16:32:10",
+  "sightings": [
+   "video_oakpark-0001",
+   "video_oakpark-0006",
+   "video_oakpark-0007",
+   "video_oakpark-0008",
+   "video_oakpark-0009",
+   "video_oakpark-0010",
+   "video_oakpark-0011",
+   "video_oakpark-0012",
+   "video_oakpark-0013",
+   "video_oakpark-0014",
+   "video_oakpark-0015",
+   "video_oakpark-0016",
+   "video_oakpark-0017",
+   "video_oakpark-0018",
+   "video_oakpark-0019",
+   "video_oakpark-0020",
+   "video_oakpark-0021",
+   "video_oakpark-0022",
+   "video_oakpark-0051",
+   "video_oakpark-0052",
+   "video_oakpark-0060",
+   "video_oakpark-0065",
+   "video_oakpark-0066",
+   "video_oakpark-0074",
+   "video_oakpark-0076",
+   "video_oakpark-0078",
+   "video_oakpark-0086",
+   "video_oakpark-0087",
+   "video_oakpark-0089",
+   "video_oakpark-0090",
+   "video_oakpark-0119",
+   "video_oakpark-0125",
+   "video_oakpark-0126",
+   "video_oakpark-0127",
+   "video_oakpark-0128",
+   "video_oakpark-0129",
+   "video_oakpark-0130",
+   "video_oakpark-0131"
+  ],
+  "zones_visited": [
+   "street"
+  ],
+  "known": false,
+  "known_as": null,
+  "expected": null,
+  "entries": [],
+  "exits": [],
+  "on_site": false,
+  "notes": "",
+  "name": "White car"
+ },
+ {
+  "entity_id": "V-003",
+  "kind": "vehicle",
+  "label": "car",
+  "signature": {
+   "color": "black"
+  },
+  "first_seen": "2026-12-08T16:30:05",
+  "last_seen": "2026-12-08T16:32:09",
+  "sightings": [
+   "video_oakpark-0006",
+   "video_oakpark-0007",
+   "video_oakpark-0008",
+   "video_oakpark-0009",
+   "video_oakpark-0010",
+   "video_oakpark-0011",
+   "video_oakpark-0012",
+   "video_oakpark-0091",
+   "video_oakpark-0093",
+   "video_oakpark-0094",
+   "video_oakpark-0095",
+   "video_oakpark-0096",
+   "video_oakpark-0103",
+   "video_oakpark-0104",
+   "video_oakpark-0105",
+   "video_oakpark-0113",
+   "video_oakpark-0117",
+   "video_oakpark-0118",
+   "video_oakpark-0128",
+   "video_oakpark-0129",
+   "video_oakpark-0130"
+  ],
+  "zones_visited": [
+   "street",
+   "yard"
+  ],
+  "known": false,
+  "known_as": null,
+  "expected": null,
+  "entries": [],
+  "exits": [],
+  "on_site": false,
+  "notes": "",
+  "name": "Black car"
+ },
+ {
+  "entity_id": "V-004",
+  "kind": "vehicle",
+  "label": "car",
+  "signature": {
+   "color": "black"
+  },
+  "first_seen": "2026-12-08T16:30:10",
+  "last_seen": "2026-12-08T16:32:08",
+  "sightings": [
+   "video_oakpark-0011",
+   "video_oakpark-0091",
+   "video_oakpark-0093",
+   "video_oakpark-0094",
+   "video_oakpark-0095",
+   "video_oakpark-0096",
+   "video_oakpark-0128",
+   "video_oakpark-0129"
+  ],
+  "zones_visited": [
+   "street"
+  ],
+  "known": false,
+  "known_as": null,
+  "expected": null,
+  "entries": [],
+  "exits": [],
+  "on_site": false,
+  "notes": "",
+  "name": "Black car"
+ },
+ {
+  "entity_id": "V-005",
+  "kind": "vehicle",
+  "label": "car",
+  "signature": {
+   "color": "white"
+  },
+  "first_seen": "2026-12-08T16:30:10",
+  "last_seen": "2026-12-08T16:32:10",
+  "sightings": [
+   "video_oakpark-0011",
+   "video_oakpark-0012",
+   "video_oakpark-0013",
+   "video_oakpark-0014",
+   "video_oakpark-0015",
+   "video_oakpark-0016",
+   "video_oakpark-0074",
+   "video_oakpark-0076",
+   "video_oakpark-0078",
+   "video_oakpark-0086",
+   "video_oakpark-0087",
+   "video_oakpark-0089",
+   "video_oakpark-0090",
+   "video_oakpark-0128",
+   "video_oakpark-0129",
+   "video_oakpark-0130",
+   "video_oakpark-0131"
+  ],
+  "zones_visited": [
+   "street"
+  ],
+  "known": false,
+  "known_as": null,
+  "expected": null,
+  "entries": [],
+  "exits": [],
+  "on_site": false,
+  "notes": "",
+  "name": "White car"
+ },
+ {
+  "entity_id": "V-006",
+  "kind": "vehicle",
+  "label": "car",
+  "signature": {
+   "color": "white"
+  },
+  "first_seen": "2026-12-08T16:30:10",
+  "last_seen": "2026-12-08T16:31:15",
+  "sightings": [
+   "video_oakpark-0011",
+   "video_oakpark-0076"
+  ],
+  "zones_visited": [
+   "street"
+  ],
+  "known": false,
+  "known_as": null,
+  "expected": null,
+  "entries": [],
+  "exits": [],
+  "on_site": false,
+  "notes": "",
+  "name": "White car"
+ },
+ {
+  "entity_id": "P-001",
+  "kind": "person",
+  "label": "person",
+  "signature": {},
+  "first_seen": "2026-12-08T16:30:16",
+  "last_seen": "2026-12-08T16:30:44",
+  "sightings": [
+   "video_oakpark-0017",
+   "video_oakpark-0018",
+   "video_oakpark-0019",
+   "video_oakpark-0020",
+   "video_oakpark-0021",
+   "video_oakpark-0035",
+   "video_oakpark-0037",
+   "video_oakpark-0041",
+   "video_oakpark-0042",
+   "video_oakpark-0043",
+   "video_oakpark-0045"
+  ],
+  "zones_visited": [
+   "street"
+  ],
+  "known": false,
+  "known_as": null,
+  "expected": null,
+  "entries": [],
+  "exits": [],
+  "on_site": false,
+  "notes": "",
+  "name": "Person"
+ },
+ {
+  "entity_id": "P-002",
+  "kind": "person",
+  "label": "person",
+  "signature": {},
+  "first_seen": "2026-12-08T16:30:16",
+  "last_seen": "2026-12-08T16:30:20",
+  "sightings": [
+   "video_oakpark-0017",
+   "video_oakpark-0018",
+   "video_oakpark-0019",
+   "video_oakpark-0020",
+   "video_oakpark-0021"
+  ],
+  "zones_visited": [
+   "street"
+  ],
+  "known": false,
+  "known_as": null,
+  "expected": null,
+  "entries": [],
+  "exits": [],
+  "on_site": false,
+  "notes": "",
+  "name": "Person"
+ },
+ {
+  "entity_id": "V-007",
+  "kind": "vehicle",
+  "label": "car",
+  "signature": {
+   "color": "blue"
+  },
+  "first_seen": "2026-12-08T16:30:34",
+  "last_seen": "2026-12-08T16:30:42",
+  "sightings": [
+   "video_oakpark-0035",
+   "video_oakpark-0037",
+   "video_oakpark-0041",
+   "video_oakpark-0042",
+   "video_oakpark-0043"
+  ],
+  "zones_visited": [
+   "street"
+  ],
+  "known": false,
+  "known_as": null,
+  "expected": null,
+  "entries": [],
+  "exits": [],
+  "on_site": false,
+  "notes": "",
+  "name": "Blue car"
+ },
+ {
+  "entity_id": "V-008",
+  "kind": "vehicle",
+  "label": "van",
+  "signature": {
+   "color": "white"
+  },
+  "first_seen": "2026-12-08T16:31:30",
+  "last_seen": "2026-12-08T16:31:35",
+  "sightings": [
+   "video_oakpark-0091",
+   "video_oakpark-0093",
+   "video_oakpark-0094",
+   "video_oakpark-0095",
+   "video_oakpark-0096"
+  ],
+  "zones_visited": [
+   "street"
+  ],
+  "known": false,
+  "known_as": null,
+  "expected": null,
+  "entries": [],
+  "exits": [],
+  "on_site": false,
+  "notes": "",
+  "name": "White van"
+ },
+ {
+  "entity_id": "V-009",
+  "kind": "vehicle",
+  "label": "car",
+  "signature": {
+   "color": "yellow"
+  },
+  "first_seen": "2026-12-08T16:32:07",
+  "last_seen": "2026-12-08T16:32:07",
+  "sightings": [
+   "video_oakpark-0128"
+  ],
+  "zones_visited": [
+   "street"
+  ],
+  "known": false,
+  "known_as": null,
+  "expected": null,
+  "entries": [],
+  "exits": [],
+  "on_site": false,
+  "notes": "",
+  "name": "Yellow car"
+ }
+]

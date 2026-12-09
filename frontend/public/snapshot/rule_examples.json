@@ -1,0 +1,230 @@
+{
+ "alert me if anyone is near the pool after 10pm": {
+  "ok": true,
+  "request": "Alert me if anyone is near the pool after 10pm",
+  "explanation": "The rule triggers an alert when a person is detected in the pool zone between 22:00 and 06:00.",
+  "rule": {
+   "id": "R12",
+   "kind": "pool_security_alert",
+   "category": "security",
+   "severity": "WARNING",
+   "when": {
+    "event": [
+     "ZONE_SIGHTING"
+    ],
+    "entity_kind": [
+     "person"
+    ],
+    "zones": [
+     "pool"
+    ],
+    "time": "22:00-06:00"
+   },
+   "message": "Person detected near the {zone} at {time}.",
+   "recommendation": "Check the live feed to verify if the person is authorized to be in the pool area.",
+   "action": {
+    "type": "notify",
+    "seconds": 30
+   },
+   "cooldown_min": 15.0,
+   "cooldown_by": "zone",
+   "enabled": true
+  },
+  "yaml": "- id: R12\n  kind: pool_security_alert\n  category: security\n  severity: WARNING\n  when:\n    event:\n    - ZONE_SIGHTING\n    entity_kind:\n    - person\n    zones:\n    - pool\n    time: 22:00-06:00\n  message: Person detected near the {zone} at {time}.\n  recommendation: Check the live feed to verify if the person is authorized to be\n    in the pool area.\n  action:\n    type: notify\n    seconds: 30\n  cooldown_min: 15.0\n  cooldown_by: zone\n  enabled: true\n",
+  "diff": "+ - id: R12\n+   kind: pool_security_alert\n+   category: security\n+   severity: WARNING\n+   when:\n+     event:\n+     - ZONE_SIGHTING\n+     entity_kind:\n+     - person\n+     zones:\n+     - pool\n+     time: 22:00-06:00\n+   message: Person detected near the {zone} at {time}.\n+   recommendation: Check the live feed to verify if the person is authorized to be\n+     in the pool area.\n+   action:\n+     type: notify\n+     seconds: 30\n+   cooldown_min: 15.0\n+   cooldown_by: zone\n+   enabled: true",
+  "model": "gemini-3.1-flash-lite",
+  "backtest": {
+   "day1": {
+    "would_fire": 0,
+    "fires": [],
+    "suppressed": 0
+   },
+   "day2": {
+    "would_fire": 0,
+    "fires": [],
+    "suppressed": 0
+   }
+  }
+ },
+ "tell me whenever a vehicle leaves through the gate": {
+  "ok": true,
+  "request": "Tell me whenever a vehicle leaves through the gate",
+  "explanation": "The rule triggers an alert whenever a vehicle exits through the main gate.",
+  "rule": {
+   "id": "R12",
+   "kind": "vehicle_exit_alert",
+   "category": "security",
+   "severity": "INFO",
+   "when": {
+    "event": [
+     "EXIT"
+    ],
+    "entity_kind": [
+     "vehicle"
+    ],
+    "zones": [
+     "main_gate"
+    ]
+   },
+   "message": "Vehicle exited through the {zone}.",
+   "recommendation": "Check the camera feed to identify the vehicle.",
+   "action": {
+    "type": "notify",
+    "seconds": 0
+   },
+   "cooldown_min": 5.0,
+   "cooldown_by": "entity",
+   "enabled": true
+  },
+  "yaml": "- id: R12\n  kind: vehicle_exit_alert\n  category: security\n  severity: INFO\n  when:\n    event:\n    - EXIT\n    entity_kind:\n    - vehicle\n    zones:\n    - main_gate\n  message: Vehicle exited through the {zone}.\n  recommendation: Check the camera feed to identify the vehicle.\n  action:\n    type: notify\n    seconds: 0\n  cooldown_min: 5.0\n  cooldown_by: entity\n  enabled: true\n",
+  "diff": "+ - id: R12\n+   kind: vehicle_exit_alert\n+   category: security\n+   severity: INFO\n+   when:\n+     event:\n+     - EXIT\n+     entity_kind:\n+     - vehicle\n+     zones:\n+     - main_gate\n+   message: Vehicle exited through the {zone}.\n+   recommendation: Check the camera feed to identify the vehicle.\n+   action:\n+     type: notify\n+     seconds: 0\n+   cooldown_min: 5.0\n+   cooldown_by: entity\n+   enabled: true",
+  "model": "gemini-3.1-flash-lite",
+  "backtest": {
+   "day1": {
+    "would_fire": 2,
+    "fires": [
+     {
+      "time": "08:20",
+      "message": "Vehicle exited through the main gate.",
+      "evidence": [
+       "day1-00212"
+      ]
+     },
+     {
+      "time": "12:04",
+      "message": "Vehicle exited through the main gate.",
+      "evidence": [
+       "day1-00534"
+      ]
+     }
+    ],
+    "suppressed": 0
+   },
+   "day2": {
+    "would_fire": 1,
+    "fires": [
+     {
+      "time": "07:57",
+      "message": "Vehicle exited through the main gate.",
+      "evidence": [
+       "day2-00228"
+      ]
+     }
+    ],
+    "suppressed": 0
+   }
+  }
+ },
+ "warn me if a parcel disappears from the porch": {
+  "ok": true,
+  "request": "Warn me if a parcel disappears from the porch",
+  "explanation": "The rule monitors the front porch for the removal of a parcel and triggers an alert if an object is no longer detected.",
+  "rule": {
+   "id": "R12",
+   "kind": "parcel_theft_alert",
+   "category": "security",
+   "severity": "WARNING",
+   "when": {
+    "event": [
+     "OBJECT_REMOVED"
+    ],
+    "entity_kind": [
+     "object"
+    ],
+    "zones": [
+     "front_porch"
+    ]
+   },
+   "message": "A parcel has been removed from the {zone}.",
+   "recommendation": "Check your security footage to identify the individual who removed the package.",
+   "action": {
+    "type": "notify",
+    "seconds": 0
+   },
+   "cooldown_min": 15.0,
+   "cooldown_by": "zone",
+   "enabled": true
+  },
+  "yaml": "- id: R12\n  kind: parcel_theft_alert\n  category: security\n  severity: WARNING\n  when:\n    event:\n    - OBJECT_REMOVED\n    entity_kind:\n    - object\n    zones:\n    - front_porch\n  message: A parcel has been removed from the {zone}.\n  recommendation: Check your security footage to identify the individual who removed\n    the package.\n  action:\n    type: notify\n    seconds: 0\n  cooldown_min: 15.0\n  cooldown_by: zone\n  enabled: true\n",
+  "diff": "+ - id: R12\n+   kind: parcel_theft_alert\n+   category: security\n+   severity: WARNING\n+   when:\n+     event:\n+     - OBJECT_REMOVED\n+     entity_kind:\n+     - object\n+     zones:\n+     - front_porch\n+   message: A parcel has been removed from the {zone}.\n+   recommendation: Check your security footage to identify the individual who removed\n+     the package.\n+   action:\n+     type: notify\n+     seconds: 0\n+   cooldown_min: 15.0\n+   cooldown_by: zone\n+   enabled: true",
+  "model": "gemini-3.1-flash-lite",
+  "backtest": {
+   "day1": {
+    "would_fire": 1,
+    "fires": [
+     {
+      "time": "15:25",
+      "message": "A parcel has been removed from the front porch.",
+      "evidence": [
+       "day1-01011",
+       "day1-01052"
+      ]
+     }
+    ],
+    "suppressed": 0
+   },
+   "day2": {
+    "would_fire": 1,
+    "fires": [
+     {
+      "time": "13:45",
+      "message": "A parcel has been removed from the front porch.",
+      "evidence": [
+       "day2-00717",
+       "day2-00719"
+      ]
+     }
+    ],
+    "suppressed": 0
+   }
+  }
+ },
+ "let me know if someone stays on the driveway for more than 5 minutes at night": {
+  "ok": true,
+  "request": "Let me know if someone stays on the driveway for more than 5 minutes at night",
+  "explanation": "The rule triggers an alert when a person is detected dwelling in the driveway zone for over 5 minutes during the night hours of 22:00 to 06:00.",
+  "rule": {
+   "id": "R12",
+   "kind": "driveway_loitering",
+   "category": "security",
+   "severity": "WARNING",
+   "when": {
+    "event": [
+     "DWELL"
+    ],
+    "entity_kind": [
+     "person"
+    ],
+    "zones": [
+     "driveway"
+    ],
+    "time": "22:00-06:00",
+    "min_dwell_min": 5.0
+   },
+   "message": "Person detected on the {zone} for {minutes} minutes, {time}.",
+   "recommendation": "Check the live feed to identify the individual and determine if intervention is required.",
+   "action": {
+    "type": "notify",
+    "seconds": 30
+   },
+   "cooldown_min": 15.0,
+   "cooldown_by": "zone",
+   "enabled": true
+  },
+  "yaml": "- id: R12\n  kind: driveway_loitering\n  category: security\n  severity: WARNING\n  when:\n    event:\n    - DWELL\n    entity_kind:\n    - person\n    zones:\n    - driveway\n    time: 22:00-06:00\n    min_dwell_min: 5.0\n  message: Person detected on the {zone} for {minutes} minutes, {time}.\n  recommendation: Check the live feed to identify the individual and determine if\n    intervention is required.\n  action:\n    type: notify\n    seconds: 30\n  cooldown_min: 15.0\n  cooldown_by: zone\n  enabled: true\n",
+  "diff": "+ - id: R12\n+   kind: driveway_loitering\n+   category: security\n+   severity: WARNING\n+   when:\n+     event:\n+     - DWELL\n+     entity_kind:\n+     - person\n+     zones:\n+     - driveway\n+     time: 22:00-06:00\n+     min_dwell_min: 5.0\n+   message: Person detected on the {zone} for {minutes} minutes, {time}.\n+   recommendation: Check the live feed to identify the individual and determine if\n+     intervention is required.\n+   action:\n+     type: notify\n+     seconds: 30\n+   cooldown_min: 15.0\n+   cooldown_by: zone\n+   enabled: true",
+  "model": "gemini-3.1-flash-lite",
+  "backtest": {
+   "day1": {
+    "would_fire": 0,
+    "fires": [],
+    "suppressed": 0
+   },
+   "day2": {
+    "would_fire": 0,
+    "fires": [],
+    "suppressed": 0
+   }
+  }
+ }
+}

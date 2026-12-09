@@ -1,0 +1,11 @@
+[
+ {
+  "ts": "2026-12-09T19:32:10",
+  "rule_id": "R11",
+  "event_id": "E-0060",
+  "entity_id": "A-001",
+  "zone": "backyard",
+  "decision": "suppressed",
+  "reason": "S01: Wildlife is logged but never raises a security alert."
+ }
+]

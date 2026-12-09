@@ -1,0 +1,8666 @@
+{
+ "scenario": "day2",
+ "date": "2026-12-09",
+ "missions": [
+  {
+   "id": "P01",
+   "start": "02:00",
+   "end": "02:11",
+   "frames": 143
+  },
+  {
+   "id": "P02",
+   "start": "07:50",
+   "end": "08:04",
+   "frames": 179
+  },
+  {
+   "id": "P03",
+   "start": "09:25",
+   "end": "09:39",
+   "frames": 179
+  },
+  {
+   "id": "P04",
+   "start": "13:00",
+   "end": "13:12",
+   "frames": 156
+  },
+  {
+   "id": "P05",
+   "start": "13:40",
+   "end": "13:54",
+   "frames": 179
+  },
+  {
+   "id": "P06",
+   "start": "19:30",
+   "end": "19:44",
+   "frames": 179
+  },
+  {
+   "id": "P07",
+   "start": "23:00",
+   "end": "23:11",
+   "frames": 143
+  }
+ ],
+ "expected_alerts": [
+  {
+   "kind": "intrusion",
+   "zone": "perimeter_fence_west",
+   "severity": "CRITICAL",
+   "window": [
+    "02:02",
+    "02:10"
+   ],
+   "via": "rule"
+  },
+  {
+   "kind": "low_battery",
+   "zone": null,
+   "severity": "WARNING",
+   "window": [
+    "13:08",
+    "13:14"
+   ],
+   "via": "rule"
+  },
+  {
+   "kind": "gate_open_after_hours",
+   "zone": "main_gate",
+   "severity": "WARNING",
+   "window": [
+    "23:00",
+    "23:05"
+   ],
+   "via": "rule"
+  }
+ ],
+ "must_not_alert": [
+  "Resident Anita collecting the package (not theft)",
+  "Fox in the backyard (wildlife)",
+  "Single grey sedan pass (not casing)",
+  "Blue F150 single entry"
+ ],
+ "facts": {
+  "f150_entries": 1,
+  "package_taken_by": "resident Anita (red jacket)"
+ },
+ "entities": [
+  {
+   "id": "intruder",
+   "kind": "person",
+   "label": "person",
+   "clothing": "black clothes",
+   "segments": [
+    [
+     "02:02:00",
+     "02:06:00",
+     "perimeter_fence_west",
+     "climb"
+    ],
+    [
+     "02:06:00",
+     "02:14:00",
+     "backyard",
+     "crouch"
+    ]
+   ]
+  },
+  {
+   "id": "tesla",
+   "kind": "vehicle",
+   "label": "car",
+   "color": "white",
+   "make": "Tesla",
+   "model": "Model 3",
+   "plate": "MH12 RK 4471",
+   "segments": [
+    [
+     "00:00:00",
+     "07:54:00",
+     "driveway",
+     "park"
+    ],
+    [
+     "07:54:00",
+     "07:57:00",
+     "driveway",
+     "drive"
+    ],
+    [
+     "07:57:00",
+     "08:01:00",
+     "main_gate",
+     "exit"
+    ]
+   ]
+  },
+  {
+   "id": "anita",
+   "kind": "person",
+   "label": "person",
+   "clothing": "red jacket",
+   "gender": "woman",
+   "segments": [
+    [
+     "07:51:00",
+     "07:55:00",
+     "driveway",
+     "walk"
+    ],
+    [
+     "13:43:00",
+     "13:48:00",
+     "front_porch",
+     "pickup"
+    ]
+   ]
+  },
+  {
+   "id": "f150",
+   "kind": "vehicle",
+   "label": "pickup truck",
+   "color": "blue",
+   "make": "Ford",
+   "model": "F150",
+   "segments": [
+    [
+     "09:29:00",
+     "09:33:00",
+     "main_gate",
+     "enter"
+    ],
+    [
+     "09:33:00",
+     "09:37:00",
+     "driveway",
+     "drive"
+    ],
+    [
+     "09:37:00",
+     "23:59:00",
+     "garage",
+     "park"
+    ]
+   ]
+  },
+  {
+   "id": "courier",
+   "kind": "person",
+   "label": "person",
+   "clothing": "yellow vest",
+   "role": "courier",
+   "segments": [
+    [
+     "13:03:00",
+     "13:07:00",
+     "front_porch",
+     "drop"
+    ]
+   ]
+  },
+  {
+   "id": "package",
+   "kind": "object",
+   "label": "package",
+   "color": "brown",
+   "segments": [
+    [
+     "13:07:00",
+     "13:45:00",
+     "front_porch",
+     "left"
+    ]
+   ]
+  },
+  {
+   "id": "fox",
+   "kind": "animal",
+   "label": "fox",
+   "color": "red",
+   "segments": [
+    [
+     "19:32:00",
+     "19:40:00",
+     "backyard",
+     "walk"
+    ]
+   ]
+  },
+  {
+   "id": "sedan",
+   "kind": "vehicle",
+   "label": "car",
+   "color": "grey",
+   "segments": [
+    [
+     "19:35:00",
+     "19:39:00",
+     "street",
+     "pass"
+    ]
+   ]
+  },
+  {
+   "id": "gate",
+   "kind": "object",
+   "label": "gate",
+   "segments": [
+    [
+     "07:56:00",
+     "08:03:00",
+     "main_gate",
+     "open"
+    ],
+    [
+     "09:28:00",
+     "09:35:00",
+     "main_gate",
+     "open"
+    ],
+    [
+     "22:40:00",
+     "23:59:00",
+     "main_gate",
+     "open"
+    ]
+   ]
+  }
+ ],
+ "frames": {
+  "day2-00001": {
+   "zone": "dock",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00002": {
+   "zone": "dock",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00003": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00004": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00005": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00006": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00007": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00008": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00009": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "tesla",
+     "kind": "vehicle",
+     "label": "car",
+     "action": "park",
+     "color": "white",
+     "make": "Tesla",
+     "model": "Model 3",
+     "plate": "MH12 RK 4471"
+    }
+   ]
+  },
+  "day2-00010": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "tesla",
+     "kind": "vehicle",
+     "label": "car",
+     "action": "park",
+     "color": "white",
+     "make": "Tesla",
+     "model": "Model 3",
+     "plate": "MH12 RK 4471"
+    }
+   ]
+  },
+  "day2-00011": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "tesla",
+     "kind": "vehicle",
+     "label": "car",
+     "action": "park",
+     "color": "white",
+     "make": "Tesla",
+     "model": "Model 3",
+     "plate": "MH12 RK 4471"
+    }
+   ]
+  },
+  "day2-00012": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "tesla",
+     "kind": "vehicle",
+     "label": "car",
+     "action": "park",
+     "color": "white",
+     "make": "Tesla",
+     "model": "Model 3",
+     "plate": "MH12 RK 4471"
+    }
+   ]
+  },
+  "day2-00013": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "tesla",
+     "kind": "vehicle",
+     "label": "car",
+     "action": "park",
+     "color": "white",
+     "make": "Tesla",
+     "model": "Model 3",
+     "plate": "MH12 RK 4471"
+    }
+   ]
+  },
+  "day2-00014": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "tesla",
+     "kind": "vehicle",
+     "label": "car",
+     "action": "park",
+     "color": "white",
+     "make": "Tesla",
+     "model": "Model 3",
+     "plate": "MH12 RK 4471"
+    }
+   ]
+  },
+  "day2-00015": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00016": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00017": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00018": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00019": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00020": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00021": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00022": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00023": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00024": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00025": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "intruder",
+     "kind": "person",
+     "label": "person",
+     "action": "climb",
+     "clothing": "black clothes"
+    }
+   ]
+  },
+  "day2-00026": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "intruder",
+     "kind": "person",
+     "label": "person",
+     "action": "climb",
+     "clothing": "black clothes"
+    }
+   ]
+  },
+  "day2-00027": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "intruder",
+     "kind": "person",
+     "label": "person",
+     "action": "climb",
+     "clothing": "black clothes"
+    }
+   ]
+  },
+  "day2-00028": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "intruder",
+     "kind": "person",
+     "label": "person",
+     "action": "climb",
+     "clothing": "black clothes"
+    }
+   ]
+  },
+  "day2-00029": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "intruder",
+     "kind": "person",
+     "label": "person",
+     "action": "climb",
+     "clothing": "black clothes"
+    }
+   ]
+  },
+  "day2-00030": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00031": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00032": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00033": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00034": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00035": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00036": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00037": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00038": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00039": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00040": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00041": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00042": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00043": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00044": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00045": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00046": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00047": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00048": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00049": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00050": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00051": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "tesla",
+     "kind": "vehicle",
+     "label": "car",
+     "action": "park",
+     "color": "white",
+     "make": "Tesla",
+     "model": "Model 3",
+     "plate": "MH12 RK 4471"
+    }
+   ]
+  },
+  "day2-00052": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "tesla",
+     "kind": "vehicle",
+     "label": "car",
+     "action": "park",
+     "color": "white",
+     "make": "Tesla",
+     "model": "Model 3",
+     "plate": "MH12 RK 4471"
+    }
+   ]
+  },
+  "day2-00053": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "tesla",
+     "kind": "vehicle",
+     "label": "car",
+     "action": "park",
+     "color": "white",
+     "make": "Tesla",
+     "model": "Model 3",
+     "plate": "MH12 RK 4471"
+    }
+   ]
+  },
+  "day2-00054": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "tesla",
+     "kind": "vehicle",
+     "label": "car",
+     "action": "park",
+     "color": "white",
+     "make": "Tesla",
+     "model": "Model 3",
+     "plate": "MH12 RK 4471"
+    }
+   ]
+  },
+  "day2-00055": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "tesla",
+     "kind": "vehicle",
+     "label": "car",
+     "action": "park",
+     "color": "white",
+     "make": "Tesla",
+     "model": "Model 3",
+     "plate": "MH12 RK 4471"
+    }
+   ]
+  },
+  "day2-00056": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "tesla",
+     "kind": "vehicle",
+     "label": "car",
+     "action": "park",
+     "color": "white",
+     "make": "Tesla",
+     "model": "Model 3",
+     "plate": "MH12 RK 4471"
+    }
+   ]
+  },
+  "day2-00057": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00058": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00059": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00060": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00061": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00062": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00063": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00064": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00065": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00066": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "intruder",
+     "kind": "person",
+     "label": "person",
+     "action": "climb",
+     "clothing": "black clothes"
+    }
+   ]
+  },
+  "day2-00067": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "intruder",
+     "kind": "person",
+     "label": "person",
+     "action": "climb",
+     "clothing": "black clothes"
+    }
+   ]
+  },
+  "day2-00068": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "intruder",
+     "kind": "person",
+     "label": "person",
+     "action": "climb",
+     "clothing": "black clothes"
+    }
+   ]
+  },
+  "day2-00069": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "intruder",
+     "kind": "person",
+     "label": "person",
+     "action": "climb",
+     "clothing": "black clothes"
+    }
+   ]
+  },
+  "day2-00070": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "intruder",
+     "kind": "person",
+     "label": "person",
+     "action": "climb",
+     "clothing": "black clothes"
+    }
+   ]
+  },
+  "day2-00071": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "intruder",
+     "kind": "person",
+     "label": "person",
+     "action": "climb",
+     "clothing": "black clothes"
+    }
+   ]
+  },
+  "day2-00072": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00073": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "intruder",
+     "kind": "person",
+     "label": "person",
+     "action": "crouch",
+     "clothing": "black clothes"
+    }
+   ]
+  },
+  "day2-00074": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "intruder",
+     "kind": "person",
+     "label": "person",
+     "action": "crouch",
+     "clothing": "black clothes"
+    }
+   ]
+  },
+  "day2-00075": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "intruder",
+     "kind": "person",
+     "label": "person",
+     "action": "crouch",
+     "clothing": "black clothes"
+    }
+   ]
+  },
+  "day2-00076": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "intruder",
+     "kind": "person",
+     "label": "person",
+     "action": "crouch",
+     "clothing": "black clothes"
+    }
+   ]
+  },
+  "day2-00077": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "intruder",
+     "kind": "person",
+     "label": "person",
+     "action": "crouch",
+     "clothing": "black clothes"
+    }
+   ]
+  },
+  "day2-00078": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00079": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00080": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00081": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00082": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00083": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00084": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00085": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00086": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00087": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00088": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00089": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00090": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00091": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00092": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00093": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00094": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00095": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00096": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "tesla",
+     "kind": "vehicle",
+     "label": "car",
+     "action": "park",
+     "color": "white",
+     "make": "Tesla",
+     "model": "Model 3",
+     "plate": "MH12 RK 4471"
+    }
+   ]
+  },
+  "day2-00097": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "tesla",
+     "kind": "vehicle",
+     "label": "car",
+     "action": "park",
+     "color": "white",
+     "make": "Tesla",
+     "model": "Model 3",
+     "plate": "MH12 RK 4471"
+    }
+   ]
+  },
+  "day2-00098": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "tesla",
+     "kind": "vehicle",
+     "label": "car",
+     "action": "park",
+     "color": "white",
+     "make": "Tesla",
+     "model": "Model 3",
+     "plate": "MH12 RK 4471"
+    }
+   ]
+  },
+  "day2-00099": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "tesla",
+     "kind": "vehicle",
+     "label": "car",
+     "action": "park",
+     "color": "white",
+     "make": "Tesla",
+     "model": "Model 3",
+     "plate": "MH12 RK 4471"
+    }
+   ]
+  },
+  "day2-00100": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "tesla",
+     "kind": "vehicle",
+     "label": "car",
+     "action": "park",
+     "color": "white",
+     "make": "Tesla",
+     "model": "Model 3",
+     "plate": "MH12 RK 4471"
+    }
+   ]
+  },
+  "day2-00101": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "tesla",
+     "kind": "vehicle",
+     "label": "car",
+     "action": "park",
+     "color": "white",
+     "make": "Tesla",
+     "model": "Model 3",
+     "plate": "MH12 RK 4471"
+    }
+   ]
+  },
+  "day2-00102": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00103": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00104": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00105": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00106": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00107": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00108": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00109": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00110": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00111": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00112": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00113": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00114": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "intruder",
+     "kind": "person",
+     "label": "person",
+     "action": "crouch",
+     "clothing": "black clothes"
+    }
+   ]
+  },
+  "day2-00115": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "intruder",
+     "kind": "person",
+     "label": "person",
+     "action": "crouch",
+     "clothing": "black clothes"
+    }
+   ]
+  },
+  "day2-00116": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "intruder",
+     "kind": "person",
+     "label": "person",
+     "action": "crouch",
+     "clothing": "black clothes"
+    }
+   ]
+  },
+  "day2-00117": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "intruder",
+     "kind": "person",
+     "label": "person",
+     "action": "crouch",
+     "clothing": "black clothes"
+    }
+   ]
+  },
+  "day2-00118": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "intruder",
+     "kind": "person",
+     "label": "person",
+     "action": "crouch",
+     "clothing": "black clothes"
+    }
+   ]
+  },
+  "day2-00119": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "intruder",
+     "kind": "person",
+     "label": "person",
+     "action": "crouch",
+     "clothing": "black clothes"
+    }
+   ]
+  },
+  "day2-00120": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00121": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00122": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00123": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00124": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00125": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00126": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00127": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00128": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00129": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00130": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00131": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00132": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00133": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00134": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00135": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00136": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00137": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00138": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "tesla",
+     "kind": "vehicle",
+     "label": "car",
+     "action": "park",
+     "color": "white",
+     "make": "Tesla",
+     "model": "Model 3",
+     "plate": "MH12 RK 4471"
+    }
+   ]
+  },
+  "day2-00139": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "tesla",
+     "kind": "vehicle",
+     "label": "car",
+     "action": "park",
+     "color": "white",
+     "make": "Tesla",
+     "model": "Model 3",
+     "plate": "MH12 RK 4471"
+    }
+   ]
+  },
+  "day2-00140": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "tesla",
+     "kind": "vehicle",
+     "label": "car",
+     "action": "park",
+     "color": "white",
+     "make": "Tesla",
+     "model": "Model 3",
+     "plate": "MH12 RK 4471"
+    }
+   ]
+  },
+  "day2-00141": {
+   "zone": "grounds",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00142": {
+   "zone": "dock",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00143": {
+   "zone": "dock",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00144": {
+   "zone": "dock",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00145": {
+   "zone": "dock",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00146": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00147": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00148": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00149": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00150": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00151": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00152": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "tesla",
+     "kind": "vehicle",
+     "label": "car",
+     "action": "park",
+     "color": "white",
+     "make": "Tesla",
+     "model": "Model 3",
+     "plate": "MH12 RK 4471"
+    }
+   ]
+  },
+  "day2-00153": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "tesla",
+     "kind": "vehicle",
+     "label": "car",
+     "action": "park",
+     "color": "white",
+     "make": "Tesla",
+     "model": "Model 3",
+     "plate": "MH12 RK 4471"
+    }
+   ]
+  },
+  "day2-00154": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "tesla",
+     "kind": "vehicle",
+     "label": "car",
+     "action": "park",
+     "color": "white",
+     "make": "Tesla",
+     "model": "Model 3",
+     "plate": "MH12 RK 4471"
+    }
+   ]
+  },
+  "day2-00155": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "tesla",
+     "kind": "vehicle",
+     "label": "car",
+     "action": "park",
+     "color": "white",
+     "make": "Tesla",
+     "model": "Model 3",
+     "plate": "MH12 RK 4471"
+    }
+   ]
+  },
+  "day2-00156": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "tesla",
+     "kind": "vehicle",
+     "label": "car",
+     "action": "park",
+     "color": "white",
+     "make": "Tesla",
+     "model": "Model 3",
+     "plate": "MH12 RK 4471"
+    },
+    {
+     "actor": "anita",
+     "kind": "person",
+     "label": "person",
+     "action": "walk",
+     "clothing": "red jacket",
+     "gender": "woman"
+    }
+   ]
+  },
+  "day2-00157": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "tesla",
+     "kind": "vehicle",
+     "label": "car",
+     "action": "park",
+     "color": "white",
+     "make": "Tesla",
+     "model": "Model 3",
+     "plate": "MH12 RK 4471"
+    },
+    {
+     "actor": "anita",
+     "kind": "person",
+     "label": "person",
+     "action": "walk",
+     "clothing": "red jacket",
+     "gender": "woman"
+    }
+   ]
+  },
+  "day2-00158": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00159": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00160": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00161": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00162": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00163": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00164": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00165": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00166": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00167": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00168": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00169": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00170": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00171": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00172": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00173": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00174": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00175": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00176": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00177": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00178": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00179": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00180": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00181": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00182": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00183": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00184": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00185": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00186": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00187": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00188": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00189": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00190": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00191": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "tesla",
+     "kind": "vehicle",
+     "label": "car",
+     "action": "park",
+     "color": "white",
+     "make": "Tesla",
+     "model": "Model 3",
+     "plate": "MH12 RK 4471"
+    },
+    {
+     "actor": "anita",
+     "kind": "person",
+     "label": "person",
+     "action": "walk",
+     "clothing": "red jacket",
+     "gender": "woman"
+    }
+   ]
+  },
+  "day2-00192": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "tesla",
+     "kind": "vehicle",
+     "label": "car",
+     "action": "drive",
+     "color": "white",
+     "make": "Tesla",
+     "model": "Model 3",
+     "plate": "MH12 RK 4471"
+    },
+    {
+     "actor": "anita",
+     "kind": "person",
+     "label": "person",
+     "action": "walk",
+     "clothing": "red jacket",
+     "gender": "woman"
+    }
+   ]
+  },
+  "day2-00193": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "tesla",
+     "kind": "vehicle",
+     "label": "car",
+     "action": "drive",
+     "color": "white",
+     "make": "Tesla",
+     "model": "Model 3",
+     "plate": "MH12 RK 4471"
+    },
+    {
+     "actor": "anita",
+     "kind": "person",
+     "label": "person",
+     "action": "walk",
+     "clothing": "red jacket",
+     "gender": "woman"
+    }
+   ]
+  },
+  "day2-00194": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "tesla",
+     "kind": "vehicle",
+     "label": "car",
+     "action": "drive",
+     "color": "white",
+     "make": "Tesla",
+     "model": "Model 3",
+     "plate": "MH12 RK 4471"
+    },
+    {
+     "actor": "anita",
+     "kind": "person",
+     "label": "person",
+     "action": "walk",
+     "clothing": "red jacket",
+     "gender": "woman"
+    }
+   ]
+  },
+  "day2-00195": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "tesla",
+     "kind": "vehicle",
+     "label": "car",
+     "action": "drive",
+     "color": "white",
+     "make": "Tesla",
+     "model": "Model 3",
+     "plate": "MH12 RK 4471"
+    },
+    {
+     "actor": "anita",
+     "kind": "person",
+     "label": "person",
+     "action": "walk",
+     "clothing": "red jacket",
+     "gender": "woman"
+    }
+   ]
+  },
+  "day2-00196": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "tesla",
+     "kind": "vehicle",
+     "label": "car",
+     "action": "drive",
+     "color": "white",
+     "make": "Tesla",
+     "model": "Model 3",
+     "plate": "MH12 RK 4471"
+    },
+    {
+     "actor": "anita",
+     "kind": "person",
+     "label": "person",
+     "action": "walk",
+     "clothing": "red jacket",
+     "gender": "woman"
+    }
+   ]
+  },
+  "day2-00197": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00198": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00199": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00200": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00201": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00202": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00203": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00204": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00205": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00206": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00207": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00208": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00209": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00210": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00211": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00212": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00213": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00214": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00215": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00216": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00217": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00218": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00219": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00220": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00221": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00222": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00223": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00224": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-00225": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-00226": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-00227": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-00228": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "tesla",
+     "kind": "vehicle",
+     "label": "car",
+     "action": "exit",
+     "color": "white",
+     "make": "Tesla",
+     "model": "Model 3",
+     "plate": "MH12 RK 4471"
+    },
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-00229": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "tesla",
+     "kind": "vehicle",
+     "label": "car",
+     "action": "exit",
+     "color": "white",
+     "make": "Tesla",
+     "model": "Model 3",
+     "plate": "MH12 RK 4471"
+    },
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-00230": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00231": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00232": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00233": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00234": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00235": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00236": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00237": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00238": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00239": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00240": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00241": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00242": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00243": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00244": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00245": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00246": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00247": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00248": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00249": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00250": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00251": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00252": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00253": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00254": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00255": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00256": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00257": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00258": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00259": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00260": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00261": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00262": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00263": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "tesla",
+     "kind": "vehicle",
+     "label": "car",
+     "action": "exit",
+     "color": "white",
+     "make": "Tesla",
+     "model": "Model 3",
+     "plate": "MH12 RK 4471"
+    },
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-00264": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "tesla",
+     "kind": "vehicle",
+     "label": "car",
+     "action": "exit",
+     "color": "white",
+     "make": "Tesla",
+     "model": "Model 3",
+     "plate": "MH12 RK 4471"
+    },
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-00265": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "tesla",
+     "kind": "vehicle",
+     "label": "car",
+     "action": "exit",
+     "color": "white",
+     "make": "Tesla",
+     "model": "Model 3",
+     "plate": "MH12 RK 4471"
+    },
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-00266": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "tesla",
+     "kind": "vehicle",
+     "label": "car",
+     "action": "exit",
+     "color": "white",
+     "make": "Tesla",
+     "model": "Model 3",
+     "plate": "MH12 RK 4471"
+    },
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-00267": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "tesla",
+     "kind": "vehicle",
+     "label": "car",
+     "action": "exit",
+     "color": "white",
+     "make": "Tesla",
+     "model": "Model 3",
+     "plate": "MH12 RK 4471"
+    },
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-00268": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "tesla",
+     "kind": "vehicle",
+     "label": "car",
+     "action": "exit",
+     "color": "white",
+     "make": "Tesla",
+     "model": "Model 3",
+     "plate": "MH12 RK 4471"
+    },
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-00269": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00270": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00271": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00272": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00273": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00274": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00275": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00276": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00277": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00278": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00279": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00280": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00281": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00282": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00283": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00284": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00285": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00286": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00287": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00288": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00289": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00290": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00291": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00292": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00293": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00294": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00295": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00296": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00297": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00298": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00299": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00300": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00301": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00302": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00303": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00304": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00305": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00306": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00307": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00308": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00309": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00310": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00311": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00312": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00313": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00314": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00315": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00316": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00317": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00318": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00319": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00320": {
+   "zone": "grounds",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00321": {
+   "zone": "dock",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00322": {
+   "zone": "dock",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00323": {
+   "zone": "dock",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00324": {
+   "zone": "dock",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00325": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00326": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00327": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00328": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00329": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00330": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00331": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00332": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00333": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00334": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00335": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00336": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00337": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00338": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00339": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00340": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00341": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00342": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00343": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00344": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00345": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00346": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00347": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00348": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00349": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00350": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00351": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00352": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00353": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00354": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00355": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00356": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00357": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00358": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00359": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00360": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00361": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-00362": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-00363": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-00364": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-00365": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-00366": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-00367": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00368": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00369": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00370": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00371": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00372": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00373": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00374": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00375": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00376": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00377": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00378": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00379": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00380": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00381": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00382": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00383": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00384": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00385": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00386": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00387": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00388": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00389": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00390": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00391": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00392": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00393": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00394": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00395": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00396": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00397": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00398": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00399": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00400": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "enter",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    },
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-00401": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "enter",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    },
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-00402": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "enter",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    },
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-00403": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "enter",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    },
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-00404": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "enter",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    },
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-00405": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "enter",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    },
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-00406": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00407": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00408": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00409": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00410": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00411": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00412": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00413": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00414": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00415": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00416": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00417": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00418": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00419": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00420": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00421": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00422": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00423": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00424": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00425": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00426": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00427": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00428": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00429": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00430": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00431": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00432": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00433": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00434": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00435": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00436": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00437": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00438": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00439": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-00440": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-00441": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-00442": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-00443": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00444": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00445": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00446": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00447": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00448": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "drive",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00449": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "drive",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00450": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "drive",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00451": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "drive",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00452": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "drive",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00453": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "drive",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00454": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00455": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00456": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00457": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00458": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00459": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00460": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00461": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00462": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00463": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00464": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00465": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00466": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00467": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00468": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00469": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00470": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00471": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00472": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00473": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00474": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00475": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00476": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00477": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00478": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00479": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00480": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00481": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00482": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00483": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00484": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00485": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00486": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00487": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00488": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00489": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00490": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00491": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00492": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00493": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00494": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00495": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00496": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00497": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00498": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00499": {
+   "zone": "grounds",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00500": {
+   "zone": "dock",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00501": {
+   "zone": "dock",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00502": {
+   "zone": "dock",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00503": {
+   "zone": "dock",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00504": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00505": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00506": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00507": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00508": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00509": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00510": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00511": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00512": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00513": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00514": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00515": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00516": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00517": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00518": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00519": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00520": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00521": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00522": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00523": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00524": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00525": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00526": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00527": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00528": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00529": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00530": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00531": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00532": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00533": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00534": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00535": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00536": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00537": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00538": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00539": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00540": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00541": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00542": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00543": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00544": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00545": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00546": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00547": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00548": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00549": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00550": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00551": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00552": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00553": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00554": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00555": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00556": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00557": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00558": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "courier",
+     "kind": "person",
+     "label": "person",
+     "action": "drop",
+     "clothing": "yellow vest",
+     "role": "courier"
+    }
+   ]
+  },
+  "day2-00559": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "courier",
+     "kind": "person",
+     "label": "person",
+     "action": "drop",
+     "clothing": "yellow vest",
+     "role": "courier"
+    }
+   ]
+  },
+  "day2-00560": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "courier",
+     "kind": "person",
+     "label": "person",
+     "action": "drop",
+     "clothing": "yellow vest",
+     "role": "courier"
+    }
+   ]
+  },
+  "day2-00561": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "courier",
+     "kind": "person",
+     "label": "person",
+     "action": "drop",
+     "clothing": "yellow vest",
+     "role": "courier"
+    }
+   ]
+  },
+  "day2-00562": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "courier",
+     "kind": "person",
+     "label": "person",
+     "action": "drop",
+     "clothing": "yellow vest",
+     "role": "courier"
+    }
+   ]
+  },
+  "day2-00563": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "courier",
+     "kind": "person",
+     "label": "person",
+     "action": "drop",
+     "clothing": "yellow vest",
+     "role": "courier"
+    }
+   ]
+  },
+  "day2-00564": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00565": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00566": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00567": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00568": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00569": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00570": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00571": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00572": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00573": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00574": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00575": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00576": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00577": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00578": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00579": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00580": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00581": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00582": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00583": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00584": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00585": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00586": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00587": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00588": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00589": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00590": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00591": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00592": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00593": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00594": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00595": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00596": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00597": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00598": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00599": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00600": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "package",
+     "kind": "object",
+     "label": "package",
+     "action": "left",
+     "color": "brown"
+    }
+   ]
+  },
+  "day2-00601": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "package",
+     "kind": "object",
+     "label": "package",
+     "action": "left",
+     "color": "brown"
+    }
+   ]
+  },
+  "day2-00602": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "package",
+     "kind": "object",
+     "label": "package",
+     "action": "left",
+     "color": "brown"
+    }
+   ]
+  },
+  "day2-00603": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "package",
+     "kind": "object",
+     "label": "package",
+     "action": "left",
+     "color": "brown"
+    }
+   ]
+  },
+  "day2-00604": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "package",
+     "kind": "object",
+     "label": "package",
+     "action": "left",
+     "color": "brown"
+    }
+   ]
+  },
+  "day2-00605": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "package",
+     "kind": "object",
+     "label": "package",
+     "action": "left",
+     "color": "brown"
+    }
+   ]
+  },
+  "day2-00606": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00607": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00608": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00609": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00610": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00611": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00612": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00613": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00614": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00615": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00616": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00617": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00618": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00619": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00620": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00621": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00622": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00623": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00624": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00625": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00626": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00627": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00628": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00629": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00630": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00631": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00632": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00633": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00634": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00635": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00636": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00637": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00638": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00639": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00640": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00641": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00642": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "package",
+     "kind": "object",
+     "label": "package",
+     "action": "left",
+     "color": "brown"
+    }
+   ]
+  },
+  "day2-00643": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "package",
+     "kind": "object",
+     "label": "package",
+     "action": "left",
+     "color": "brown"
+    }
+   ]
+  },
+  "day2-00644": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "package",
+     "kind": "object",
+     "label": "package",
+     "action": "left",
+     "color": "brown"
+    }
+   ]
+  },
+  "day2-00645": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "package",
+     "kind": "object",
+     "label": "package",
+     "action": "left",
+     "color": "brown"
+    }
+   ]
+  },
+  "day2-00646": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "package",
+     "kind": "object",
+     "label": "package",
+     "action": "left",
+     "color": "brown"
+    }
+   ]
+  },
+  "day2-00647": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "package",
+     "kind": "object",
+     "label": "package",
+     "action": "left",
+     "color": "brown"
+    }
+   ]
+  },
+  "day2-00648": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00649": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00650": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00651": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00652": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00653": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00654": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00655": {
+   "zone": "grounds",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00656": {
+   "zone": "dock",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00657": {
+   "zone": "dock",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00658": {
+   "zone": "dock",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00659": {
+   "zone": "dock",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00660": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00661": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00662": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00663": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00664": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00665": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00666": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00667": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00668": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00669": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00670": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00671": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00672": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00673": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00674": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00675": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "package",
+     "kind": "object",
+     "label": "package",
+     "action": "left",
+     "color": "brown"
+    }
+   ]
+  },
+  "day2-00676": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "package",
+     "kind": "object",
+     "label": "package",
+     "action": "left",
+     "color": "brown"
+    }
+   ]
+  },
+  "day2-00677": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "package",
+     "kind": "object",
+     "label": "package",
+     "action": "left",
+     "color": "brown"
+    }
+   ]
+  },
+  "day2-00678": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "package",
+     "kind": "object",
+     "label": "package",
+     "action": "left",
+     "color": "brown"
+    }
+   ]
+  },
+  "day2-00679": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "package",
+     "kind": "object",
+     "label": "package",
+     "action": "left",
+     "color": "brown"
+    }
+   ]
+  },
+  "day2-00680": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "package",
+     "kind": "object",
+     "label": "package",
+     "action": "left",
+     "color": "brown"
+    }
+   ]
+  },
+  "day2-00681": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00682": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00683": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00684": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00685": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00686": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00687": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00688": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00689": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00690": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00691": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00692": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00693": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00694": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00695": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00696": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00697": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00698": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00699": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00700": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00701": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00702": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00703": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00704": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00705": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00706": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00707": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00708": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00709": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00710": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00711": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00712": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00713": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00714": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00715": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00716": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00717": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "anita",
+     "kind": "person",
+     "label": "person",
+     "action": "pickup",
+     "clothing": "red jacket",
+     "gender": "woman"
+    },
+    {
+     "actor": "package",
+     "kind": "object",
+     "label": "package",
+     "action": "left",
+     "color": "brown"
+    }
+   ]
+  },
+  "day2-00718": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "anita",
+     "kind": "person",
+     "label": "person",
+     "action": "pickup",
+     "clothing": "red jacket",
+     "gender": "woman"
+    }
+   ]
+  },
+  "day2-00719": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "anita",
+     "kind": "person",
+     "label": "person",
+     "action": "pickup",
+     "clothing": "red jacket",
+     "gender": "woman"
+    }
+   ]
+  },
+  "day2-00720": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "anita",
+     "kind": "person",
+     "label": "person",
+     "action": "pickup",
+     "clothing": "red jacket",
+     "gender": "woman"
+    }
+   ]
+  },
+  "day2-00721": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "anita",
+     "kind": "person",
+     "label": "person",
+     "action": "pickup",
+     "clothing": "red jacket",
+     "gender": "woman"
+    }
+   ]
+  },
+  "day2-00722": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "anita",
+     "kind": "person",
+     "label": "person",
+     "action": "pickup",
+     "clothing": "red jacket",
+     "gender": "woman"
+    }
+   ]
+  },
+  "day2-00723": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00724": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00725": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00726": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00727": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00728": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00729": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00730": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00731": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00732": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00733": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00734": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00735": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00736": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00737": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00738": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00739": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00740": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00741": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00742": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00743": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00744": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00745": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00746": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00747": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00748": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00749": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00750": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00751": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00752": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00753": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00754": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00755": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00756": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00757": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00758": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00759": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00760": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00761": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00762": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00763": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00764": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00765": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00766": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00767": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00768": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00769": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00770": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00771": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00772": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00773": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00774": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00775": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00776": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00777": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00778": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00779": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00780": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00781": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00782": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00783": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00784": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00785": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00786": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00787": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00788": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00789": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00790": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00791": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00792": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00793": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00794": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00795": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00796": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00797": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00798": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00799": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00800": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00801": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00802": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00803": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00804": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00805": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00806": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00807": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00808": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00809": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00810": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00811": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00812": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00813": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00814": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00815": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00816": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00817": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00818": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00819": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00820": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00821": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00822": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00823": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00824": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00825": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00826": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00827": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00828": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00829": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00830": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00831": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00832": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00833": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00834": {
+   "zone": "grounds",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00835": {
+   "zone": "dock",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00836": {
+   "zone": "dock",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00837": {
+   "zone": "dock",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00838": {
+   "zone": "dock",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00839": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00840": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00841": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00842": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00843": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00844": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00845": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00846": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00847": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00848": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00849": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00850": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00851": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00852": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00853": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00854": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00855": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00856": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00857": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00858": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00859": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00860": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00861": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00862": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00863": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "fox",
+     "kind": "animal",
+     "label": "fox",
+     "action": "walk",
+     "color": "red"
+    }
+   ]
+  },
+  "day2-00864": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "fox",
+     "kind": "animal",
+     "label": "fox",
+     "action": "walk",
+     "color": "red"
+    }
+   ]
+  },
+  "day2-00865": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "fox",
+     "kind": "animal",
+     "label": "fox",
+     "action": "walk",
+     "color": "red"
+    }
+   ]
+  },
+  "day2-00866": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "fox",
+     "kind": "animal",
+     "label": "fox",
+     "action": "walk",
+     "color": "red"
+    }
+   ]
+  },
+  "day2-00867": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "fox",
+     "kind": "animal",
+     "label": "fox",
+     "action": "walk",
+     "color": "red"
+    }
+   ]
+  },
+  "day2-00868": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "fox",
+     "kind": "animal",
+     "label": "fox",
+     "action": "walk",
+     "color": "red"
+    }
+   ]
+  },
+  "day2-00869": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00870": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00871": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00872": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00873": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00874": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00875": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00876": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00877": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00878": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00879": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00880": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00881": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00882": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00883": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00884": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00885": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00886": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00887": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00888": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00889": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00890": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00891": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00892": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00893": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00894": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00895": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00896": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00897": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00898": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00899": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00900": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00901": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00902": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00903": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00904": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00905": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "fox",
+     "kind": "animal",
+     "label": "fox",
+     "action": "walk",
+     "color": "red"
+    }
+   ]
+  },
+  "day2-00906": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "fox",
+     "kind": "animal",
+     "label": "fox",
+     "action": "walk",
+     "color": "red"
+    }
+   ]
+  },
+  "day2-00907": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "fox",
+     "kind": "animal",
+     "label": "fox",
+     "action": "walk",
+     "color": "red"
+    }
+   ]
+  },
+  "day2-00908": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "fox",
+     "kind": "animal",
+     "label": "fox",
+     "action": "walk",
+     "color": "red"
+    }
+   ]
+  },
+  "day2-00909": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "fox",
+     "kind": "animal",
+     "label": "fox",
+     "action": "walk",
+     "color": "red"
+    }
+   ]
+  },
+  "day2-00910": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "fox",
+     "kind": "animal",
+     "label": "fox",
+     "action": "walk",
+     "color": "red"
+    }
+   ]
+  },
+  "day2-00911": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00912": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00913": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00914": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00915": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00916": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00917": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00918": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00919": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00920": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00921": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00922": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00923": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00924": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00925": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00926": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "sedan",
+     "kind": "vehicle",
+     "label": "car",
+     "action": "pass",
+     "color": "grey"
+    }
+   ]
+  },
+  "day2-00927": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "sedan",
+     "kind": "vehicle",
+     "label": "car",
+     "action": "pass",
+     "color": "grey"
+    }
+   ]
+  },
+  "day2-00928": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "sedan",
+     "kind": "vehicle",
+     "label": "car",
+     "action": "pass",
+     "color": "grey"
+    }
+   ]
+  },
+  "day2-00929": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "sedan",
+     "kind": "vehicle",
+     "label": "car",
+     "action": "pass",
+     "color": "grey"
+    }
+   ]
+  },
+  "day2-00930": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "sedan",
+     "kind": "vehicle",
+     "label": "car",
+     "action": "pass",
+     "color": "grey"
+    }
+   ]
+  },
+  "day2-00931": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "sedan",
+     "kind": "vehicle",
+     "label": "car",
+     "action": "pass",
+     "color": "grey"
+    }
+   ]
+  },
+  "day2-00932": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00933": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00934": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00935": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00936": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00937": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00938": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00939": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00940": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00941": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00942": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00943": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00944": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00945": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00946": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00947": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00948": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00949": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00950": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "fox",
+     "kind": "animal",
+     "label": "fox",
+     "action": "walk",
+     "color": "red"
+    }
+   ]
+  },
+  "day2-00951": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "fox",
+     "kind": "animal",
+     "label": "fox",
+     "action": "walk",
+     "color": "red"
+    }
+   ]
+  },
+  "day2-00952": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "fox",
+     "kind": "animal",
+     "label": "fox",
+     "action": "walk",
+     "color": "red"
+    }
+   ]
+  },
+  "day2-00953": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "fox",
+     "kind": "animal",
+     "label": "fox",
+     "action": "walk",
+     "color": "red"
+    }
+   ]
+  },
+  "day2-00954": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "fox",
+     "kind": "animal",
+     "label": "fox",
+     "action": "walk",
+     "color": "red"
+    }
+   ]
+  },
+  "day2-00955": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "fox",
+     "kind": "animal",
+     "label": "fox",
+     "action": "walk",
+     "color": "red"
+    }
+   ]
+  },
+  "day2-00956": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00957": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00958": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00959": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00960": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00961": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00962": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00963": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00964": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00965": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00966": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00967": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00968": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00969": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00970": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00971": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00972": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00973": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00974": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00975": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00976": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00977": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00978": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00979": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00980": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00981": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00982": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-00983": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00984": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00985": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00986": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00987": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00988": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00989": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00990": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00991": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00992": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00993": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00994": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00995": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00996": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00997": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00998": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-00999": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01000": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01001": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01002": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01003": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01004": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01005": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01006": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01007": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01008": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01009": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01010": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01011": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01012": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01013": {
+   "zone": "grounds",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01014": {
+   "zone": "dock",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01015": {
+   "zone": "dock",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01016": {
+   "zone": "dock",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01017": {
+   "zone": "dock",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01018": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-01019": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-01020": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-01021": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-01022": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-01023": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-01024": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01025": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01026": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01027": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01028": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01029": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01030": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-01031": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-01032": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-01033": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-01034": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-01035": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-01036": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01037": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01038": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01039": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01040": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01041": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01042": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01043": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01044": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01045": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01046": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01047": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01048": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01049": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01050": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01051": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01052": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01053": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01054": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01055": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01056": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01057": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01058": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01059": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01060": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-01061": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-01062": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-01063": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-01064": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-01065": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-01066": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01067": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01068": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01069": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01070": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01071": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01072": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-01073": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-01074": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-01075": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-01076": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-01077": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-01078": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01079": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01080": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01081": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01082": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01083": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01084": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01085": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01086": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01087": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01088": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01089": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01090": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01091": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01092": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01093": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01094": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01095": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01096": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01097": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01098": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01099": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01100": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01101": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01102": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-01103": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-01104": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-01105": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-01106": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-01107": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-01108": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01109": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01110": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01111": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01112": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01113": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01114": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-01115": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-01116": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-01117": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-01118": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-01119": {
+   "zone": "garage",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "f150",
+     "kind": "vehicle",
+     "label": "pickup truck",
+     "action": "park",
+     "color": "blue",
+     "make": "Ford",
+     "model": "F150"
+    }
+   ]
+  },
+  "day2-01120": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01121": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01122": {
+   "zone": "front_porch",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01123": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01124": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01125": {
+   "zone": "front_lawn",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01126": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01127": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01128": {
+   "zone": "perimeter_fence_west",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01129": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01130": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01131": {
+   "zone": "backyard",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01132": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01133": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01134": {
+   "zone": "perimeter_fence_north",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01135": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01136": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01137": {
+   "zone": "pool",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01138": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01139": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01140": {
+   "zone": "perimeter_fence_east",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01141": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01142": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01143": {
+   "zone": "perimeter_fence_south",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01144": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-01145": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-01146": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-01147": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-01148": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-01149": {
+   "zone": "main_gate",
+   "visibility": "good",
+   "objects": [
+    {
+     "actor": "gate",
+     "kind": "object",
+     "label": "gate",
+     "action": "open"
+    }
+   ]
+  },
+  "day2-01150": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01151": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01152": {
+   "zone": "street",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01153": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01154": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01155": {
+   "zone": "driveway",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01156": {
+   "zone": "grounds",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01157": {
+   "zone": "dock",
+   "visibility": "good",
+   "objects": []
+  },
+  "day2-01158": {
+   "zone": "dock",
+   "visibility": "good",
+   "objects": []
+  }
+ }
+}

@@ -1,0 +1,347 @@
+[
+ {
+  "event_id": "E-0001",
+  "ts": "2026-12-08T16:30:00",
+  "sec": 59400,
+  "type": "FIRST_SEEN",
+  "entity_id": "V-001",
+  "zone": "street",
+  "frame_ids": [
+   "video_oakpark-0001"
+  ],
+  "details": {
+   "label": "car",
+   "kind": "vehicle"
+  }
+ },
+ {
+  "event_id": "E-0002",
+  "ts": "2026-12-08T16:30:00",
+  "sec": 59400,
+  "type": "ZONE_SIGHTING",
+  "entity_id": "V-001",
+  "zone": "street",
+  "frame_ids": [
+   "video_oakpark-0001"
+  ],
+  "details": {
+   "action": "parked",
+   "label": "car"
+  }
+ },
+ {
+  "event_id": "E-0003",
+  "ts": "2026-12-08T16:30:00",
+  "sec": 59400,
+  "type": "FIRST_SEEN",
+  "entity_id": "V-002",
+  "zone": "street",
+  "frame_ids": [
+   "video_oakpark-0001"
+  ],
+  "details": {
+   "label": "car",
+   "kind": "vehicle"
+  }
+ },
+ {
+  "event_id": "E-0004",
+  "ts": "2026-12-08T16:30:00",
+  "sec": 59400,
+  "type": "ZONE_SIGHTING",
+  "entity_id": "V-002",
+  "zone": "street",
+  "frame_ids": [
+   "video_oakpark-0001"
+  ],
+  "details": {
+   "action": "parked",
+   "label": "car"
+  }
+ },
+ {
+  "event_id": "E-0005",
+  "ts": "2026-12-08T16:30:05",
+  "sec": 59405,
+  "type": "FIRST_SEEN",
+  "entity_id": "V-003",
+  "zone": "street",
+  "frame_ids": [
+   "video_oakpark-0006"
+  ],
+  "details": {
+   "label": "car",
+   "kind": "vehicle"
+  }
+ },
+ {
+  "event_id": "E-0006",
+  "ts": "2026-12-08T16:30:05",
+  "sec": 59405,
+  "type": "ZONE_SIGHTING",
+  "entity_id": "V-003",
+  "zone": "street",
+  "frame_ids": [
+   "video_oakpark-0006"
+  ],
+  "details": {
+   "action": "parked",
+   "label": "car"
+  }
+ },
+ {
+  "event_id": "E-0007",
+  "ts": "2026-12-08T16:30:10",
+  "sec": 59410,
+  "type": "FIRST_SEEN",
+  "entity_id": "V-004",
+  "zone": "street",
+  "frame_ids": [
+   "video_oakpark-0011"
+  ],
+  "details": {
+   "label": "car",
+   "kind": "vehicle"
+  }
+ },
+ {
+  "event_id": "E-0008",
+  "ts": "2026-12-08T16:30:10",
+  "sec": 59410,
+  "type": "ZONE_SIGHTING",
+  "entity_id": "V-004",
+  "zone": "street",
+  "frame_ids": [
+   "video_oakpark-0011"
+  ],
+  "details": {
+   "action": "parked",
+   "label": "car"
+  }
+ },
+ {
+  "event_id": "E-0009",
+  "ts": "2026-12-08T16:30:10",
+  "sec": 59410,
+  "type": "FIRST_SEEN",
+  "entity_id": "V-005",
+  "zone": "street",
+  "frame_ids": [
+   "video_oakpark-0011"
+  ],
+  "details": {
+   "label": "car",
+   "kind": "vehicle"
+  }
+ },
+ {
+  "event_id": "E-0010",
+  "ts": "2026-12-08T16:30:10",
+  "sec": 59410,
+  "type": "ZONE_SIGHTING",
+  "entity_id": "V-005",
+  "zone": "street",
+  "frame_ids": [
+   "video_oakpark-0011"
+  ],
+  "details": {
+   "action": "moving",
+   "label": "car"
+  }
+ },
+ {
+  "event_id": "E-0011",
+  "ts": "2026-12-08T16:30:10",
+  "sec": 59410,
+  "type": "FIRST_SEEN",
+  "entity_id": "V-006",
+  "zone": "street",
+  "frame_ids": [
+   "video_oakpark-0011"
+  ],
+  "details": {
+   "label": "car",
+   "kind": "vehicle"
+  }
+ },
+ {
+  "event_id": "E-0012",
+  "ts": "2026-12-08T16:30:10",
+  "sec": 59410,
+  "type": "ZONE_SIGHTING",
+  "entity_id": "V-006",
+  "zone": "street",
+  "frame_ids": [
+   "video_oakpark-0011"
+  ],
+  "details": {
+   "action": "moving",
+   "label": "car"
+  }
+ },
+ {
+  "event_id": "E-0013",
+  "ts": "2026-12-08T16:30:16",
+  "sec": 59416,
+  "type": "FIRST_SEEN",
+  "entity_id": "P-001",
+  "zone": "street",
+  "frame_ids": [
+   "video_oakpark-0017"
+  ],
+  "details": {
+   "label": "person",
+   "kind": "person"
+  }
+ },
+ {
+  "event_id": "E-0014",
+  "ts": "2026-12-08T16:30:16",
+  "sec": 59416,
+  "type": "ZONE_SIGHTING",
+  "entity_id": "P-001",
+  "zone": "street",
+  "frame_ids": [
+   "video_oakpark-0017"
+  ],
+  "details": {
+   "action": "walking",
+   "label": "person"
+  }
+ },
+ {
+  "event_id": "E-0015",
+  "ts": "2026-12-08T16:30:16",
+  "sec": 59416,
+  "type": "FIRST_SEEN",
+  "entity_id": "P-002",
+  "zone": "street",
+  "frame_ids": [
+   "video_oakpark-0017"
+  ],
+  "details": {
+   "label": "person",
+   "kind": "person"
+  }
+ },
+ {
+  "event_id": "E-0016",
+  "ts": "2026-12-08T16:30:16",
+  "sec": 59416,
+  "type": "ZONE_SIGHTING",
+  "entity_id": "P-002",
+  "zone": "street",
+  "frame_ids": [
+   "video_oakpark-0017"
+  ],
+  "details": {
+   "action": "walking",
+   "label": "person"
+  }
+ },
+ {
+  "event_id": "E-0017",
+  "ts": "2026-12-08T16:30:34",
+  "sec": 59434,
+  "type": "FIRST_SEEN",
+  "entity_id": "V-007",
+  "zone": "street",
+  "frame_ids": [
+   "video_oakpark-0035"
+  ],
+  "details": {
+   "label": "car",
+   "kind": "vehicle"
+  }
+ },
+ {
+  "event_id": "E-0018",
+  "ts": "2026-12-08T16:30:34",
+  "sec": 59434,
+  "type": "ZONE_SIGHTING",
+  "entity_id": "V-007",
+  "zone": "street",
+  "frame_ids": [
+   "video_oakpark-0035"
+  ],
+  "details": {
+   "action": "moving",
+   "label": "car"
+  }
+ },
+ {
+  "event_id": "E-0019",
+  "ts": "2026-12-08T16:31:30",
+  "sec": 59490,
+  "type": "FIRST_SEEN",
+  "entity_id": "V-008",
+  "zone": "street",
+  "frame_ids": [
+   "video_oakpark-0091"
+  ],
+  "details": {
+   "label": "van",
+   "kind": "vehicle"
+  }
+ },
+ {
+  "event_id": "E-0020",
+  "ts": "2026-12-08T16:31:30",
+  "sec": 59490,
+  "type": "ZONE_SIGHTING",
+  "entity_id": "V-008",
+  "zone": "street",
+  "frame_ids": [
+   "video_oakpark-0091"
+  ],
+  "details": {
+   "action": "moving",
+   "label": "van"
+  }
+ },
+ {
+  "event_id": "E-0021",
+  "ts": "2026-12-08T16:31:42",
+  "sec": 59502,
+  "type": "ZONE_SIGHTING",
+  "entity_id": "V-003",
+  "zone": "yard",
+  "frame_ids": [
+   "video_oakpark-0103"
+  ],
+  "details": {
+   "action": "parked",
+   "label": "car"
+  }
+ },
+ {
+  "event_id": "E-0022",
+  "ts": "2026-12-08T16:32:07",
+  "sec": 59527,
+  "type": "FIRST_SEEN",
+  "entity_id": "V-009",
+  "zone": "street",
+  "frame_ids": [
+   "video_oakpark-0128"
+  ],
+  "details": {
+   "label": "car",
+   "kind": "vehicle"
+  }
+ },
+ {
+  "event_id": "E-0023",
+  "ts": "2026-12-08T16:32:07",
+  "sec": 59527,
+  "type": "ZONE_SIGHTING",
+  "entity_id": "V-009",
+  "zone": "street",
+  "frame_ids": [
+   "video_oakpark-0128"
+  ],
+  "details": {
+   "action": "parked",
+   "label": "car"
+  }
+ }
+]

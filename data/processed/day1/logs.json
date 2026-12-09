@@ -1,0 +1,373 @@
+[
+ {
+  "ts": "2026-12-08T00:00:10",
+  "sec": 10,
+  "text": "Person in dark hoodie spotted at main gate, 00:00.",
+  "entity_id": "P-001",
+  "frame_id": "day1-00003"
+ },
+ {
+  "ts": "2026-12-08T00:04:25",
+  "sec": 265,
+  "text": "White Tesla spotted at driveway, 00:04.",
+  "entity_id": "V-001",
+  "frame_id": "day1-00054"
+ },
+ {
+  "ts": "2026-12-08T08:10:25",
+  "sec": 29425,
+  "text": "Red car spotted at street, 08:10.",
+  "entity_id": "V-002",
+  "frame_id": "day1-00089"
+ },
+ {
+  "ts": "2026-12-08T08:10:55",
+  "sec": 29455,
+  "text": "White Tesla Model 3 spotted at driveway, 08:10.",
+  "entity_id": "V-001",
+  "frame_id": "day1-00095"
+ },
+ {
+  "ts": "2026-12-08T08:13:40",
+  "sec": 29620,
+  "text": "Blue Ford F150 entered through the main gate, 08:13.",
+  "entity_id": "V-003",
+  "frame_id": "day1-00128"
+ },
+ {
+  "ts": "2026-12-08T08:13:40",
+  "sec": 29620,
+  "text": "Blue Ford F150 spotted at main gate, 08:13.",
+  "entity_id": "V-003",
+  "frame_id": "day1-00128"
+ },
+ {
+  "ts": "2026-12-08T08:13:40",
+  "sec": 29620,
+  "text": "Gate open, 08:13.",
+  "entity_id": "O-001",
+  "frame_id": "day1-00128"
+ },
+ {
+  "ts": "2026-12-08T08:14:25",
+  "sec": 29665,
+  "text": "Anita (resident) spotted at driveway, 08:14.",
+  "entity_id": "P-002",
+  "frame_id": "day1-00137"
+ },
+ {
+  "ts": "2026-12-08T08:17:55",
+  "sec": 29875,
+  "text": "Blue Ford F150 spotted at driveway, 08:17.",
+  "entity_id": "V-003",
+  "frame_id": "day1-00179"
+ },
+ {
+  "ts": "2026-12-08T08:20:40",
+  "sec": 30040,
+  "text": "White Tesla Model 3 left through the main gate, 08:20.",
+  "entity_id": "V-001",
+  "frame_id": "day1-00212"
+ },
+ {
+  "ts": "2026-12-08T08:20:40",
+  "sec": 30040,
+  "text": "White Tesla Model 3 spotted at main gate, 08:20.",
+  "entity_id": "V-001",
+  "frame_id": "day1-00212"
+ },
+ {
+  "ts": "2026-12-08T08:21:40",
+  "sec": 30100,
+  "text": "Blue Ford F150 spotted at garage, 08:21.",
+  "entity_id": "V-003",
+  "frame_id": "day1-00224"
+ },
+ {
+  "ts": "2026-12-08T11:00:15",
+  "sec": 39615,
+  "text": "Gate closed, 11:00.",
+  "entity_id": "O-001",
+  "frame_id": "day1-00278"
+ },
+ {
+  "ts": "2026-12-08T11:00:55",
+  "sec": 39655,
+  "text": "Blue Ford F150 spotted at garage, 11:00.",
+  "entity_id": "V-003",
+  "frame_id": "day1-00286"
+ },
+ {
+  "ts": "2026-12-08T11:02:40",
+  "sec": 39760,
+  "text": "Person in blue uniform spotted at pool, 11:02.",
+  "entity_id": "P-003",
+  "frame_id": "day1-00307"
+ },
+ {
+  "ts": "2026-12-08T11:58:55",
+  "sec": 43135,
+  "text": "Blue Ford F150 spotted at garage, 11:58.",
+  "entity_id": "V-003",
+  "frame_id": "day1-00465"
+ },
+ {
+  "ts": "2026-12-08T12:04:40",
+  "sec": 43480,
+  "text": "Blue Ford F150 left through the main gate, 12:04.",
+  "entity_id": "V-003",
+  "frame_id": "day1-00534"
+ },
+ {
+  "ts": "2026-12-08T12:04:40",
+  "sec": 43480,
+  "text": "Blue Ford F150 spotted at main gate, 12:04.",
+  "entity_id": "V-003",
+  "frame_id": "day1-00534"
+ },
+ {
+  "ts": "2026-12-08T12:04:40",
+  "sec": 43480,
+  "text": "Gate open, 12:04.",
+  "entity_id": "O-001",
+  "frame_id": "day1-00534"
+ },
+ {
+  "ts": "2026-12-08T12:11:10",
+  "sec": 43870,
+  "text": "Gate closed, 12:11.",
+  "entity_id": "O-001",
+  "frame_id": "day1-00612"
+ },
+ {
+  "ts": "2026-12-08T14:08:25",
+  "sec": 50905,
+  "text": "White van spotted at street, 14:08.",
+  "entity_id": "V-004",
+  "frame_id": "day1-00662"
+ },
+ {
+  "ts": "2026-12-08T14:09:25",
+  "sec": 50965,
+  "text": "Person in yellow vest spotted at front porch, 14:09.",
+  "entity_id": "P-004",
+  "frame_id": "day1-00674"
+ },
+ {
+  "ts": "2026-12-08T14:09:25",
+  "sec": 50965,
+  "text": "Package left at front porch, 14:09.",
+  "entity_id": "O-005",
+  "frame_id": "day1-00674"
+ },
+ {
+  "ts": "2026-12-08T14:11:40",
+  "sec": 51100,
+  "text": "Person in yellow vest left through the main gate, 14:11.",
+  "entity_id": "P-004",
+  "frame_id": "day1-00701"
+ },
+ {
+  "ts": "2026-12-08T14:11:40",
+  "sec": 51100,
+  "text": "Person in yellow vest spotted at main gate, 14:11.",
+  "entity_id": "P-004",
+  "frame_id": "day1-00701"
+ },
+ {
+  "ts": "2026-12-08T15:06:55",
+  "sec": 54415,
+  "text": "Grey car spotted at street, 15:06.",
+  "entity_id": "V-005",
+  "frame_id": "day1-00835"
+ },
+ {
+  "ts": "2026-12-08T15:19:55",
+  "sec": 55195,
+  "text": "Person in grey jacket spotted at main gate, 15:19.",
+  "entity_id": "P-005",
+  "frame_id": "day1-00991"
+ },
+ {
+  "ts": "2026-12-08T15:21:10",
+  "sec": 55270,
+  "text": "Person in grey jacket spotted at front porch, 15:21.",
+  "entity_id": "P-005",
+  "frame_id": "day1-01006"
+ },
+ {
+  "ts": "2026-12-08T15:23:25",
+  "sec": 55405,
+  "text": "Person in grey jacket left through the main gate, 15:23.",
+  "entity_id": "P-005",
+  "frame_id": "day1-01033"
+ },
+ {
+  "ts": "2026-12-08T15:23:25",
+  "sec": 55405,
+  "text": "Package left at main gate, 15:23.",
+  "entity_id": "O-006",
+  "frame_id": "day1-01033"
+ },
+ {
+  "ts": "2026-12-08T15:25:00",
+  "sec": 55500,
+  "text": "Brown package no longer at front porch, 15:25.",
+  "entity_id": "O-005",
+  "frame_id": "day1-01052"
+ },
+ {
+  "ts": "2026-12-08T15:27:00",
+  "sec": 55620,
+  "text": "Package no longer at main gate, 15:27.",
+  "entity_id": "O-006",
+  "frame_id": "day1-01076"
+ },
+ {
+  "ts": "2026-12-08T15:48:25",
+  "sec": 56905,
+  "text": "Grey car spotted at street, 15:48.",
+  "entity_id": "V-005",
+  "frame_id": "day1-01151"
+ },
+ {
+  "ts": "2026-12-08T17:35:25",
+  "sec": 63325,
+  "text": "Person in green helmet spotted at street, 17:35.",
+  "entity_id": "P-006",
+  "frame_id": "day1-01294"
+ },
+ {
+  "ts": "2026-12-08T17:37:10",
+  "sec": 63430,
+  "text": "Rahul (resident) spotted at backyard, 17:37.",
+  "entity_id": "P-007",
+  "frame_id": "day1-01315"
+ },
+ {
+  "ts": "2026-12-08T17:38:40",
+  "sec": 63520,
+  "text": "Blue Ford F150 spotted at main gate, 17:38.",
+  "entity_id": "V-003",
+  "frame_id": "day1-01333"
+ },
+ {
+  "ts": "2026-12-08T17:38:40",
+  "sec": 63520,
+  "text": "Gate open, 17:38.",
+  "entity_id": "O-001",
+  "frame_id": "day1-01333"
+ },
+ {
+  "ts": "2026-12-08T17:38:45",
+  "sec": 63525,
+  "text": "Blue Ford F150 entered through the main gate, 17:38.",
+  "entity_id": "V-003",
+  "frame_id": "day1-01334"
+ },
+ {
+  "ts": "2026-12-08T17:42:55",
+  "sec": 63775,
+  "text": "Blue Ford F150 spotted at driveway, 17:42.",
+  "entity_id": "V-003",
+  "frame_id": "day1-01384"
+ },
+ {
+  "ts": "2026-12-08T17:45:55",
+  "sec": 63955,
+  "text": "White Tesla Model 3 entered through the main gate, 17:45.",
+  "entity_id": "V-001",
+  "frame_id": "day1-01420"
+ },
+ {
+  "ts": "2026-12-08T17:45:55",
+  "sec": 63955,
+  "text": "White Tesla Model 3 spotted at main gate, 17:45.",
+  "entity_id": "V-001",
+  "frame_id": "day1-01420"
+ },
+ {
+  "ts": "2026-12-08T17:46:55",
+  "sec": 64015,
+  "text": "Blue Ford F150 spotted at garage, 17:46.",
+  "entity_id": "V-003",
+  "frame_id": "day1-01432"
+ },
+ {
+  "ts": "2026-12-08T17:49:40",
+  "sec": 64180,
+  "text": "Gate closed, 17:49.",
+  "entity_id": "O-001",
+  "frame_id": "day1-01465"
+ },
+ {
+  "ts": "2026-12-08T17:50:10",
+  "sec": 64210,
+  "text": "White Tesla Model 3 spotted at driveway, 17:50.",
+  "entity_id": "V-001",
+  "frame_id": "day1-01471"
+ },
+ {
+  "ts": "2026-12-08T21:30:40",
+  "sec": 77440,
+  "text": "White Tesla Model 3 spotted at driveway, 21:30.",
+  "entity_id": "V-001",
+  "frame_id": "day1-01500"
+ },
+ {
+  "ts": "2026-12-08T21:31:10",
+  "sec": 77470,
+  "text": "Blue Ford F150 spotted at garage, 21:31.",
+  "entity_id": "V-003",
+  "frame_id": "day1-01506"
+ },
+ {
+  "ts": "2026-12-08T21:39:40",
+  "sec": 77980,
+  "text": "Unclear shape at north fence, re-scan requested, 21:39.",
+  "entity_id": null,
+  "frame_id": "day1-01608"
+ },
+ {
+  "ts": "2026-12-08T21:39:50",
+  "sec": 77990,
+  "text": "Deer spotted at north fence, 21:39.",
+  "entity_id": "A-001",
+  "frame_id": "day1-V02-001"
+ },
+ {
+  "ts": "2026-12-08T21:43:10",
+  "sec": 78190,
+  "text": "Brown deer spotted at backyard, 21:43.",
+  "entity_id": "A-001",
+  "frame_id": "day1-01650"
+ },
+ {
+  "ts": "2026-12-08T22:10:10",
+  "sec": 79810,
+  "text": "Gate open, 22:10.",
+  "entity_id": "O-001",
+  "frame_id": "day1-01685"
+ },
+ {
+  "ts": "2026-12-08T22:10:55",
+  "sec": 79855,
+  "text": "White Tesla Model 3 spotted at driveway, 22:10.",
+  "entity_id": "V-001",
+  "frame_id": "day1-01694"
+ },
+ {
+  "ts": "2026-12-08T22:11:25",
+  "sec": 79885,
+  "text": "Blue Ford F150 spotted at garage, 22:11.",
+  "entity_id": "V-003",
+  "frame_id": "day1-01700"
+ },
+ {
+  "ts": "2026-12-08T22:18:55",
+  "sec": 80335,
+  "text": "Smoke spotted at garage, 22:18.",
+  "entity_id": "H-001",
+  "frame_id": "day1-01790"
+ }
+]

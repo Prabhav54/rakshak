@@ -1,0 +1,236 @@
+[
+ {
+  "alert_id": "A-001",
+  "ts": "2026-12-08T00:00:10",
+  "sec": 10,
+  "kind": "after_hours_person",
+  "severity": "WARNING",
+  "category": "security",
+  "source": "rule",
+  "rule_id": "R01",
+  "zone": "main_gate",
+  "message": "Unknown person at main gate after hours, 00:00.",
+  "evidence_frame_ids": [
+   "day1-00003"
+  ],
+  "entity_ids": [
+   "P-001"
+  ],
+  "confidence": 1.0,
+  "recommendation": "Drone holds over the main gate with spotlight on; watch for loitering or entry attempts.",
+  "status": "open"
+ },
+ {
+  "alert_id": "A-002",
+  "ts": "2026-12-08T00:03:10",
+  "sec": 190,
+  "kind": "loitering",
+  "severity": "CRITICAL",
+  "category": "security",
+  "source": "rule",
+  "rule_id": "R02",
+  "zone": "main_gate",
+  "message": "Person loitering at main gate, 00:03.",
+  "evidence_frame_ids": [
+   "day1-V01-024",
+   "day1-V01-027",
+   "day1-V01-030",
+   "day1-V01-033",
+   "day1-V01-035"
+  ],
+  "entity_ids": [
+   "P-001"
+  ],
+  "confidence": 1.0,
+  "recommendation": "Play the audio warning, notify the owner and the on-call guard, keep the drone on the person.",
+  "status": "open"
+ },
+ {
+  "alert_id": "A-003",
+  "ts": "2026-12-08T15:29:30",
+  "sec": 55770,
+  "kind": "low_battery",
+  "severity": "WARNING",
+  "category": "flight",
+  "source": "rule",
+  "rule_id": "R06",
+  "zone": "pool",
+  "message": "Battery at 24.9%, drone returning to dock, 15:29.",
+  "evidence_frame_ids": [
+   "day1-01106"
+  ],
+  "entity_ids": [],
+  "confidence": 1.0,
+  "recommendation": "Let the automatic return finish; the next patrol starts after charging.",
+  "status": "open"
+ },
+ {
+  "alert_id": "L-001",
+  "ts": "2026-12-08T15:29:45",
+  "sec": 55785,
+  "kind": "package_theft",
+  "severity": "CRITICAL",
+  "category": "security",
+  "source": "llm",
+  "rule_id": null,
+  "zone": "front_porch",
+  "message": "Package taken from front porch by unknown person, 15:21.",
+  "evidence_frame_ids": [
+   "day1-00674",
+   "day1-01007",
+   "day1-01011",
+   "day1-01033"
+  ],
+  "entity_ids": [
+   "P-005",
+   "O-005"
+  ],
+  "confidence": 0.95,
+  "recommendation": "Notify the resident and share video footage of the theft with local authorities.",
+  "status": "open"
+ },
+ {
+  "alert_id": "L-002",
+  "ts": "2026-12-08T15:29:45",
+  "sec": 55785,
+  "kind": "casing",
+  "severity": "WARNING",
+  "category": "security",
+  "source": "llm",
+  "rule_id": null,
+  "zone": "street",
+  "message": "Unknown grey car passing repeatedly along street, 15:27.",
+  "evidence_frame_ids": [
+   "day1-00835",
+   "day1-00836",
+   "day1-01039",
+   "day1-01041",
+   "day1-01078",
+   "day1-01083"
+  ],
+  "entity_ids": [
+   "V-005"
+  ],
+  "confidence": 0.85,
+  "recommendation": "Monitor street access for further suspicious passes by the vehicle.",
+  "status": "open"
+ },
+ {
+  "alert_id": "A-004",
+  "ts": "2026-12-08T15:53:00",
+  "sec": 57180,
+  "kind": "gps_loss",
+  "severity": "CRITICAL",
+  "category": "flight",
+  "source": "rule",
+  "rule_id": "R08",
+  "zone": "unknown",
+  "message": "GPS signal lost, drone holding position, 15:53.",
+  "evidence_frame_ids": [
+   "day1-01206"
+  ],
+  "entity_ids": [],
+  "confidence": 1.0,
+  "recommendation": "Frames without GPS are kept but not placed on the map; take manual control if drift continues.",
+  "status": "open"
+ },
+ {
+  "alert_id": "A-005",
+  "ts": "2026-12-08T21:38:00",
+  "sec": 77880,
+  "kind": "geofence_breach",
+  "severity": "CRITICAL",
+  "category": "flight",
+  "source": "rule",
+  "rule_id": "R09",
+  "zone": "perimeter_fence_east",
+  "message": "Drone left the geofence, 21:38.",
+  "evidence_frame_ids": [
+   "day1-01588"
+  ],
+  "entity_ids": [],
+  "confidence": 1.0,
+  "recommendation": "Drone is returning inside the boundary; check wind and the flight log.",
+  "status": "open"
+ },
+ {
+  "alert_id": "A-006",
+  "ts": "2026-12-08T21:39:40",
+  "sec": 77980,
+  "kind": "low_visibility",
+  "severity": "INFO",
+  "category": "perception",
+  "source": "rule",
+  "rule_id": "R10",
+  "zone": "perimeter_fence_north",
+  "message": "Low visibility at north fence, 21:39; re-scanning with spotlight.",
+  "evidence_frame_ids": [
+   "day1-01608"
+  ],
+  "entity_ids": [],
+  "confidence": 1.0,
+  "recommendation": "Do not classify from this frame; use the re-scan result.",
+  "status": "open"
+ },
+ {
+  "alert_id": "A-007",
+  "ts": "2026-12-08T22:10:10",
+  "sec": 79810,
+  "kind": "gate_open_after_hours",
+  "severity": "WARNING",
+  "category": "security",
+  "source": "rule",
+  "rule_id": "R04",
+  "zone": "main_gate",
+  "message": "Main gate open after hours, 22:10.",
+  "evidence_frame_ids": [
+   "day1-01685"
+  ],
+  "entity_ids": [
+   "O-001"
+  ],
+  "confidence": 1.0,
+  "recommendation": "Close the gate remotely if it is motorised, or ask a resident to close it.",
+  "status": "open"
+ },
+ {
+  "alert_id": "A-008",
+  "ts": "2026-12-08T22:18:55",
+  "sec": 80335,
+  "kind": "smoke_fire",
+  "severity": "EMERGENCY",
+  "category": "safety",
+  "source": "rule",
+  "rule_id": "R05",
+  "zone": "garage",
+  "message": "Smoke near the garage, 22:18.",
+  "evidence_frame_ids": [
+   "day1-01790"
+  ],
+  "entity_ids": [
+   "H-001"
+  ],
+  "confidence": 1.0,
+  "recommendation": "Call the fire service, wake the residents, keep the drone streaming from a safe distance.",
+  "status": "open"
+ },
+ {
+  "alert_id": "A-009",
+  "ts": "2026-12-08T22:23:20",
+  "sec": 80600,
+  "kind": "high_wind",
+  "severity": "WARNING",
+  "category": "flight",
+  "source": "rule",
+  "rule_id": "R07",
+  "zone": "front_porch",
+  "message": "Wind 10.1 m/s, patrol aborted and drone returning to dock, 22:23.",
+  "evidence_frame_ids": [
+   "day1-01843"
+  ],
+  "entity_ids": [],
+  "confidence": 1.0,
+  "recommendation": "Do not relaunch until wind drops below 8 m/s; rely on fixed cameras meanwhile.",
+  "status": "open"
+ }
+]

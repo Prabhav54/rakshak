@@ -1,0 +1,29 @@
+[
+ {
+  "ts": "2026-12-08T11:02:40",
+  "rule_id": "R11",
+  "event_id": "E-0034",
+  "entity_id": "P-003",
+  "zone": "pool",
+  "decision": "suppressed",
+  "reason": "expected visitor (pool maintenance (11:00-12:00))"
+ },
+ {
+  "ts": "2026-12-08T17:37:10",
+  "rule_id": "R11",
+  "event_id": "E-0089",
+  "entity_id": "P-007",
+  "zone": "backyard",
+  "decision": "suppressed",
+  "reason": "allowlisted (Rahul (resident))"
+ },
+ {
+  "ts": "2026-12-08T21:43:10",
+  "rule_id": "R11",
+  "event_id": "E-0111",
+  "entity_id": "A-001",
+  "zone": "backyard",
+  "decision": "suppressed",
+  "reason": "S01: Wildlife is logged but never raises a security alert."
+ }
+]

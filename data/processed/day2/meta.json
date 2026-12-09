@@ -1,0 +1,14 @@
+{
+ "scenario": "day2",
+ "date": "2026-12-09",
+ "frames_in": 1158,
+ "frames_processed": 1158,
+ "verification_frames": 60,
+ "patrol_frames_paused": 60,
+ "use_llm": true,
+ "use_reasoner": true,
+ "perceived_by": {
+  "gemini-3.1-flash-lite": 1158
+ },
+ "elapsed_s": 90.3
+}

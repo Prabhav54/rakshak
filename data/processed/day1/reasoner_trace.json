@@ -1,0 +1,215 @@
+[
+ {
+  "mission_id": "P01",
+  "ts": "2026-12-08T00:06:50",
+  "prompt_chars": 3237,
+  "ok": true,
+  "model": "gemini-3.6-flash",
+  "cached": true,
+  "raw": [
+   {
+    "kind": "suspicious_person",
+    "severity": "WARNING",
+    "zone": "main_gate",
+    "message": "Person in dark hoodie seen tampering with main gate, 00:02.",
+    "evidence_frame_ids": [
+     "day1-00003",
+     "day1-V01-027"
+    ],
+    "entity_ids": [
+     "P-001"
+    ],
+    "confidence": 0.85,
+    "recommendation": "Dispatch security to inspect the main gate for damage or intrusion attempts.",
+    "reasoning": "Unknown person P-001 was observed loitering at the main gate at 00:00 and actively tampering with the mechanism at 00:02."
+   }
+  ],
+  "summary": "During mission P01 between 00:00 and 00:06, an unknown person in a dark hoodie (P-001) was detected loitering and tampering with the main gate. Resident car V-001 was observed parked in the driveway at 00:04, followed by standard checks on the garage door and dock lid.",
+  "dropped": [
+   [
+    "Person in dark hoodie seen tampering with main gate, 00:02.",
+    "duplicate of A-001"
+   ]
+  ],
+  "published": []
+ },
+ {
+  "mission_id": "P02",
+  "ts": "2026-12-08T08:25:50",
+  "prompt_chars": 4674,
+  "ok": true,
+  "model": "gemini-3.6-flash",
+  "cached": true,
+  "raw": [],
+  "summary": "During mission P02 between 08:10 and 08:25, resident Anita was seen in the driveway before the resident car White Tesla Model 3 exited through the main gate at 08:20. The handyman's Blue Ford F150 arrived at 08:13 and parked at the garage by 08:21. A red car was also briefly observed passing along the street at 08:10.",
+  "dropped": [],
+  "published": []
+ },
+ {
+  "mission_id": "P03",
+  "ts": "2026-12-08T11:14:50",
+  "prompt_chars": 5075,
+  "ok": true,
+  "model": "gemini-3.6-flash",
+  "cached": true,
+  "raw": [],
+  "summary": "During mission P03 between 11:00 and 11:14, the main gate was observed closed at 11:00 while the handyman's Blue Ford F150 remained parked at the garage. A person in a blue uniform performed expected pool maintenance at the pool between 11:02 and 11:10, and a white plastic bag was detected moving across the front lawn at 11:05.",
+  "dropped": [],
+  "published": []
+ },
+ {
+  "mission_id": "P04",
+  "ts": "2026-12-08T12:11:50",
+  "prompt_chars": 5455,
+  "ok": true,
+  "model": "gemini-3.6-flash",
+  "cached": true,
+  "raw": [],
+  "summary": "During mission P04 between 11:58 and 12:11, the handyman's Blue Ford F150 departed from the garage and exited through the main gate at 12:04. The main gate opened to allow the exit and was verified closed again by 12:11.",
+  "dropped": [],
+  "published": []
+ },
+ {
+  "mission_id": "P05",
+  "ts": "2026-12-08T14:15:50",
+  "prompt_chars": 6288,
+  "ok": true,
+  "model": "gemini-3.6-flash",
+  "cached": true,
+  "raw": [],
+  "summary": "During mission P05 between 14:05 and 14:15, a white van parked on the street at 14:08 while a person in a yellow vest delivered a brown package to the front porch at 14:09. The delivery person exited via the main gate at 14:11, leaving the brown package on the front porch where it remained through 14:13.",
+  "dropped": [],
+  "published": []
+ },
+ {
+  "mission_id": "P06",
+  "ts": "2026-12-08T15:29:45",
+  "prompt_chars": 8050,
+  "ok": true,
+  "model": "gemini-3.6-flash",
+  "cached": true,
+  "raw": [
+   {
+    "kind": "package_theft",
+    "severity": "CRITICAL",
+    "zone": "front_porch",
+    "message": "Package taken from front porch by unknown person, 15:21.",
+    "evidence_frame_ids": [
+     "day1-00674",
+     "day1-01007",
+     "day1-01011",
+     "day1-01033"
+    ],
+    "entity_ids": [
+     "P-005",
+     "O-005"
+    ],
+    "confidence": 0.95,
+    "recommendation": "Notify the resident and share video footage of the theft with local authorities.",
+    "reasoning": "A brown package delivered to the front porch at 14:09 was taken at 15:21 by an unknown person in a grey jacket who exited the main gate carrying it."
+   },
+   {
+    "kind": "casing",
+    "severity": "WARNING",
+    "zone": "street",
+    "message": "Unknown grey car passing repeatedly along street, 15:27.",
+    "evidence_frame_ids": [
+     "day1-00835",
+     "day1-00836",
+     "day1-01039",
+     "day1-01041",
+     "day1-01078",
+     "day1-01083"
+    ],
+    "entity_ids": [
+     "V-005"
+    ],
+    "confidence": 0.85,
+    "recommendation": "Monitor street access for further suspicious passes by the vehicle.",
+    "reasoning": "An unknown grey car drove past the property street zone multiple times between 15:06 and 15:27."
+   }
+  ],
+  "summary": "During mission P06 between 15:00 and 15:29, an unknown person in a grey jacket entered through the main gate at 15:19 and took a delivered package from the front porch at 15:21 before exiting at 15:23. Additionally, an unknown grey car was observed repeatedly passing along the street between 15:06 and 15:27. Routine checks were conducted on the garage door and dock lid.",
+  "dropped": [],
+  "published": [
+   "L-001",
+   "L-002"
+  ]
+ },
+ {
+  "mission_id": "P07",
+  "ts": "2026-12-08T15:59:50",
+  "prompt_chars": 8360,
+  "ok": true,
+  "model": "gemini-3.6-flash",
+  "cached": true,
+  "raw": [],
+  "summary": "During mission P07 between 15:48 and 15:59, an unknown grey car was observed passing and dwelling along the street from 15:48 to 15:51. Routine status checks were conducted on the garage door at 15:52 and 15:55, while a temporary GPS signal loss occurred at 15:53.",
+  "dropped": [],
+  "published": []
+ },
+ {
+  "mission_id": "P08",
+  "ts": "2026-12-08T17:51:50",
+  "prompt_chars": 9736,
+  "ok": true,
+  "model": "gemini-3.1-flash-lite",
+  "cached": true,
+  "raw": [],
+  "summary": "During mission P08, the resident car and the handyman's blue Ford F150 arrived and parked at the residence. Resident Rahul was observed working in the backyard throughout the mission. The main gate was opened for vehicle access and successfully closed by 17:49.",
+  "dropped": [],
+  "published": []
+ },
+ {
+  "mission_id": "P09",
+  "ts": "2026-12-08T21:45:50",
+  "prompt_chars": 10483,
+  "ok": true,
+  "model": "gemini-3.1-flash-lite",
+  "latency_ms": 1201,
+  "in_tokens": 4134,
+  "out_tokens": 83,
+  "cached": false,
+  "raw": [],
+  "summary": "During mission P09, the resident car and the handyman's blue Ford F150 remained parked at the residence. A brown deer was observed entering the backyard via the north perimeter fence at 21:39. The drone performed routine monitoring of the driveway and garage areas until 21:45.",
+  "dropped": [],
+  "published": []
+ },
+ {
+  "mission_id": "P10",
+  "ts": "2026-12-08T22:23:35",
+  "prompt_chars": 11311,
+  "ok": true,
+  "model": "gemini-3.1-flash-lite",
+  "latency_ms": 2014,
+  "in_tokens": 4473,
+  "out_tokens": 254,
+  "cached": false,
+  "raw": [
+   {
+    "kind": "other",
+    "severity": "CRITICAL",
+    "zone": "garage",
+    "message": "Smoke detected near garage, 22:18.",
+    "evidence_frame_ids": [
+     "day1-01790",
+     "day1-01835"
+    ],
+    "entity_ids": [
+     "H-001"
+    ],
+    "confidence": 1.0,
+    "recommendation": "Dispatch emergency services to inspect the garage area for fire immediately.",
+    "reasoning": "Smoke was first detected at 22:18 and persisted through 22:22, indicating a potential fire hazard near the garage."
+   }
+  ],
+  "summary": "During mission P10, the main gate was detected open after hours at 22:10. Smoke was identified near the garage at 22:18, and the mission was aborted at 22:23 due to high winds. Resident vehicles remained parked throughout the duration of the mission.",
+  "dropped": [
+   [
+    "Smoke detected near garage, 22:18.",
+    "duplicate of A-008"
+   ]
+  ],
+  "published": []
+ }
+]

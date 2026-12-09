@@ -1,0 +1,1085 @@
+[
+ {
+  "event_id": "E-0001",
+  "ts": "2026-12-09T02:00:00",
+  "sec": 7200,
+  "type": "FIRST_SEEN",
+  "entity_id": "O-001",
+  "zone": "dock",
+  "frame_ids": [
+   "day2-00001"
+  ],
+  "details": {
+   "label": "dock lid",
+   "kind": "object"
+  }
+ },
+ {
+  "event_id": "E-0002",
+  "ts": "2026-12-09T02:00:00",
+  "sec": 7200,
+  "type": "STATE_OBSERVED",
+  "entity_id": "O-001",
+  "zone": "dock",
+  "frame_ids": [
+   "day2-00001"
+  ],
+  "details": {
+   "state": "open",
+   "label": "dock lid"
+  }
+ },
+ {
+  "event_id": "E-0003",
+  "ts": "2026-12-09T02:00:10",
+  "sec": 7210,
+  "type": "FIRST_SEEN",
+  "entity_id": "O-002",
+  "zone": "main_gate",
+  "frame_ids": [
+   "day2-00003"
+  ],
+  "details": {
+   "label": "gate",
+   "kind": "object"
+  }
+ },
+ {
+  "event_id": "E-0004",
+  "ts": "2026-12-09T02:00:10",
+  "sec": 7210,
+  "type": "STATE_OBSERVED",
+  "entity_id": "O-002",
+  "zone": "main_gate",
+  "frame_ids": [
+   "day2-00003"
+  ],
+  "details": {
+   "state": "closed",
+   "label": "gate"
+  }
+ },
+ {
+  "event_id": "E-0005",
+  "ts": "2026-12-09T02:00:40",
+  "sec": 7240,
+  "type": "FIRST_SEEN",
+  "entity_id": "V-001",
+  "zone": "driveway",
+  "frame_ids": [
+   "day2-00009"
+  ],
+  "details": {
+   "label": "car",
+   "kind": "vehicle"
+  }
+ },
+ {
+  "event_id": "E-0006",
+  "ts": "2026-12-09T02:00:40",
+  "sec": 7240,
+  "type": "ZONE_SIGHTING",
+  "entity_id": "V-001",
+  "zone": "driveway",
+  "frame_ids": [
+   "day2-00009"
+  ],
+  "details": {
+   "action": "parked",
+   "label": "car"
+  }
+ },
+ {
+  "event_id": "E-0007",
+  "ts": "2026-12-09T02:02:00",
+  "sec": 7320,
+  "type": "FIRST_SEEN",
+  "entity_id": "P-001",
+  "zone": "perimeter_fence_west",
+  "frame_ids": [
+   "day2-00025"
+  ],
+  "details": {
+   "label": "person",
+   "kind": "person"
+  }
+ },
+ {
+  "event_id": "E-0008",
+  "ts": "2026-12-09T02:02:00",
+  "sec": 7320,
+  "type": "ZONE_SIGHTING",
+  "entity_id": "P-001",
+  "zone": "perimeter_fence_west",
+  "frame_ids": [
+   "day2-00025"
+  ],
+  "details": {
+   "action": "standing",
+   "label": "person"
+  }
+ },
+ {
+  "event_id": "E-0009",
+  "ts": "2026-12-09T02:05:00",
+  "sec": 7500,
+  "type": "DWELL",
+  "entity_id": "P-001",
+  "zone": "perimeter_fence_west",
+  "frame_ids": [
+   "day2-V01-024",
+   "day2-V01-027",
+   "day2-V01-030",
+   "day2-V01-033",
+   "day2-V01-035"
+  ],
+  "details": {
+   "minutes": 3.0,
+   "since": "02:02"
+  }
+ },
+ {
+  "event_id": "E-0010",
+  "ts": "2026-12-09T02:08:25",
+  "sec": 7705,
+  "type": "FIRST_SEEN",
+  "entity_id": "O-003",
+  "zone": "garage",
+  "frame_ids": [
+   "day2-00102"
+  ],
+  "details": {
+   "label": "garage door",
+   "kind": "object"
+  }
+ },
+ {
+  "event_id": "E-0011",
+  "ts": "2026-12-09T02:08:25",
+  "sec": 7705,
+  "type": "STATE_OBSERVED",
+  "entity_id": "O-003",
+  "zone": "garage",
+  "frame_ids": [
+   "day2-00102"
+  ],
+  "details": {
+   "state": "closed",
+   "label": "garage door"
+  }
+ },
+ {
+  "event_id": "E-0012",
+  "ts": "2026-12-09T02:09:25",
+  "sec": 7765,
+  "type": "ZONE_SIGHTING",
+  "entity_id": "P-001",
+  "zone": "backyard",
+  "frame_ids": [
+   "day2-00114"
+  ],
+  "details": {
+   "action": "crouching",
+   "label": "person"
+  }
+ },
+ {
+  "event_id": "E-0013",
+  "ts": "2026-12-09T02:11:25",
+  "sec": 7885,
+  "type": "DWELL",
+  "entity_id": "V-001",
+  "zone": "driveway",
+  "frame_ids": [
+   "day2-00096",
+   "day2-00099",
+   "day2-00138",
+   "day2-00138"
+  ],
+  "details": {
+   "minutes": 3.5,
+   "since": "02:07"
+  }
+ },
+ {
+  "event_id": "E-0014",
+  "ts": "2026-12-09T07:50:00",
+  "sec": 28200,
+  "type": "STATE_OBSERVED",
+  "entity_id": "O-001",
+  "zone": "dock",
+  "frame_ids": [
+   "day2-00144"
+  ],
+  "details": {
+   "state": "open",
+   "label": "dock lid"
+  }
+ },
+ {
+  "event_id": "E-0015",
+  "ts": "2026-12-09T07:50:10",
+  "sec": 28210,
+  "type": "STATE_OBSERVED",
+  "entity_id": "O-002",
+  "zone": "main_gate",
+  "frame_ids": [
+   "day2-00146"
+  ],
+  "details": {
+   "state": "closed",
+   "label": "gate"
+  }
+ },
+ {
+  "event_id": "E-0016",
+  "ts": "2026-12-09T07:50:40",
+  "sec": 28240,
+  "type": "ZONE_SIGHTING",
+  "entity_id": "V-001",
+  "zone": "driveway",
+  "frame_ids": [
+   "day2-00152"
+  ],
+  "details": {
+   "action": "parked",
+   "label": "car"
+  }
+ },
+ {
+  "event_id": "E-0017",
+  "ts": "2026-12-09T07:51:00",
+  "sec": 28260,
+  "type": "FIRST_SEEN",
+  "entity_id": "P-002",
+  "zone": "driveway",
+  "frame_ids": [
+   "day2-00156"
+  ],
+  "details": {
+   "label": "person",
+   "kind": "person"
+  }
+ },
+ {
+  "event_id": "E-0018",
+  "ts": "2026-12-09T07:51:00",
+  "sec": 28260,
+  "type": "ZONE_SIGHTING",
+  "entity_id": "P-002",
+  "zone": "driveway",
+  "frame_ids": [
+   "day2-00156"
+  ],
+  "details": {
+   "action": "moving",
+   "label": "person"
+  }
+ },
+ {
+  "event_id": "E-0019",
+  "ts": "2026-12-09T07:51:10",
+  "sec": 28270,
+  "type": "STATE_OBSERVED",
+  "entity_id": "O-003",
+  "zone": "garage",
+  "frame_ids": [
+   "day2-00158"
+  ],
+  "details": {
+   "state": "closed",
+   "label": "garage door"
+  }
+ },
+ {
+  "event_id": "E-0020",
+  "ts": "2026-12-09T07:53:55",
+  "sec": 28435,
+  "type": "DWELL",
+  "entity_id": "V-001",
+  "zone": "driveway",
+  "frame_ids": [
+   "day2-00152",
+   "day2-00155",
+   "day2-00191",
+   "day2-00191"
+  ],
+  "details": {
+   "minutes": 3.2,
+   "since": "07:50"
+  }
+ },
+ {
+  "event_id": "E-0021",
+  "ts": "2026-12-09T07:54:00",
+  "sec": 28440,
+  "type": "DWELL",
+  "entity_id": "P-002",
+  "zone": "driveway",
+  "frame_ids": [
+   "day2-00156",
+   "day2-00192",
+   "day2-00192"
+  ],
+  "details": {
+   "minutes": 3.0,
+   "since": "07:51"
+  }
+ },
+ {
+  "event_id": "E-0022",
+  "ts": "2026-12-09T07:56:40",
+  "sec": 28600,
+  "type": "STATE_CHANGE",
+  "entity_id": "O-002",
+  "zone": "main_gate",
+  "frame_ids": [
+   "day2-00224"
+  ],
+  "details": {
+   "state": "open",
+   "previous": "closed",
+   "label": "gate"
+  }
+ },
+ {
+  "event_id": "E-0023",
+  "ts": "2026-12-09T07:57:00",
+  "sec": 28620,
+  "type": "EXIT",
+  "entity_id": "V-001",
+  "zone": "main_gate",
+  "frame_ids": [
+   "day2-00228"
+  ],
+  "details": {
+   "count": 1
+  }
+ },
+ {
+  "event_id": "E-0024",
+  "ts": "2026-12-09T07:57:00",
+  "sec": 28620,
+  "type": "ZONE_SIGHTING",
+  "entity_id": "V-001",
+  "zone": "main_gate",
+  "frame_ids": [
+   "day2-00228"
+  ],
+  "details": {
+   "action": "leaving",
+   "label": "car"
+  }
+ },
+ {
+  "event_id": "E-0025",
+  "ts": "2026-12-09T08:00:00",
+  "sec": 28800,
+  "type": "DWELL",
+  "entity_id": "V-001",
+  "zone": "main_gate",
+  "frame_ids": [
+   "day2-00228",
+   "day2-00264",
+   "day2-00264"
+  ],
+  "details": {
+   "minutes": 3.0,
+   "since": "07:57"
+  }
+ },
+ {
+  "event_id": "E-0026",
+  "ts": "2026-12-09T08:03:10",
+  "sec": 28990,
+  "type": "STATE_CHANGE",
+  "entity_id": "O-002",
+  "zone": "main_gate",
+  "frame_ids": [
+   "day2-00302"
+  ],
+  "details": {
+   "state": "closed",
+   "previous": "open",
+   "label": "gate"
+  }
+ },
+ {
+  "event_id": "E-0027",
+  "ts": "2026-12-09T09:25:10",
+  "sec": 33910,
+  "type": "STATE_OBSERVED",
+  "entity_id": "O-002",
+  "zone": "main_gate",
+  "frame_ids": [
+   "day2-00325"
+  ],
+  "details": {
+   "state": "closed",
+   "label": "gate"
+  }
+ },
+ {
+  "event_id": "E-0028",
+  "ts": "2026-12-09T09:26:00",
+  "sec": 33960,
+  "type": "STATE_OBSERVED",
+  "entity_id": "O-003",
+  "zone": "garage",
+  "frame_ids": [
+   "day2-00335"
+  ],
+  "details": {
+   "state": "closed",
+   "label": "garage door"
+  }
+ },
+ {
+  "event_id": "E-0029",
+  "ts": "2026-12-09T09:28:10",
+  "sec": 34090,
+  "type": "STATE_CHANGE",
+  "entity_id": "O-002",
+  "zone": "main_gate",
+  "frame_ids": [
+   "day2-00361"
+  ],
+  "details": {
+   "state": "open",
+   "previous": "closed",
+   "label": "gate"
+  }
+ },
+ {
+  "event_id": "E-0030",
+  "ts": "2026-12-09T09:31:25",
+  "sec": 34285,
+  "type": "FIRST_SEEN",
+  "entity_id": "V-002",
+  "zone": "main_gate",
+  "frame_ids": [
+   "day2-00400"
+  ],
+  "details": {
+   "label": "pickup truck",
+   "kind": "vehicle"
+  }
+ },
+ {
+  "event_id": "E-0031",
+  "ts": "2026-12-09T09:31:25",
+  "sec": 34285,
+  "type": "ENTER",
+  "entity_id": "V-002",
+  "zone": "main_gate",
+  "frame_ids": [
+   "day2-00400"
+  ],
+  "details": {
+   "count": 1
+  }
+ },
+ {
+  "event_id": "E-0032",
+  "ts": "2026-12-09T09:31:25",
+  "sec": 34285,
+  "type": "ZONE_SIGHTING",
+  "entity_id": "V-002",
+  "zone": "main_gate",
+  "frame_ids": [
+   "day2-00400"
+  ],
+  "details": {
+   "action": "entering",
+   "label": "pickup truck"
+  }
+ },
+ {
+  "event_id": "E-0033",
+  "ts": "2026-12-09T09:35:00",
+  "sec": 34500,
+  "type": "STATE_CHANGE",
+  "entity_id": "O-002",
+  "zone": "main_gate",
+  "frame_ids": [
+   "day2-00443"
+  ],
+  "details": {
+   "state": "closed",
+   "previous": "open",
+   "label": "gate"
+  }
+ },
+ {
+  "event_id": "E-0034",
+  "ts": "2026-12-09T09:35:25",
+  "sec": 34525,
+  "type": "ZONE_SIGHTING",
+  "entity_id": "V-002",
+  "zone": "driveway",
+  "frame_ids": [
+   "day2-00448"
+  ],
+  "details": {
+   "action": "moving",
+   "label": "pickup truck"
+  }
+ },
+ {
+  "event_id": "E-0035",
+  "ts": "2026-12-09T09:38:55",
+  "sec": 34735,
+  "type": "ZONE_SIGHTING",
+  "entity_id": "V-002",
+  "zone": "garage",
+  "frame_ids": [
+   "day2-00490"
+  ],
+  "details": {
+   "action": "parked",
+   "label": "pickup truck"
+  }
+ },
+ {
+  "event_id": "E-0036",
+  "ts": "2026-12-09T13:00:10",
+  "sec": 46810,
+  "type": "STATE_OBSERVED",
+  "entity_id": "O-002",
+  "zone": "main_gate",
+  "frame_ids": [
+   "day2-00504"
+  ],
+  "details": {
+   "state": "closed",
+   "label": "gate"
+  }
+ },
+ {
+  "event_id": "E-0037",
+  "ts": "2026-12-09T13:00:55",
+  "sec": 46855,
+  "type": "ZONE_SIGHTING",
+  "entity_id": "V-002",
+  "zone": "garage",
+  "frame_ids": [
+   "day2-00513"
+  ],
+  "details": {
+   "action": "parked",
+   "label": "pickup truck"
+  }
+ },
+ {
+  "event_id": "E-0038",
+  "ts": "2026-12-09T13:04:10",
+  "sec": 47050,
+  "type": "DWELL",
+  "entity_id": "V-002",
+  "zone": "garage",
+  "frame_ids": [
+   "day2-00513",
+   "day2-00516",
+   "day2-00552",
+   "day2-00552"
+  ],
+  "details": {
+   "minutes": 3.2,
+   "since": "13:00"
+  }
+ },
+ {
+  "event_id": "E-0039",
+  "ts": "2026-12-09T13:04:40",
+  "sec": 47080,
+  "type": "FIRST_SEEN",
+  "entity_id": "P-003",
+  "zone": "front_porch",
+  "frame_ids": [
+   "day2-00558"
+  ],
+  "details": {
+   "label": "person",
+   "kind": "person"
+  }
+ },
+ {
+  "event_id": "E-0040",
+  "ts": "2026-12-09T13:04:40",
+  "sec": 47080,
+  "type": "ZONE_SIGHTING",
+  "entity_id": "P-003",
+  "zone": "front_porch",
+  "frame_ids": [
+   "day2-00558"
+  ],
+  "details": {
+   "action": "dropping_off",
+   "label": "person"
+  }
+ },
+ {
+  "event_id": "E-0041",
+  "ts": "2026-12-09T13:04:40",
+  "sec": 47080,
+  "type": "FIRST_SEEN",
+  "entity_id": "O-004",
+  "zone": "front_porch",
+  "frame_ids": [
+   "day2-00558"
+  ],
+  "details": {
+   "label": "package",
+   "kind": "object"
+  }
+ },
+ {
+  "event_id": "E-0042",
+  "ts": "2026-12-09T13:04:40",
+  "sec": 47080,
+  "type": "OBJECT_LEFT",
+  "entity_id": "O-004",
+  "zone": "front_porch",
+  "frame_ids": [
+   "day2-00558"
+  ],
+  "details": {
+   "label": "package"
+  }
+ },
+ {
+  "event_id": "E-0043",
+  "ts": "2026-12-09T13:04:40",
+  "sec": 47080,
+  "type": "ZONE_SIGHTING",
+  "entity_id": "O-004",
+  "zone": "front_porch",
+  "frame_ids": [
+   "day2-00558"
+  ],
+  "details": {
+   "action": "dropping_off",
+   "label": "package"
+  }
+ },
+ {
+  "event_id": "E-0044",
+  "ts": "2026-12-09T13:12:40",
+  "sec": 47560,
+  "type": "BATTERY_LOW",
+  "entity_id": null,
+  "zone": "backyard",
+  "frame_ids": [
+   "day2-00654"
+  ],
+  "details": {
+   "battery": 24.9,
+   "wind": 2.5,
+   "x": 59.3,
+   "y": 63.2,
+   "phase": "PATROL"
+  }
+ },
+ {
+  "event_id": "E-0045",
+  "ts": "2026-12-09T13:12:50",
+  "sec": 47570,
+  "type": "STATE_OBSERVED",
+  "entity_id": "O-001",
+  "zone": "dock",
+  "frame_ids": [
+   "day2-00656"
+  ],
+  "details": {
+   "state": "open",
+   "label": "dock lid"
+  }
+ },
+ {
+  "event_id": "E-0046",
+  "ts": "2026-12-09T13:40:05",
+  "sec": 49205,
+  "type": "STATE_OBSERVED",
+  "entity_id": "O-001",
+  "zone": "dock",
+  "frame_ids": [
+   "day2-00659"
+  ],
+  "details": {
+   "state": "open",
+   "label": "dock lid"
+  }
+ },
+ {
+  "event_id": "E-0047",
+  "ts": "2026-12-09T13:40:10",
+  "sec": 49210,
+  "type": "STATE_OBSERVED",
+  "entity_id": "O-002",
+  "zone": "main_gate",
+  "frame_ids": [
+   "day2-00660"
+  ],
+  "details": {
+   "state": "closed",
+   "label": "gate"
+  }
+ },
+ {
+  "event_id": "E-0048",
+  "ts": "2026-12-09T13:40:55",
+  "sec": 49255,
+  "type": "ZONE_SIGHTING",
+  "entity_id": "V-002",
+  "zone": "garage",
+  "frame_ids": [
+   "day2-00669"
+  ],
+  "details": {
+   "action": "parked",
+   "label": "pickup truck"
+  }
+ },
+ {
+  "event_id": "E-0049",
+  "ts": "2026-12-09T13:41:25",
+  "sec": 49285,
+  "type": "ZONE_SIGHTING",
+  "entity_id": "O-004",
+  "zone": "front_porch",
+  "frame_ids": [
+   "day2-00675"
+  ],
+  "details": {
+   "action": "standing",
+   "label": "package"
+  }
+ },
+ {
+  "event_id": "E-0050",
+  "ts": "2026-12-09T13:44:25",
+  "sec": 49465,
+  "type": "DWELL",
+  "entity_id": "V-002",
+  "zone": "garage",
+  "frame_ids": [
+   "day2-00669",
+   "day2-00672",
+   "day2-00711",
+   "day2-00711"
+  ],
+  "details": {
+   "minutes": 3.5,
+   "since": "13:40"
+  }
+ },
+ {
+  "event_id": "E-0051",
+  "ts": "2026-12-09T13:44:55",
+  "sec": 49495,
+  "type": "ZONE_SIGHTING",
+  "entity_id": "P-002",
+  "zone": "front_porch",
+  "frame_ids": [
+   "day2-00717"
+  ],
+  "details": {
+   "action": "picking_up",
+   "label": "person"
+  }
+ },
+ {
+  "event_id": "E-0052",
+  "ts": "2026-12-09T13:45:05",
+  "sec": 49505,
+  "type": "OBJECT_REMOVED",
+  "entity_id": "O-004",
+  "zone": "front_porch",
+  "frame_ids": [
+   "day2-00717",
+   "day2-00719"
+  ],
+  "details": {
+   "label": "package"
+  }
+ },
+ {
+  "event_id": "E-0053",
+  "ts": "2026-12-09T13:45:10",
+  "sec": 49510,
+  "type": "FIRST_SEEN",
+  "entity_id": "O-005",
+  "zone": "front_porch",
+  "frame_ids": [
+   "day2-00720"
+  ],
+  "details": {
+   "label": "package",
+   "kind": "object"
+  }
+ },
+ {
+  "event_id": "E-0054",
+  "ts": "2026-12-09T13:45:10",
+  "sec": 49510,
+  "type": "OBJECT_LEFT",
+  "entity_id": "O-005",
+  "zone": "front_porch",
+  "frame_ids": [
+   "day2-00720"
+  ],
+  "details": {
+   "label": "package"
+  }
+ },
+ {
+  "event_id": "E-0055",
+  "ts": "2026-12-09T13:45:10",
+  "sec": 49510,
+  "type": "ZONE_SIGHTING",
+  "entity_id": "O-005",
+  "zone": "front_porch",
+  "frame_ids": [
+   "day2-00720"
+  ],
+  "details": {
+   "action": "carrying",
+   "label": "package"
+  }
+ },
+ {
+  "event_id": "E-0056",
+  "ts": "2026-12-09T13:48:25",
+  "sec": 49705,
+  "type": "OBJECT_REMOVED",
+  "entity_id": "O-005",
+  "zone": "front_porch",
+  "frame_ids": [
+   "day2-00721",
+   "day2-00759"
+  ],
+  "details": {
+   "label": "package"
+  }
+ },
+ {
+  "event_id": "E-0057",
+  "ts": "2026-12-09T19:30:10",
+  "sec": 70210,
+  "type": "STATE_OBSERVED",
+  "entity_id": "O-002",
+  "zone": "main_gate",
+  "frame_ids": [
+   "day2-00839"
+  ],
+  "details": {
+   "state": "closed",
+   "label": "gate"
+  }
+ },
+ {
+  "event_id": "E-0058",
+  "ts": "2026-12-09T19:30:55",
+  "sec": 70255,
+  "type": "ZONE_SIGHTING",
+  "entity_id": "V-002",
+  "zone": "garage",
+  "frame_ids": [
+   "day2-00848"
+  ],
+  "details": {
+   "action": "parked",
+   "label": "pickup truck"
+  }
+ },
+ {
+  "event_id": "E-0059",
+  "ts": "2026-12-09T19:32:10",
+  "sec": 70330,
+  "type": "FIRST_SEEN",
+  "entity_id": "A-001",
+  "zone": "backyard",
+  "frame_ids": [
+   "day2-00863"
+  ],
+  "details": {
+   "label": "fox",
+   "kind": "animal"
+  }
+ },
+ {
+  "event_id": "E-0060",
+  "ts": "2026-12-09T19:32:10",
+  "sec": 70330,
+  "type": "ZONE_SIGHTING",
+  "entity_id": "A-001",
+  "zone": "backyard",
+  "frame_ids": [
+   "day2-00863"
+  ],
+  "details": {
+   "action": "moving",
+   "label": "fox"
+  }
+ },
+ {
+  "event_id": "E-0061",
+  "ts": "2026-12-09T19:34:25",
+  "sec": 70465,
+  "type": "DWELL",
+  "entity_id": "V-002",
+  "zone": "garage",
+  "frame_ids": [
+   "day2-00848",
+   "day2-00851",
+   "day2-00890",
+   "day2-00890"
+  ],
+  "details": {
+   "minutes": 3.5,
+   "since": "19:30"
+  }
+ },
+ {
+  "event_id": "E-0062",
+  "ts": "2026-12-09T19:35:40",
+  "sec": 70540,
+  "type": "DWELL",
+  "entity_id": "A-001",
+  "zone": "backyard",
+  "frame_ids": [
+   "day2-00863",
+   "day2-00866",
+   "day2-00905",
+   "day2-00905"
+  ],
+  "details": {
+   "minutes": 3.5,
+   "since": "19:32"
+  }
+ },
+ {
+  "event_id": "E-0063",
+  "ts": "2026-12-09T19:37:25",
+  "sec": 70645,
+  "type": "FIRST_SEEN",
+  "entity_id": "V-003",
+  "zone": "street",
+  "frame_ids": [
+   "day2-00926"
+  ],
+  "details": {
+   "label": "car",
+   "kind": "vehicle"
+  }
+ },
+ {
+  "event_id": "E-0064",
+  "ts": "2026-12-09T19:37:25",
+  "sec": 70645,
+  "type": "ZONE_SIGHTING",
+  "entity_id": "V-003",
+  "zone": "street",
+  "frame_ids": [
+   "day2-00926"
+  ],
+  "details": {
+   "action": "passing",
+   "label": "car"
+  }
+ },
+ {
+  "event_id": "E-0065",
+  "ts": "2026-12-09T19:44:45",
+  "sec": 71085,
+  "type": "STATE_OBSERVED",
+  "entity_id": "O-001",
+  "zone": "dock",
+  "frame_ids": [
+   "day2-01014"
+  ],
+  "details": {
+   "state": "open",
+   "label": "dock lid"
+  }
+ },
+ {
+  "event_id": "E-0066",
+  "ts": "2026-12-09T23:00:05",
+  "sec": 82805,
+  "type": "STATE_OBSERVED",
+  "entity_id": "O-001",
+  "zone": "dock",
+  "frame_ids": [
+   "day2-01017"
+  ],
+  "details": {
+   "state": "open",
+   "label": "dock lid"
+  }
+ },
+ {
+  "event_id": "E-0067",
+  "ts": "2026-12-09T23:00:10",
+  "sec": 82810,
+  "type": "STATE_OBSERVED",
+  "entity_id": "O-002",
+  "zone": "main_gate",
+  "frame_ids": [
+   "day2-01018"
+  ],
+  "details": {
+   "state": "open",
+   "label": "gate"
+  }
+ },
+ {
+  "event_id": "E-0068",
+  "ts": "2026-12-09T23:00:10",
+  "sec": 82810,
+  "type": "STATE_CHANGE",
+  "entity_id": "O-002",
+  "zone": "main_gate",
+  "frame_ids": [
+   "day2-01018"
+  ],
+  "details": {
+   "state": "open",
+   "previous": "closed",
+   "label": "gate"
+  }
+ },
+ {
+  "event_id": "E-0069",
+  "ts": "2026-12-09T23:01:10",
+  "sec": 82870,
+  "type": "ZONE_SIGHTING",
+  "entity_id": "V-002",
+  "zone": "garage",
+  "frame_ids": [
+   "day2-01030"
+  ],
+  "details": {
+   "action": "parked",
+   "label": "pickup truck"
+  }
+ },
+ {
+  "event_id": "E-0070",
+  "ts": "2026-12-09T23:04:40",
+  "sec": 83080,
+  "type": "DWELL",
+  "entity_id": "V-002",
+  "zone": "garage",
+  "frame_ids": [
+   "day2-01030",
+   "day2-01033",
+   "day2-01072",
+   "day2-01072"
+  ],
+  "details": {
+   "minutes": 3.5,
+   "since": "23:01"
+  }
+ }
+]
