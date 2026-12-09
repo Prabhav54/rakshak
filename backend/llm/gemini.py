@@ -1,0 +1,182 @@
+"""One door to Gemini. Every model call in the project goes through here.
+
+What it handles:
+- model chains: try the first model, step down on quota (429) or overload (503) errors
+- a SQLite cache keyed by (model, prompt), so reruns and repeated questions cost nothing
+- pacing: free-tier limits are per minute, so we space calls out per model
+- a call log (model, latency, tokens, cache hit) that the Evaluation page shows
+"""
+import hashlib
+import json
+import os
+import sqlite3
+import threading
+import time
+from pathlib import Path
+
+from dotenv import load_dotenv
+from google import genai
+from google.genai import errors, types
+
+ROOT = Path(__file__).resolve().parents[2]
+load_dotenv(ROOT / ".env")
+
+PRO = os.getenv("GEMINI_MODEL_PRO", "gemini-3.8-flash")
+FAST = os.getenv("GEMINI_MODEL_FAST", "gemini-3.1-flash-lite")
+LITE = os.getenv("GEMINI_MODEL_LITE", "gemini-3.5-flash-lite")
+
+CHAINS = {
+    # offline reasoning and vision: strongest free models first (5 RPM / 20 RPD each)
+    "strong": [PRO, "gemini-3.6-flash", "gemini-3.5-flash", FAST],
+    # perception, live chat, rule compiler: Flash-Lite (15 RPM / 500 RPD each)
+    "fast": [FAST, LITE],
+}
+RPM = {PRO: 5, "gemini-3.6-flash": 5, "gemini-3.5-flash": 5, FAST: 15, LITE: 15}
+
+CACHE_PATH = Path(os.getenv("LLM_CACHE_PATH", ROOT / "data" / "cache" / "llm_cache.sqlite"))
+LOG_PATH = Path(os.getenv("LLM_LOG_PATH", ROOT / "data" / "processed" / "llm_calls.jsonl"))
+
+
+class LLMUnavailable(Exception):
+    """Every model in the chain failed. Callers fall back to a non-LLM path."""
+
+
+class Gemini:
+    def __init__(self):
+        key = os.getenv("GEMINI_API_KEY", "").strip()
+        self.client = genai.Client(api_key=key) if key else None
+        self.last_call: dict[str, float] = {}
+        self.lock = threading.Lock()
+        CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
+        self.db = sqlite3.connect(CACHE_PATH, check_same_thread=False)
+        self.db.execute("CREATE TABLE IF NOT EXISTS cache (key TEXT PRIMARY KEY, model TEXT, response TEXT, created REAL)")
+        self.offline_only = os.getenv("LLM_OFFLINE_ONLY") == "1"  # tests: cache or fail, never call out
+
+    # ---- cache -------------------------------------------------------------------------------
+    @staticmethod
+    def _key(model: str, payload: str) -> str:
+        return hashlib.sha256(f"{model}\n{payload}".encode()).hexdigest()
+
+    def _cache_get(self, model, payload):
+        row = self.db.execute("SELECT response FROM cache WHERE key=?", (self._key(model, payload),)).fetchone()
+        return row[0] if row else None
+
+    def _cache_put(self, model, payload, response):
+        with self.lock:
+            self.db.execute("INSERT OR REPLACE INTO cache VALUES (?,?,?,?)",
+                            (self._key(model, payload), model, response, time.time()))
+            self.db.commit()
+
+    # ---- pacing + logging ----------------------------------------------------------------------
+    def _pace(self, model):
+        gap = 60.0 / RPM.get(model, 10) + 0.5
+        wait = self.last_call.get(model, 0) + gap - time.time()
+        if wait > 0:
+            time.sleep(wait)
+        self.last_call[model] = time.time()
+
+    def _log(self, **row):
+        LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
+        row["at"] = time.strftime("%Y-%m-%dT%H:%M:%S")
+        with self.lock, open(LOG_PATH, "a") as f:
+            f.write(json.dumps(row) + "\n")
+
+    # ---- calls ---------------------------------------------------------------------------------
+    def _call(self, job, chain, contents, config, payload_for_cache, pace=True):
+        """Try each model in the chain. Returns (response_text, model, meta)."""
+        models = CHAINS[chain] if isinstance(chain, str) else chain
+        for model in models:
+            hit = self._cache_get(model, payload_for_cache)
+            if hit is not None:
+                self._log(job=job, model=model, cached=True, ok=True, latency_ms=0)
+                return hit, model, {"cached": True}
+        if self.offline_only or self.client is None:
+            raise LLMUnavailable("offline mode and no cached answer")
+
+        last_err = None
+        for model in models:
+            for attempt in range(2):
+                if pace:
+                    self._pace(model)
+                t0 = time.time()
+                try:
+                    resp = self.client.models.generate_content(model=model, contents=contents, config=config)
+                    text = resp.text or ""
+                    usage = resp.usage_metadata
+                    meta = {"cached": False, "latency_ms": int((time.time() - t0) * 1000),
+                            "in_tokens": getattr(usage, "prompt_token_count", None),
+                            "out_tokens": getattr(usage, "candidates_token_count", None)}
+                    self._log(job=job, model=model, ok=True, **meta)
+                    self._cache_put(model, payload_for_cache, text)
+                    return text, model, meta
+                except errors.APIError as e:
+                    last_err = e
+                    self._log(job=job, model=model, ok=False, cached=False, error=f"{e.code}",
+                              latency_ms=int((time.time() - t0) * 1000))
+                    if e.code == 429 and "per day" in str(e).lower():
+                        break  # daily quota gone for this model, go to the next one
+                    if e.code in (429, 500, 503) and attempt == 0:
+                        time.sleep(8)
+                        continue
+                    break
+                except Exception as e:  # network trouble, bad response
+                    last_err = e
+                    self._log(job=job, model=model, ok=False, cached=False, error=type(e).__name__)
+                    break
+        raise LLMUnavailable(str(last_err)[:200])
+
+    def complete_json(self, job: str, prompt: str, schema, chain="fast", system: str | None = None,
+                      images: list[bytes] | None = None, temperature: float = 0.0):
+        """Structured output: returns (parsed pydantic object, model, meta)."""
+        parts = [types.Part.from_bytes(data=img, mime_type="image/jpeg") for img in images or []]
+        parts.append(types.Part.from_text(text=prompt))
+        config = types.GenerateContentConfig(
+            temperature=temperature, system_instruction=system, response_mime_type="application/json",
+            response_json_schema=schema.model_json_schema())
+        img_hash = hashlib.sha256(b"".join(images or [])).hexdigest()
+        payload = json.dumps({"s": system, "p": prompt, "schema": schema.__name__, "img": img_hash})
+        text, model, meta = self._call(job, chain, [types.Content(role="user", parts=parts)], config, payload)
+        return schema.model_validate_json(text), model, meta
+
+    def complete_text(self, job: str, prompt: str, chain="fast", system: str | None = None, temperature=0.0):
+        config = types.GenerateContentConfig(temperature=temperature, system_instruction=system)
+        payload = json.dumps({"s": system, "p": prompt, "t": "text"})
+        return self._call(job, chain, prompt, config, payload)
+
+    def chat_step(self, job: str, contents: list, tools: list, system: str, chain="fast"):
+        """One turn of a tool-calling conversation. Not cached (each turn depends on live tool results)."""
+        models = CHAINS[chain]
+        if self.client is None or self.offline_only:
+            raise LLMUnavailable("no client")
+        config = types.GenerateContentConfig(
+            temperature=0, system_instruction=system, tools=tools,
+            automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True))
+        last_err = None
+        for model in models:
+            t0 = time.time()
+            try:
+                self._pace(model)
+                resp = self.client.models.generate_content(model=model, contents=contents, config=config)
+                usage = resp.usage_metadata
+                meta = {"model": model, "latency_ms": int((time.time() - t0) * 1000),
+                        "in_tokens": getattr(usage, "prompt_token_count", None),
+                        "out_tokens": getattr(usage, "candidates_token_count", None)}
+                self._log(job=job, ok=True, cached=False, **meta)
+                return resp, meta
+            except errors.APIError as e:
+                last_err = e
+                self._log(job=job, model=model, ok=False, cached=False, error=f"{e.code}")
+            except Exception as e:
+                last_err = e
+                self._log(job=job, model=model, ok=False, cached=False, error=type(e).__name__)
+        raise LLMUnavailable(str(last_err)[:200])
+
+
+_instance: Gemini | None = None
+
+
+def get_llm() -> Gemini:
+    global _instance
+    if _instance is None:
+        _instance = Gemini()
+    return _instance

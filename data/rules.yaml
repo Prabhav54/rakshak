@@ -1,0 +1,169 @@
+# Alert rules. First drafted by Gemini (data/rules.draft.yaml, prompt prompts/rules_draft_v1.md),
+# then reviewed by hand. Changes from the draft are marked "review:".
+rules:
+  - id: R01
+    kind: after_hours_person
+    category: security
+    severity: WARNING
+    when:
+      event: [ZONE_SIGHTING, ENTER]
+      entity_kind: [person]
+      # review: draft used [main_gate, street]. A pedestrian on a public street at night is normal and
+      # would cause alert fatigue, so street is out and the open front areas of the property are in.
+      zones: [main_gate, driveway, front_lawn]
+      time: "22:00-06:00"
+      unknown_only: true
+    message: "Unknown person at {zone} after hours, {time}."
+    recommendation: "Drone holds over the {zone} with spotlight on; watch for loitering or entry attempts."
+    action: {type: verify, seconds: 240}
+    cooldown_min: 15
+    cooldown_by: entity
+
+  - id: R02
+    kind: loitering
+    category: security
+    severity: CRITICAL
+    when:
+      event: [DWELL]
+      entity_kind: [person]
+      zones: [main_gate, street, front_lawn]   # review: added front_lawn
+      time: "22:00-06:00"
+      min_dwell_min: 3
+      unknown_only: true
+    message: "Person loitering at {zone}, {time}."
+    # review: draft said only "audio warning"; the owner also needs to be told and decide on escalation.
+    recommendation: "Play the audio warning, notify the owner and the on-call guard, keep the drone on the person."
+    action: {type: notify}
+    cooldown_min: 15
+    cooldown_by: entity
+
+  - id: R03
+    kind: intrusion
+    category: security
+    severity: CRITICAL
+    when:
+      event: [ZONE_SIGHTING, ENTER]
+      entity_kind: [person]
+      zones: restricted
+      time: "22:00-06:00"
+      unknown_only: true
+    message: "Intruder at {zone}, {time}."
+    recommendation: "Track the person, notify the owner and the on-call guard; call police if entry is attempted."
+    action: {type: verify, seconds: 300}
+    cooldown_min: 15
+    cooldown_by: entity
+
+  - id: R04
+    kind: gate_open_after_hours
+    category: security
+    severity: WARNING
+    when:
+      event: [STATE_OBSERVED, STATE_CHANGE]
+      zones: [main_gate]
+      state: open
+      time: "22:00-06:00"
+    message: "Main gate open after hours, {time}."
+    # review: draft said "verify gate closure status", which is not an instruction anyone can act on.
+    recommendation: "Close the gate remotely if it is motorised, or ask a resident to close it."
+    action: {type: notify}
+    cooldown_min: 60
+    cooldown_by: zone
+
+  - id: R05
+    kind: smoke_fire
+    category: safety
+    severity: EMERGENCY
+    when:
+      event: [HAZARD]
+      labels: [smoke, fire, flames]
+    message: "{Label} near the {zone}, {time}."
+    recommendation: "Call the fire service, wake the residents, keep the drone streaming from a safe distance."
+    action: {type: notify}
+    cooldown_min: 30
+    cooldown_by: zone
+
+  - id: R06
+    kind: low_battery
+    category: flight
+    severity: WARNING
+    when:
+      event: [BATTERY_LOW]
+    message: "Battery at {battery}%, drone returning to dock, {time}."
+    recommendation: "Let the automatic return finish; the next patrol starts after charging."
+    action: {type: notify}
+    cooldown_min: 10
+    cooldown_by: rule
+
+  - id: R07
+    kind: high_wind
+    category: flight
+    severity: WARNING
+    when:
+      event: [WIND_HIGH]
+    # review: draft held altitude and ordered a verify flight in high wind. Wrong: above 10 m/s the
+    # patrol is aborted and the drone goes home.
+    message: "Wind {wind} m/s, patrol aborted and drone returning to dock, {time}."
+    recommendation: "Do not relaunch until wind drops below 8 m/s; rely on fixed cameras meanwhile."
+    action: {type: notify}
+    cooldown_min: 10
+    cooldown_by: rule
+
+  - id: R08
+    kind: gps_loss
+    category: flight
+    severity: CRITICAL
+    when:
+      event: [GPS_LOST]
+    message: "GPS signal lost, drone holding position, {time}."
+    recommendation: "Frames without GPS are kept but not placed on the map; take manual control if drift continues."
+    action: {type: notify}
+    cooldown_min: 5
+    cooldown_by: rule
+
+  - id: R09
+    kind: geofence_breach
+    category: flight
+    severity: CRITICAL
+    when:
+      event: [GEOFENCE_BREACH]
+    # review: draft message used {zone}, which is empty for flight events.
+    message: "Drone left the geofence, {time}."
+    recommendation: "Drone is returning inside the boundary; check wind and the flight log."
+    action: {type: notify}
+    cooldown_min: 5
+    cooldown_by: rule
+
+  - id: R10
+    kind: low_visibility
+    category: perception
+    severity: INFO
+    when:
+      event: [LOW_VISIBILITY]
+    message: "Low visibility at {zone}, {time}; re-scanning with spotlight."
+    recommendation: "Do not classify from this frame; use the re-scan result."
+    action: {type: rescan, seconds: 30}
+    cooldown_min: 5
+    cooldown_by: zone
+
+  # review: added by hand. The draft had no daytime rule for the private back of the house, so the
+  # "expected pool maintenance visitor" case from the brief was never actually exercised.
+  - id: R11
+    kind: unknown_person_private_area
+    category: security
+    severity: WARNING
+    when:
+      event: [ZONE_SIGHTING]
+      entity_kind: [person]
+      zones: [backyard, pool]
+      time: "06:00-22:00"
+      unknown_only: true
+    message: "Unknown person at {zone}, {time}."
+    recommendation: "Check the live view; if this is not a visitor you expect, call the residents."
+    action: {type: verify, seconds: 120}
+    cooldown_min: 30
+    cooldown_by: entity
+
+suppress:
+  - id: S01
+    reason: "Wildlife is logged but never raises a security alert."
+    entity_kind: [animal]

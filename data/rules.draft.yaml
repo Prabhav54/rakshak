@@ -1,0 +1,158 @@
+# Drafted by gemini-3.6-flash from prompts/rules_draft_v1.md. Reviewed copy: data/rules.yaml
+rules:
+  - id: R01
+    kind: after_hours_person
+    category: security
+    severity: WARNING
+    when:
+      event: [ZONE_SIGHTING, ENTER]
+      entity_kind: [person]
+      zones: [main_gate, street]
+      time: "22:00-06:00"
+      unknown_only: true
+    message: "Unknown person near {zone}, {time}."
+    recommendation: "Position drone to observe person."
+    action:
+      type: verify
+      seconds: 180
+    cooldown_min: 15
+    cooldown_by: entity
+
+  - id: R02
+    kind: loitering
+    category: security
+    severity: CRITICAL
+    when:
+      event: [DWELL]
+      entity_kind: [person]
+      zones: [main_gate, street]
+      time: "22:00-06:00"
+      min_dwell_min: 3
+      unknown_only: true
+    message: "Person loitering at {zone}, {time}."
+    recommendation: "Maintain visual hold and issue audio warning."
+    action:
+      type: verify
+      seconds: 300
+    cooldown_min: 15
+    cooldown_by: entity
+
+  - id: R03
+    kind: intrusion
+    category: security
+    severity: CRITICAL
+    when:
+      event: [ZONE_SIGHTING, ENTER]
+      entity_kind: [person]
+      zones: restricted
+      time: "22:00-06:00"
+      unknown_only: true
+    message: "Intruder detected at {zone}, {time}."
+    recommendation: "Track target continuously and alert property owner."
+    action:
+      type: verify
+      seconds: 300
+    cooldown_min: 15
+    cooldown_by: entity
+
+  - id: R04
+    kind: gate_open_after_hours
+    category: security
+    severity: WARNING
+    when:
+      event: [STATE_OBSERVED, STATE_CHANGE]
+      zones: [main_gate]
+      state: open
+      time: "22:00-06:00"
+    message: "Main gate open after hours, {time}."
+    recommendation: "Verify gate closure status."
+    action:
+      type: notify
+    cooldown_min: 30
+    cooldown_by: zone
+
+  - id: R05
+    kind: smoke_fire
+    category: safety
+    severity: EMERGENCY
+    when:
+      event: [HAZARD]
+      labels: [smoke, fire]
+    message: "Hazard detected ({label}) at {zone}, {time}."
+    recommendation: "Notify emergency services immediately."
+    action:
+      type: notify
+    cooldown_min: 5
+    cooldown_by: zone
+
+  - id: R06
+    kind: low_battery
+    category: flight
+    severity: WARNING
+    when:
+      event: [BATTERY_LOW]
+    message: "Low battery ({battery}%), returning to dock."
+    recommendation: "Allow drone to complete automated return-to-dock."
+    action:
+      type: notify
+    cooldown_min: 10
+    cooldown_by: rule
+
+  - id: R07
+    kind: high_wind
+    category: flight
+    severity: WARNING
+    when:
+      event: [WIND_HIGH]
+    message: "High wind ({wind}), holding stable altitude."
+    recommendation: "Monitor wind speed and land if conditions worsen."
+    action:
+      type: verify
+      seconds: 120
+    cooldown_min: 10
+    cooldown_by: rule
+
+  - id: R08
+    kind: gps_loss
+    category: flight
+    severity: CRITICAL
+    when:
+      event: [GPS_LOST]
+    message: "GPS lost, holding position via optical sensors."
+    recommendation: "Prepare for manual flight takeover if drift occurs."
+    action:
+      type: notify
+    cooldown_min: 5
+    cooldown_by: rule
+
+  - id: R09
+    kind: geofence_breach
+    category: flight
+    severity: CRITICAL
+    when:
+      event: [GEOFENCE_BREACH]
+    message: "Geofence breach at {zone}, returning to patrol area."
+    recommendation: "Guide drone back inside perimeter."
+    action:
+      type: notify
+    cooldown_min: 5
+    cooldown_by: rule
+
+  - id: R10
+    kind: low_visibility
+    category: perception
+    severity: INFO
+    when:
+      event: [LOW_VISIBILITY]
+    message: "Low visibility at {zone}, {time}."
+    recommendation: "Activate spotlight and rescan area."
+    action:
+      type: rescan
+      seconds: 30
+    cooldown_min: 5
+    cooldown_by: zone
+
+suppress:
+  - id: S01
+    reason: "Wildlife activity does not trigger security alerts."
+    entity_kind: [animal]
