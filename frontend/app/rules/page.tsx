@@ -140,7 +140,7 @@ export default function RulesPage() {
                   <div key={day} className="mt-3">
                     <div className="text-sm">
                       <span className="mono text-brand">{day}</span>: would have fired <b>{b.would_fire}</b> time{b.would_fire === 1 ? "" : "s"}
-                      {b.suppressed ? `, suppressed ${b.suppressed}` : ""}
+                      {b.suppressed ? `; ${b.suppressed} more matched but were held back by an existing suppression or the allowlist` : ""}
                     </div>
                     <ul className="mt-1 space-y-1">
                       {b.fires.slice(0, 6).map((f, i) => (

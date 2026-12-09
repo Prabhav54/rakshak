@@ -37,11 +37,12 @@ function Explorer() {
   const [busy, setBusy] = useState(false);
 
   const run = useCallback(
-    async (question: string) => {
+    // byMeaning is passed in by the example chips, which set the checkbox in the same click.
+    async (question: string, byMeaning: boolean = semantic) => {
       setBusy(true);
       try {
         if (API && isLive !== false) {
-          if (semantic) {
+          if (byMeaning) {
             const rows = await live<Result["frames"]>(`/api/${scenario}/semantic?q=${encodeURIComponent(question)}`, undefined, 15000);
             setRes({ mode: "semantic", count: rows.length, filters: { text: question }, episodes: [], frames: rows, where: "live index" });
           } else {
@@ -102,9 +103,10 @@ function Explorer() {
             key={x}
             className="mono rounded-sm border border-line px-2 py-1 text-[11px] text-text-2 hover:border-brand hover:text-brand"
             onClick={() => {
+              const byMeaning = x === "someone taking a parcel";
               setQ(x);
-              setSemantic(x === "someone taking a parcel");
-              run(x);
+              setSemantic(byMeaning);
+              run(x, byMeaning);
             }}
           >
             {x}

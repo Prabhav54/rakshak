@@ -6,6 +6,7 @@ day, and cached, so the public demo cannot burn the free quota.
 """
 import json
 import os
+import threading
 import time
 from collections import defaultdict, deque
 from pathlib import Path
@@ -26,6 +27,10 @@ DAILY_CAP = int(os.getenv("LIVE_DAILY_CALL_CAP", "200"))
 ORIGINS = [o.strip() for o in os.getenv("ALLOWED_ORIGIN", "http://localhost:3000").split(",") if o.strip()]
 
 app = FastAPI(title="RAKSHAK API")
+
+# Load the embedding model in the background at start-up, so the first meaning search after a cold
+# start answers in seconds instead of timing out. Health checks don't wait for it.
+threading.Thread(target=index._embedder, daemon=True).start()
 app.add_middleware(CORSMiddleware, allow_origins=ORIGINS, allow_origin_regex=r"https://.*\.vercel\.app",
                    allow_methods=["GET", "POST"], allow_headers=["*"])
 if (PROCESSED / "media").exists():

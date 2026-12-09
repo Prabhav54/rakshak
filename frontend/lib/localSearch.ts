@@ -58,13 +58,20 @@ export function localSearch(frames: TFrame[], q: string) {
 
 export function episodes(frames: TFrame[]) {
   const out: { from: number; to: number; zone: string; description: string; frames: string[]; entities: string }[] = [];
+  // Same grouping as backend/index/query.py: fixed objects (O-) don't split a row.
+  const keys: string[] = [];
   for (const f of frames) {
-    const key = (f.e || []).join(",");
+    const ids = (f.e || []).filter(Boolean);
+    const key = ids.filter((x) => !x.startsWith("O-")).sort().join(",");
     const last = out[out.length - 1];
-    if (last && last.zone === f.z && last.entities === key && f.s - last.to <= 90) {
+    if (last && last.zone === f.z && keys[keys.length - 1] === key && f.s - last.to <= 90) {
       last.to = f.s;
       last.frames.push(f.id);
-    } else out.push({ from: f.s, to: f.s, zone: f.z, description: f.d, frames: [f.id], entities: key });
+      last.entities = [...new Set([...last.entities.split(",").filter(Boolean), ...ids])].sort().join(",");
+    } else {
+      out.push({ from: f.s, to: f.s, zone: f.z, description: f.d, frames: [f.id], entities: ids.sort().join(",") });
+      keys.push(key);
+    }
   }
   return out;
 }

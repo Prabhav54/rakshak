@@ -132,21 +132,27 @@ def fts_query(text: str) -> str:
 
 
 def episodes(rows: list[dict], gap_s: int = 90) -> list[dict]:
-    """Collapse consecutive frames with the same entities in the same zone into one readable row."""
+    """Collapse consecutive frames of the same movers in the same zone into one readable row.
+
+    Movers are people, vehicles and animals. Fixed objects (O-, e.g. the gate) drifting in and out of
+    view don't start a new row; they are added to it.
+    """
     out = []
     for r in rows:
-        key = (r["zone"], r.get("entity_ids"))
+        ids = [x for x in (r.get("entity_ids") or "").split(",") if x]
+        key = (r["zone"], tuple(sorted(x for x in ids if not x.startswith("O-"))))
         last = out[-1] if out else None
         if last and last["key"] == key and r["sec"] - last["end_sec"] <= gap_s:
             last["end_sec"] = r["sec"]
             last["frames"].append(r["frame_id"])
+            last["ids"].update(ids)
             continue
-        out.append({"key": key, "start_sec": r["sec"], "end_sec": r["sec"], "zone": r["zone"],
-                    "entity_ids": r.get("entity_ids"), "description": r["description"], "frames": [r["frame_id"]],
-                    "mission_id": r["mission_id"]})
+        out.append({"key": key, "start_sec": r["sec"], "end_sec": r["sec"], "zone": r["zone"], "ids": set(ids),
+                    "description": r["description"], "frames": [r["frame_id"]], "mission_id": r["mission_id"]})
     for e in out:
         e["from"], e["to"] = hhmm(e["start_sec"]), hhmm(e["end_sec"])
         e["n_frames"] = len(e["frames"])
+        e["entity_ids"] = ",".join(sorted(e.pop("ids"))) or None
         del e["key"]
     return out
 
