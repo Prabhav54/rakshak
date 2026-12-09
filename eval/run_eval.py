@@ -1,0 +1,211 @@
+"""Score the agent against the scripted ground truth and write data/processed/eval_report.json.
+
+    python -m eval.run_eval
+
+Never calls Gemini: the full run is read from data/processed/<day>/ (what the app shows), and the
+ablations replay the same day with the LLM switched off or answered from cache.
+
+Alert matching: a truth alert is found if the agent raised the same kind within its time window
+(1 min early to 2 min late allowed). Extra alerts of a kind that was already matched are counted as
+duplicates, other unmatched alerts as false positives.
+"""
+import json
+import os
+import subprocess
+import sys
+import time
+import xml.etree.ElementTree as ET
+from collections import defaultdict
+from pathlib import Path
+
+os.environ["LLM_OFFLINE_ONLY"] = "1"
+
+from backend.core.clock import to_sec  # noqa: E402
+from backend.core.perception import regex_parse  # noqa: E402
+from backend.core.pipeline import DayRun  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+PROCESSED = ROOT / "data" / "processed"
+SCEN = ROOT / "data" / "scenarios"
+
+
+def score_alerts(alerts: list[dict], truth: list[dict]) -> dict:
+    matched, details, used = set(), [], set()
+    for t in truth:
+        lo, hi = to_sec(t["window"][0]) - 60, to_sec(t["window"][1]) + 120
+        hit = next((a for a in alerts if a["kind"] == t["kind"] and lo <= a["sec"] <= hi and a["alert_id"] not in used), None)
+        if hit:
+            used.add(hit["alert_id"])
+            matched.add(t["kind"])
+        details.append({"kind": t["kind"], "expected_window": f"{t['window'][0]}-{t['window'][1]}", "via": t["via"],
+                        "expected_severity": t["severity"], "found": bool(hit),
+                        "alert_id": hit and hit["alert_id"], "at": hit and hit["ts"][11:16],
+                        "severity": hit and hit["severity"], "source": hit and hit["source"],
+                        "delay_s": hit and max(0, hit["sec"] - to_sec(t["window"][0])),
+                        "message": hit and hit["message"]})
+    extra = [a for a in alerts if a["alert_id"] not in used]
+    dups = [a for a in extra if a["kind"] in matched]
+    fps = [a for a in extra if a["kind"] not in matched]
+    tp = len(used)
+    p = tp / (tp + len(fps)) if tp + len(fps) else 0
+    r = tp / len(truth) if truth else 0
+    f1 = 2 * p * r / (p + r) if p + r else 0
+    delays = [d["delay_s"] for d in details if d["found"]]
+    return {"tp": tp, "fn": len(truth) - tp, "fp": len(fps), "duplicates": len(dups), "precision": round(p, 3),
+            "recall": round(r, 3), "f1": round(f1, 3), "severity_agreement": round(
+                sum(d["found"] and d["severity"] == d["expected_severity"] for d in details) / max(1, tp), 3),
+            "mean_time_to_alert_s": round(sum(delays) / len(delays), 1) if delays else None,
+            "details": details,
+            "false_positives": [{"id": a["alert_id"], "at": a["ts"][11:16], "kind": a["kind"], "message": a["message"],
+                                 "source": a["source"]} for a in fps],
+            "duplicate_alerts": [{"id": a["alert_id"], "at": a["ts"][11:16], "message": a["message"]} for a in dups]}
+
+
+def perception_accuracy(observations: list[dict], truth_frames: dict) -> dict:
+    """Per truth object: did perception find something of the same kind, and get colour/make/clothing right?"""
+    stats = defaultdict(lambda: [0, 0])
+    for o in observations:
+        t = truth_frames.get(o["frame_id"])
+        if not t or o["visibility"] == "poor":
+            continue
+        preds = list(o["objects"])
+        for obj in t["objects"]:
+            match = next((p for p in preds if p["kind"] == obj["kind"]), None)
+            stats["object found"][1] += 1
+            if not match:
+                continue
+            preds.remove(match)
+            stats["object found"][0] += 1
+            for attr in ("color", "make", "clothing"):
+                if obj.get(attr):
+                    stats[attr][1] += 1
+                    got = (match.get(attr) or "").lower()
+                    stats[attr][0] += int(bool(got) and (obj[attr].lower() in got or got in obj[attr].lower()))
+        stats["spurious objects"][0] += len(preds)
+    return {k: (round(v[0] / v[1], 3) if v[1] else v[0]) for k, v in stats.items()} | \
+           {"truth_objects": stats["object found"][1]}
+
+
+def regex_observations(frames: list[dict]) -> list[dict]:
+    out = []
+    for f in frames:
+        r = regex_parse(f["frame_id"], f["description"])
+        out.append({"frame_id": f["frame_id"], "visibility": r.visibility, "objects": [o.model_dump() for o in r.objects]})
+    return out
+
+
+def entity_facts(result: dict, truth: dict) -> list[dict]:
+    facts = []
+    f150 = next((e for e in result["entities"] if "f150" in e["name"].lower().replace("-", "")), None)
+    facts.append({"fact": "Blue F150 entries", "expected": truth["facts"].get("f150_entries"),
+                  "got": len(f150["entries"]) if f150 else 0})
+    if "sedan_passes" in truth["facts"]:
+        grey = [e for e in result["entities"] if e["kind"] == "vehicle" and "grey" in e["name"].lower()]
+        facts.append({"fact": "Grey sedan tracked as one entity", "expected": 1, "got": len(grey)})
+    for f in facts:
+        f["ok"] = f["expected"] == f["got"]
+    return facts
+
+
+def llm_usage() -> dict:
+    path = PROCESSED / "llm_calls.jsonl"
+    rows = [json.loads(l) for l in open(path)] if path.exists() else []
+    jobs = defaultdict(lambda: {"calls": 0, "cached": 0, "errors": 0, "latency": [], "in": 0, "out": 0, "models": set()})
+    for r in rows:
+        j = jobs[r["job"]]
+        if r.get("cached"):
+            j["cached"] += 1
+            continue
+        if not r.get("ok"):
+            j["errors"] += 1
+            continue
+        j["calls"] += 1
+        j["latency"].append(r.get("latency_ms") or 0)
+        j["in"] += r.get("in_tokens") or 0
+        j["out"] += r.get("out_tokens") or 0
+        j["models"].add(r["model"])
+    out = {}
+    for name, j in jobs.items():
+        lat = sorted(j["latency"])
+        out[name] = {"calls": j["calls"], "cache_hits": j["cached"], "errors": j["errors"], "models": sorted(j["models"]),
+                     "median_latency_ms": lat[len(lat) // 2] if lat else None, "max_latency_ms": lat[-1] if lat else None,
+                     "input_tokens": j["in"], "output_tokens": j["out"]}
+    return out
+
+
+def latency_by_model() -> list[dict]:
+    """Median latency of real (not cached) successful calls, per job and model."""
+    groups: dict[tuple, list[int]] = {}
+    for line in open(PROCESSED / "llm_calls.jsonl"):
+        c = json.loads(line)
+        if c.get("ok") and not c.get("cached") and c.get("latency_ms"):
+            groups.setdefault((c["job"], c["model"]), []).append(c["latency_ms"])
+    return [{"job": j, "model": m, "calls": len(v), "median_ms": sorted(v)[len(v) // 2]}
+            for (j, m), v in sorted(groups.items())]
+
+
+def run_pytest() -> dict:
+    xml = PROCESSED / "pytest.xml"
+    t0 = time.time()
+    proc = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", f"--junitxml={xml}"],
+                          cwd=ROOT, capture_output=True, text=True)
+    tests = []
+    for case in ET.parse(xml).getroot().iter("testcase"):
+        status = "passed"
+        msg = ""
+        for child in case:
+            if child.tag in ("failure", "error"):
+                status, msg = "failed", (child.get("message") or "")[:200]
+            elif child.tag == "skipped":
+                status, msg = "skipped", (child.get("message") or "")[:200]
+        tests.append({"file": case.get("classname", "").split(".")[-1], "name": case.get("name"), "status": status,
+                      "time_s": round(float(case.get("time", 0)), 3), "message": msg})
+    return {"passed": sum(t["status"] == "passed" for t in tests), "failed": sum(t["status"] == "failed" for t in tests),
+            "skipped": sum(t["status"] == "skipped" for t in tests), "duration_s": round(time.time() - t0, 1),
+            "summary_line": proc.stdout.strip().splitlines()[-1] if proc.stdout.strip() else "", "tests": tests}
+
+
+def main():
+    report = {"generated_at": time.strftime("%Y-%m-%d %H:%M"), "days": {}}
+    for day in ("day1", "day2"):
+        truth = json.loads((SCEN / f"{day}.truth.json").read_text())
+        full = {k: json.loads((PROCESSED / day / f"{k}.json").read_text())
+                for k in ("alerts", "entities", "observations", "frames", "meta")}
+        t0 = time.time()
+        rules_only = DayRun(day, use_reasoner=False, verbose=False, write=False).run()
+        no_llm = DayRun(day, use_llm=False, verbose=False, write=False).run()
+        ms_per_frame = (time.time() - t0) * 1000 / (2 * len(rules_only["frames"]))
+        # Same day, reasoner on Flash-Lite instead of the strongest Flash: does the reasoner need it?
+        lite = DayRun(day, reasoner_chain="fast", verbose=False, write=False).run()
+        frames = [json.loads(l) for l in open(SCEN / f"{day}.jsonl")]
+        report["days"][day] = {
+            "truth_alerts": len(truth["expected_alerts"]),
+            "variants": {
+                "rules + LLM reasoner (shipped)": score_alerts(full["alerts"], truth["expected_alerts"]),
+                "rules + Flash-Lite reasoner": score_alerts(lite["alerts"], truth["expected_alerts"]),
+                "rules only (LLM perception)": score_alerts(rules_only["alerts"], truth["expected_alerts"]),
+                "no LLM at all (regex perception)": score_alerts(no_llm["alerts"], truth["expected_alerts"]),
+            },
+            "perception": {
+                "LLM (" + ", ".join(k for k in full["meta"]["perceived_by"] if k != "regex") + ")":
+                    perception_accuracy(full["observations"], truth["frames"]),
+                "regex fallback": perception_accuracy(regex_observations(frames), truth["frames"]),
+            },
+            "entity_facts": entity_facts(full, truth),
+            "must_not_alert": truth["must_not_alert"],
+            "pipeline_ms_per_frame_without_llm": round(ms_per_frame, 3),
+            "frames": full["meta"]["frames_processed"],
+        }
+        print(day, {k: (v["precision"], v["recall"], v["f1"]) for k, v in report["days"][day]["variants"].items()})
+    report["llm_usage"] = llm_usage()
+    report["latency_by_model"] = latency_by_model()
+    video = PROCESSED / "video_oakpark" / "meta.json"
+    if video.exists():
+        report["video"] = json.loads(video.read_text())
+    report["pytest"] = run_pytest()
+    print("pytest:", report["pytest"]["summary_line"])
+    (PROCESSED / "eval_report.json").write_text(json.dumps(report, indent=1, default=list))
+
+
+if __name__ == "__main__":
+    main()
