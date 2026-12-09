@@ -9,6 +9,7 @@ interface Step {
   step: number;
   type: string;
   tool?: string;
+  note?: string;
   args?: Record<string, string>;
   result?: string;
   latency_ms?: number;
@@ -161,6 +162,8 @@ function AnswerCard({ a }: { a: Answer }) {
                   <span className="text-brand">{s.tool}</span>({JSON.stringify(s.args)}) <span className="text-muted">{s.latency_ms} ms</span>
                   <div className="mt-1 break-all text-text-2">→ {s.result}</div>
                 </>
+              ) : s.type === "retry" ? (
+                <span className="text-warn">{s.note}</span>
               ) : (
                 <span className="text-ok">answer</span>
               )}

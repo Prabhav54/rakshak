@@ -15,13 +15,13 @@ from google.genai import types
 
 from backend.agent.tools import REQUIRED, TOOLS
 from backend.index import query as index
-from backend.llm.gemini import LLMUnavailable, get_llm
+from backend.llm.gemini import CHAINS, LLMUnavailable, get_llm
 
 ROOT = Path(__file__).resolve().parents[2]
-SYSTEM = (ROOT / "prompts" / "agent_v1.md").read_text()
+SYSTEM = (ROOT / "prompts" / "agent_v2.md").read_text()
 CACHE_PATH = ROOT / "data" / "processed" / "agent_cache.json"
 MAX_STEPS = 6
-FRAME_RE = re.compile(r"\b(?:day\d|video\w*)-[\w-]*\d{3,5}\b")
+FRAME_RE = re.compile(r"\b(?:day\d|video_\w+?)-[0-9A-Za-z:_-]*\d")  # broad on purpose: anything id-like gets checked
 
 
 def declarations() -> list[types.Tool]:
@@ -59,52 +59,66 @@ def check_citations(scenario: str, text: str) -> tuple[str, list[dict], list[str
                           "zone": row["zone"], "description": row["description"]})
         else:
             bad.append(fid)
-            text = text.replace(fid, "[removed: not in index]")
+            # Drop the made-up id together with its brackets; the UI says how many were removed.
+            text = re.sub(rf"\s*[\[(]*{re.escape(fid)}[\])]*", "", text)
     return text, cited, bad
 
 
 def answer(scenario: str, question: str, history: list[dict] | None = None) -> dict:
+    """Answer with one model from start to finish. If it fails mid-way, start over on the next one:
+    a conversation that already holds one model's function calls can't be continued by another."""
+    t_start = time.time()
+    notes = []
+    for model in CHAINS["fast"]:
+        try:
+            out = run_loop(scenario, question, history, model)
+        except LLMUnavailable:
+            notes.append({"step": 0, "type": "retry", "note": f"{model} unavailable, trying the next model"})
+            continue
+        out["trace"] = notes + out["trace"]
+        out["latency_ms"] = int((time.time() - t_start) * 1000)
+        return out
+    return fallback(scenario, question, "The AI model is unavailable right now (free-tier quota). "
+                                        "Here is what the index returns for your question:")
+
+
+def run_loop(scenario: str, question: str, history: list[dict] | None, model: str) -> dict:
     llm = get_llm()
     contents = [types.Content(role=h["role"], parts=[types.Part.from_text(text=h["text"])]) for h in history or []]
     contents.append(types.Content(role="user", parts=[types.Part.from_text(
         text=f"[scenario: {scenario}] {question}")]))
-    trace, tokens, model = [], {"in": 0, "out": 0}, None
-    t_start = time.time()
+    trace, tokens = [], {"in": 0, "out": 0}
     text = None
-    try:
-        for step in range(1, MAX_STEPS + 1):
-            resp, meta = llm.chat_step("agent", contents, declarations(), SYSTEM)
-            model = meta["model"]
-            tokens["in"] += meta.get("in_tokens") or 0
-            tokens["out"] += meta.get("out_tokens") or 0
-            calls = resp.function_calls or []
-            if not calls:
-                text = resp.text or ""
-                trace.append({"step": step, "type": "answer", "latency_ms": meta["latency_ms"]})
-                break
-            contents.append(resp.candidates[0].content)
-            parts = []
-            for call in calls:
-                fn = TOOLS.get(call.name, (None,))[0]
-                args = {k: v for k, v in (call.args or {}).items() if v not in ("", None)}
-                t0 = time.time()
-                try:
-                    result = fn(scenario, **args) if fn else {"error": f"unknown tool {call.name}"}
-                except Exception as e:  # a bad argument should not kill the conversation
-                    result = {"error": f"{type(e).__name__}: {e}"}
-                trace.append({"step": step, "type": "tool", "tool": call.name, "args": args,
-                              "result": short(result), "latency_ms": int((time.time() - t0) * 1000),
-                              "llm_latency_ms": meta["latency_ms"]})
-                parts.append(types.Part.from_function_response(name=call.name, response={"result": result}))
-            contents.append(types.Content(role="tool", parts=parts))
-        if text is None:
-            text = "I ran out of steps before reaching a confident answer. Try asking more specifically."
-    except LLMUnavailable:
-        return fallback(scenario, question, "The AI model is unavailable right now (free-tier quota). "
-                                            "Here is what the index returns for your question:")
+    for step in range(1, MAX_STEPS + 1):
+        resp, meta = llm.chat_step("agent", contents, declarations(), SYSTEM, chain=[model])
+        model = meta["model"]
+        tokens["in"] += meta.get("in_tokens") or 0
+        tokens["out"] += meta.get("out_tokens") or 0
+        calls = resp.function_calls or []
+        if not calls:
+            text = resp.text or ""
+            trace.append({"step": step, "type": "answer", "latency_ms": meta["latency_ms"]})
+            break
+        contents.append(resp.candidates[0].content)
+        parts = []
+        for call in calls:
+            fn = TOOLS.get(call.name, (None,))[0]
+            args = {k: v for k, v in (call.args or {}).items() if v not in ("", None)}
+            t0 = time.time()
+            try:
+                result = fn(scenario, **args) if fn else {"error": f"unknown tool {call.name}"}
+            except Exception as e:  # a bad argument should not kill the conversation
+                result = {"error": f"{type(e).__name__}: {e}"}
+            trace.append({"step": step, "type": "tool", "tool": call.name, "args": args,
+                          "result": short(result), "latency_ms": int((time.time() - t0) * 1000),
+                          "llm_latency_ms": meta["latency_ms"]})
+            parts.append(types.Part.from_function_response(name=call.name, response={"result": result}))
+        contents.append(types.Content(role="tool", parts=parts))
+    if text is None:
+        text = "I ran out of steps before reaching a confident answer. Try asking more specifically."
     text, cited, bad = check_citations(scenario, text)
     return {"question": question, "answer": text, "citations": cited, "removed_citations": bad, "trace": trace,
-            "model": model, "tokens": tokens, "latency_ms": int((time.time() - t_start) * 1000), "cached": False}
+            "model": model, "tokens": tokens, "cached": False}
 
 
 def fallback(scenario: str, question: str, note: str) -> dict:

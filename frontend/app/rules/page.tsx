@@ -36,9 +36,9 @@ interface Compiled {
 }
 
 const EXAMPLES = [
-  "Alert me if anyone is near the pool after 10pm",
-  "Tell me whenever a vehicle leaves through the gate",
   "Warn me if a parcel disappears from the porch",
+  "Tell me whenever a vehicle leaves through the gate",
+  "Alert me if anyone is near the pool after 10pm",
   "Let me know if someone stays on the driveway for more than 5 minutes at night",
 ];
 

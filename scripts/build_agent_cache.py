@@ -20,7 +20,7 @@ def main(only: str | None = None):
             continue
         for q in qs:
             key = f"{scenario}|{normalise(q)}"
-            if key in cache and cache[key].get("model"):
+            if key in cache and cache[key].get("model") not in (None, "none (fallback)"):
                 continue
             try:
                 a = answer(scenario, q)

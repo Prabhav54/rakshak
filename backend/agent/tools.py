@@ -47,9 +47,15 @@ def list_entities(scenario: str, kind: str = "") -> dict:
         out.append({"id": e["entity_id"], "name": e["name"], "kind": e["kind"], "status": e.get("known_as") or
                     (f"expected: {e['expected']}" if e.get("expected") else "unknown"),
                     "first_seen": e["first_seen"][11:16], "last_seen": e["last_seen"][11:16],
-                    "entries": len(e["entries"]), "exits": len(e["exits"]), "zones": e["zones_visited"],
-                    "frames_seen": len(e["sightings"])})
-    return {"entities": out}
+                    "entries_at": [t[11:16] for t in e["entries"]], "exits_at": [t[11:16] for t in e["exits"]],
+                    "zones": e["zones_visited"], "frames_seen": len(e["sightings"]),
+                    "first_frame": e["sightings"][0], "last_frame": e["sightings"][-1]})
+    # Counted here so the model reports totals instead of counting a list (Flash-Lite once said
+    # "two vehicles entered" next to a list showing one).
+    totals = {"listed": len(out), "with_entries": sum(1 for x in out if x["entries_at"]),
+              "total_entries": sum(len(x["entries_at"]) for x in out),
+              "total_exits": sum(len(x["exits_at"]) for x in out)}
+    return {"totals": totals, "entities": out}
 
 
 def get_entity(scenario: str, entity_id: str) -> dict:

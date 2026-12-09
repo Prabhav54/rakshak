@@ -214,3 +214,11 @@ def test_scenery_is_not_tracked(monkeypatch):
     monkeypatch.setattr(perception, "get_llm", lambda: FakeLLM())
     readings, _ = perception.llm_parse_batch([("t0", "Backyard clear, furniture in place.")])
     assert readings[0].objects == []
+
+
+def test_made_up_citations_are_removed():
+    # Regression: the agent once wrote ids built from times ([day1-08:14]) that the old pattern missed.
+    from backend.agent.agent import check_citations
+    text, cited, bad = check_citations("day1", "Entered at 08:13 [day1-00128]. Also seen [day1-08:14].")
+    assert [c["frame_id"] for c in cited] == ["day1-00128"]
+    assert bad == ["day1-08:14"] and "08:14]" not in text

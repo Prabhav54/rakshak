@@ -145,7 +145,7 @@ class Gemini:
 
     def chat_step(self, job: str, contents: list, tools: list, system: str, chain="fast"):
         """One turn of a tool-calling conversation. Not cached (each turn depends on live tool results)."""
-        models = CHAINS[chain]
+        models = CHAINS[chain] if isinstance(chain, str) else chain
         if self.client is None or self.offline_only:
             raise LLMUnavailable("no client")
         config = types.GenerateContentConfig(
