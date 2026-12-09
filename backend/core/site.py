@@ -47,5 +47,16 @@ def zone_name(zone_id: str) -> str:
     return zone_id.replace("_", " ")
 
 
+ON_ZONES = {"street", "driveway", "front_lawn", "front_porch"}
+IN_ZONES = {"backyard"}
+
+
+def at_zone(zone_id: str) -> str:
+    """The brief's log style is "spotted at garage" (no article); only the preposition changes:
+    "on street", "in backyard"."""
+    prep = "on" if zone_id in ON_ZONES else "in" if zone_id in IN_ZONES else "at"
+    return f"{prep} {zone_name(zone_id)}"
+
+
 def inside_geofence(x: float, y: float) -> bool:
     return point_in_polygon(x, y, load_site()["geofence"])

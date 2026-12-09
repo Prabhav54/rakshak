@@ -36,6 +36,9 @@ rules:
     action: {type: notify}
     cooldown_min: 15
     cooldown_by: entity
+    # v2: the same person at the gate is one incident. Loitering raises the after-hours alert to
+    # CRITICAL on its thread instead of opening a second alert.
+    escalates: [after_hours_person]
 
   - id: R03
     kind: intrusion

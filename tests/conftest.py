@@ -34,7 +34,8 @@ def day1_rules_only():
 
 
 def alerts_of(result, kind):
-    return [a for a in result["alerts"] if a["kind"] == kind]
+    """Alerts of a kind, including alerts that were escalated to it on their thread."""
+    return [a for a in result["alerts"] if a["kind"] == kind or any(s.get("kind") == kind for s in a.get("thread", []))]
 
 
 def entity_named(result, *words):

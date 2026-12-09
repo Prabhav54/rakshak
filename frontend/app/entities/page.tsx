@@ -63,7 +63,7 @@ export default function EntitiesPage() {
                   <div className="mt-1 font-medium">{e.name}</div>
                   <div className="mono mt-2 text-[11px] text-muted">
                     {e.first_seen.slice(11, 16)}–{e.last_seen.slice(11, 16)} · {e.sightings.length} frames
-                    {e.kind === "vehicle" && ` · ${e.entries.length} entries`}
+                    {e.kind === "vehicle" && ` · ${e.entries.length === 0 ? "no entries" : e.entries.length === 1 ? "1 entry" : `${e.entries.length} entries`}`}
                   </div>
                 </button>
               </li>

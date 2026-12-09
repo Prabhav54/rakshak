@@ -29,13 +29,25 @@ PROCESSED = ROOT / "data" / "processed"
 SCEN = ROOT / "data" / "scenarios"
 
 
+def candidates(alerts: list[dict]):
+    """Each alert, plus each escalation step on its thread (an escalated alert stands for both kinds)."""
+    for a in alerts:
+        yield a, a["kind"], a["sec"]
+        for step in a.get("thread", []):
+            if step.get("kind") and step["kind"] != a["kind"]:
+                yield a, step["kind"], step["sec"]
+
+
 def score_alerts(alerts: list[dict], truth: list[dict]) -> dict:
-    matched, details, used = set(), [], set()
+    matched, details, used, used_steps = set(), [], set(), set()
     for t in truth:
         lo, hi = to_sec(t["window"][0]) - 60, to_sec(t["window"][1]) + 120
-        hit = next((a for a in alerts if a["kind"] == t["kind"] and lo <= a["sec"] <= hi and a["alert_id"] not in used), None)
+        hit_at = next(((a, sec) for a, kind, sec in candidates(alerts) if kind == t["kind"] and lo <= sec <= hi
+                       and (a["alert_id"], kind) not in used_steps), None)
+        hit = hit_at and dict(hit_at[0], sec=hit_at[1], ts=hit_at[0]["ts"][:11] + f"{hit_at[1] // 3600:02d}:{hit_at[1] % 3600 // 60:02d}")
         if hit:
             used.add(hit["alert_id"])
+            used_steps.add((hit["alert_id"], t["kind"]))
             matched.add(t["kind"])
         details.append({"kind": t["kind"], "expected_window": f"{t['window'][0]}-{t['window'][1]}", "via": t["via"],
                         "expected_severity": t["severity"], "found": bool(hit),
@@ -46,7 +58,7 @@ def score_alerts(alerts: list[dict], truth: list[dict]) -> dict:
     extra = [a for a in alerts if a["alert_id"] not in used]
     dups = [a for a in extra if a["kind"] in matched]
     fps = [a for a in extra if a["kind"] not in matched]
-    tp = len(used)
+    tp = len(used_steps)
     p = tp / (tp + len(fps)) if tp + len(fps) else 0
     r = tp / len(truth) if truth else 0
     f1 = 2 * p * r / (p + r) if p + r else 0

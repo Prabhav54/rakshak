@@ -34,11 +34,28 @@ export function centroid(site: Site, zoneId: string): [number, number] | null {
   return [p.reduce((a, q) => a + q[0], 0) / p.length, p.reduce((a, q) => a + q[1], 0) / p.length];
 }
 
+function cone(drone: { x: number; y: number }, cam: number[]) {
+  const dx = cam[0] - drone.x;
+  const dy = cam[1] - drone.y;
+  const len = Math.hypot(dx, dy) || 1;
+  const half = 5; // half-width of the footprint, in metres
+  const px = (-dy / len) * half;
+  const py = (dx / len) * half;
+  return [
+    [drone.x, drone.y],
+    [cam[0] + px, cam[1] + py],
+    [cam[0] - px, cam[1] - py],
+  ]
+    .map(([x, y]) => `${x},${H - y}`)
+    .join(" ");
+}
+
 export interface Pin {
   id: string;
   zone: string;
   label: string;
   tone: "known" | "unknown" | "alert" | "animal";
+  stale?: boolean; // last seen a while ago: drawn fainter
 }
 
 export default function SiteMap({
@@ -109,9 +126,15 @@ export default function SiteMap({
         })}
       <rect x={site.dock.x - 2} y={H - site.dock.y - 2} width="4" height="4" fill="none" stroke="#1193d4" strokeWidth="0.4" />
 
-      {path && path.length > 1 && (
-        <polyline points={path.map(([x, y]) => `${x},${H - y}`).join(" ")} fill="none" stroke="#d95b28" strokeOpacity="0.45" strokeWidth="0.4" strokeDasharray="1 0.8" />
-      )}
+      {/* Trail of the current mission only, fading out behind the drone. */}
+      {path?.slice(1).map(([x, y], i) => (
+        <line key={i} x1={path[i][0]} y1={H - path[i][1]} x2={x} y2={H - y} stroke="#d95b28" strokeWidth="0.45" strokeOpacity={0.08 + (0.6 * (i + 1)) / path.length} strokeLinecap="round" />
+      ))}
+
+      {alertZones.map((z) => {
+        const c = centroid(site, z);
+        return c ? <circle key={z} className="pulse-ring" cx={c[0]} cy={H - c[1]} r="4" fill="none" stroke="#ef4444" strokeWidth="0.5" /> : null;
+      })}
 
       {pins?.map((p) => {
         const c = centroid(site, p.zone);
@@ -121,7 +144,7 @@ export default function SiteMap({
         const y = H - c[1] - 3.2;
         const color = p.tone === "alert" ? "#ef4444" : p.tone === "known" ? "#10b981" : p.tone === "animal" ? "#1193d4" : "#f2c202";
         return (
-          <g key={p.id}>
+          <g key={p.id} opacity={p.stale ? 0.45 : 1}>
             <circle cx={x} cy={y} r="1.3" fill={color} />
             <text x={x + 1.8} y={y + 0.9} fontSize="2.2" fill={color} className="mono">
               {p.id}
@@ -133,8 +156,8 @@ export default function SiteMap({
 
       {drone && camera && (
         <g>
-          <line x1={drone.x} y1={H - drone.y} x2={camera[0]} y2={H - camera[1]} stroke="#d95b28" strokeWidth="0.3" strokeDasharray="0.8 0.6" />
-          <circle cx={camera[0]} cy={H - camera[1]} r="2.2" fill="none" stroke="#d95b28" strokeWidth="0.35" />
+          {/* Camera footprint: a cone from the drone to where the gimbal is looking. */}
+          <polygon points={cone(drone, camera)} fill="rgba(217,91,40,0.14)" stroke="#d95b28" strokeOpacity="0.5" strokeWidth="0.25" />
           <g transform={`translate(${drone.x} ${H - drone.y}) rotate(${drone.h})`}>
             <polygon points="0,-2.6 1.8,1.8 0,0.9 -1.8,1.8" fill="#d95b28" stroke="#fff" strokeWidth="0.25" />
           </g>

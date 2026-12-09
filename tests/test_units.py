@@ -222,3 +222,12 @@ def test_made_up_citations_are_removed():
     text, cited, bad = check_citations("day1", "Entered at 08:13 [day1-00128]. Also seen [day1-08:14].")
     assert [c["frame_id"] for c in cited] == ["day1-00128"]
     assert bad == ["day1-08:14"] and "08:14]" not in text
+
+
+def test_street_passes_merge_back_to_back_laps():
+    from backend.core.memory import Memory
+    from backend.core.reasoner import street_passes
+    mem = Memory()
+    # Seen at 15:07, then twice within one pass (15:24 and 15:27), then at 15:48: three passes, not four.
+    mem.track["V-005"] = [(s, "street", "moving", f"f{s}") for s in (54420, 55440, 55620, 56880)]
+    assert len(street_passes(mem, "V-005")) == 3

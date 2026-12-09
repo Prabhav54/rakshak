@@ -160,8 +160,13 @@ body {
   }
 }
 
+.pulse-ring {
+  animation: pulse-ring 1.8s ease-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .toast {
+  .toast,
+  .pulse-ring {
     animation: none;
   }
 }

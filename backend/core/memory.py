@@ -109,11 +109,17 @@ class Memory:
         self.counters[kind] += 1
         return f"{PREFIX[kind]}-{self.counters[kind]:03d}"
 
-    def resolve(self, obs: ObjectObs, zone: str, ts: str, frame_id: str, taken: set[str]) -> tuple[Entity, bool]:
-        """Find (or create) the entity for this object. Returns (entity, is_new)."""
+    def resolve(self, obs: ObjectObs, zone: str, ts: str, frame_id: str, taken: set[str],
+                carried: bool = False) -> tuple[Entity, bool]:
+        """Find (or create) the entity for this object. Returns (entity, is_new).
+        carried=True: a parcel in someone's hands is the parcel they picked up, wherever they are now."""
         sec = sec_of_iso(ts)
         best, best_score = None, MATCH_THRESHOLD - 0.001
-        for ent in self.entities.values():
+        if carried:
+            held = [e for e in self.entities.values() if e.label == obs.label and e.entity_id not in taken
+                    and (e.on_site or e.carried_by)]
+            best = max(held, key=lambda e: e.last_seen, default=None)
+        for ent in ([] if best else self.entities.values()):
             if ent.entity_id in taken:  # two objects in one frame are two different things
                 continue
             s = match_score(obs, ent, zone, sec, self.last_zone_sec)

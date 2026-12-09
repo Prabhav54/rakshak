@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[2]
 PROMPT = ROOT / "prompts" / "rule_compiler_v1.md"
 EXAMPLES_PATH = ROOT / "data" / "processed" / "rule_examples.json"
 EVENT_TYPES = {"FIRST_SEEN", "ZONE_SIGHTING", "ENTER", "EXIT", "DWELL", "STATE_OBSERVED", "STATE_CHANGE",
-               "OBJECT_LEFT", "OBJECT_REMOVED", "HAZARD", "LOW_VISIBILITY", "BATTERY_LOW", "WIND_HIGH", "GPS_LOST",
+               "OBJECT_LEFT", "OBJECT_REMOVED", "CARRIED", "HAZARD", "LOW_VISIBILITY", "BATTERY_LOW", "WIND_HIGH", "GPS_LOST",
                "GEOFENCE_BREACH"}
 
 

@@ -23,7 +23,9 @@ function MissionControl() {
   const { data: entities } = useScenarioData<Entity[]>("entities");
   const { data: summaries } = useScenarioData<Summaries>("summaries");
 
-  const [idx, setIdx] = useState(0);
+  // null = not touched yet: show the end of the day, with full-day totals.
+  const [pos, setIdx] = useState<number | null>(null);
+  const [focus, setFocus] = useState<string | null>(null);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(8);
   const [toasts, setToasts] = useState<Alert[]>([]);
@@ -33,16 +35,18 @@ function MissionControl() {
     if (!playing || !frames) return;
     const t = setInterval(() => {
       setIdx((i) => {
-        if (i + 1 >= frames.length) {
+        const cur = i ?? frames.length - 1;
+        if (cur + 1 >= frames.length) {
           setPlaying(false);
-          return i;
+          return cur;
         }
-        return i + 1;
+        return cur + 1;
       });
     }, 1000 / speed);
     return () => clearInterval(t);
   }, [playing, speed, frames]);
 
+  const idx = pos ?? (frames ? frames.length - 1 : 0);
   const f = frames?.[Math.min(idx, (frames?.length || 1) - 1)];
   const sec = f?.s ?? 0;
 
@@ -82,22 +86,42 @@ function MissionControl() {
   const pastLogs = logs.filter((l) => l.sec <= sec);
   const mission = missions.find((m) => idx >= m.start && idx <= m.end);
   const path = mission ? frames.slice(Math.max(mission.start, idx - 40), idx + 1).filter((x) => x.x !== null).map((x) => [x.x!, x.y!] as [number, number]) : [];
-  const pins: Pin[] = (f?.e || [])
-    .filter((id): id is string => !!id && !!entityById[id] && entityById[id].label !== "gate")
-    .map((id) => {
+  // Every mover seen in the last 30 minutes, pinned where it was last seen.
+  const lastSeen = new Map<string, { zone: string; s: number }>();
+  for (let i = idx; i >= 0 && frames[i].s > sec - 1800; i--) {
+    for (const id of frames[i].e || []) if (id && !lastSeen.has(id)) lastSeen.set(id, { zone: frames[i].z, s: frames[i].s });
+  }
+  const pins: Pin[] = [...lastSeen.entries()]
+    .filter(([id]) => entityById[id] && ["person", "vehicle", "animal", "hazard"].includes(entityById[id].kind))
+    .map(([id, at]) => {
       const e = entityById[id];
-      return { id, zone: f!.z, label: e.name, tone: alertedEntities.has(id) ? "alert" : e.kind === "animal" ? "animal" : e.known || e.expected ? "known" : "unknown" };
+      return { id, zone: at.zone, label: e.name, stale: sec - at.s > 300, tone: alertedEntities.has(id) ? "alert" : e.kind === "animal" ? "animal" : e.known || e.expected ? "known" : "unknown" };
     });
   const seenSoFar = new Set(frames.slice(0, idx + 1).flatMap((x) => x.e || []).filter(Boolean)).size;
   const sevCount = (s: string) => pastAlerts.filter((a) => a.severity === s).length;
 
-  const jump = (target: number) => {
-    const i = frames.findIndex((x) => x.s >= target - 30);
-    if (i >= 0) {
-      setIdx(i);
-      lastSec.current = frames[i].s - 1;
-    }
+  // Jump to where the incident starts (its first evidence frame), not to when the alert was raised.
+  const jump = (alertId: string) => {
+    const a = alerts.find((x) => x.alert_id === alertId);
+    if (!a) return;
+    const ev = new Set(a.evidence_frame_ids);
+    const hits = frames.map((x, i) => (ev.has(x.id) ? i : -1)).filter((i) => i >= 0);
+    const i = hits.length ? Math.min(...hits) : frames.findIndex((x) => x.s >= a.sec);
+    if (i < 0) return;
+    setPlaying(false);
+    setIdx(i);
+    setFocus(a.alert_id);
+    lastSec.current = frames[i].s;
   };
+  const replay = () => {
+    setFocus(null);
+    setIdx(0);
+    lastSec.current = -1;
+    setPlaying(true);
+  };
+  const focused = alerts.find((a) => a.alert_id === focus);
+  const feed = [...pastAlerts].reverse().slice(0, 5);
+  if (focused && !feed.includes(focused)) feed.unshift(focused);
 
   return (
     <div className="space-y-5">
@@ -112,17 +136,17 @@ function MissionControl() {
         <label className="flex items-center gap-2 text-sm">
           <span className="eyebrow">Jump to incident</span>
           <select
-            className="input"
+            className="input max-w-[min(28rem,80vw)]"
             value=""
             onChange={(e) => {
-              if (e.target.value) jump(Number(e.target.value));
+              if (e.target.value) jump(e.target.value);
             }}
           >
             <option value="">Choose…</option>
             {alerts
               .filter((a) => a.severity !== "INFO")
               .map((a) => (
-                <option key={a.alert_id} value={a.sec}>
+                <option key={a.alert_id} value={a.alert_id}>
                   {hhmm(a.sec)} · {a.message}
                 </option>
               ))}
@@ -155,17 +179,20 @@ function MissionControl() {
             drone={f && f.x !== null ? { x: f.x, y: f.y!, h: f.h } : null}
             path={path}
             pins={pins}
-            alertZones={pastAlerts.filter((a) => a.sec > sec - 600 && a.zone).map((a) => a.zone!)}
+            alertZones={[...new Set(pastAlerts.filter((a) => a.sec > sec - 1800 && a.zone).map((a) => a.zone!))]}
           />
           <div className="mt-3 space-y-3">
             <div className="flex flex-wrap items-center gap-2">
-              <button className="btn" onClick={() => setPlaying((p) => !p)} aria-label={playing ? "Pause replay" : "Play replay"}>
+              <button className="btn" onClick={replay} aria-label="Replay the day from 00:00">
+                Replay day
+              </button>
+              <button className="btn btn-ghost" onClick={() => setPlaying((p) => !p)} aria-label={playing ? "Pause replay" : "Play replay"}>
                 {playing ? "Pause" : "Play"}
               </button>
-              <button className="btn btn-ghost" onClick={() => setIdx((i) => Math.max(0, i - 1))} aria-label="Previous frame">
+              <button className="btn btn-ghost" onClick={() => setIdx(Math.max(0, idx - 1))} aria-label="Previous frame">
                 ←
               </button>
-              <button className="btn btn-ghost" onClick={() => setIdx((i) => Math.min(frames.length - 1, i + 1))} aria-label="Next frame">
+              <button className="btn btn-ghost" onClick={() => setIdx(Math.min(frames.length - 1, idx + 1))} aria-label="Next frame">
                 →
               </button>
               <div className="flex items-center gap-1" role="group" aria-label="Replay speed">
@@ -222,12 +249,13 @@ function MissionControl() {
               <Link href="/alerts" className="text-xs text-muted hover:text-brand">All alerts →</Link>
             </div>
             <ul className="mt-3 space-y-2">
-              {pastAlerts.length === 0 && <li className="text-sm text-muted">Nothing yet.</li>}
-              {[...pastAlerts].reverse().slice(0, 5).map((a) => (
-                <li key={a.alert_id} className="flex flex-wrap items-center gap-2 text-sm">
+              {feed.length === 0 && <li className="text-sm text-muted">Nothing yet.</li>}
+              {feed.map((a) => (
+                <li key={a.alert_id} className={`flex flex-wrap items-center gap-2 rounded text-sm ${a.alert_id === focus ? "-mx-2 bg-brand-tint px-2 py-1.5 ring-1 ring-brand" : ""}`}>
                   <SeverityBadge s={a.severity} />
                   <span className="flex-1">{a.message}</span>
                   {a.source === "llm" && <SourceBadge source="llm" />}
+                  {a.sec > sec && <span className="mono text-[10px] text-muted">raised {hhmm(a.sec)}</span>}
                 </li>
               ))}
             </ul>

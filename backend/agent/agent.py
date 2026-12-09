@@ -18,7 +18,7 @@ from backend.index import query as index
 from backend.llm.gemini import CHAINS, LLMUnavailable, get_llm
 
 ROOT = Path(__file__).resolve().parents[2]
-SYSTEM = (ROOT / "prompts" / "agent_v2.md").read_text()
+SYSTEM = (ROOT / "prompts" / "agent_v3.md").read_text()
 CACHE_PATH = ROOT / "data" / "processed" / "agent_cache.json"
 MAX_STEPS = 6
 FRAME_RE = re.compile(r"\b(?:day\d|video_\w+?)-[0-9A-Za-z:_-]*\d")  # broad on purpose: anything id-like gets checked
@@ -52,8 +52,11 @@ def check_citations(scenario: str, text: str) -> tuple[str, list[dict], list[str
     db = index.connect()
     cited, bad = [], []
     for fid in dict.fromkeys(FRAME_RE.findall(text)):
+        # A day's answer may also cite the real-video clip (list_objects with source="video").
+        source = fid.split("-")[0]
+        allowed = source == scenario or source.startswith("video")
         row = db.execute("SELECT frame_id, sec, zone, description FROM frames WHERE frame_id = ? AND scenario = ?",
-                         (fid, scenario)).fetchone()
+                         (fid, source)).fetchone() if allowed else None
         if row:
             cited.append({"frame_id": fid, "time": f"{row['sec'] // 3600:02d}:{row['sec'] % 3600 // 60:02d}",
                           "zone": row["zone"], "description": row["description"]})

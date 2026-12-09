@@ -44,6 +44,7 @@ class Rule(BaseModel):
     action: Action = Field(default_factory=Action)
     cooldown_min: float = 30
     cooldown_by: str = "entity"  # entity | zone | rule
+    escalates: list[str] = []    # kinds this rule escalates on the same entity instead of a new alert
     enabled: bool = True
 
 

@@ -64,6 +64,7 @@ class Entity(BaseModel):
     entries: list[str] = []
     exits: list[str] = []
     on_site: bool = False
+    carried_by: str | None = None  # a parcel in someone's hands moves with them
     notes: str = ""
 
 
@@ -94,6 +95,13 @@ class Alert(BaseModel):
     confidence: float = 1.0
     recommendation: str = ""
     status: Literal["open", "acked", "dismissed", "false_positive"] = "open"
+    model: str | None = None           # LLM alerts: which model and prompt produced it
+    prompt_version: str | None = None
+    reasoning: str = ""
+    trigger: str | None = None          # LLM alerts: "patrol_end" sweep or the event that prompted the call
+    # One incident, one alert: escalations, verification results and linked decisions are steps on it.
+    thread: list[dict] = []
+    linked_to: str | None = None
 
 
 class LogLine(BaseModel):

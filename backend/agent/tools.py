@@ -69,6 +69,34 @@ def list_entities(scenario: str, kind: str = "") -> dict:
     return {"totals": totals, "entities": out}
 
 
+FIXTURES = {"gate", "garage door", "dock lid"}
+GROUPS = {"vehicle": "vehicles", "person": "people", "animal": "animals", "hazard": "hazards", "object": "items"}
+
+
+def inventory(scenario: str) -> dict:
+    """Everything that was detected, grouped. 'Objects' in a question means all of it, not just kind=object."""
+    groups: dict[str, list] = {g: [] for g in [*GROUPS.values(), "fixtures"]}
+    for e in _load(scenario, "entities"):
+        group = GROUPS.get(e["kind"], "items")
+        if e["kind"] == "object" and e["name"].lower() in FIXTURES:
+            group = "fixtures"
+        groups[group].append({"id": e["entity_id"], "name": e["name"], "first_seen": e["first_seen"][11:16],
+                              "first_frame": e["sightings"][0], "frames_seen": len(e["sightings"])})
+    counts = {g: len(v) for g, v in groups.items() if v}
+    words = ", ".join(f"{n} {g}" for g, n in counts.items())
+    return {"scenario": scenario, "counts": counts, "in_words": f"{sum(counts.values())} distinct things tracked: {words}.",
+            "groups": {g: v for g, v in groups.items() if v}}
+
+
+def list_objects(scenario: str, source: str = "day") -> dict:
+    """source='video' answers for the real-video clip, whatever scenario the user is looking at."""
+    out = inventory(scenario)
+    if source == "video" and not scenario.startswith("video"):
+        out["real_video_clip"] = inventory("video_oakpark") | {
+            "note": "The real-video clip (Oak Park flyover) is separate from this scripted day."}
+    return out
+
+
 def get_entity(scenario: str, entity_id: str) -> dict:
     e = next((x for x in _load(scenario, "entities") if x["entity_id"] == entity_id.upper()), None)
     if not e:
@@ -164,6 +192,9 @@ TOOLS = {
     "list_entities": (list_entities, "List every tracked entity today (people, vehicles, animals, objects) with "
                       "status, entry/exit counts and zones. Use for 'what was seen', counts, residents.",
                       {"kind": "string: person|vehicle|animal|object|hazard or empty"}),
+    "list_objects": (list_objects, "Everything detected, grouped as vehicles / people / animals / hazards / items / "
+                     "fixtures, with counts and first-seen times. Use for any 'what objects / what was seen' question. "
+                     "source='video' gives the real-video clip.", {"source": "string: day|video"}),
     "get_entity": (get_entity, "Full history of one entity: entries, exits, every sighting episode with frame ids.",
                    {"entity_id": "string like V-003"}),
     "get_timeline": (get_timeline, "Log lines and alerts between two times.", {"start": "HH:MM", "end": "HH:MM"}),

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { FrameChip, PageTitle } from "@/components/ui";
+import { Markdown } from "@/components/Markdown";
 import { API, live } from "@/lib/api";
 import { useStore } from "@/lib/store";
 
@@ -132,7 +133,7 @@ function AnswerCard({ a }: { a: Answer }) {
   const tools = a.trace.filter((s) => s.type === "tool");
   return (
     <div className="card p-4">
-      <div className="whitespace-pre-wrap leading-relaxed">{a.answer}</div>
+      <Markdown text={a.answer} />
       {a.citations.length > 0 && (
         <div className="mt-3 flex flex-wrap items-center gap-1.5">
           <span className="mono text-[11px] text-muted">CITED</span>

@@ -5,8 +5,10 @@
     python -m backend.core.pipeline day1 --no-llm        # ablation: regex perception, no reasoner
 
 For each frame: fuse telemetry -> zone, perceive objects, update memory, derive events, check rules,
-run actions (which may add verification frames to the queue). At the end of each patrol the reasoner
-reads the memory and may add pattern alerts. Everything is written to data/processed/<day>/.
+run actions (which may add verification frames to the queue). High-signal events (a parcel picked up by
+a stranger, an unknown car passing again) get a focused reasoner call straight away, and at the end of
+each patrol the reasoner reads the whole memory for slower patterns. Everything is written to
+data/processed/<day>/.
 """
 import argparse
 import heapq
@@ -20,14 +22,23 @@ from backend.core.events import EventBuilder
 from backend.core.fusion import frame_zone
 from backend.core.memory import Memory
 from backend.core.perception import perceive_texts
-from backend.core.reasoner import Reasoner
+from backend.core.reasoner import Reasoner, street_passes
 from backend.core.rules import RuleEngine, load_rules
-from backend.core.schemas import Observation
+from backend.core.schemas import Alert, Observation
 from backend.core.summaries import day_digest, fallback_mission_summary, window_summaries
 from backend.sim import scenarios
 
 ROOT = Path(__file__).resolve().parents[2]
 SCEN = ROOT / "data" / "scenarios"
+
+
+SEVERITY_RANK = {"INFO": 0, "WARNING": 1, "CRITICAL": 2, "EMERGENCY": 3}
+FLIGHT_LIMITS = {"high_wind", "low_battery", "gps_loss"}
+
+
+def step(alert: Alert, kind: str, text: str, by: str | None = None, **extra) -> dict:
+    return {"ts": alert.ts, "sec": alert.sec, "step": kind, "kind": alert.kind, "severity": alert.severity,
+            "text": text, "by": by} | extra
 
 
 def lighting(sec: int) -> str:
@@ -36,7 +47,8 @@ def lighting(sec: int) -> str:
 
 class DayRun:
     def __init__(self, name: str, use_llm=True, use_reasoner=True, reasoner_chain="strong",
-                 perception_prompt="v1", reasoner_prompt="v1", frames_override=None, verbose=True, write=True):
+                 perception_prompt="v1", reasoner_prompt="v2", frames_override=None, verbose=True, write=True,
+                 event_triggers=True):
         self.name = name
         self.day = scenarios.load(name)
         self.use_llm = use_llm
@@ -56,6 +68,10 @@ class DayRun:
         self.mission_summaries: list[dict] = []
         self.readings: dict = {}
         self.skipped_for_verification = 0
+        self.event_triggers = event_triggers
+        self.triggered: set[tuple] = set()
+        self.passes_seen: dict[str, int] = {}
+        self.verifying: dict[str, Alert] = {}  # verification mission id -> the alert it is checking
 
     def say(self, *a):
         if self.verbose:
@@ -107,17 +123,38 @@ class DayRun:
                                     "description": fr["description"], "telemetry": t, "lighting": obs.lighting,
                                     "visibility": obs.visibility})
 
-            for ev in self.builder.process(obs, t):
+            new_events = self.builder.process(obs, t)
+            for ev in new_events:
                 for alert, rule in self.engine.evaluate(ev):
-                    self.alerts.append(alert)
-                    self.say(f"  ALERT {alert.severity:9s} {alert.message}")
-                    new_frames = self.actions.run(rule.action.type, rule.action.seconds, alert, t, patrol)
+                    target = self.escalation_target(alert, rule)
+                    if target:
+                        self.engine.count -= 1  # folded into an existing alert, so its id is free again
+                        self.escalate(target, alert, rule)
+                    else:
+                        alert.thread = [step(alert, "raised", alert.message, rule.id)]
+                        self.alerts.append(alert)
+                        self.say(f"  ALERT {alert.severity:9s} {alert.message}")
+                        target = alert
+                    if alert.kind in FLIGHT_LIMITS:
+                        self.check_conflict(alert)
+                    new_frames = self.actions.run(rule.action.type, rule.action.seconds,
+                                                  alert.model_copy(update={"alert_id": target.alert_id}), t, patrol)
                     if new_frames:
+                        self.verifying[new_frames[0]["mission_id"]] = target
                         self.perceive([f["description"] for f in new_frames])
                         for nf in new_frames:
                             order += 1
                             heapq.heappush(queue, (sec_of_iso(nf["ts"]), order, nf))
                         hold = (sec_of_iso(new_frames[0]["ts"]), sec_of_iso(new_frames[-1]["ts"]) + 5)
+            self.check_verification(obs, mission)
+            if self.use_reasoner and self.event_triggers:
+                for trigger, entity_ids in self.triggers(obs, new_events):
+                    known = {o.frame_id for o in self.observations}
+                    new = self.reasoner.focused(trigger, entity_ids, obs.ts, obs.sec, self.builder.events,
+                                                self.alerts, known)
+                    for a in new:
+                        self.say(f"  ALERT {a.severity:9s} [llm now {a.confidence:.2f}] {a.message}")
+                    self.alerts.extend(new)
 
         if patrol:
             self.end_mission(patrol, patrol_start, last_obs, patrol_events_from, patrol_alerts_from, patrol_logs_from)
@@ -125,6 +162,103 @@ class DayRun:
             if self.use_reasoner else {"digest": "", "one_sentence": "", "model": "skipped"}
         self.elapsed = time.time() - t0
         return self.save(digest)
+
+    # ---- one incident, one alert ---------------------------------------------------------------
+    def escalation_target(self, alert: Alert, rule) -> Alert | None:
+        """An open alert this one escalates: same entity, a kind the rule lists, raised in the last 30 min."""
+        if not rule.escalates or not alert.entity_ids:
+            return None
+        return next((a for a in reversed(self.alerts) if a.kind in rule.escalates and alert.sec - a.sec < 1800
+                     and set(a.entity_ids) & set(alert.entity_ids)), None)
+
+    def escalate(self, target: Alert, alert: Alert, rule):
+        if SEVERITY_RANK[alert.severity] > SEVERITY_RANK[target.severity]:
+            target.severity = alert.severity
+        target.message, target.recommendation = alert.message, alert.recommendation
+        target.evidence_frame_ids = list(dict.fromkeys(target.evidence_frame_ids + alert.evidence_frame_ids))
+        target.thread.append(step(alert, "escalated", f"Escalated to {alert.severity}: {alert.message}", rule.id))
+        self.say(f"  ESCALATE {target.alert_id} -> {alert.severity} {alert.message}")
+        self.maybe_police(target, alert.ts, alert.sec)
+
+    def check_verification(self, obs: Observation, mission: str):
+        target = self.verifying.get(mission)
+        if not target or any(s["step"] == "verified" for s in target.thread):
+            return
+        seen = set(self.builder.frame_entities.get(obs.frame_id) or []) & set(target.entity_ids)
+        if seen:
+            target.evidence_frame_ids.append(obs.frame_id)
+            target.thread.append({"ts": obs.ts, "sec": obs.sec, "step": "verified", "kind": target.kind,
+                                  "severity": target.severity, "by": mission,
+                                  "text": f"Verification flight {mission} confirms the person is still there, {hhmm(obs.sec)}.",
+                                  "frame_id": obs.frame_id})
+            self.maybe_police(target, obs.ts, obs.sec)
+
+    def maybe_police(self, target: Alert, ts: str, sec: int):
+        steps = {s["step"] for s in target.thread}
+        if target.severity == "CRITICAL" and "verified" in steps and "recommend" not in steps:
+            target.recommendation = ("Person confirmed on site after the verification flight and loitering: call the "
+                                     "police and send the on-call guard; keep the drone on the person.")
+            target.thread.append({"ts": ts, "sec": sec, "step": "recommend", "kind": target.kind,
+                                  "severity": target.severity, "by": "escalation policy",
+                                  "text": target.recommendation})
+
+    def check_conflict(self, flight: Alert):
+        emergency = next((a for a in reversed(self.alerts) if a.severity == "EMERGENCY" and flight.sec - a.sec < 1800
+                          and not any(s["step"] == "conflict" for s in a.thread)), None)
+        if not emergency:
+            return
+        if self.use_reasoner:
+            res = self.reasoner.conflict(emergency, flight, flight.sec)
+        else:
+            res = {"decision": "Return to dock: flight-safety limits are not overridden.",
+                   "recommendation": "Rely on fixed cameras and the fire service; ask a resident to check from a safe place.",
+                   "reasoning": "Reasoner off; default policy.", "by": "default policy"}
+        flight.linked_to = emergency.alert_id
+        emergency.thread.append({"ts": flight.ts, "sec": flight.sec, "step": "conflict", "kind": emergency.kind,
+                                 "severity": emergency.severity, "by": res["by"], "linked_alert": flight.alert_id,
+                                 "text": f"{res['decision']} {res['recommendation']}", "reasoning": res["reasoning"]})
+        self.say(f"  CONFLICT {emergency.alert_id} vs {flight.alert_id}: {res['decision']}")
+
+    # ---- event triggers for the reasoner -------------------------------------------------------
+    def triggers(self, obs: Observation, events) -> list[tuple[str, list[str]]]:
+        out = []
+        mem = self.mem
+
+        def unknown(eid):
+            e = mem.entities.get(eid or "")
+            return e is not None and not e.known and not e.expected
+
+        def fire(key, text, ids):
+            if key not in self.triggered:
+                self.triggered.add(key)
+                out.append((text, ids))
+
+        for ev in events:
+            carrier = ev.details.get("carrier")
+            if ev.type in ("CARRIED", "OBJECT_REMOVED") and unknown(carrier):
+                fire(("parcel", ev.entity_id), f"{mem.display_name(mem.entities[ev.entity_id])} picked up by "
+                     f"{mem.display_name(mem.entities[carrier]).lower()} ({carrier}) at {ev.zone}, {hhmm(ev.sec)}",
+                     [ev.entity_id, carrier])
+        for eid in set(self.builder.frame_entities.get(obs.frame_id) or []):
+            if not unknown(eid):
+                continue
+            ent = mem.entities[eid]
+            name = mem.display_name(ent)
+            if obs.zone == "street" and ent.kind in ("vehicle", "person"):
+                n = len(street_passes(mem, eid))
+                if n >= 2 and n > self.passes_seen.get(eid, 1):
+                    self.passes_seen[eid] = n
+                    fire(("pass", eid, n), f"Unknown {name.lower()} ({eid}) passing the house again: street pass {n}, "
+                         f"{hhmm(obs.sec)}", [eid])
+            sides = {z for z in ent.zones_visited if z.startswith("perimeter")}
+            if ent.kind == "person" and len(sides) >= 2:
+                fire(("probe", eid), f"Unknown {name.lower()} ({eid}) seen at {len(sides)} sides of the perimeter "
+                     f"({', '.join(sorted(sides))}), {hhmm(obs.sec)}", [eid])
+            parcels = [p for p in mem.entities.values() if p.label == "package" and p.on_site]
+            if ent.kind == "person" and obs.zone == "front_porch" and parcels:
+                fire(("porch", eid), f"Unknown {name.lower()} ({eid}) at the front porch while a parcel is there, "
+                     f"{hhmm(obs.sec)}", [eid, *(p.entity_id for p in parcels)])
+        return out
 
     def end_mission(self, mission_id, start_sec, last_obs, ev_from, al_from, log_from):
         events = self.builder.events[ev_from:]
@@ -161,7 +295,7 @@ class DayRun:
             "entities": self.mem.snapshot(),
             "events": [e.model_dump() for e in self.builder.events],
             "alerts": [a.model_dump() for a in sorted(self.alerts, key=lambda a: a.sec)],
-            "logs": [l.model_dump() for l in self.builder.logs],
+            "logs": [l.model_dump() for l in self.builder.final_logs()],
             "actions": self.actions.log,
             "decisions": self.engine.decisions,
             "summaries": {"windows": window_summaries(self.builder.logs), "missions": self.mission_summaries,
@@ -185,8 +319,11 @@ def main():
     ap.add_argument("day")
     ap.add_argument("--rules-only", action="store_true")
     ap.add_argument("--no-llm", action="store_true")
+    ap.add_argument("--patrol-end-only", action="store_true", help="ablation: no event-triggered reasoner calls")
+    ap.add_argument("--model", help="pin the reasoner to one model for the whole run (no fallback)")
     args = ap.parse_args()
-    run = DayRun(args.day, use_llm=not args.no_llm, use_reasoner=not args.rules_only and not args.no_llm)
+    run = DayRun(args.day, use_llm=not args.no_llm, use_reasoner=not args.rules_only and not args.no_llm,
+                 reasoner_chain=[args.model] if args.model else "strong", event_triggers=not args.patrol_end_only)
     res = run.run()
     print("\nLOG (first 25)")
     for l in res["logs"][:25]:

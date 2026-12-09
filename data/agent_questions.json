@@ -1,23 +1,25 @@
 {
- "day1": [
-  "Show all truck events",
-  "How many times did the blue F150 enter today?",
-  "Anything suspicious after 10pm?",
-  "Was the package collected by a resident?",
-  "Why did you raise the loitering alert at the main gate?",
-  "Who was at the pool around 11am, and why was there no alert?",
-  "What happened with the grey sedan?",
-  "Did the drone have any flight problems today?",
-  "Summarise the day in one sentence."
- ],
- "day2": [
-  "Was there any intrusion last night?",
-  "How many vehicles came in today?",
-  "Summarise the day in one sentence."
- ],
- "video_oakpark": [
-  "What objects were in the video?",
-  "Summarise the video in one sentence.",
-  "Were there any people or vehicles moving?"
- ]
+  "day1": [
+    "What objects were in the video?",
+    "Show all truck events",
+    "How many times did the blue F150 enter today?",
+    "Anything suspicious after 10pm?",
+    "Was the package collected by a resident?",
+    "Why did you raise the loitering alert at the main gate?",
+    "Who was at the pool around 11am, and why was there no alert?",
+    "What happened with the grey sedan?",
+    "Did the drone have any flight problems today?",
+    "Summarise the day in one sentence."
+  ],
+  "day2": [
+    "What objects were in the video?",
+    "Was there any intrusion last night?",
+    "How many vehicles came in today?",
+    "Summarise the day in one sentence."
+  ],
+  "video_oakpark": [
+    "What objects were in the video?",
+    "Summarise the video in one sentence.",
+    "Were there any people or vehicles moving?"
+  ]
 }
