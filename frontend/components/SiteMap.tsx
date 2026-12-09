@@ -1,0 +1,145 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+interface Zone {
+  id: string;
+  name: string;
+  polygons: number[][][];
+}
+interface Site {
+  zones: Zone[];
+  buildings: { name: string; polygon: number[][] }[];
+  dock: { x: number; y: number };
+  geofence: number[][];
+}
+
+let sitePromise: Promise<Site> | null = null;
+export function useSite() {
+  const [site, setSite] = useState<Site | null>(null);
+  useEffect(() => {
+    sitePromise ??= fetch("/snapshot/site.json").then((r) => r.json());
+    sitePromise.then(setSite);
+  }, []);
+  return site;
+}
+
+const H = 90;
+const pts = (poly: number[][]) => poly.map(([x, y]) => `${x},${H - y}`).join(" ");
+
+export function centroid(site: Site, zoneId: string): [number, number] | null {
+  const z = site.zones.find((z) => z.id === zoneId);
+  if (!z) return null;
+  const p = z.polygons[0];
+  return [p.reduce((a, q) => a + q[0], 0) / p.length, p.reduce((a, q) => a + q[1], 0) / p.length];
+}
+
+export interface Pin {
+  id: string;
+  zone: string;
+  label: string;
+  tone: "known" | "unknown" | "alert" | "animal";
+}
+
+export default function SiteMap({
+  activeZone,
+  drone,
+  path,
+  pins,
+  alertZones = [],
+  onZoneClick,
+}: {
+  activeZone?: string;
+  drone?: { x: number; y: number; h: number } | null;
+  path?: [number, number][];
+  pins?: Pin[];
+  alertZones?: string[];
+  onZoneClick?: (z: string) => void;
+}) {
+  const site = useSite();
+  if (!site) return <div className="aspect-[4/3] w-full animate-pulse rounded bg-surface-2" />;
+  const camera = drone ? [drone.x + 17.3 * Math.sin((drone.h * Math.PI) / 180), drone.y + 17.3 * Math.cos((drone.h * Math.PI) / 180)] : null;
+  const pinOffsets: Record<string, number> = {};
+
+  return (
+    <svg viewBox="-4 -4 128 98" className="w-full" role="img" aria-label="Site plan of Maple Residence with drone position">
+      <defs>
+        <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse">
+          <path d="M10 0H0V10" fill="none" stroke="#2a2a2a" strokeWidth="0.2" />
+        </pattern>
+      </defs>
+      <rect x="0" y="0" width="120" height="90" fill="url(#grid)" />
+      <polygon points={pts(site.geofence)} fill="none" stroke="#555" strokeDasharray="1.5 1" strokeWidth="0.3" />
+      {site.zones.map((z) =>
+        z.polygons.map((p, i) => {
+          const active = z.id === activeZone;
+          const alerting = alertZones.includes(z.id);
+          return (
+            <polygon
+              key={z.id + i}
+              points={pts(p)}
+              onClick={() => onZoneClick?.(z.id)}
+              className={onZoneClick ? "cursor-pointer" : ""}
+              fill={active ? "rgba(217,91,40,0.28)" : alerting ? "rgba(239,68,68,0.14)" : z.id === "street" ? "#202020" : "rgba(255,255,255,0.035)"}
+              stroke={active ? "#d95b28" : alerting ? "#ef4444" : "#3d3d3d"}
+              strokeWidth={active ? 0.6 : 0.3}
+            >
+              <title>{z.name}</title>
+            </polygon>
+          );
+        }),
+      )}
+      {site.buildings.map((b) => (
+        <g key={b.name}>
+          <polygon points={pts(b.polygon)} fill="#2e2e2e" stroke="#4a4a4a" strokeWidth="0.4" />
+          <text x={46} y={H - 64} fontSize="3" fill="#777" textAnchor="middle" className="mono">
+            HOUSE
+          </text>
+        </g>
+      ))}
+      {site.zones
+        .filter((z) => !z.id.startsWith("perimeter"))
+        .map((z) => {
+          const c = centroid(site, z.id)!;
+          return (
+            <text key={z.id} x={c[0]} y={H - c[1] + (z.id === "main_gate" ? 0.8 : 0)} fontSize="2.2" fill="#8a8a8a" textAnchor="middle" className="mono" style={{ textTransform: "uppercase", letterSpacing: "0.1em" }}>
+              {z.name}
+            </text>
+          );
+        })}
+      <rect x={site.dock.x - 2} y={H - site.dock.y - 2} width="4" height="4" fill="none" stroke="#1193d4" strokeWidth="0.4" />
+
+      {path && path.length > 1 && (
+        <polyline points={path.map(([x, y]) => `${x},${H - y}`).join(" ")} fill="none" stroke="#d95b28" strokeOpacity="0.45" strokeWidth="0.4" strokeDasharray="1 0.8" />
+      )}
+
+      {pins?.map((p) => {
+        const c = centroid(site, p.zone);
+        if (!c) return null;
+        const k = (pinOffsets[p.zone] = (pinOffsets[p.zone] ?? -1) + 1);
+        const x = c[0] - 4 + k * 5;
+        const y = H - c[1] - 3.2;
+        const color = p.tone === "alert" ? "#ef4444" : p.tone === "known" ? "#10b981" : p.tone === "animal" ? "#1193d4" : "#f2c202";
+        return (
+          <g key={p.id}>
+            <circle cx={x} cy={y} r="1.3" fill={color} />
+            <text x={x + 1.8} y={y + 0.9} fontSize="2.2" fill={color} className="mono">
+              {p.id}
+            </text>
+            <title>{p.label}</title>
+          </g>
+        );
+      })}
+
+      {drone && camera && (
+        <g>
+          <line x1={drone.x} y1={H - drone.y} x2={camera[0]} y2={H - camera[1]} stroke="#d95b28" strokeWidth="0.3" strokeDasharray="0.8 0.6" />
+          <circle cx={camera[0]} cy={H - camera[1]} r="2.2" fill="none" stroke="#d95b28" strokeWidth="0.35" />
+          <g transform={`translate(${drone.x} ${H - drone.y}) rotate(${drone.h})`}>
+            <polygon points="0,-2.6 1.8,1.8 0,0.9 -1.8,1.8" fill="#d95b28" stroke="#fff" strokeWidth="0.25" />
+          </g>
+        </g>
+      )}
+    </svg>
+  );
+}
