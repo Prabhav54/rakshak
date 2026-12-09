@@ -45,8 +45,12 @@ Built with Claude Code as the coding assistant; Gemini is the only model the pro
 - `gemini-3.8-flash` took 50–155 s per reasoner call and often returned 503; the adapter fell back to
   `gemini-3.6-flash` when needed. All 11 expected alerts fired, including the two only the reasoner can
   catch (package theft, grey car casing the street).
-- The first daily digest said "gate tampering". The gate was only left open, so that was an overstatement.
-  The rerun's digest is accurate. Digests are shown with their model name so a reader can judge them.
+- The digest mentions "gate tampering". I first took that for an overstatement, then checked the scenario:
+  the hooded person is scripted as "trying the gate latch" and "rattling the main gate", so it is right.
+  Digests are shown with their model name so a reader can judge them.
+- After the day-2 fixes, a rerun of day 1 raised "New furniture detected in backyard, 21:35" (INFO).
+  Flash-Lite had turned "Backyard clear, furniture in place." into an object. Fixed parts of the property
+  (furniture, plants, fences…) are now dropped after perception, with a regression test.
 
 ## 6. Dashboard, and a bug it exposed
 - Next.js 16 with Cache Components: pages are client components reading the API with a snapshot fallback.
@@ -55,6 +59,21 @@ Built with Claude Code as the coding assistant; Gemini is the only model the pro
   than "entering", and the code treated a first sighting as "already parked inside". Now a first sighting
   moving at the main gate counts as an arrival, with a regression test. This was found by looking at the UI,
   not by the tests, which is why the scenario tests now also run on the LLM output.
+
+## 6b. Day 2 run, and two reasoner problems
+- All three expected day-2 alerts fired (intrusion 02:02, low battery 13:12, gate open 23:00). The reasoner
+  added two more, and both were wrong:
+  - "Unknown person in black crouching in backyard, 02:09" was the same intruder rule A-001 had already
+    caught. De-duplication only compared alerts of the same kind. Now any LLM alert about an entity that
+    already has an alert within the hour is dropped as a follow-up (it shows in the reasoner trace as
+    "duplicate of A-001").
+  - "Unknown vehicle parked in garage, 09:38" was the blue F150. The truth file says it must not alert, but
+    nothing in the owner context told the agent whose truck it was, so the reasoner was not unreasonable.
+    The scenario was inconsistent. I added one owner note ("the F150 belongs to our handyman") instead of
+    allowlisting it, so logs still name it "Blue Ford F150". The before/after is in EXPERIMENTS.md.
+- The before-fix outputs are kept in `data/processed/experiments/` so these comparisons can be re-scored.
+- By now `gemini-3.8-flash` had used its 20 requests for the day (429), and the chain moved to
+  `gemini-3.6-flash` automatically, at ~15 s per call instead of 50–155 s.
 
 ## 7. Real video
 - Wikimedia Commons residential drone clip (CC BY 3.0, see `data/videos/SOURCES.md`), 1 fps.

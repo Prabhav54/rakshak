@@ -99,12 +99,20 @@ def regex_parse(frame_id: str, description: str) -> FrameReading:
     return FrameReading(frame_id=frame_id, objects=objects, visibility="poor" if poor else "good")
 
 
+# Fixed parts of the property. The model sometimes lists them ("furniture in place"), but tracking them
+# only produces "new object" noise for the reasoner.
+SCENERY = {"furniture", "patio furniture", "garden furniture", "chair", "table", "bench", "plant", "tree",
+           "hedge", "lawn", "pool", "house", "fence", "wall", "lamp", "light"}
+
+
 def llm_parse_batch(items: list[tuple[str, str]], prompt_version: str = "v1") -> tuple[list[FrameReading], str]:
     template = (PROMPTS / f"perception_{prompt_version}.md").read_text()
     listing = "\n".join(f"[{fid}] {desc}" for fid, desc in items)
     batch, model, _ = get_llm().complete_json("perception", template.replace("{frames}", listing), PerceptionBatch,
                                               chain="fast")
     by_id = {r.frame_id: r for r in batch.frames}
+    for r in batch.frames:
+        r.objects = [o for o in r.objects if o.label.lower() not in SCENERY]
     # Anything the model skipped falls back to the parser instead of silently disappearing.
     return [by_id.get(fid) or regex_parse(fid, desc) for fid, desc in items], model
 

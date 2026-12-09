@@ -199,3 +199,18 @@ def test_first_sighting_moving_through_gate_counts_as_entry():
     ])
     (f150,) = [e for e in engine.mem.entities.values() if e.kind == "vehicle"]
     assert len(f150.entries) == 2 and len(f150.exits) == 1
+
+
+def test_scenery_is_not_tracked(monkeypatch):
+    # Regression: "Backyard clear, furniture in place." became a tracked object and the reasoner
+    # reported "New furniture detected in backyard".
+    from backend.core import perception
+    from backend.core.schemas import FrameReading, PerceptionBatch
+
+    class FakeLLM:
+        def complete_json(self, *a, **k):
+            return PerceptionBatch(frames=[FrameReading(frame_id="t0", objects=[obs("furniture", "object")])]), "fake", {}
+
+    monkeypatch.setattr(perception, "get_llm", lambda: FakeLLM())
+    readings, _ = perception.llm_parse_batch([("t0", "Backyard clear, furniture in place.")])
+    assert readings[0].objects == []
