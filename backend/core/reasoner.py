@@ -107,8 +107,11 @@ class Reasoner:
             if a.confidence < MIN_CONFIDENCE:
                 dropped.append((a.message, f"confidence {a.confidence} below {MIN_CONFIDENCE}"))
                 continue
-            dup = next((x for x in alerts + published if x.kind == a.kind and
-                        (set(x.entity_ids) & set(a.entity_ids) or x.zone == a.zone)), None)
+            # Same kind in the same place, or anything about an entity that already has an alert in
+            # the last hour, is a follow-up on a known incident rather than a new one.
+            dup = next((x for x in alerts + published
+                        if (x.kind == a.kind and (set(x.entity_ids) & set(a.entity_ids) or x.zone == a.zone))
+                        or (set(x.entity_ids) & set(a.entity_ids) and now_sec - x.sec < 3600)), None)
             if dup:
                 dropped.append((a.message, f"duplicate of {dup.alert_id}"))
                 continue
