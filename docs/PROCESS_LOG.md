@@ -80,5 +80,12 @@ Built with Claude Code as the coding assistant; Gemini is the only model the pro
 - Cascade: pixel difference → DETR object counts → CLIP image distance decides which frames need the VLM.
 
 ## 8. Deployment
-- Backend: Docker Space on Hugging Face (free CPU), data and LLM cache baked in.
-- Frontend: Vercel, with the snapshot bundled so the site works while the Space sleeps.
+- Plan was a Docker Space on Hugging Face. When creating it, Docker showed as a paid option on this account,
+  so I asked to move the API to Vercel as well (D11).
+- That meant dropping sentence-transformers (too big for a function), so meaning search now uses Gemini
+  embeddings. First rebuild hit 429: the embedding free tier counts every text in a batch as one request
+  (100 a minute), so batches of 100 are now sent a minute apart, and the index builds into a temp file so a
+  failed run can't delete the old one.
+- Checked after the switch: "someone taking a parcel" still returns the theft frames (day1-01010 first),
+  "animal at night" the deer frames; 56 tests pass.
+- Frontend: Vercel, root `frontend/`, with the snapshot bundled so the site still works if the API fails.

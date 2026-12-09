@@ -80,7 +80,7 @@ function Explorer() {
 
   return (
     <div>
-      <PageTitle eyebrow="Frame index · SQLite FTS5 + MiniLM embeddings" title="Every frame," accent="searchable" />
+      <PageTitle eyebrow="Frame index · SQLite FTS5 + Gemini embeddings" title="Every frame," accent="searchable" />
       <form
         className="flex flex-wrap gap-2"
         onSubmit={(e) => {

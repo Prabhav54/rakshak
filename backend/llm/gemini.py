@@ -9,10 +9,13 @@ What it handles:
 import hashlib
 import json
 import os
+import shutil
 import sqlite3
 import threading
 import time
 from pathlib import Path
+
+import numpy as np
 
 from dotenv import load_dotenv
 from google import genai
@@ -24,6 +27,8 @@ load_dotenv(ROOT / ".env")
 PRO = os.getenv("GEMINI_MODEL_PRO", "gemini-3.8-flash")
 FAST = os.getenv("GEMINI_MODEL_FAST", "gemini-3.1-flash-lite")
 LITE = os.getenv("GEMINI_MODEL_LITE", "gemini-3.5-flash-lite")
+EMBED = os.getenv("GEMINI_MODEL_EMBED", "gemini-embedding-001")
+EMBED_DIM = 768
 
 CHAINS = {
     # offline reasoning and vision: strongest free models first (5 RPM / 20 RPD each)
@@ -31,10 +36,14 @@ CHAINS = {
     # perception, live chat, rule compiler: Flash-Lite (15 RPM / 500 RPD each)
     "fast": [FAST, LITE],
 }
-RPM = {PRO: 5, "gemini-3.6-flash": 5, "gemini-3.5-flash": 5, FAST: 15, LITE: 15}
+RPM = {PRO: 5, "gemini-3.6-flash": 5, "gemini-3.5-flash": 5, FAST: 15, LITE: 15, EMBED: 100}
 
-CACHE_PATH = Path(os.getenv("LLM_CACHE_PATH", ROOT / "data" / "cache" / "llm_cache.sqlite"))
-LOG_PATH = Path(os.getenv("LLM_LOG_PATH", ROOT / "data" / "processed" / "llm_calls.jsonl"))
+BAKED_CACHE = ROOT / "data" / "cache" / "llm_cache.sqlite"
+# On Vercel the code folder is read-only; only /tmp can be written.
+ON_VERCEL = bool(os.getenv("VERCEL"))
+CACHE_PATH = Path(os.getenv("LLM_CACHE_PATH", "/tmp/llm_cache.sqlite" if ON_VERCEL else BAKED_CACHE))
+LOG_PATH = Path(os.getenv("LLM_LOG_PATH", "/tmp/llm_calls.jsonl" if ON_VERCEL
+                          else ROOT / "data" / "processed" / "llm_calls.jsonl"))
 
 
 class LLMUnavailable(Exception):
@@ -48,6 +57,8 @@ class Gemini:
         self.last_call: dict[str, float] = {}
         self.lock = threading.Lock()
         CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
+        if CACHE_PATH != BAKED_CACHE and not CACHE_PATH.exists() and BAKED_CACHE.exists():
+            shutil.copy(BAKED_CACHE, CACHE_PATH)  # start from the committed cache
         self.db = sqlite3.connect(CACHE_PATH, check_same_thread=False)
         self.db.execute("CREATE TABLE IF NOT EXISTS cache (key TEXT PRIMARY KEY, model TEXT, response TEXT, created REAL)")
         self.offline_only = os.getenv("LLM_OFFLINE_ONLY") == "1"  # tests: cache or fail, never call out
@@ -142,6 +153,45 @@ class Gemini:
         config = types.GenerateContentConfig(temperature=temperature, system_instruction=system)
         payload = json.dumps({"s": system, "p": prompt, "t": "text"})
         return self._call(job, chain, prompt, config, payload)
+
+    def embed(self, texts: list[str], task: str = "RETRIEVAL_DOCUMENT") -> np.ndarray:
+        """Unit-length embeddings, one row per text. Cached per text, sent 100 at a time."""
+        out: dict[str, list[float]] = {}
+        missing = []
+        for t in dict.fromkeys(texts):
+            hit = self._cache_get(EMBED, f"{task}|{EMBED_DIM}|{t}")
+            if hit is not None:
+                out[t] = json.loads(hit)
+            else:
+                missing.append(t)
+        if missing:
+            if self.client is None or self.offline_only:
+                raise LLMUnavailable("no client for embeddings")
+            config = types.EmbedContentConfig(task_type=task, output_dimensionality=EMBED_DIM)
+            for i in range(0, len(missing), 100):
+                chunk = missing[i:i + 100]
+                if i:
+                    time.sleep(61)  # the free tier counts every text as one request: 100 a minute
+                t0 = time.time()
+                try:
+                    try:
+                        resp = self.client.models.embed_content(model=EMBED, contents=chunk, config=config)
+                    except errors.APIError as e:
+                        if e.code != 429 or len(chunk) == 1:
+                            raise
+                        time.sleep(61)  # an earlier batch is still inside the one-minute window
+                        resp = self.client.models.embed_content(model=EMBED, contents=chunk, config=config)
+                except errors.APIError as e:
+                    self._log(job="embed", model=EMBED, ok=False, cached=False, error=f"{e.code}")
+                    raise LLMUnavailable(str(e)[:200])
+                self._log(job="embed", model=EMBED, ok=True, cached=False, n=len(chunk),
+                          latency_ms=int((time.time() - t0) * 1000))
+                for t, e in zip(chunk, resp.embeddings):
+                    out[t] = e.values
+                    self._cache_put(EMBED, f"{task}|{EMBED_DIM}|{t}", json.dumps(e.values))
+        mat = np.array([out[t] for t in texts], dtype=np.float32)
+        # Gemini only returns unit vectors at full size; shortened ones must be normalised here.
+        return mat / np.linalg.norm(mat, axis=1, keepdims=True)
 
     def chat_step(self, job: str, contents: list, tools: list, system: str, chain="fast"):
         """One turn of a tool-calling conversation. Not cached (each turn depends on live tool results)."""

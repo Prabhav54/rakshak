@@ -15,6 +15,7 @@ from pathlib import Path
 import numpy as np
 
 from backend.core.clock import hhmm, to_sec
+from backend.llm.gemini import EMBED_DIM, LLMUnavailable, get_llm
 
 ROOT = Path(__file__).resolve().parents[2]
 DB_PATH = Path(os.getenv("INDEX_PATH", ROOT / "data" / "index" / "rakshak.sqlite"))
@@ -42,7 +43,8 @@ ZONE_WORDS = {"gate": "main_gate", "main gate": "main_gate", "street": "street",
 
 
 def connect() -> sqlite3.Connection:
-    db = sqlite3.connect(DB_PATH, check_same_thread=False)
+    # Opened read-only: the deployed code folder can't be written to.
+    db = sqlite3.connect(f"{DB_PATH.as_uri()}?mode=ro", uri=True, check_same_thread=False)
     db.row_factory = sqlite3.Row
     return db
 
@@ -157,18 +159,12 @@ def episodes(rows: list[dict], gap_s: int = 90) -> list[dict]:
     return out
 
 
-@lru_cache(maxsize=1)
-def _embedder():
-    from sentence_transformers import SentenceTransformer
-    return SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
-
-
 @lru_cache(maxsize=4)
 def _vectors(scenario: str, kind: str):
     db = connect()
     rows = db.execute("SELECT frame_id, vec FROM vectors WHERE scenario = ? AND kind = ?", (scenario, kind)).fetchall()
     if not rows:
-        return [], np.zeros((0, 384), np.float32)
+        return [], np.zeros((0, EMBED_DIM), np.float32)
     return [r["frame_id"].split("#")[0] for r in rows], np.stack([np.frombuffer(r["vec"], np.float32) for r in rows])
 
 
@@ -178,7 +174,10 @@ def semantic_search(scenario: str, text: str, k: int = 12) -> list[dict]:
     ids, mat = _vectors(scenario, "text")
     if not ids:
         return []
-    q = _embedder().encode([text], normalize_embeddings=True)[0].astype(np.float32)
+    try:
+        q = get_llm().embed([text.strip().lower()], "RETRIEVAL_QUERY")[0]
+    except LLMUnavailable:
+        return []  # caller falls back to keyword search
     scores = mat @ q
     db = connect()
     seen, out = set(), []

@@ -19,7 +19,8 @@ Short ADR-style notes. Each one: what we chose, what else we looked at, and why.
   hard ones (about one call per patrol) go to Flash.
 
 ## D3. Small open models run locally instead of the HF Inference API
-- **Chose:** MiniLM for semantic search, DETR and CLIP for the video cascade, all on CPU.
+- **Chose:** MiniLM for semantic search, DETR and CLIP for the video cascade, all on CPU. (MiniLM was later
+  replaced by Gemini embeddings; see D11.)
 - **Considered:** Hugging Face Inference Providers for everything.
 - **Why:** free accounts get no monthly inference credits, so the API route would fail mid-review. Local
   models have no quota, work inside the Space, and are small enough for a free CPU.
@@ -68,3 +69,14 @@ Short ADR-style notes. Each one: what we chose, what else we looked at, and why.
 - **Chose:** client components that fetch from the API or the snapshot; components that read URL
   parameters sit under `<Suspense>`, as the Cache Components docs require.
 - **Why:** the data is static per scenario and the fallback logic is simpler in one place in the browser.
+
+## D11. Host the API on Vercel too, with Gemini embeddings
+- **Context:** at deploy time Hugging Face showed Docker Spaces as paid on this account, and free CPU was
+  greyed out, so the planned backend host was gone.
+- **Chose:** a second free Vercel project runs the FastAPI app as a Python function (`app.py` at the repo
+  root). The bundle has to stay small, so meaning search uses `gemini-embedding-001` (768-d) instead of
+  MiniLM: the 228 distinct frame texts were embedded once into the index, and each search costs one call.
+- **Considered:** a Gradio Space on ZeroGPU (unclear whether a custom API is allowed); paying for HF PRO.
+- **Trade-offs:** no sleeping container and no keep-warm job, but the per-IP limit and daily cap are per
+  function instance rather than global, and the LLM cache starts from the committed copy in `/tmp` on each
+  cold start. If the embedding call fails, the search falls back to keywords.

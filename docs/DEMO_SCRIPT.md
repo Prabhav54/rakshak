@@ -31,7 +31,7 @@ what to say. Times are targets.
 - Frame index: run "show all truck events", then "between 15:00 and 16:00", then meaning search
   "someone taking a parcel".
 - Say: "Objects are matched across frames by colour, make, model, clothing and plate, so the truck keeps one
-  ID all day. Every frame is in SQLite with full-text search and MiniLM embeddings."
+  ID all day. Every frame is in SQLite with full-text search and Gemini embeddings."
 
 ## 2:50–3:40 · Ask the agent (Ask the agent)
 - Ask "How many times did the blue F150 enter today?", then the follow-up "Anything suspicious after 10pm?"

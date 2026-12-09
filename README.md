@@ -6,7 +6,7 @@ AI Engineer assignment. Not an official FlytBase product. The property, people a
 the real-video clip is CC BY 3.0 (see `data/videos/SOURCES.md`).
 
 - **Live dashboard:** _link added after deployment_
-- **API (Hugging Face Space):** _link added after deployment_
+- **API:** _link added after deployment_
 - Report: `docs/REPORT.md` · Experiments: `docs/EXPERIMENTS.md` · Decisions: `docs/DECISIONS.md` ·
   Process log: `docs/PROCESS_LOG.md`
 
@@ -21,13 +21,13 @@ telemetry + frames → perception → observations → entity memory → events 
 - **Brain 1:** YAML rules (`data/rules.yaml`), drafted by Gemini (`data/rules.draft.yaml`) and reviewed by hand.
 - **Brain 2:** a Gemini reasoner that reads the compact memory once per patrol and can only *add* alerts,
   with real frame IDs as evidence.
-- **Frame index:** SQLite with FTS5 and MiniLM embeddings. Ask it things like "show all truck events".
+- **Frame index:** SQLite with FTS5 and Gemini embeddings. Ask it things like "show all truck events".
 - **Analyst agent:** a plain function-calling loop over 9 tools; citations are checked against the index.
 
 ## Run it locally
 
 ```bash
-python -m venv .venv && .venv/Scripts/pip install -r requirements.txt   # Python 3.12/3.13
+python -m venv .venv && .venv/Scripts/pip install -r requirements-dev.txt   # Python 3.12/3.13
 cp .env.example .env                                                     # add GEMINI_API_KEY
 python -m backend.core.pipeline day1        # perceive, remember, alert (cached LLM calls replay instantly)
 python -m backend.index.build               # frame index

@@ -4,7 +4,7 @@
 
 Search has two layers:
 - FTS5 full-text over each frame's description plus its detected objects ("truck" finds "F-150")
-- MiniLM sentence embeddings (run locally, no API) for meaning-based search ("someone taking a parcel")
+- Gemini embeddings (768-d) for meaning-based search ("someone taking a parcel")
 
 SQLite + numpy is plenty for a few thousand frames. At fleet scale this becomes Postgres/pgvector or
 a vector DB with time partitioning; see docs/DECISIONS.md.
@@ -15,10 +15,11 @@ from pathlib import Path
 
 import numpy as np
 
+from backend.llm.gemini import get_llm
+
 ROOT = Path(__file__).resolve().parents[2]
 PROCESSED = ROOT / "data" / "processed"
 DB_PATH = ROOT / "data" / "index" / "rakshak.sqlite"
-EMBED_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 
 SCHEMA = """
 CREATE TABLE frames (frame_id TEXT PRIMARY KEY, scenario TEXT, ts TEXT, sec INT, mission_id TEXT, parent_mission TEXT,
@@ -97,16 +98,14 @@ def load_scenario(db: sqlite3.Connection, name: str, folder: Path):
 
 
 def embed_texts(texts: list[str]) -> np.ndarray:
-    from sentence_transformers import SentenceTransformer
-    model = SentenceTransformer(EMBED_MODEL)
-    return model.encode(texts, batch_size=64, normalize_embeddings=True, show_progress_bar=False).astype(np.float32)
+    return get_llm().embed(texts, "RETRIEVAL_DOCUMENT")
 
 
 def build(scenarios: list[str] | None = None) -> Path:
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
-    if DB_PATH.exists():
-        DB_PATH.unlink()
-    db = sqlite3.connect(DB_PATH)
+    tmp = DB_PATH.with_suffix(".building")  # keep the old index until the new one is complete
+    tmp.unlink(missing_ok=True)
+    db = sqlite3.connect(tmp)
     db.executescript(SCHEMA)
     names = scenarios or sorted(p.name for p in PROCESSED.iterdir() if (p / "frames.json").exists())
     to_embed = []
@@ -120,14 +119,10 @@ def build(scenarios: list[str] | None = None) -> Path:
     vecs = dict(zip(unique, embed_texts(unique)))
     db.executemany("INSERT INTO vectors VALUES (?,?,?,?)",
                    [(fid, name, "text", vecs[t].tobytes()) for fid, name, t in to_embed])
-    clip = ROOT / "data" / "processed" / "clip_vectors.json"
-    if clip.exists():
-        for row in json.loads(clip.read_text()):
-            db.execute("INSERT OR REPLACE INTO vectors VALUES (?,?,?,?)",
-                       (row["frame_id"] + "#clip", row["scenario"], "clip", np.array(row["vec"], np.float32).tobytes()))
     db.commit()
     db.execute("VACUUM")
     db.close()
+    tmp.replace(DB_PATH)
     print(f"embedded {len(unique)} unique texts -> {DB_PATH}")
     return DB_PATH
 

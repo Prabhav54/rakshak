@@ -30,6 +30,11 @@
 - Footer: FlytBase-style footer layout (mono "2026 RAKSHAK" line, link columns, a giant faint **RAKSHAK**
   wordmark across the bottom). Never the FlytBase wordmark. Credit: "Built by Prabhav Khare".
 
+### Revised 2026-12-10 at deploy time
+- HF Docker Spaces showed as paid, so (my choice) the API runs on **Vercel** too: a second project at the
+  repo root (`app.py`, `vercel.json`); the dashboard project uses root `frontend/`. No keep-warm job.
+- Meaning search uses **Gemini embeddings** (`gemini-embedding-001`, 768-d) instead of MiniLM (see D11).
+
 ## 0. Why this project exists (read first)
 
 This is a 2-day hiring assignment for the **Agentic AI Engineer** role at FlytBase (drone autonomy platform,

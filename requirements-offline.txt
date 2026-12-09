@@ -1,4 +1,6 @@
--r requirements.txt
+# Real-video processing (DETR + CLIP cascade); run on a laptop, outputs are committed.
+-r requirements-dev.txt
+torch>=2.4
 transformers>=4.45
 pillow>=10.0
 imageio-ffmpeg>=0.5

@@ -47,7 +47,7 @@ export default function HowPage() {
         <div className="eyebrow">Then, on top of the stored memory</div>
         <ul className="mt-3 grid gap-3 text-sm text-text-2 md:grid-cols-3">
           <li>
-            <Link href="/frames" className="text-text hover:text-brand">Frame index</Link>: SQLite FTS5 for keywords and MiniLM embeddings for meaning, over scripted and real-video frames alike.
+            <Link href="/frames" className="text-text hover:text-brand">Frame index</Link>: SQLite FTS5 for keywords and Gemini embeddings for meaning, over scripted and real-video frames alike.
           </li>
           <li>
             <Link href="/agent" className="text-text hover:text-brand">Analyst agent</Link>: a plain Gemini function-calling loop over 9 tools. Citations are checked against the index.
@@ -86,7 +86,8 @@ export default function HowPage() {
             ["Real video frames and summary", "Flash-Lite VLM (6 images per call), Flash summary", "offline"],
             ["Rule drafting (AI-generated component)", "gemini-3.6-flash", "once, reviewed by hand"],
             ["Agent Q&A and rule compiler", "gemini-3.1-flash-lite, then 3.5-flash-lite", "live, rate-limited and cached"],
-            ["Semantic search, video search, video cascade", "MiniLM, CLIP, DETR (run locally)", "no API quota"],
+            ["Meaning search", "gemini-embedding-001 (768-d)", "228 texts embedded once; 1 call per search"],
+            ["Real-video cascade", "DETR and CLIP (run locally)", "offline, no API quota"],
           ].map((r) => (
             <tr key={r[0]} className="border-b border-line/60">
               <td className="py-2 text-text">{r[0]}</td>
