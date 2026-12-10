@@ -47,7 +47,7 @@ def lighting(sec: int) -> str:
 
 class DayRun:
     def __init__(self, name: str, use_llm=True, use_reasoner=True, reasoner_chain="strong",
-                 perception_prompt="v1", reasoner_prompt="v2", frames_override=None, verbose=True, write=True,
+                 perception_prompt="v1", reasoner_prompt="v3", frames_override=None, verbose=True, write=True,
                  event_triggers=True):
         self.name = name
         self.day = scenarios.load(name)
@@ -254,6 +254,22 @@ class DayRun:
             if ent.kind == "person" and len(sides) >= 2:
                 fire(("probe", eid), f"Unknown {name.lower()} ({eid}) seen at {len(sides)} sides of the perimeter "
                      f"({', '.join(sorted(sides))}), {hhmm(obs.sec)}", [eid])
+            if ent.kind == "person" and obs.zone == "main_gate":
+                cars = [e for e in mem.entities.values() if e.kind == "vehicle" and e.entries
+                        and 0 <= obs.sec - sec_of_iso(e.entries[-1]) <= 120]
+                if cars:
+                    fire(("tailgate", eid), f"Unknown {name.lower()} ({eid}) on foot at the gate right after "
+                         f"{mem.display_name(cars[-1]).lower()} ({cars[-1].entity_id}) drove in, {hhmm(obs.sec)}",
+                         [eid, cars[-1].entity_id])
+            # Back at a place they were before, 10+ min after the last sighting, with an alert already on them.
+            # (A different place after a gap is the probing pattern above, not a return.)
+            track = mem.track.get(eid, [])
+            seen = [sec for sec, *_ in track]
+            earlier_alert = any(eid in a.entity_ids for a in self.alerts)
+            same_place = obs.zone in {z for _, z, *_ in track[:-1]}
+            if ent.kind == "person" and earlier_alert and same_place and len(seen) >= 2 and seen[-1] - seen[-2] >= 600:
+                fire(("return", eid, seen[-1] // 600), f"Unknown {name.lower()} ({eid}) is back after {round((seen[-1] - seen[-2]) / 60)} "
+                     f"min away, and already had an alert today, {hhmm(obs.sec)}", [eid])
             parcels = [p for p in mem.entities.values() if p.label == "package" and p.on_site]
             if ent.kind == "person" and obs.zone == "front_porch" and parcels:
                 fire(("porch", eid), f"Unknown {name.lower()} ({eid}) at the front porch while a parcel is there, "

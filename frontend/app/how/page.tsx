@@ -87,7 +87,7 @@ export default function HowPage() {
             ["Rule drafting (AI-generated component)", "gemini-3.6-flash", "once, reviewed by hand"],
             ["Agent Q&A and rule compiler", "gemini-3.1-flash-lite, then 3.5-flash-lite", "live, rate-limited and cached"],
             ["Meaning search", "gemini-embedding-001 (768-d)", "228 texts embedded once; 1 call per search"],
-            ["Real-video cascade", "DETR and CLIP (run locally)", "offline, no API quota"],
+            ["Real-video detection, tracking, cascade", "DETR and CLIP via Hugging Face Transformers (run locally)", "offline, no API quota"],
           ].map((r) => (
             <tr key={r[0]} className="border-b border-line/60">
               <td className="py-2 text-text">{r[0]}</td>

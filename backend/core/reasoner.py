@@ -25,7 +25,8 @@ KEY_EVENTS = {"FIRST_SEEN", "ENTER", "EXIT", "DWELL", "OBJECT_LEFT", "OBJECT_REM
 
 
 class LLMAlert(BaseModel):
-    kind: Literal["package_theft", "casing", "suspicious_person", "unattended_object", "other"]
+    kind: Literal["package_theft", "casing", "suspicious_person", "unattended_object", "tailgating",
+                  "perimeter_probing", "return_after_warning", "other"]
     severity: Literal["INFO", "WARNING", "CRITICAL"]
     zone: str | None = Field(None, description="zone id from the site, e.g. front_porch")
     message: str
@@ -93,12 +94,13 @@ def entity_lines(mem: Memory, max_points: int = 14, only: set[str] | None = None
 
 
 class Reasoner:
-    def __init__(self, memory: Memory, chain: str | list = "strong", prompt_version: str = "v2"):
+    def __init__(self, memory: Memory, chain: str | list = "strong", prompt_version: str = "v3"):
         self.mem = memory
         self.chain = chain
         self.prompt_version = prompt_version
         self.template = (PROMPT / f"reasoner_{prompt_version}.md").read_text()
-        self.focus_template = (PROMPT / "reasoner_focus_v1.md").read_text()
+        # The focused prompt moves with the patrol prompt: v3 added the same three kinds to both.
+        self.focus_template = (PROMPT / ("reasoner_focus_v2.md" if prompt_version >= "v3" else "reasoner_focus_v1.md")).read_text()
         self.conflict_template = (PROMPT / "conflict_v1.md").read_text()
         self.count = 0
         self.trace: list[dict] = []

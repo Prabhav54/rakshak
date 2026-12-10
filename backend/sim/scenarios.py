@@ -1,8 +1,11 @@
-"""The two scripted days. Every storyline from CLAUDE.md section 2 lives in day1.
+"""The scripted days. Every storyline from CLAUDE.md section 2 lives in day1; day3 is the held-out day.
 
 Phrases deliberately vary ("F-150", "pickup", "blue truck") so perception and re-identification
 have to do real work instead of matching one fixed string.
 """
+import json
+from pathlib import Path
+
 from backend.sim.world import Actor, World, seg
 
 F150 = dict(
@@ -216,7 +219,108 @@ def day2() -> dict:
                 truth_alerts=truth_alerts, must_not_alert=must_not_alert, facts=facts)
 
 
-SCENARIOS = {"day1": day1, "day2": day2}
+DAY3_PHRASES = Path(__file__).resolve().parents[2] / "data" / "scenarios" / "day3_phrases.json"
+
+
+def messy(actor_id: str, phrases: dict) -> dict:
+    """day3 is the held-out day: its wording comes from Gemini (scripts/make_day3_phrases.py), written as
+    rushed operator notes with typos and dropped details, so it is text the prompts were never tuned on.
+    The seed phrases below are only the input to that rewrite."""
+    if not DAY3_PHRASES.exists():
+        return phrases
+    rewritten = json.loads(DAY3_PHRASES.read_text()).get(actor_id, {})
+    return {action: rewritten.get(action) or seeds for action, seeds in phrases.items()}
+
+
+def day3_actors() -> list[Actor]:
+    def a(id_, kind, label, attrs, phrases, *segments):
+        return Actor(id_, kind, label, attrs, messy(id_, phrases), list(segments))
+
+    return [
+        # A. Perimeter probing at night: one person tries three sides of the fence; a fox passes meanwhile.
+        a("prober", "person", "person", {"clothing": "black cap"},
+          {"probe": ["a person in a black cap pushing at the fence panels", "someone in a black cap checking the fence"]},
+          seg("01:04", "01:09", "perimeter_fence_north", "probe"), seg("01:18", "01:23", "perimeter_fence_east", "probe"),
+          seg("01:33", "01:38", "perimeter_fence_south", "probe")),
+        a("fox", "animal", "fox", {"color": "red"},
+          {"walk": ["a red fox trotting across the backyard"]}, seg("01:24", "01:30", "backyard", "walk")),
+        # B. Tailgating: a stranger walks in behind the resident's car while the gate is open.
+        a("tesla", "vehicle", "car", TESLA["attributes"],
+          {"enter": TESLA["phrases"]["enter"], "drive": TESLA["phrases"]["drive"], "park": TESLA["phrases"]["park"]},
+          seg("08:40", "08:43", "main_gate", "enter"), seg("08:43", "08:46", "driveway", "drive"),
+          seg("08:46", "23:59", "driveway", "park")),
+        a("tailgater", "person", "person", {"clothing": "green parka"},
+          {"follow": ["a man in a green parka walking in through the gate right behind the white car"],
+           "walk": ["man in a green parka walking up the driveway"],
+           "look": ["man in a green parka looking through the back windows"],
+           "leave": ["man in a green parka walking out of the gate"]},
+          seg("08:41", "08:44", "main_gate", "follow"), seg("08:44", "08:47", "driveway", "walk"),
+          seg("08:47", "08:53", "backyard", "look"), seg("08:53", "08:56", "main_gate", "leave")),
+        a("gate", "object", "gate", {}, {"open": ["the main gate is open"]}, seg("08:39", "08:45", "main_gate", "open")),
+        # Ordinary daytime: handyman, expected pool visit, delivery collected by the resident, a car passing twice.
+        a("f150", "vehicle", "pickup truck", F150["attributes"],
+          {"enter": F150["phrases"]["enter"], "drive": F150["phrases"]["drive"], "park": F150["phrases"]["park"]},
+          seg("09:28", "09:31", "main_gate", "enter"), seg("09:31", "09:34", "driveway", "drive"),
+          seg("09:34", "23:59", "garage", "park")),
+        a("pool_tech", "person", "person", {"clothing": "blue uniform", "role": "pool maintenance"},
+          {"work": ["a worker in a blue uniform cleaning the pool"]}, seg("11:06", "11:18", "pool", "work")),
+        a("courier", "person", "person", {"clothing": "yellow vest", "role": "courier"},
+          {"drop": ["a courier in a yellow vest leaving a box at the front door"],
+           "walk": ["courier in a yellow vest walking back to the gate"]},
+          seg("14:18", "14:22", "front_porch", "drop"), seg("14:22", "14:25", "main_gate", "walk")),
+        a("van", "vehicle", "van", {"color": "white"}, {"park": ["a white delivery van stopped outside the gate"]},
+          seg("14:17", "14:26", "street", "park")),
+        a("package", "object", "package", {"color": "brown"}, {"left": ["a brown box by the front door"]},
+          seg("14:22", "14:52", "front_porch", "left")),
+        a("anita", "person", "person", ANITA["attributes"], {"pickup": ANITA["phrases"]["pickup"]},
+          seg("14:50", "14:53", "front_porch", "pickup")),
+        a("sedan", "vehicle", "car", {"color": "grey"}, {"pass": ["a grey sedan driving past on the street"]},
+          seg("14:20", "14:23", "street", "pass"), seg("17:38", "17:41", "street", "pass")),
+        a("rahul", "person", "person", RAHUL["attributes"], {"garden": RAHUL["phrases"]["garden"]},
+          seg("17:37", "17:48", "backyard", "garden")),
+        # C. Comes back after being warned off: loiters at the gate, leaves after the warning, returns.
+        a("returner", "person", "person", {"clothing": "white cap"},
+          {"stand": ["a person in a white cap standing at the main gate", "someone in a white cap lingering by the gate"],
+           "leave": ["the person in the white cap walking away down the street"],
+           "latch": ["the person in the white cap is back at the gate, trying the latch"]},
+          seg("23:03", "23:12", "main_gate", "stand"), seg("23:12", "23:14", "street", "leave"),
+          seg("23:37", "23:46", "main_gate", "latch")),
+    ]
+
+
+def day3() -> dict:
+    missions = [
+        dict(id="P01", start="01:00", end="01:42"),
+        dict(id="P02", start="08:35", end="08:58"),
+        dict(id="P03", start="09:25", end="09:40"),
+        dict(id="P04", start="11:05", end="11:20"),
+        dict(id="P05", start="14:15", end="14:30"),
+        dict(id="P06", start="14:45", end="15:00"),
+        dict(id="P07", start="17:35", end="17:50"),
+        dict(id="P08", start="23:00", end="23:16"),
+        dict(id="P09", start="23:35", end="23:52"),
+    ]
+    truth_alerts = [
+        dict(kind="intrusion", zone="perimeter_fence_north", severity="CRITICAL", window=("01:04", "01:12"), via="rule"),
+        dict(kind="perimeter_probing", zone="perimeter_fence_east", severity="CRITICAL", window=("01:18", "01:45"), via="llm"),
+        dict(kind="tailgating", zone="main_gate", severity="WARNING", window=("08:41", "09:00"), via="llm"),
+        dict(kind="unknown_person_private_area", zone="backyard", severity="WARNING", window=("08:47", "08:55"), via="rule"),
+        dict(kind="after_hours_person", zone="main_gate", severity="WARNING", window=("23:03", "23:06"), via="rule"),
+        dict(kind="loitering", zone="main_gate", severity="CRITICAL", window=("23:06", "23:13"), via="rule"),
+        dict(kind="return_after_warning", zone="main_gate", severity="CRITICAL", window=("23:37", "23:52"), via="llm"),
+    ]
+    must_not_alert = [
+        "Resident white Tesla returning at 08:40", "Handyman's blue F150, one entry", "Pool maintenance 11:00-12:00 (expected)",
+        "Courier delivery at 14:20", "Anita collecting the parcel (not theft)", "Fox in the backyard at night (wildlife)",
+        "Grey sedan passing twice, three hours apart (not casing)", "Rahul in the backyard",
+    ]
+    facts = {"tailgater": "man in a green parka", "probed_fence_sides": 3, "returner_came_back_at": "23:37",
+             "f150_entries": 1, "package_taken_by": "resident Anita (red jacket)"}
+    return dict(name="day3", date="2026-12-10", seed=33, world=World(day3_actors()), missions=missions,
+                truth_alerts=truth_alerts, must_not_alert=must_not_alert, facts=facts)
+
+
+SCENARIOS = {"day1": day1, "day2": day2, "day3": day3}
 
 
 def load(name: str) -> dict:

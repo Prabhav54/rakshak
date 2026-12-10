@@ -108,7 +108,7 @@ function Clip({ v, onSwitch }: { v: VideoData; onSwitch: (n: string) => void }) 
 
   return (
     <div>
-      <PageTitle eyebrow="Real footage" title={TITLES[v.name] || v.name}>
+      <PageTitle eyebrow={v.name === "video_bay" ? "Second property · commercial site · real footage" : "Real footage · residential fly-over"} title={TITLES[v.name] || v.name}>
         {v.others.map((o) => (
           <button key={o} className="btn btn-ghost" onClick={() => onSwitch(o)}>{TITLES[o] || o}</button>
         ))}
