@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useStore } from "@/lib/store";
+import CommandPalette from "./CommandPalette";
 import FrameDrawer from "./FrameDrawer";
 
 const NAV = [
@@ -19,7 +20,7 @@ const NAV = [
   ["/how", "How it works"],
 ];
 
-const LABELS: Record<string, string> = { day1: "Day 1 · 8 Dec", day2: "Day 2 · 9 Dec", video_oakpark: "Oak Park clip", video_bay: "Warehouse clip" };
+const LABELS: Record<string, string> = { day1: "Day 1 · 8 Dec", day2: "Day 2 · 9 Dec", day3: "Day 3 · held out", video_oakpark: "Oak Park clip", video_bay: "Warehouse clip" };
 
 export default function Shell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
@@ -86,8 +87,9 @@ export default function Shell({ children }: { children: React.ReactNode }) {
             <p className="hidden min-w-0 flex-1 truncate text-sm text-text-2 md:block" title={current?.one_sentence}>
               {current?.one_sentence}
             </p>
+            <kbd className="mono ml-auto hidden rounded-sm border border-line px-1.5 py-0.5 text-[10px] text-muted md:inline" title="Command palette">Ctrl K</kbd>
             <div
-              className="mono ml-auto flex items-center gap-2 text-[11px] tracking-wider text-muted"
+              className="mono flex items-center gap-2 text-[11px] tracking-wider text-muted"
               title={live ? "Live API connected: agent and rule compiler call Gemini" : "Offline snapshot: precomputed data, cached agent answers"}
             >
               <span className={`inline-block h-2 w-2 rounded-full ${live ? "bg-ok" : live === false ? "bg-warn" : "bg-muted-2"}`} aria-hidden />
@@ -101,6 +103,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
         <Footer />
       </div>
       <FrameDrawer />
+      <CommandPalette nav={NAV} />
     </div>
   );
 }

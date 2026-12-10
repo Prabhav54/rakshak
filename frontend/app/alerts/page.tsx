@@ -23,8 +23,10 @@ export default function AlertsPage() {
     // Saved review status lives in the browser; read it after hydration.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setStatus(JSON.parse(window.localStorage.getItem(`rakshak.status.${scenario}`) || "{}"));
-    const hash = window.location.hash.slice(1);
-    if (hash) setSel(hash);
+    const fromHash = () => window.location.hash.slice(1) && setSel(window.location.hash.slice(1));
+    fromHash();
+    window.addEventListener("hashchange", fromHash);
+    return () => window.removeEventListener("hashchange", fromHash);
   }, [scenario]);
   const mark = (id: string, s: Status) => {
     const next = { ...status, [id]: s };
