@@ -177,7 +177,7 @@ def compile_rule(body: CompileBody, request: Request):
 
 class BacktestBody(BaseModel):
     rule: dict
-    scenarios: list[str] = ["day1", "day2"]
+    scenarios: list[str] = ["day1", "day2", "day3"]
 
 
 @app.post("/api/rules/backtest")
