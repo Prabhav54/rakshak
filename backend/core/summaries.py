@@ -42,7 +42,7 @@ def fallback_mission_summary(mission_id: str, logs: list[LogLine], alerts: list[
     return text
 
 
-def day_digest(date: str, mission_summaries: list[dict], alerts: list[Alert], entities: list[dict]) -> dict:
+def day_digest(date: str, mission_summaries: list[dict], alerts: list[Alert], entities: list[dict], chain="strong") -> dict:
     missions = "\n".join(f"{m['mission_id']} ({m['from']}-{m['to']}): {m['text']}" for m in mission_summaries)
     alert_lines = "\n".join(f"{hhmm(a.sec)} {a.severity} [{a.source}] {a.message}" for a in alerts)
     entity_lines = "\n".join(f"{e['entity_id']} {e['name']}{' (' + e['known_as'] + ')' if e.get('known_as') else ''}"
@@ -50,7 +50,7 @@ def day_digest(date: str, mission_summaries: list[dict], alerts: list[Alert], en
     prompt = (PROMPT.read_text().replace("{date}", date).replace("{missions}", missions)
               .replace("{alerts}", alert_lines or "(none)").replace("{entities}", entity_lines))
     try:
-        d, model, _ = get_llm().complete_json("digest", prompt, Digest, chain="strong")
+        d, model, _ = get_llm().complete_json("digest", prompt, Digest, chain=chain)
         return {"digest": d.digest, "one_sentence": d.one_sentence, "model": model}
     except (LLMUnavailable, ValueError):
         crit = [a for a in alerts if a.severity in ("CRITICAL", "EMERGENCY")]

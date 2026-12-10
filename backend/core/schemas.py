@@ -65,6 +65,7 @@ class Entity(BaseModel):
     exits: list[str] = []
     on_site: bool = False
     carried_by: str | None = None  # a parcel in someone's hands moves with them
+    carrying: list[str] = []       # high-risk items a person was seen with (crowbar, ladder, ...)
     notes: str = ""
 
 

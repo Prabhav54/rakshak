@@ -239,6 +239,9 @@ def cold_variant(day: str, truth: dict) -> dict:
     rerun = PROCESSED / "experiments" / f"{day}_reid2" / "alerts.json"
     if rerun.exists():
         out["rerun after re-ID fix (3.6-flash)"] = score_alerts(json.loads(rerun.read_text()), truth["expected_alerts"])
+    v4 = PROCESSED / "experiments" / f"{day}_v4" / "alerts.json"
+    if v4.exists():  # not unseen any more: v4 was built after looking at day3's misses
+        out["after v4 fixes (3.5-flash-lite)"] = score_alerts(json.loads(v4.read_text()), truth["expected_alerts"])
     return out
 
 

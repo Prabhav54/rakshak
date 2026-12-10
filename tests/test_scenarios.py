@@ -17,7 +17,9 @@ def test_alert_raised_at_midnight(day1):
     loiter = alerts_of(day1, "loitering")
     assert first and first[0]["sec"] < 120
     assert loiter and loiter[0]["severity"] == "CRITICAL" and loiter[0]["sec"] < 7 * 60
-    assert re.fullmatch(r"Person loitering at main gate, 00:0\d\.", loiter[0]["message"])
+    # v4: the latch frames make "Attempted entry" the headline; loitering is a step on the same incident.
+    said = [loiter[0]["message"]] + [s["text"] for s in loiter[0]["thread"] if s.get("kind") == "loitering"]
+    assert any(re.search(r"Person loitering at main gate, 00:0\d\.$", t) for t in said)
 
 
 def test_verification_flight_confirms_loiterer(day1):

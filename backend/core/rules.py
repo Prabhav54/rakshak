@@ -10,10 +10,12 @@ import yaml
 from pydantic import BaseModel, Field
 
 from backend.core.clock import hhmm, hhmmss, in_window
+from backend.core.events import with_items
 from backend.core.memory import Memory
 from backend.core.schemas import Alert, Event, Severity
 from backend.core.site import load_site, zone_name
 
+SEVERITY_RANK = {"INFO": 0, "WARNING": 1, "CRITICAL": 2, "EMERGENCY": 3}
 RULES_PATH = Path(__file__).resolve().parents[2] / "data" / "rules.yaml"
 
 
@@ -147,10 +149,19 @@ class RuleEngine:
             "name": self.mem.display_name(ent) if ent else "", "battery": ev.details.get("battery", ""),
             "wind": ev.details.get("wind", ""), "minutes": ev.details.get("minutes", ""),
             "label": ev.details.get("label", ""), "Label": str(ev.details.get("label", "")).capitalize(),
+            "with_item": with_items(ent.carrying) if ent else "",
         }
+        fields |= {k: v for k, v in ev.details.items() if k not in fields and isinstance(v, (str, int, float))}
+        recommendation = rule.recommendation.format(**fields)
+        if ent and ent.carrying and rule.category == "security":
+            recommendation += f" Carrying{with_items(ent.carrying)[5:]}: possible forced entry."
+        # A return is at least as serious as the incident it returns to.
+        severity = rule.severity
+        prior = ev.details.get("prior_severity")
+        if prior and SEVERITY_RANK[prior] > SEVERITY_RANK[severity]:
+            severity = prior
         return Alert(
-            alert_id=f"A-{self.count:03d}", ts=ev.ts, sec=ev.sec, kind=rule.kind, severity=rule.severity,
+            alert_id=f"A-{self.count:03d}", ts=ev.ts, sec=ev.sec, kind=rule.kind, severity=severity,
             category=rule.category, source="rule", rule_id=rule.id, zone=ev.zone,
             message=rule.message.format(**fields), evidence_frame_ids=ev.frame_ids,
-            entity_ids=[ev.entity_id] if ev.entity_id else [], confidence=1.0,
-            recommendation=rule.recommendation.format(**fields))
+            entity_ids=[ev.entity_id] if ev.entity_id else [], confidence=1.0, recommendation=recommendation)

@@ -13,7 +13,7 @@ rules:
       zones: [main_gate, driveway, front_lawn]
       time: "22:00-06:00"
       unknown_only: true
-    message: "Unknown person at {zone} after hours, {time}."
+    message: "Unknown person{with_item} at {zone} after hours, {time}."
     recommendation: "Drone holds over the {zone} with spotlight on; watch for loitering or entry attempts."
     action: {type: verify, seconds: 240}
     cooldown_min: 15
@@ -30,7 +30,7 @@ rules:
       time: "22:00-06:00"
       min_dwell_min: 3
       unknown_only: true
-    message: "Person loitering at {zone}, {time}."
+    message: "Person{with_item} loitering at {zone}, {time}."
     # review: draft said only "audio warning"; the owner also needs to be told and decide on escalation.
     recommendation: "Play the audio warning, notify the owner and the on-call guard, keep the drone on the person."
     action: {type: notify}
@@ -50,7 +50,7 @@ rules:
       zones: restricted
       time: "22:00-06:00"
       unknown_only: true
-    message: "Intruder at {zone}, {time}."
+    message: "Intruder{with_item} at {zone}, {time}."
     recommendation: "Track the person, notify the owner and the on-call guard; call police if entry is attempted."
     action: {type: verify, seconds: 300}
     cooldown_min: 15
@@ -160,11 +160,44 @@ rules:
       zones: [backyard, pool]
       time: "06:00-22:00"
       unknown_only: true
-    message: "Unknown person at {zone}, {time}."
+    message: "Unknown person{with_item} at {zone}, {time}."
     recommendation: "Check the live view; if this is not a visitor you expect, call the residents."
     action: {type: verify, seconds: 120}
     cooldown_min: 30
     cooldown_by: entity
+
+  # v4: memory changes the decision. Someone who already had an alert today and comes back is not a
+  # fresh "unknown person": the alert joins the earlier incident's thread at no lower severity.
+  - id: R12
+    kind: return_after_warning
+    category: security
+    severity: WARNING          # raised to the earlier incident's severity when that was higher
+    when:
+      event: [RETURN_AFTER_ALERT]
+      entity_kind: [person]
+      unknown_only: true
+    message: "{name}{with_item} back at the {zone}, {gap} after the {prior_desc}, {time}."
+    recommendation: "Same person as the earlier incident: keep the drone on them and notify the owner and the on-call guard; {police_advice}."
+    action: {type: notify}
+    cooldown_min: 15
+    cooldown_by: entity
+
+  # v4: hands on a gate, door or lock. Before this, "trying the gate latch" was perceived correctly
+  # (action: tampering) and then produced nothing.
+  - id: R13
+    kind: attempted_entry
+    category: security
+    severity: CRITICAL
+    when:
+      event: [TAMPERING]
+      entity_kind: [person]
+      unknown_only: true
+    message: "Attempted entry{with_item} at {zone}, {time}."
+    recommendation: "Siren and spotlight, call the police, keep the drone on the person."
+    action: {type: notify}
+    cooldown_min: 15
+    cooldown_by: entity
+    escalates: [after_hours_person, loitering, intrusion, unknown_person_private_area]
 
 suppress:
   - id: S01

@@ -73,8 +73,23 @@ def canon(w: str) -> str:
     return w
 
 
+SHADES = r"red|blue|grey|green|yellow|brown|orange|pink|purple|black|white"
+
+
+def colour_words(text: str) -> str:
+    """One name per colour (v4): IR footage and different writers say "dark hoodie" for a black one.
+    dark blue / navy blue -> navy, other shaded colours -> the colour, lone dark -> black, lone light -> white."""
+    t = (text or "").lower().replace("gray", "grey")
+    t = re.sub(r"\b(dark|navy)[\s-]+blue\b", "navy", t)
+    t = re.sub(rf"\b(dark|light|pale|bright)[\s-]+(?=({SHADES})\b)", "", t)
+    t = re.sub(r"\bdark\b", "black", t)
+    return re.sub(r"\blight\b", "white", t)
+
+
 def clothing_match(a: str, b: str) -> bool:
     """'grey jacket' vs 'red jacket' must NOT match: colours must agree and garments must agree."""
+    if REID_V2:
+        a, b = colour_words(a), colour_words(b)
     wa, wb = words(a), words(b)
     if REID_V2:
         wa, wb = {canon(w) for w in wa}, {canon(w) for w in wb}

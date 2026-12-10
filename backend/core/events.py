@@ -15,6 +15,30 @@ DWELL_GAP_S = 240        # patrol laps take ~3 min, so a 4 min gap still counts 
 REMOVABLE = {"package"}  # objects we expect to stay put until someone takes them
 CARRY_ACTIONS = {"carrying", "picking_up"}
 ENTER_ZONES = {"main_gate", "driveway"}
+RETURN_GAP_S = 600       # away at least 10 min before a sighting counts as "back"
+# Items that change what a person at night means. They are attached to the person, not tracked on their own.
+HIGH_RISK = ("bolt cutters", "bolt cutter", "crowbar", "pry bar", "ladder", "weapon", "knife", "gun", "machete",
+             "jerry can", "petrol can", "gas can", "balaclava", "ski mask")
+TAMPER_ACTIONS = {"tampering", "climbing"}
+FIXTURES = ("gate", "door", "fence", "lock", "latch", "window", "garage")
+
+
+def risk_item(text: str | None) -> str | None:
+    t = (text or "").lower()
+    return next((item for item in HIGH_RISK if item in t), None)
+
+
+def with_items(items: list[str]) -> str:
+    """" with a crowbar", " with bolt cutters", "" for nothing."""
+    if not items:
+        return ""
+    names = [i if i.endswith("s") else ("an " if i[0] in "aeiou" else "a ") + i for i in items]
+    return " with " + " and ".join(names)
+
+
+def gap_text(seconds: int) -> str:
+    h, m = divmod(round(seconds / 60), 60)
+    return f"{h} h {m} min" if h else f"{m} min"
 
 
 class EventBuilder:
@@ -30,6 +54,9 @@ class EventBuilder:
         self.low_vis_last: dict[str, int] = {}
         self.frame_entities: dict[str, list] = {}  # frame_id -> entity id per object
         self.log_names: list[str | None] = []      # the name each log line was written with
+        # Set by the caller: entity_id, sec -> the latest WARNING+ security alert on that entity, or None.
+        # This is how memory of an earlier incident changes what a new sighting means.
+        self.prior_incident = None
 
     def emit(self, obs: Observation, type_: str, entity_id=None, zone=None, frame_ids=None, **details) -> Event:
         ev = Event(event_id=f"E-{len(self.events) + 1:04d}", ts=obs.ts, sec=obs.sec, type=type_, entity_id=entity_id,
@@ -77,9 +104,14 @@ class EventBuilder:
                             and i not in unsure), None)
         carried_idx = []
         self.frame_entities[obs.frame_id] = ids
+        people = [i for i, o in enumerate(obs.objects) if o.kind == "person" and i not in unsure]
+        holder = carrier_idx if carrier_idx is not None else (people[0] if people else None)
+        items = {i: risk_item(o.label) for i, o in enumerate(obs.objects) if o.kind != "person" and risk_item(o.label)}
+        if holder is None:
+            items = {}  # a crowbar lying on the lawn is just an object
         for idx, o in enumerate(obs.objects):
-            if idx in unsure:
-                continue  # never build memory from a guess
+            if idx in unsure or idx in items:
+                continue  # never build memory from a guess; risky items belong to the person holding them
             carried = o.label in REMOVABLE and (o.action in CARRY_ACTIONS or carrier_idx is not None)
             ent, is_new = self.mem.resolve(o, obs.zone, obs.ts, obs.frame_id, taken, carried=carried)
             if carried:
@@ -88,6 +120,14 @@ class EventBuilder:
             ids[idx] = ent.entity_id
             name = self.mem.display_name(ent)
             eid = ent.entity_id
+            if idx == holder:
+                # The model sometimes leaves the item out of its object list, so the frame text counts too.
+                said = [i for i in (risk_item(o.clothing), risk_item(obs.raw_description)) if i]
+                for item in [*items.values(), *said]:
+                    if item not in ent.carrying:
+                        ent.carrying.append(item)
+            held = with_items(ent.carrying) if ent.kind == "person" else ""
+            back = self._returned(obs, ent, is_new)
 
             if is_new:
                 self.emit(obs, "FIRST_SEEN", eid, label=ent.label, kind=ent.kind)
@@ -126,7 +166,8 @@ class EventBuilder:
                 if ent.kind != "object" or ent.label in REMOVABLE:
                     self.emit(obs, "ZONE_SIGHTING", eid, action=o.action, label=ent.label)
                     if ent.kind != "object" and not moved:  # an entry/exit line already says where
-                        self.log(obs, f"{name} spotted {at_zone(obs.zone)}", eid, name)
+                        what = f"back {at_zone(obs.zone)}, {back}" if back else f"spotted {at_zone(obs.zone)}"
+                        self.log(obs, f"{name}{held} {what}", eid, name)
                 if ent.kind == "hazard":
                     self.emit(obs, "HAZARD", eid, label=ent.label)
 
@@ -142,6 +183,8 @@ class EventBuilder:
 
             if ent.kind in ("person", "animal", "vehicle"):
                 self._dwell(obs, eid, name)
+            if ent.kind == "person" and o.action in TAMPER_ACTIONS:
+                self._tampering(obs, o, ent, name + held)
 
         self._carried(obs, ids, carrier_idx, carried_idx)
         self._removals(obs, taken)
@@ -163,6 +206,43 @@ class EventBuilder:
             if was_on_site and not person.known:
                 self.emit(obs, "OBJECT_REMOVED", ent.entity_id, frame_ids=[ent.sightings[0], obs.frame_id],
                           label=ent.label, carrier=carrier)
+
+    def _returned(self, obs: Observation, ent, is_new: bool) -> str:
+        """An unknown person with an open incident, back after 10+ min away: emit RETURN_AFTER_ALERT
+        (before the sighting events, so the rules see the return first). Returns the log wording."""
+        if is_new or ent.kind != "person" or ent.known or ent.expected or not self.prior_incident:
+            return ""
+        track = self.mem.track.get(ent.entity_id, [])
+        if len(track) < 2 or track[-1][0] - track[-2][0] < RETURN_GAP_S:
+            return ""
+        prior = self.prior_incident(ent.entity_id, obs.sec)
+        if prior is None:
+            return ""
+        gap = gap_text(obs.sec - track[-2][0])
+        police = any(s.get("step") == "recommend" for s in prior.thread)
+        self.emit(obs, "RETURN_AFTER_ALERT", ent.entity_id, prior=prior.alert_id, prior_severity=prior.severity,
+                  gap=gap, prior_desc="police-recommended incident" if police else f"{prior.severity} incident",
+                  police_advice="police were already advised then, so call them now" if police
+                  else "call the police if they try to get in")
+        return f"{gap} after incident {prior.alert_id}"
+
+    def _tampering(self, obs: Observation, o, ent, who: str):
+        """Hands on a gate, door, fence or lock. Climbing a fence in a restricted zone is already intrusion,
+        so climbing only counts here at the front (gate, door)."""
+        text = obs.raw_description.lower()
+        fixture = next((f for f in FIXTURES if f in text or f in obs.zone), None)
+        if not fixture or (o.action == "climbing" and obs.zone.startswith("perimeter")):
+            return
+        key = (obs.mission_id, ent.entity_id, "tamper")
+        if key in self.seen_in_mission:
+            return
+        self.seen_in_mission.add(key)
+        thing = zone_name(obs.zone) if fixture in obs.zone.replace("_", " ") else fixture
+        if "latch" in text:
+            thing += " latch"
+        verb = "climbing" if o.action == "climbing" else "trying"
+        self.emit(obs, "TAMPERING", ent.entity_id, target=thing, action=o.action)
+        self.log(obs, f"{who} {verb} the {thing}", ent.entity_id, self.mem.display_name(ent))
 
     def _dwell(self, obs: Observation, eid: str, name: str):
         st = self.stay.get(eid)

@@ -20,6 +20,7 @@ from backend.core.actions import Actions
 from backend.core.clock import hhmm, sec_of_iso
 from backend.core.events import EventBuilder
 from backend.core.fusion import frame_zone
+from backend.core.incidents import Incidents, step
 from backend.core.memory import Memory
 from backend.core.perception import perceive_texts
 from backend.core.reasoner import Reasoner, street_passes
@@ -32,13 +33,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SCEN = ROOT / "data" / "scenarios"
 
 
-SEVERITY_RANK = {"INFO": 0, "WARNING": 1, "CRITICAL": 2, "EMERGENCY": 3}
 FLIGHT_LIMITS = {"high_wind", "low_battery", "gps_loss"}
-
-
-def step(alert: Alert, kind: str, text: str, by: str | None = None, **extra) -> dict:
-    return {"ts": alert.ts, "sec": alert.sec, "step": kind, "kind": alert.kind, "severity": alert.severity,
-            "text": text, "by": by} | extra
 
 
 def lighting(sec: int) -> str:
@@ -66,6 +61,8 @@ class DayRun:
         self.observations: list[Observation] = []
         self.frame_rows: list[dict] = []
         self.alerts = []
+        self.incidents = Incidents(self.alerts)
+        self.builder.prior_incident = self.incidents.prior
         self.mission_summaries: list[dict] = []
         self.readings: dict = {}
         self.skipped_for_verification = 0
@@ -127,10 +124,12 @@ class DayRun:
             new_events = self.builder.process(obs, t)
             for ev in new_events:
                 for alert, rule in self.engine.evaluate(ev):
-                    target = self.escalation_target(alert, rule)
+                    target = self.incidents.target(alert, rule)
                     if target:
                         self.engine.count -= 1  # folded into an existing alert, so its id is free again
-                        self.escalate(target, alert, rule)
+                        self.incidents.fold(target, alert, rule)
+                        self.say(f"  JOIN {target.alert_id} -> {target.severity} {alert.message}")
+                        self.maybe_police(target, alert.ts, alert.sec)
                     else:
                         alert.thread = [step(alert, "raised", alert.message, rule.id)]
                         self.alerts.append(alert)
@@ -159,28 +158,13 @@ class DayRun:
 
         if patrol:
             self.end_mission(patrol, patrol_start, last_obs, patrol_events_from, patrol_alerts_from, patrol_logs_from)
-        digest = day_digest(self.day["date"], self.mission_summaries, self.alerts, self.mem.snapshot()) \
+        digest = day_digest(self.day["date"], self.mission_summaries, self.alerts, self.mem.snapshot(),
+                            self.reasoner.chain) \
             if self.use_reasoner else {"digest": "", "one_sentence": "", "model": "skipped"}
         self.elapsed = time.time() - t0
         return self.save(digest)
 
-    # ---- one incident, one alert ---------------------------------------------------------------
-    def escalation_target(self, alert: Alert, rule) -> Alert | None:
-        """An open alert this one escalates: same entity, a kind the rule lists, raised in the last 30 min."""
-        if not rule.escalates or not alert.entity_ids:
-            return None
-        return next((a for a in reversed(self.alerts) if a.kind in rule.escalates and alert.sec - a.sec < 1800
-                     and set(a.entity_ids) & set(alert.entity_ids)), None)
-
-    def escalate(self, target: Alert, alert: Alert, rule):
-        if SEVERITY_RANK[alert.severity] > SEVERITY_RANK[target.severity]:
-            target.severity = alert.severity
-        target.message, target.recommendation = alert.message, alert.recommendation
-        target.evidence_frame_ids = list(dict.fromkeys(target.evidence_frame_ids + alert.evidence_frame_ids))
-        target.thread.append(step(alert, "escalated", f"Escalated to {alert.severity}: {alert.message}", rule.id))
-        self.say(f"  ESCALATE {target.alert_id} -> {alert.severity} {alert.message}")
-        self.maybe_police(target, alert.ts, alert.sec)
-
+    # ---- one incident, one alert (folding lives in incidents.py) --------------------------------
     def check_verification(self, obs: Observation, mission: str):
         target = self.verifying.get(mission)
         if not target or any(s["step"] == "verified" for s in target.thread):
@@ -197,8 +181,8 @@ class DayRun:
     def maybe_police(self, target: Alert, ts: str, sec: int):
         steps = {s["step"] for s in target.thread}
         if target.severity == "CRITICAL" and "verified" in steps and "recommend" not in steps:
-            target.recommendation = ("Person confirmed on site after the verification flight and loitering: call the "
-                                     "police and send the on-call guard; keep the drone on the person.")
+            target.recommendation = ("The verification flight confirmed the person is still on site and the incident "
+                                     "is CRITICAL: call the police and send the on-call guard; keep the drone on the person.")
             target.thread.append({"ts": ts, "sec": sec, "step": "recommend", "kind": target.kind,
                                   "severity": target.severity, "by": "escalation policy",
                                   "text": target.recommendation})
@@ -262,15 +246,7 @@ class DayRun:
                     fire(("tailgate", eid), f"Unknown {name.lower()} ({eid}) on foot at the gate right after "
                          f"{mem.display_name(cars[-1]).lower()} ({cars[-1].entity_id}) drove in, {hhmm(obs.sec)}",
                          [eid, cars[-1].entity_id])
-            # Back at a place they were before, 10+ min after the last sighting, with an alert already on them.
-            # (A different place after a gap is the probing pattern above, not a return.)
-            track = mem.track.get(eid, [])
-            seen = [sec for sec, *_ in track]
-            earlier_alert = any(eid in a.entity_ids for a in self.alerts)
-            same_place = obs.zone in {z for _, z, *_ in track[:-1]}
-            if ent.kind == "person" and earlier_alert and same_place and len(seen) >= 2 and seen[-1] - seen[-2] >= 600:
-                fire(("return", eid, seen[-1] // 600), f"Unknown {name.lower()} ({eid}) is back after {round((seen[-1] - seen[-2]) / 60)} "
-                     f"min away, and already had an alert today, {hhmm(obs.sec)}", [eid])
+            # v4: a return after an alert is now rule R12 (RETURN_AFTER_ALERT), so no reasoner call for it.
             parcels = [p for p in mem.entities.values() if p.label == "package" and p.on_site]
             if ent.kind == "person" and obs.zone == "front_porch" and parcels:
                 fire(("porch", eid), f"Unknown {name.lower()} ({eid}) at the front porch while a parcel is there, "

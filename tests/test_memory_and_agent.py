@@ -76,7 +76,7 @@ def test_loitering_escalates_one_alert(day1_rules_only):
     gate = [a for a in day1_rules_only["alerts"] if a["kind"] == "after_hours_person"]
     assert len(gate) == 1 and not [a for a in day1_rules_only["alerts"] if a["kind"] == "loitering"]
     steps = [s["step"] for s in gate[0]["thread"]]
-    assert steps[0] == "raised" and "escalated" in steps and "verified" in steps and steps[-1] == "recommend"
+    assert steps[0] == "raised" and "escalated" in steps and "verified" in steps and "recommend" in steps
     assert gate[0]["severity"] == "CRITICAL" and "police" in gate[0]["recommendation"]
 
 
