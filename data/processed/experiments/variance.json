@@ -1,0 +1,131 @@
+{
+ "day1": [
+  {
+   "run": 1,
+   "found": 11,
+   "of": 11,
+   "false_positives": 0,
+   "duplicates": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "llm_alerts": 2,
+   "found_kinds": [
+    "after_hours_person",
+    "casing",
+    "gate_open_after_hours",
+    "geofence_breach",
+    "gps_loss",
+    "high_wind",
+    "loitering",
+    "low_battery",
+    "low_visibility",
+    "package_theft",
+    "smoke_fire"
+   ],
+   "reasoner_calls_ok": "11 of 14"
+  },
+  {
+   "run": 2,
+   "found": 11,
+   "of": 11,
+   "false_positives": 0,
+   "duplicates": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "llm_alerts": 2,
+   "found_kinds": [
+    "after_hours_person",
+    "casing",
+    "gate_open_after_hours",
+    "geofence_breach",
+    "gps_loss",
+    "high_wind",
+    "loitering",
+    "low_battery",
+    "low_visibility",
+    "package_theft",
+    "smoke_fire"
+   ],
+   "reasoner_calls_ok": "14 of 14"
+  },
+  {
+   "run": 3,
+   "found": 11,
+   "of": 11,
+   "false_positives": 0,
+   "duplicates": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "llm_alerts": 2,
+   "found_kinds": [
+    "after_hours_person",
+    "casing",
+    "gate_open_after_hours",
+    "geofence_breach",
+    "gps_loss",
+    "high_wind",
+    "loitering",
+    "low_battery",
+    "low_visibility",
+    "package_theft",
+    "smoke_fire"
+   ],
+   "reasoner_calls_ok": "14 of 14"
+  }
+ ],
+ "day3": [
+  {
+   "run": 1,
+   "found": 4,
+   "of": 7,
+   "false_positives": 1,
+   "duplicates": 4,
+   "precision": 0.8,
+   "recall": 0.571,
+   "llm_alerts": 1,
+   "found_kinds": [
+    "after_hours_person",
+    "intrusion",
+    "loitering",
+    "unknown_person_private_area"
+   ],
+   "reasoner_calls_ok": "11 of 12"
+  },
+  {
+   "run": 2,
+   "found": 5,
+   "of": 7,
+   "false_positives": 0,
+   "duplicates": 4,
+   "precision": 1.0,
+   "recall": 0.714,
+   "llm_alerts": 1,
+   "found_kinds": [
+    "after_hours_person",
+    "intrusion",
+    "loitering",
+    "tailgating",
+    "unknown_person_private_area"
+   ],
+   "reasoner_calls_ok": "12 of 12"
+  },
+  {
+   "run": 3,
+   "found": 5,
+   "of": 7,
+   "false_positives": 0,
+   "duplicates": 4,
+   "precision": 1.0,
+   "recall": 0.714,
+   "llm_alerts": 1,
+   "found_kinds": [
+    "after_hours_person",
+    "intrusion",
+    "loitering",
+    "tailgating",
+    "unknown_person_private_area"
+   ],
+   "reasoner_calls_ok": "12 of 12"
+  }
+ ]
+}

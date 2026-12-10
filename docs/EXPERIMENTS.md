@@ -265,3 +265,22 @@ The first key's Flash quota ran out mid-afternoon, which broke the first day2 re
 key from a new Google Cloud project, day2 was rerun on `gemini-3.6-flash` with reasoner v3: 8 of 8 calls ok,
 3 of 3 alerts, no false positives. Day1 was rerun too: all 14 reasoner prompts were identical, so all came from
 the cache and the result did not change. The live API on Vercel still uses the first key.
+
+## E12. Run-to-run variance (B5, 2026-12-10)
+`scripts/exp_variance.py`: the full pipeline 3 times per day, reasoner on Flash-Lite (`fast` chain) with its cache
+switched off (`LLM_SKIP_CACHE`), so each run makes fresh reasoner calls. Perception stays cached, so this measures
+the reasoner only. Output: `data/processed/experiments/variance.json`.
+
+| Day | Run | Reasoner calls ok | Found | False + | Duplicates | Precision | Recall |
+|---|---|---|---|---|---|---|---|
+| day1 | 1 | 11 of 14 | 11/11 | 0 | 0 | 100% | 100% |
+| day1 | 2 | 14 of 14 | 11/11 | 0 | 0 | 100% | 100% |
+| day1 | 3 | 14 of 14 | 11/11 | 0 | 0 | 100% | 100% |
+| day3 | 1 | 11 of 12 | 4/7 | 1 | 4 | 80% | 57% |
+| day3 | 2 | 12 of 12 | 5/7 | 0 | 4 | 100% | 71% |
+| day3 | 3 | 12 of 12 | 5/7 | 0 | 4 | 100% | 71% |
+
+- Day1 is stable: the same 11 alerts in every run, even the run where 3 calls failed (503).
+- Day3 moves by one alert: run 1 missed the tailgating alert and raised one false alert, with one reasoner call
+  failed. The script did not save which alert was false, so I do not say more about it.
+- Three runs is a small sample. It shows the size of the spread (about one alert on the hard day), not a rate.

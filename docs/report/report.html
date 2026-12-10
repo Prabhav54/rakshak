@@ -218,7 +218,7 @@ Some examples:</p>
   day 3 the tailgater. The reasoner finds them.</li>
   <li>The regex fallback is fine on clean text but loses the fence intrusion on day 3's messy text.</li>
   <li>With the improved reasoner prompt (v3), the small Flash-Lite model scores as well as the big one. The prompt
-  mattered more than the model size. <!--VARIANCE_SENTENCE--></li>
+  mattered more than the model size.</li>
 </ul>
 
 <h3>8.2 The held-out day, and what I learned from it</h3>
@@ -248,9 +248,20 @@ connect them yet.</p>
 <p>Four extra calls buy a theft alert about eight minutes sooner. (Two of the ten patrol-end calls failed on
 quota, so only the theft row is a fair comparison.)</p>
 
-<!--VARIANCE_BLOCK-->
+<h3>8.4 Does it give the same answer twice?</h3>
+<p>The model cache replays identical prompts, which would hide any run-to-run change. So I ran the full pipeline
+three more times per day with the reasoner's cache switched off (Flash-Lite reasoner).</p>
+<table>
+  <tr><th>Day</th><th class="n">Run 1</th><th class="n">Run 2</th><th class="n">Run 3</th></tr>
+  <tr><td>Day 1, alerts found (of 11)</td><td class="n">11</td><td class="n">11</td><td class="n">11</td></tr>
+  <tr><td>Day 3, alerts found (of 7)</td><td class="n">4, 1 false</td><td class="n">5</td><td class="n">5</td></tr>
+</table>
+<p>Day 1 was the same every time, even in a run where 3 of 14 calls failed. On day 3 one run missed the
+tailgating alert and raised one false alert. Three runs are not enough for a rate, but they show the spread is
+about one alert on the harder day.</p>
 
-<h3>8.4 Real video</h3>
+
+<h3>8.5 Real video</h3>
 <p>Loading-bay clip, 73 frames at 4 fps. DETR finds boxes, a simple tracker links them (57 raw tracks became
 26 after correcting for the drone's own movement), and the vision model sees the numbered boxes and says what
 each one is. My hand-written answer key found two mistakes in the first run: the forklift's own driver was
@@ -262,7 +273,7 @@ alerts. Two alerts are too few to call this a measurement; it is a sanity check.
 crate onto a flatbed truck parked in a warehouse loading bay while vehicles remain stationary on the adjacent
 street." (gemini-3.1-flash-lite)</div>
 
-<h3>8.5 Examples of output</h3>
+<h3>8.6 Examples of output</h3>
 <div class="two">
   <div class="box">
     <h3>Logs and alerts (day 1)</h3>
