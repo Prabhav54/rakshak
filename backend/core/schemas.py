@@ -110,3 +110,16 @@ class LogLine(BaseModel):
     text: str
     entity_id: str | None = None
     frame_id: str
+
+
+class VideoFrameReading(BaseModel):
+    """What the vision model returns for one real video frame or uploaded image."""
+    frame_id: str
+    caption: str
+    zone: str
+    objects: list[ObjectObs]
+    visibility: str = "good"
+
+
+class VideoBatch(BaseModel):
+    frames: list[VideoFrameReading]

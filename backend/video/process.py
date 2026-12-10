@@ -24,7 +24,7 @@ from backend.core.clock import iso
 from backend.core.events import EventBuilder
 from backend.core.memory import Memory
 from backend.core.rules import RuleEngine, load_rules
-from backend.core.schemas import Observation, ObjectObs
+from backend.core.schemas import Observation, ObjectObs, VideoBatch, VideoFrameReading  # noqa: F401
 from backend.llm.gemini import LLMUnavailable, get_llm
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -35,18 +35,6 @@ MAX_GAP_S = 8
 VLM_BATCH = 6
 COCO_KEEP = {"person": "person", "car": "vehicle", "truck": "vehicle", "bus": "vehicle", "motorcycle": "vehicle",
              "bicycle": "vehicle", "dog": "animal", "cat": "animal"}
-
-
-class VideoFrameReading(BaseModel):
-    frame_id: str
-    caption: str
-    zone: str
-    objects: list[ObjectObs]
-    visibility: str = "good"
-
-
-class VideoBatch(BaseModel):
-    frames: list[VideoFrameReading]
 
 
 class CaptionBatch(BaseModel):

@@ -219,14 +219,14 @@ class ImageBody(BaseModel):
 def analyse_image(body: ImageBody, request: Request):
     """One still image through the vision prompt: caption, zone and objects, the same schema as video frames."""
     import base64
-    from backend.video.process import VideoBatch, PROMPTS
+    from backend.core.schemas import VideoBatch
     from backend.llm.gemini import LLMUnavailable, get_llm
     raw = base64.b64decode(body.image_b64.split(",")[-1])
     if len(raw) > 2_000_000:
         raise HTTPException(413, "Images up to 2 MB, please.")
     guard_live(request)
     spend()
-    prompt = (PROMPTS / "vlm_frame_v2.md").read_text().replace("{ids}", "img-1")
+    prompt = (ROOT / "prompts" / "vlm_frame_v2.md").read_text().replace("{ids}", "img-1")
     try:
         batch, model, meta = get_llm().complete_json("vlm_image", prompt, VideoBatch, chain="fast", images=[raw])
     except (LLMUnavailable, ValueError):
