@@ -107,40 +107,11 @@ export default function Shell({ children }: { children: React.ReactNode }) {
 
 function Footer() {
   return (
-    <footer className="relative mt-16 overflow-hidden border-t border-line bg-[#111]">
-      <div className="relative z-10 grid gap-10 px-8 pt-12 pb-40 md:grid-cols-4">
-        <div className="md:col-span-1">
-          <p className="max-w-xs text-sm text-text-2">An agent that watches the property and remembers what it saw.</p>
-          <p className="mono mt-6 text-[11px] tracking-[0.2em] text-muted">2026 RAKSHAK · PROTOTYPE</p>
-        </div>
-        <FooterCol title="Agent" links={[["/", "Mission control"], ["/alerts", "Alerts"], ["/agent", "Ask the agent"], ["/rules", "Rules"]]} />
-        <FooterCol title="Memory" links={[["/frames", "Frame index"], ["/entities", "Tracked entities"], ["/log", "Activity log"], ["/video", "Real video"]]} />
-        <FooterCol title="Proof" links={[["/evaluation", "Evaluation"], ["/how", "How it works"], ["/how#scale", "Scaling notes"]]} />
-      </div>
-      <p className="relative z-10 px-8 pb-6 text-[11px] text-muted">
-        RAKSHAK is a prototype built by Prabhav Khare for the FlytBase Agentic AI Engineer assignment. Not an official FlytBase product.
-        Property, people and events are simulated; the real clips are Pexels License and CC BY 3.0 (see Real video page).
-      </p>
-      <div aria-hidden className="pointer-events-none absolute -bottom-[0.18em] left-0 w-full select-none whitespace-nowrap text-center font-sans text-[19vw] leading-none font-semibold tracking-tight text-[#232323]">
-        rakshak
-      </div>
+    <footer className="mono flex flex-wrap items-center justify-between gap-2 border-t border-line px-5 py-3 text-[11px] text-muted">
+      <span>RAKSHAK · prototype by Prabhav Khare for the FlytBase Agentic AI Engineer assignment · not a FlytBase product</span>
+      <span>
+        Simulated property; real clips from Pexels and Wikimedia (<Link href="/video" className="hover:text-brand">sources</Link>)
+      </span>
     </footer>
-  );
-}
-
-function FooterCol({ title, links }: { title: string; links: [string, string][] }) {
-  return (
-    <div>
-      <div className="mono text-[11px] tracking-[0.2em] text-muted uppercase">{title}</div>
-      <ul className="mt-4 space-y-2.5">
-        {links.map(([href, label]) => (
-          <li key={href}>
-            <Link href={href} className="text-sm text-text-2 hover:text-brand">
-              {label}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
   );
 }

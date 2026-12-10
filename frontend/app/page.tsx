@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import SiteMap, { type Pin } from "@/components/SiteMap";
-import { FrameChip, Kpi, Loading, SeverityBadge, SourceBadge, hhmm, hhmmss, zoneName } from "@/components/ui";
+import { FrameChip, Loading, SeverityBadge, SourceBadge, hhmm, hhmmss, zoneName } from "@/components/ui";
 import { useScenarioData, useStore, useTimeline } from "@/lib/store";
 import type { Alert, Entity, LogLine, Summaries } from "@/lib/types";
 
@@ -45,6 +45,23 @@ function MissionControl() {
     }, 1000 / speed);
     return () => clearInterval(t);
   }, [playing, speed, frames]);
+
+  // Space plays or pauses, arrows step one frame.
+  useEffect(() => {
+    if (!frames) return;
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.target as HTMLElement).closest("input, select, textarea, button") && e.key === " ") return;
+      if ((e.target as HTMLElement).closest("input, select, textarea")) return;
+      if (e.key === " ") {
+        e.preventDefault();
+        setPlaying((p) => !p);
+      }
+      if (e.key === "ArrowRight") setIdx((i) => Math.min(frames.length - 1, (i ?? frames.length - 1) + 1));
+      if (e.key === "ArrowLeft") setIdx((i) => Math.max(0, (i ?? frames.length - 1) - 1));
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [frames]);
 
   const idx = pos ?? (frames ? frames.length - 1 : 0);
   const f = frames?.[Math.min(idx, (frames?.length || 1) - 1)];
@@ -98,8 +115,6 @@ function MissionControl() {
       return { id, zone: at.zone, label: e.name, stale: sec - at.s > 300, tone: alertedEntities.has(id) ? "alert" : e.kind === "animal" ? "animal" : e.known || e.expected ? "known" : "unknown" };
     });
   const seenSoFar = new Set(frames.slice(0, idx + 1).flatMap((x) => x.e || []).filter(Boolean)).size;
-  const sevCount = (s: string) => pastAlerts.filter((a) => a.severity === s).length;
-
   // Jump to where the incident starts (its first evidence frame), not to when the alert was raised.
   const jump = (alertId: string) => {
     const a = alerts.find((x) => x.alert_id === alertId);
@@ -123,118 +138,73 @@ function MissionControl() {
   const feed = [...pastAlerts].reverse().slice(0, 5);
   if (focused && !feed.includes(focused)) feed.unshift(focused);
 
+  const seekSec = (target: number) => {
+    let i = frames.findIndex((x) => x.s >= target);
+    if (i < 0) i = frames.length - 1;
+    setPlaying(false);
+    setIdx(i);
+    lastSec.current = frames[i].s - 1;
+  };
+  const sevCount = (s: string) => pastAlerts.filter((a) => a.severity === s).length;
+
   return (
-    <div className="space-y-5">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <div className="eyebrow">Mission control · {scenario === "day1" ? "8 Dec 2026" : "9 Dec 2026"} · Maple Residence</div>
-          <h1 className="mt-2 text-3xl font-medium tracking-tight">
-            One dock, one drone, a whole day <span className="font-serif italic text-brand">remembered</span>
-          </h1>
-          {summaries?.day.one_sentence && <p className="mt-2 max-w-3xl text-text-2">{summaries.day.one_sentence}</p>}
+    <div className="space-y-3">
+      <div className="flex items-center justify-between gap-3">
+        <div className="min-w-0 flex-1">
+          <h1 className="text-2xl font-medium tracking-tight">Mission control</h1>
+          <p className="truncate text-sm text-text-2" title={summaries?.day.one_sentence}>
+            {scenario === "day1" ? "8 Dec" : scenario === "day2" ? "9 Dec" : scenario === "day3" ? "10 Dec" : scenario} · Maple Residence
+            {summaries?.day.one_sentence ? ` · ${summaries.day.one_sentence}` : ""}
+          </p>
         </div>
-        <label className="flex items-center gap-2 text-sm">
-          <span className="eyebrow">Jump to incident</span>
-          <select
-            className="input max-w-[min(28rem,80vw)]"
-            value=""
-            onChange={(e) => {
-              if (e.target.value) jump(e.target.value);
-            }}
-          >
-            <option value="">Choose…</option>
-            {alerts
-              .filter((a) => a.severity !== "INFO")
-              .map((a) => (
-                <option key={a.alert_id} value={a.alert_id}>
-                  {hhmm(a.sec)} · {a.message}
-                </option>
-              ))}
-          </select>
-        </label>
+        <select className="input w-64 shrink-0" value="" aria-label="Jump to an incident"
+          onChange={(e) => e.target.value && jump(e.target.value)}>
+          <option value="">Jump to incident…</option>
+          {alerts.filter((a) => a.severity !== "INFO").map((a) => (
+            <option key={a.alert_id} value={a.alert_id}>{hhmm(a.sec)} · {a.message}</option>
+          ))}
+        </select>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-6">
-        <Kpi label="Frames" value={`${idx + 1}/${frames.length}`} hint="Frames processed so far in this replay" />
-        <Kpi label="Entities seen" value={seenSoFar} />
-        <Kpi label="Emergency" value={<span className={sevCount("EMERGENCY") ? "text-critical" : ""}>{sevCount("EMERGENCY")}</span>} />
-        <Kpi label="Critical" value={<span className={sevCount("CRITICAL") ? "text-critical" : ""}>{sevCount("CRITICAL")}</span>} />
-        <Kpi label="Warning" value={<span className={sevCount("WARNING") ? "text-warn" : ""}>{sevCount("WARNING")}</span>} />
-        <Kpi label="Mission" value={mission?.id || "-"} />
+      <div className="mono flex flex-wrap gap-x-5 gap-y-1 rounded border border-line bg-surface px-3 py-2 text-xs">
+        <Stat label="Frame" value={`${idx + 1}/${frames.length}`} />
+        <Stat label="Mission" value={mission?.id || "-"} />
+        <Stat label="Entities seen" value={seenSoFar} />
+        <Stat label="Emergency" value={sevCount("EMERGENCY")} tone={sevCount("EMERGENCY") ? "text-critical" : ""} />
+        <Stat label="Critical" value={sevCount("CRITICAL")} tone={sevCount("CRITICAL") ? "text-critical" : ""} />
+        <Stat label="Warning" value={sevCount("WARNING")} tone={sevCount("WARNING") ? "text-warn" : ""} />
+        <span className="ml-auto text-sm text-text">{hhmmss(sec)}</span>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-[1.2fr_1fr]">
-        <section className="card p-4" aria-label="Site map">
-          <div className="mb-2 flex items-center justify-between">
-            <div className="eyebrow">Site map</div>
-            <div className="mono flex gap-3 text-[10px] text-muted">
-              <span><span className="text-ok">●</span> resident / expected</span>
-              <span><span className="text-warn">●</span> unknown</span>
-              <span><span className="text-critical">●</span> alerted</span>
-              <span><span className="text-info">●</span> animal</span>
-            </div>
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-3 lg:h-[calc(100vh-345px)] lg:min-h-[420px] lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+        <section className="card flex min-h-0 flex-col justify-center p-3" aria-label="Site map">
+          <div className="mx-auto w-full max-w-[min(100%,calc((100vh-400px)*4/3))]">
+            <SiteMap
+              activeZone={f?.z}
+              drone={f && f.x !== null ? { x: f.x, y: f.y!, h: f.h } : null}
+              path={path}
+              pins={pins}
+              alertZones={[...new Set(pastAlerts.filter((a) => a.sec > sec - 1800 && a.zone).map((a) => a.zone!))]}
+            />
           </div>
-          <SiteMap
-            activeZone={f?.z}
-            drone={f && f.x !== null ? { x: f.x, y: f.y!, h: f.h } : null}
-            path={path}
-            pins={pins}
-            alertZones={[...new Set(pastAlerts.filter((a) => a.sec > sec - 1800 && a.zone).map((a) => a.zone!))]}
-          />
-          <div className="mt-3 space-y-3">
-            <div className="flex flex-wrap items-center gap-2">
-              <button className="btn" onClick={replay} aria-label="Replay the day from 00:00">
-                Replay day
-              </button>
-              <button className="btn btn-ghost" onClick={() => setPlaying((p) => !p)} aria-label={playing ? "Pause replay" : "Play replay"}>
-                {playing ? "Pause" : "Play"}
-              </button>
-              <button className="btn btn-ghost" onClick={() => setIdx(Math.max(0, idx - 1))} aria-label="Previous frame">
-                ←
-              </button>
-              <button className="btn btn-ghost" onClick={() => setIdx(Math.min(frames.length - 1, idx + 1))} aria-label="Next frame">
-                →
-              </button>
-              <div className="flex items-center gap-1" role="group" aria-label="Replay speed">
-                {SPEEDS.map((s) => (
-                  <button key={s} onClick={() => setSpeed(s)} aria-pressed={speed === s} className={`mono rounded-sm px-2 py-1 text-[11px] ${speed === s ? "bg-surface-2 text-brand" : "text-muted hover:text-text"}`}>
-                    {s} fps
-                  </button>
-                ))}
-              </div>
-              <span className="mono ml-auto text-lg">{hhmmss(sec)}</span>
-            </div>
-            <input type="range" min={0} max={frames.length - 1} value={idx} onChange={(e) => setIdx(Number(e.target.value))} className="w-full accent-[#d95b28]" aria-label="Scrub through the day" />
-            <div className="flex flex-wrap gap-1" aria-label="Missions">
-              {missions.map((m) => (
-                <button
-                  key={m.id}
-                  onClick={() => {
-                    setIdx(m.start);
-                    lastSec.current = frames[m.start].s - 1;
-                  }}
-                  className={`mono rounded-sm border px-2 py-1 text-[10px] ${mission?.id === m.id ? "border-brand text-brand" : "border-line text-muted hover:text-text"}`}
-                  title={`${m.id} ${hhmm(m.from)}–${hhmm(m.to)}`}
-                >
-                  {m.id} {hhmm(m.from)}
-                </button>
-              ))}
-            </div>
+          <div className="mono mt-1 flex flex-wrap justify-center gap-3 text-[10px] text-muted">
+            <span><span className="text-ok">●</span> resident / expected</span>
+            <span><span className="text-warn">●</span> unknown</span>
+            <span><span className="text-critical">●</span> alerted</span>
+            <span><span className="text-info">●</span> animal</span>
           </div>
         </section>
 
-        <div className="space-y-5">
+        <div className="flex min-h-0 flex-col gap-3">
           {f && (
-            <section className="card p-4" aria-label="Current frame">
+            <section className="card p-3" aria-label="Current frame">
               <div className="flex items-center justify-between">
                 <div className="eyebrow">Live frame</div>
                 <FrameChip id={f.id} />
               </div>
-              <p className="mt-3 min-h-[3.5rem] text-lg leading-snug">{f.d}</p>
-              <div className="mono mt-3 rounded border border-line bg-bg px-3 py-2 text-xs text-text-2">
-                Time {hhmm(f.s)}, location: {zoneName(f.z)}
-              </div>
-              <div className="mono mt-3 grid grid-cols-4 gap-2 text-[11px]">
+              <p className="mt-2 min-h-[3rem] leading-snug">{f.d}</p>
+              <div className="mono mt-2 grid grid-cols-5 gap-1.5 text-[11px]">
+                <Tele label="Zone" value={zoneName(f.z)} />
                 <Tele label="Phase" value={f.p} warn={f.p === "RTH"} />
                 <Tele label="Battery" value={`${f.b}%`} warn={f.b < 25} />
                 <Tele label="Wind" value={`${f.w} m/s`} warn={f.w > 10} />
@@ -243,38 +213,59 @@ function MissionControl() {
             </section>
           )}
 
-          <section className="card p-4" aria-label="Alerts so far">
+          <section className="card p-3" aria-label="Alerts so far">
             <div className="flex items-center justify-between">
               <div className="eyebrow">Alerts so far</div>
               <Link href="/alerts" className="text-xs text-muted hover:text-brand">All alerts →</Link>
             </div>
-            <ul className="mt-3 space-y-2">
+            <ul className="mt-2 max-h-32 space-y-1.5 overflow-y-auto scroll-thin">
               {feed.length === 0 && <li className="text-sm text-muted">Nothing yet.</li>}
               {feed.map((a) => (
-                <li key={a.alert_id} className={`flex flex-wrap items-center gap-2 rounded text-sm ${a.alert_id === focus ? "-mx-2 bg-brand-tint px-2 py-1.5 ring-1 ring-brand" : ""}`}>
-                  <SeverityBadge s={a.severity} />
-                  <span className="flex-1">{a.message}</span>
-                  {a.source === "llm" && <SourceBadge source="llm" />}
-                  {a.sec > sec && <span className="mono text-[10px] text-muted">raised {hhmm(a.sec)}</span>}
+                <li key={a.alert_id}>
+                  <Link href={`/alerts#${a.alert_id}`} className={`flex flex-wrap items-center gap-2 rounded text-sm hover:text-brand ${a.alert_id === focus ? "-mx-2 bg-brand-tint px-2 py-1 ring-1 ring-brand" : ""}`}>
+                    <SeverityBadge s={a.severity} />
+                    <span className="flex-1">{a.message}</span>
+                    {a.source === "llm" && <SourceBadge source="llm" />}
+                    {a.sec > sec && <span className="mono text-[10px] text-muted">raised {hhmm(a.sec)}</span>}
+                  </Link>
                 </li>
               ))}
             </ul>
           </section>
 
-          <section className="card p-4" aria-label="Activity log">
+          <section className="card flex min-h-0 flex-1 flex-col p-3" aria-label="Activity log">
             <div className="eyebrow">Activity log</div>
-            <ul className="mono mt-3 max-h-56 space-y-1.5 overflow-y-auto text-xs text-text-2 scroll-thin">
-              {[...pastLogs].reverse().slice(0, 30).map((l, i) => (
+            <ul className="mono mt-2 min-h-0 flex-1 space-y-1 overflow-y-auto text-xs text-text-2 scroll-thin">
+              {[...pastLogs].reverse().slice(0, 40).map((l, i) => (
                 <li key={i}>
-                  <button className="text-left hover:text-brand" onClick={() => openFrame(l.frame_id)}>
-                    {l.text}
-                  </button>
+                  <button className="text-left hover:text-brand" onClick={() => openFrame(l.frame_id)}>{l.text}</button>
                 </li>
               ))}
             </ul>
           </section>
         </div>
       </div>
+
+      <section className="card p-3" aria-label="Replay">
+        <div className="flex flex-wrap items-center gap-2">
+          <button className="btn" onClick={replay} aria-label="Replay the day from 00:00">Replay day</button>
+          <button className="btn btn-ghost" onClick={() => setPlaying((p) => !p)} aria-label={playing ? "Pause replay" : "Play replay"}>
+            {playing ? "Pause" : "Play"}
+          </button>
+          <button className="btn btn-ghost" onClick={() => setIdx(Math.max(0, idx - 1))} aria-label="Previous frame">←</button>
+          <button className="btn btn-ghost" onClick={() => setIdx(Math.min(frames.length - 1, idx + 1))} aria-label="Next frame">→</button>
+          <div className="flex items-center gap-1" role="group" aria-label="Replay speed">
+            {SPEEDS.map((s) => (
+              <button key={s} onClick={() => setSpeed(s)} aria-pressed={speed === s}
+                className={`mono rounded-sm px-2 py-1 text-[11px] ${speed === s ? "bg-surface-2 text-brand" : "text-muted hover:text-text"}`}>
+                {s} fps
+              </button>
+            ))}
+          </div>
+          <span className="mono ml-auto text-[11px] text-muted">space play · ← → step · click the bar to seek</span>
+        </div>
+        <Timeline sec={sec} missions={missions} alerts={alerts} onSeek={seekSec} onAlert={jump} />
+      </section>
 
       <div className="fixed right-4 bottom-4 z-40 w-80 space-y-2" aria-live="polite">
         {toasts.map((a) => (
@@ -286,6 +277,54 @@ function MissionControl() {
             <p className="mt-2 text-sm">{a.message}</p>
             {a.recommendation && <p className="mt-1 text-xs text-muted">→ {a.recommendation}</p>}
           </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Stat({ label, value, tone = "" }: { label: string; value: React.ReactNode; tone?: string }) {
+  return (
+    <span>
+      <span className="text-muted">{label} </span>
+      <span className={tone}>{value}</span>
+    </span>
+  );
+}
+
+const DAY = 86400;
+const SEV_COLOR: Record<string, string> = { EMERGENCY: "#EF4444", CRITICAL: "#EF4444", WARNING: "#F2C202", INFO: "#1193D4" };
+
+// 24 hours as one bar: patrols as blocks, alerts as ticks, the replay position as a line.
+function Timeline({ sec, missions, alerts, onSeek, onAlert }: {
+  sec: number; missions: { id: string; from: number; to: number }[]; alerts: Alert[];
+  onSeek: (s: number) => void; onAlert: (id: string) => void;
+}) {
+  const pct = (s: number) => `${(100 * s) / DAY}%`;
+  return (
+    <div className="mt-3">
+      <div className="relative h-9 cursor-pointer rounded-sm border border-line bg-bg" role="slider" aria-label="Time of day"
+        aria-valuemin={0} aria-valuemax={DAY} aria-valuenow={sec} aria-valuetext={hhmmss(sec)} tabIndex={0}
+        onClick={(e) => {
+          const r = e.currentTarget.getBoundingClientRect();
+          onSeek(Math.round(((e.clientX - r.left) / r.width) * DAY));
+        }}>
+        {missions.map((m) => (
+          <div key={m.id + m.from} title={`${m.id} ${hhmm(m.from)}-${hhmm(m.to)}`}
+            className="absolute top-1/2 h-3 -translate-y-1/2 rounded-[1px] bg-[#5a5a5a]"
+            style={{ left: pct(m.from), width: `max(3px, ${pct(m.to - m.from)})` }} />
+        ))}
+        {alerts.map((a) => (
+          <button key={a.alert_id} title={`${hhmm(a.sec)} ${a.message}`} aria-label={`${a.severity} alert at ${hhmm(a.sec)}: ${a.message}`}
+            onClick={(e) => { e.stopPropagation(); onAlert(a.alert_id); }}
+            className="absolute top-0 h-full w-[3px] -translate-x-1/2 hover:w-[5px]"
+            style={{ left: pct(a.sec), background: SEV_COLOR[a.severity] }} />
+        ))}
+        <div className="pointer-events-none absolute top-[-3px] bottom-[-3px] w-[2px] bg-brand" style={{ left: pct(sec) }} />
+      </div>
+      <div className="mono relative mt-1 h-3 text-[10px] text-muted">
+        {[0, 3, 6, 9, 12, 15, 18, 21].map((h) => (
+          <span key={h} className="absolute -translate-x-1/2 first:translate-x-0" style={{ left: pct(h * 3600) }}>{String(h).padStart(2, "0")}:00</span>
         ))}
       </div>
     </div>

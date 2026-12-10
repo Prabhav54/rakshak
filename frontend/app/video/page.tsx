@@ -47,11 +47,10 @@ export default function VideoPage() {
   const [v, setV] = useState<VideoData | null>(null);
   const [err, setErr] = useState(false);
   useEffect(() => {
-    setV(null);
     getData<VideoData>(`/api/video?name=${name}`, `video_${name}.json`).then(setV).catch(() => setErr(true));
   }, [name]);
   if (err) return <p className="text-muted">The real-video run is not in this build yet.</p>;
-  if (!v) return <Loading />;
+  if (!v || v.name !== name) return <Loading />;
   return <Clip key={v.name} v={v} onSwitch={setName} />;
 }
 

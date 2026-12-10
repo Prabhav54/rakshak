@@ -15,6 +15,24 @@ export interface Alert {
   entity_ids: string[];
   confidence: number;
   recommendation: string;
+  model?: string | null;
+  prompt_version?: string | null;
+  reasoning?: string | null;
+  trigger?: string | null;
+  linked_to?: string | null;
+  thread?: ThreadStep[];
+}
+
+export interface ThreadStep {
+  ts: string;
+  sec: number;
+  step: "raised" | "escalated" | "verified" | "recommend" | "conflict" | string;
+  kind: string;
+  severity: Severity;
+  text: string;
+  by?: string | null;
+  frame_id?: string;
+  reasoning?: string;
 }
 
 export interface LogLine {
