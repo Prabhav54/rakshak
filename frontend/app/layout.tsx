@@ -11,7 +11,7 @@ const lora = Lora({ variable: "--font-lora", subsets: ["latin"], style: ["italic
 export const metadata: Metadata = {
   title: "RAKSHAK · Drone Security Analyst Agent",
   description: "An agent that watches the property and remembers what it saw.",
-  metadataBase: new URL("https://rakshak-lemon.vercel.app"),
+  metadataBase: new URL("https://rakshak-agent.vercel.app"),
   openGraph: { title: "RAKSHAK · Drone Security Analyst Agent", description: "An agent that watches the property and remembers what it saw." },
 };
 

@@ -2,7 +2,7 @@
 
 Same look as the FlytBase assignment PDF: US Letter, Arial, black headings, light tables,
 the logo on the first page only and a small italic footer with a rule on every page.
-Usage: python docs/report/make_docx.py  (needs assets/architecture.png, cropped from the PDF)
+Usage: python docs/report/make_docx.py [v2]  (needs assets/architecture.png, cropped from the PDF)
 """
 from html.parser import HTMLParser
 from pathlib import Path
@@ -31,7 +31,7 @@ class Node:
 
 
 class Tree(HTMLParser):
-    VOID = {"br", "meta", "path", "rect"}
+    VOID = {"br", "meta", "path", "rect", "img"}
 
     def __init__(self):
         super().__init__()
@@ -165,18 +165,51 @@ def table(doc, node):
     widths = [first] + [((TEXT_WIDTH if full else 6.4) - first) / (ncol - 1)] * (ncol - 1)
     if ncol == 3:
         widths = [1.7, 2.3, 3.25]
+    if node.attrs.get("data-w"):
+        widths = [float(w) for w in node.attrs["data-w"].split(",")]
+    keep = "keep" in node.cls
     for i, (row, src) in enumerate(zip(t.rows, rows)):
+        no_split(row)
         for j, (cell, c) in enumerate(zip(row.cells, cells[i])):
             cell.width = Inches(widths[j])
             p = cell.paragraphs[0]
             p.paragraph_format.space_after = Pt(0)
+            # keep the whole table on one page: every row holds on to the next
+            p.paragraph_format.keep_with_next = keep and i < len(rows) - 1
             if "n" in c.cls:
                 p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-            runs(p, c, bold=c.tag == "th" or "k" in c.cls or "hl" in src.cls)
+            runs(p, c, bold=c.tag == "th" or "k" in c.cls or "hl" in src.cls, mono="mono" in c.cls)
             if c.tag == "th":
                 shade(cell, HEAD_FILL)
             elif "hl" in src.cls:
                 shade(cell, HL_FILL)
+    doc.add_paragraph().paragraph_format.space_after = Pt(2)
+
+
+def no_split(row):
+    trPr = row._tr.get_or_add_trPr()
+    e = OxmlElement("w:cantSplit")
+    trPr.append(e)
+
+
+def shots(doc, node):
+    """div.shots: two images side by side, each with a one-line caption under it."""
+    imgs = [c for c in node.children if isinstance(c, Node) and c.tag == "img"]
+    caps = [c for c in node.children if isinstance(c, Node) and c.tag == "span"]
+    t = doc.add_table(rows=2, cols=len(imgs))
+    half = TEXT_WIDTH / len(imgs)
+    for j, (img, cap) in enumerate(zip(imgs, caps)):
+        top, bottom = t.rows[0].cells[j], t.rows[1].cells[j]
+        top.width = bottom.width = Inches(half)
+        p = top.paragraphs[0]
+        p.paragraph_format.space_after = Pt(2)
+        p.paragraph_format.keep_with_next = True
+        p.add_run().add_picture(str(HERE / img.attrs["src"]), width=Inches(half - 0.15))
+        q = bottom.paragraphs[0]
+        q.paragraph_format.space_after = Pt(0)
+        runs(q, cap, size=9, color=GREY)
+    for row in t.rows:
+        no_split(row)
     doc.add_paragraph().paragraph_format.space_after = Pt(2)
 
 
@@ -210,7 +243,7 @@ def boxed(doc, node):
     doc.add_paragraph().paragraph_format.space_after = Pt(2)
 
 
-def setup(doc):
+def setup(doc, logo=True, body_pt=11):
     sec = doc.sections[0]
     sec.page_width, sec.page_height = Inches(8.5), Inches(11)
     sec.left_margin = sec.right_margin = Inches(0.625)
@@ -220,7 +253,7 @@ def setup(doc):
 
     styles = doc.styles
     normal = styles["Normal"]
-    normal.font.name, normal.font.size, normal.font.color.rgb = "Arial", Pt(11), BLACK
+    normal.font.name, normal.font.size, normal.font.color.rgb = "Arial", Pt(body_pt), BLACK
     normal.element.rPr.rFonts.set(qn("w:eastAsia"), "Arial")
     normal.paragraph_format.space_after = Pt(8)
     normal.paragraph_format.line_spacing = 1.15
@@ -242,10 +275,12 @@ def setup(doc):
     for name in ("List Bullet", "List Number"):
         styles[name].paragraph_format.space_after = Pt(3)
 
-    # logo on the first page only
-    hp = sec.first_page_header.paragraphs[0]
-    hp.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-    hp.add_run().add_picture(str(HERE / "assets" / "flytbase-logo.png"), width=Inches(1.71))
+    if logo:  # logo on the first page only
+        hp = sec.first_page_header.paragraphs[0]
+        hp.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+        hp.add_run().add_picture(str(HERE / "assets" / "flytbase-logo.png"), width=Inches(1.71))
+    else:
+        sec.top_margin = Inches(0.7)
     sec.header.paragraphs[0].text = ""
 
     for footer in (sec.first_page_footer, sec.footer):
@@ -269,12 +304,12 @@ def setup(doc):
         r.font.size, r.font.italic, r.font.color.rgb = Pt(9), True, BROWN
 
 
-def build():
+def build(source="report.html", out_name="RAKSHAK_report.docx", logo=True, body_pt=11):
     tree = Tree()
-    tree.feed((HERE / "report.html").read_text(encoding="utf-8"))
+    tree.feed((HERE / source).read_text(encoding="utf-8"))
     body = find(tree.root, "body")
     doc = Document()
-    setup(doc)
+    setup(doc, logo, body_pt)
     for node in body.children:
         if not isinstance(node, Node):
             continue
@@ -298,10 +333,16 @@ def build():
             doc.add_picture(str(HERE / "assets" / "architecture.png"), width=Inches(TEXT_WIDTH))
         elif "box" in node.cls or "quote" in node.cls:
             boxed(doc, node)
-    out = HERE / "RAKSHAK_report.docx"
+        elif "shots" in node.cls:
+            shots(doc, node)
+    out = HERE / out_name
     doc.save(out)
     print(out.name)
 
 
 if __name__ == "__main__":
-    build()
+    import sys
+    if "v2" in sys.argv[1:]:  # python make_docx.py v2
+        build("report_v2.html", "RAKSHAK_report_v2.docx", logo=False, body_pt=10.5)
+    else:
+        build()

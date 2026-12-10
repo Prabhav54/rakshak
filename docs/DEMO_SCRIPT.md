@@ -1,6 +1,6 @@
 # RAKSHAK demo script (about 4 minutes 30 seconds; the brief allows 5)
 
-Record https://rakshak-lemon.vercel.app at 1440 px wide, browser zoom 100%. Open /api/health once first so
+Record https://rakshak-agent.vercel.app at 1440 px wide, browser zoom 100%. Open /api/health once first so
 the header badge says LIVE. Read numbers off the Evaluation page while recording; don't memorise them.
 
 ## 0:00 Problem (20 s) - Mission control

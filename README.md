@@ -5,7 +5,7 @@ saw, raises alerts, and answers questions about the day. Built by Prabhav Khare 
 AI Engineer assignment. Not an official FlytBase product. The property, people and events are simulated;
 the real-video clip is CC BY 3.0 (see `data/videos/SOURCES.md`).
 
-- **Live dashboard:** https://rakshak-lemon.vercel.app
+- **Live dashboard:** https://rakshak-agent.vercel.app
 - **API:** https://rakshak-api-lilac.vercel.app/api/health (FastAPI on Vercel; `/docs` lists every route)
 - Report: `docs/report/RAKSHAK_report.pdf` · Experiments: `docs/EXPERIMENTS.md` · Decisions: `docs/DECISIONS.md` ·
   Process log: `docs/PROCESS_LOG.md`
