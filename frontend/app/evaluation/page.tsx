@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { PrecisionRecallChart, TimeToAlertChart } from "@/components/EvalCharts";
 import { Kpi, Loading, PageTitle } from "@/components/ui";
 import { getData } from "@/lib/api";
 
@@ -35,11 +36,18 @@ interface Report {
   latency_by_model?: { job: string; model: string; calls: number; median_ms: number }[];
   llm_usage: Record<string, { calls: number; cache_hits: number; errors: number; models: string[]; median_latency_ms: number | null; max_latency_ms: number | null; input_tokens: number; output_tokens: number }>;
   video?: Record<string, unknown>;
+  video_bay?: {
+    alerts: { kind: string; window_s: number[]; found: boolean; at_s: number | null }[];
+    false_positives: { kind: string; message: string }[];
+    precision: number | null; recall: number | null;
+    entities_expected: number; entities_found: number; entity_names: string[]; truth_note: string;
+  } | null;
   pytest: { passed: number; failed: number; skipped: number; duration_s: number; summary_line: string; tests: { file: string; name: string; status: string; time_s: number; message: string }[] };
   experiments?: Record<string, unknown>;
 }
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;
+const COUNTS = new Set(["truth_objects", "spurious objects", "fixture state reports"]);
 
 /** Plain "key: value" lines for the small experiment records. */
 function describe(v: unknown, indent = ""): string {
@@ -66,16 +74,12 @@ export default function EvaluationPage() {
         <div className="flex gap-1" role="group" aria-label="Day">
           {Object.keys(r.days).map((k) => (
             <button key={k} className={`btn ${day === k ? "" : "btn-ghost"}`} onClick={() => setDay(k)} aria-pressed={day === k}>
-              {k}
+              {k === "day3" ? "day3 · held out" : k}
             </button>
           ))}
         </div>
       </PageTitle>
-      <p className="-mt-2 mb-6 max-w-3xl text-sm text-text-2">
-        Each scripted day has a ground-truth file written before the agent ran: which alerts should fire and when, and what must
-        not alert. Every number here is computed by <span className="mono">eval/run_eval.py</span> from the same outputs the
-        dashboard shows. Nothing is typed in by hand.
-      </p>
+      <p className="-mt-2 mb-6 text-sm text-text-2">Every number is computed by eval/run_eval.py against truth files written before the agent ran.</p>
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
         <Kpi label="Recall" value={pct(shipped.recall)} />
@@ -85,8 +89,20 @@ export default function EvaluationPage() {
         <Kpi label="Tests" value={<span className={r.pytest.failed ? "text-critical" : "text-ok"}>{r.pytest.passed}/{r.pytest.passed + r.pytest.failed + r.pytest.skipped}</span>} />
       </div>
 
+      <section className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <div className="card p-4">
+          <div className="eyebrow mb-3">What each brain adds · {day}</div>
+          <PrecisionRecallChart rows={Object.entries(d.variants).map(([name, v]) => ({ name, recall: v.recall, precision: v.precision, tp: v.tp, truth: d.truth_alerts, fp: v.fp }))} />
+        </div>
+        <div className="card p-4">
+          <div className="eyebrow mb-3">Time to alert, shipped agent · {day}</div>
+          <TimeToAlertChart rows={shipped.details.map((x) => ({ kind: x.kind, delay_s: x.delay_s, found: x.found, source: x.source }))} />
+          <p className="mono mt-2 text-[10px] text-muted">From the start of the truth window to the first matching alert.</p>
+        </div>
+      </section>
+
       <section className="mt-8">
-        <div className="eyebrow">Ablation: what each brain adds</div>
+        <div className="eyebrow">Ablation table</div>
         <div className="mt-3 overflow-x-auto">
           <table className="w-full min-w-[640px] text-sm">
             <thead className="mono text-left text-[11px] tracking-wider text-muted uppercase">
@@ -119,7 +135,7 @@ export default function EvaluationPage() {
         </div>
       </section>
 
-      <section className="mt-8 grid gap-6 lg:grid-cols-2">
+      <section className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <div>
           <div className="eyebrow">Expected alerts (shipped agent)</div>
           <ul className="mt-3 space-y-1.5">
@@ -194,7 +210,7 @@ export default function EvaluationPage() {
                   <tr key={name} className="border-t border-line/60">
                     <td className="py-1.5 font-sans text-sm">{name}</td>
                     {Object.entries(v).map(([k, x]) => (
-                      <td key={k}>{k === "truth_objects" || k === "spurious objects" ? x : pct(x)}</td>
+                      <td key={k}>{COUNTS.has(k) ? x : pct(x)}</td>
                     ))}
                   </tr>
                 ))}
@@ -261,12 +277,34 @@ export default function EvaluationPage() {
         </p>
       </section>
 
+      {r.video_bay && (
+        <section className="mt-10">
+          <div className="eyebrow">Real clip vs hand-written truth · warehouse loading bay</div>
+          <div className="mt-3 grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+            <ul className="space-y-1.5 text-sm">
+              {r.video_bay.alerts.map((a) => (
+                <li key={a.kind} className="flex flex-wrap gap-2">
+                  <span className={`mono w-14 text-xs ${a.found ? "text-ok" : "text-critical"}`}>{a.found ? "✓ FOUND" : "✗ MISSED"}</span>
+                  <span className="mono w-48 text-xs">{a.kind}</span>
+                  <span className="mono text-xs text-muted">window {a.window_s[0]}-{a.window_s[1]}s{a.found && ` · raised at ${a.at_s}s`}</span>
+                </li>
+              ))}
+              {r.video_bay.false_positives.map((f, i) => <li key={i} className="text-sm text-warn">False positive: {f.message}</li>)}
+            </ul>
+            <div className="mono space-y-1 text-xs text-text-2">
+              <p>precision {r.video_bay.precision !== null ? pct(r.video_bay.precision) : "-"} · recall {r.video_bay.recall !== null ? pct(r.video_bay.recall) : "-"} · {r.video_bay.alerts.length} expected alerts (a check, not a statistic)</p>
+              <p>entities: expected {r.video_bay.entities_expected}, found {r.video_bay.entities_found}</p>
+              <p className="text-muted">{r.video_bay.entity_names.join(" · ")}</p>
+              <p className="text-muted">{r.video_bay.truth_note}</p>
+            </div>
+          </div>
+        </section>
+      )}
+
       {r.experiments && Object.keys(r.experiments).length > 0 && (
         <section className="mt-10">
           <div className="eyebrow">Experiments and fixes, measured</div>
-          <p className="mt-2 max-w-3xl text-sm text-text-2">
-            Problems found while building, scored on outputs saved before each fix. The write-up is in docs/EXPERIMENTS.md.
-          </p>
+
           <div className="mt-3 grid gap-3 md:grid-cols-2">
             {Object.entries(r.experiments).map(([name, v]) => (
               <div key={name} className="card p-4">
@@ -282,14 +320,14 @@ export default function EvaluationPage() {
 
       <section className="mt-10">
         <div className="eyebrow">Test suite · {r.pytest.summary_line}</div>
-        <ul className="mono mt-3 grid gap-x-6 gap-y-1 text-xs md:grid-cols-2">
+        <ul className="mono mt-3 grid grid-cols-[minmax(0,1fr)] gap-x-6 gap-y-1 text-xs md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           {r.pytest.tests.map((t) => (
-            <li key={t.file + t.name} className="flex gap-2" title={t.message}>
+            <li key={t.file + t.name} className="flex min-w-0 gap-2" title={t.message || `${t.file} ${t.name}`}>
               <span className={t.status === "passed" ? "text-ok" : t.status === "skipped" ? "text-warn" : "text-critical"}>
                 {t.status === "passed" ? "PASS" : t.status === "skipped" ? "SKIP" : "FAIL"}
               </span>
               <span className="text-muted">{t.file}</span>
-              <span className="text-text-2">{t.name}</span>
+              <span className="min-w-0 truncate text-text-2">{t.name}</span>
             </li>
           ))}
         </ul>
