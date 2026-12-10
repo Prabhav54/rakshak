@@ -1,0 +1,362 @@
+{
+ "windows": [
+  {
+   "level": "window",
+   "from": "01:05",
+   "to": "01:10",
+   "text": "Person spotted at north fence; Person trying the north fence",
+   "frame_ids": [
+    "day3-00063",
+    "day3-00063"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "01:15",
+   "to": "01:20",
+   "text": "Person spotted at east fence; Person trying the east fence; Person in black cap spotted at east fence",
+   "frame_ids": [
+    "day3-00219",
+    "day3-00219",
+    "day3-00220"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "01:20",
+   "to": "01:25",
+   "text": "Red fox spotted in backyard",
+   "frame_ids": [
+    "day3-00289"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "01:30",
+   "to": "01:35",
+   "text": "Person in black cap back at south fence, 12 min after incident A-001",
+   "frame_ids": [
+    "day3-00414"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "08:35",
+   "to": "08:40",
+   "text": "Gate shut; Gate closed",
+   "frame_ids": [
+    "day3-00506",
+    "day3-00542",
+    "day3-00544"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "08:40",
+   "to": "08:45",
+   "text": "White Tesla Model 3 entered through the main gate; Person spotted at main gate; Gate open; White car entered through the main gate",
+   "frame_ids": [
+    "day3-00578",
+    "day3-00578",
+    "day3-00578",
+    "day3-00581"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "08:45",
+   "to": "08:50",
+   "text": "White Tesla Model 3 spotted on driveway; Person in green parka spotted on driveway; White Tesla Model 3 left through the driveway; Gate closed; Person in green parka spotted in backyard",
+   "frame_ids": [
+    "day3-00626",
+    "day3-00626",
+    "day3-00628",
+    "day3-00661",
+    "day3-00683"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "08:50",
+   "to": "08:55",
+   "text": "Person in green parka left through the main gate",
+   "frame_ids": [
+    "day3-00740"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "09:25",
+   "to": "09:30",
+   "text": "White Tesla Model 3 spotted on driveway; Blue Ford entered through the main gate",
+   "frame_ids": [
+    "day3-00787",
+    "day3-00820"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "09:30",
+   "to": "09:35",
+   "text": "Gate shut; Blue Ford F150 spotted on driveway",
+   "frame_ids": [
+    "day3-00864",
+    "day3-00868"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "09:35",
+   "to": "09:40",
+   "text": "Gate closed; Blue Ford F150 spotted at garage",
+   "frame_ids": [
+    "day3-00903",
+    "day3-00913"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "11:05",
+   "to": "11:10",
+   "text": "Gate shut; White Tesla Model 3 spotted on driveway; Blue Ford F150 spotted at garage; Person in blue outfit spotted at pool; Gate closed",
+   "frame_ids": [
+    "day3-00960",
+    "day3-00966",
+    "day3-00972",
+    "day3-00993",
+    "day3-01005"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "11:15",
+   "to": "11:20",
+   "text": "Gate shut; Gate closed",
+   "frame_ids": [
+    "day3-01095",
+    "day3-01096"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "14:15",
+   "to": "14:20",
+   "text": "Gate shut; White Tesla Model 3 spotted on driveway; Blue Ford F150 spotted at garage; Gate closed; Van spotted on street",
+   "frame_ids": [
+    "day3-01141",
+    "day3-01145",
+    "day3-01151",
+    "day3-01181",
+    "day3-01184"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "14:20",
+   "to": "14:25",
+   "text": "Person in yellow vest spotted on front porch; Person in yellow vest spotted at main gate; Package left on front porch",
+   "frame_ids": [
+    "day3-01202",
+    "day3-01229",
+    "day3-01253"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "14:25",
+   "to": "14:30",
+   "text": "Gate shut",
+   "frame_ids": [
+    "day3-01280"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "14:45",
+   "to": "14:50",
+   "text": "Gate closed; Gate shut; White Tesla Model 3 spotted on driveway; Blue Ford F150 spotted at garage",
+   "frame_ids": [
+    "day3-01319",
+    "day3-01320",
+    "day3-01324",
+    "day3-01330"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "14:50",
+   "to": "14:55",
+   "text": "Anita (resident) spotted on front porch; Brown package carried by anita (resident) on front porch; Gate closed",
+   "frame_ids": [
+    "day3-01381",
+    "day3-01381",
+    "day3-01408"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "14:55",
+   "to": "15:00",
+   "text": "Gate shut",
+   "frame_ids": [
+    "day3-01451"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "17:35",
+   "to": "17:40",
+   "text": "White Tesla Model 3 spotted on driveway; Blue Ford F150 spotted at garage; Person spotted in backyard; Grey car spotted on street",
+   "frame_ids": [
+    "day3-01503",
+    "day3-01509",
+    "day3-01524",
+    "day3-01550"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "17:40",
+   "to": "17:45",
+   "text": "Gate closed; Gate shut",
+   "frame_ids": [
+    "day3-01590",
+    "day3-01591",
+    "day3-01592"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "17:45",
+   "to": "17:50",
+   "text": "Gate shut; Gate closed",
+   "frame_ids": [
+    "day3-01635",
+    "day3-01636",
+    "day3-01637"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "23:00",
+   "to": "23:05",
+   "text": "Gate closed; White Tesla Model 3 spotted on driveway; Blue Ford F150 spotted at garage; Person in white cap spotted at main gate",
+   "frame_ids": [
+    "day3-01676",
+    "day3-01682",
+    "day3-01688",
+    "day3-01718"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "23:35",
+   "to": "23:40",
+   "text": "White Tesla Model 3 spotted on driveway; Blue Ford F150 spotted at garage; Person in white cap back at main gate, 27 min after incident A-005; Person in white cap trying the main gate latch",
+   "frame_ids": [
+    "day3-01873",
+    "day3-01879",
+    "day3-01909",
+    "day3-01909"
+   ]
+  }
+ ],
+ "missions": [
+  {
+   "level": "mission",
+   "mission_id": "P01",
+   "from": "01:00",
+   "to": "01:41",
+   "text": "During mission P01 between 01:00 and 01:41, an unknown person in a black cap tampered with the north, east, and south perimeter fences. Additionally, an unknown individual was spotted at the east fence, a red fox moved through the backyard, and the garage door and dock lid were logged.",
+   "by": "llm",
+   "alert_ids": [
+    "A-001",
+    "A-002"
+   ]
+  },
+  {
+   "level": "mission",
+   "mission_id": "P02",
+   "from": "08:35",
+   "to": "08:57",
+   "text": "During mission P02 between 08:35 and 08:57, the resident car and an unknown white car entered through the main gate, accompanied by an unknown person in a green parka who tailgated in at 08:41. The unknown person subsequently wandered into the backyard before leaving the property at 08:54.",
+   "by": "llm",
+   "alert_ids": [
+    "L-001",
+    "A-003"
+   ]
+  },
+  {
+   "level": "mission",
+   "mission_id": "P03",
+   "from": "09:25",
+   "to": "09:39",
+   "text": "During mission P03 between 09:25 and 09:39, the blue Ford F150 belonging to the handyman entered through the main gate at 09:28 and parked by the garage. Resident vehicles and dock status logs remained consistent throughout the patrol period.",
+   "by": "llm",
+   "alert_ids": []
+  },
+  {
+   "level": "mission",
+   "mission_id": "P04",
+   "from": "11:05",
+   "to": "11:19",
+   "text": "During mission P04 between 11:05 and 11:19, the resident car and handyman's blue Ford F150 remained parked on the property. Expected pool maintenance was observed at the pool, and gate state changes were logged at the main gate.",
+   "by": "llm",
+   "alert_ids": []
+  },
+  {
+   "level": "mission",
+   "mission_id": "P05",
+   "from": "14:15",
+   "to": "14:29",
+   "text": "During mission P05 from 14:15 to 14:29, the resident vehicle and handyman's truck remained parked, a white van was observed on the street, and a person in a yellow vest dropped off a brown package at the front porch at 14:20, which remained there.",
+   "by": "llm",
+   "alert_ids": []
+  },
+  {
+   "level": "mission",
+   "mission_id": "P06",
+   "from": "14:45",
+   "to": "14:59",
+   "text": "During mission P06 from 14:45 to 14:59, the resident vehicle and handyman's truck remained parked, the main gate status changed multiple times, and resident Anita picked up the previously delivered brown package from the front porch at 14:50.",
+   "by": "llm",
+   "alert_ids": []
+  },
+  {
+   "level": "mission",
+   "mission_id": "P07",
+   "from": "17:35",
+   "to": "17:49",
+   "text": "During mission P07 between 17:37 and 17:49, resident Rahul was observed working in the backyard, while resident and handyman vehicles remained parked. Additionally, a grey car passed on the street and multiple main gate state changes were logged.",
+   "by": "llm",
+   "alert_ids": [
+    "A-004"
+   ]
+  },
+  {
+   "level": "mission",
+   "mission_id": "P08",
+   "from": "23:00",
+   "to": "23:15",
+   "text": "During mission P08 between 23:00 and 23:15, the drone monitored the main gate closing and observed an unknown person in a white cap loitering at the main gate during quiet hours, while resident and handyman vehicles remained parked on the property.",
+   "by": "llm",
+   "alert_ids": [
+    "A-005"
+   ]
+  },
+  {
+   "level": "mission",
+   "mission_id": "P09",
+   "from": "23:35",
+   "to": "23:51",
+   "text": "During mission P09 ending at 23:51, the drone monitored parked resident and handyman vehicles and observed the person in white cap returning to tamper with the main gate during quiet hours.",
+   "by": "llm",
+   "alert_ids": []
+  }
+ ],
+ "day": {
+  "digest": "An unknown person in a black cap tampered with the north, east, and south perimeter fences between 01:00 and 01:41, and an unknown person in a white cap loiteringly tampered with the main gate during quiet hours late at night. Earlier in the morning at 08:41, an unknown person in a green parka tailgated in through the main gate and wandered into the backyard. Routine daily activities included the handyman's blue Ford F150 parking by the garage, expected pool maintenance, a delivery dropped off at the front porch and later picked up by resident Anita, and resident Rahul working in the backyard. Various vehicles entered the property or passed on the street, and gate state changes were logged throughout the day.",
+  "one_sentence": "The property experienced fence tampering at night, an unauthorized visitor in the morning, and nighttime main gate tampering, alongside routine visits and maintenance.",
+  "model": "gemini-3.5-flash-lite"
+ }
+}

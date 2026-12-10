@@ -135,7 +135,7 @@
    "mission_id": "P01",
    "from": "02:00",
    "to": "02:11",
-   "text": "During mission P01 between 02:00 and 02:11, the resident White Tesla Model 3 remained parked in the driveway. An unknown person in black clothes climbed the west perimeter fence between 02:02 and 02:05 and was subsequently detected crouching and moving in the backyard at 02:09. The dock lid was also observed at the dock area at 02:00.",
+   "text": "During mission P01 at Maple Residence, the resident car remained parked in the driveway. An unknown person in black clothes was detected climbing and standing at the west perimeter fence starting at 02:02, and subsequently moved to the backyard at 02:09.",
    "by": "llm",
    "alert_ids": [
     "A-001"
@@ -146,7 +146,7 @@
    "mission_id": "P02",
    "from": "07:50",
    "to": "08:04",
-   "text": "During mission P02 from 07:50 to 08:04, resident Anita was observed walking in the driveway area around 07:51. The resident White Tesla Model 3 departed through the main gate at 07:57. The main gate opened at 07:56 for the vehicle's departure and closed automatically at 08:03.",
+   "text": "During mission P02 at Maple Residence, Anita (resident) was seen at the driveway between 07:51 and 07:53. The resident car (White Tesla Model 3) departed through the main gate at 07:57, after which the main gate closed at 08:03.",
    "by": "llm",
    "alert_ids": []
   },
@@ -155,7 +155,7 @@
    "mission_id": "P03",
    "from": "09:25",
    "to": "09:39",
-   "text": "During mission P03 between 09:28 and 09:39, the main gate opened at 09:28 to admit a Blue Ford F-150 pickup truck. The vehicle entered the property at 09:31 and parked near the garage at 09:38, while the main gate closed at 09:35.",
+   "text": "During mission P03 at Maple Residence, the blue Ford F-150 belonging to the handyman entered through the main gate at 09:31 and parked by the garage at 09:38. The main gate successfully closed after the vehicle entered.",
    "by": "llm",
    "alert_ids": []
   },
@@ -164,7 +164,7 @@
    "mission_id": "P04",
    "from": "13:00",
    "to": "13:12",
-   "text": "During mission P04 between 13:00 and 13:12, the Blue Ford F-150 pickup truck remained parked near the garage. A person in a yellow vest arrived at the front porch at 13:04 and delivered a brown package. The brown package remained unattended on the front porch through the end of the mission at 13:11.",
+   "text": "During mission P04 at Maple Residence, the blue Ford F-150 remained parked by the garage and a person in a yellow vest delivered a brown package to the front porch at 13:04, which remained there. The drone completed its patrol at 13:12 with low battery.",
    "by": "llm",
    "alert_ids": [
     "A-002"
@@ -175,7 +175,7 @@
    "mission_id": "P05",
    "from": "13:40",
    "to": "13:54",
-   "text": "During mission P05, the Blue Ford F-150 pickup truck remained parked near the garage. At 13:44, resident Anita picked up the brown package from the front porch and carried it away. No suspicious activity or security violations occurred during the patrol.",
+   "text": "During mission P05 at Maple Residence, the blue Ford F-150 remained parked by the garage and Anita (resident) picked up the brown package from the front porch at 13:44. The drone completed its patrol successfully without incident.",
    "by": "llm",
    "alert_ids": []
   },
@@ -184,7 +184,7 @@
    "mission_id": "P06",
    "from": "19:30",
    "to": "19:44",
-   "text": "During mission P06 between 19:30 and 19:44, the Blue Ford F-150 pickup truck remained parked near the garage. A red fox was observed in the backyard from 19:32 to 19:39, and a grey car passed along the street at 19:37. No security violations or suspicious activities were observed during the patrol.",
+   "text": "During mission P06, the handyman's blue Ford F-150 remained parked by the garage and a red fox was observed moving through the backyard. Additionally, a grey car made a single passing trip on the street at 19:37.",
    "by": "llm",
    "alert_ids": []
   },
@@ -193,7 +193,7 @@
    "mission_id": "P07",
    "from": "23:00",
    "to": "23:11",
-   "text": "During mission P07 between 23:00 and 23:11, the Blue Ford F-150 pickup truck remained parked near the garage. The main gate was detected open at 23:00. No unauthorized persons or suspicious activity were observed during the patrol.",
+   "text": "During mission P07 at Maple Residence, the main gate was left open after hours at 23:00, and the handyman's blue Ford F-150 remained parked by the garage. The drone successfully completed its patrol with no new security threats detected.",
    "by": "llm",
    "alert_ids": [
     "A-003"
@@ -201,8 +201,8 @@
   }
  ],
  "day": {
-  "digest": "Attention is required for an unknown person in black clothes who climbed the west perimeter fence between 02:02 and 02:05 and crouched in the backyard at 02:09, as well as the main gate detected open at 23:00. Routine activity began when resident Anita walked in the driveway at 07:51 before the White Tesla Model 3 departed at 07:57. A Blue Ford F-150 pickup truck entered the property at 09:31 and remained parked near the garage for the rest of the day. A person in a yellow vest delivered a package at 13:04, the drone returned to its dock with a battery warning at 13:12, and Anita retrieved the package at 13:44. In the evening, a red fox was observed in the backyard from 19:32 to 19:39, and a grey car passed by at 19:37.",
-  "one_sentence": "On December 9, 2026, an overnight fence intruder at 02:02 and an unclosed main gate at 23:00 highlighted a day of otherwise routine resident and delivery activities.",
-  "model": "gemini-3.6-flash"
+  "digest": "You need to address two security concerns from today: an unknown person in black clothes was detected climbing the west perimeter fence at 02:02 before moving to the backyard at 02:09, and the main gate was left open after hours at 23:00. Routine activity included the resident car departing at 07:57 and the handyman's blue Ford F-150 arriving at 09:31 to park by the garage. A delivery person left a brown package on the front porch at 13:04, which Anita retrieved at 13:44. The drone encountered a low battery warning during the afternoon patrol at 13:12, and later observed a red fox and a passing grey car.",
+  "one_sentence": "Today's security involved an early morning fence intruder, an after-hours open gate, handyman and package deliveries, and a low battery warning.",
+  "model": "gemini-3.5-flash-lite"
  }
 }

@@ -40,6 +40,14 @@ def scale_numbers() -> dict:
             "entities": len(entities),
             "ms_per_frame_without_llm": report.get("days", {}).get(day, {}).get("pipeline_ms_per_frame_without_llm"),
         }
+    # Real video does not repeat itself the way 156 scripted texts do, so the scripted call count is
+    # optimistic. Project from the warehouse clip instead: the cascade's measured send rate, the VLM's
+    # images per call (VLM_BATCH in backend/video/process.py) and day1's airborne time at 1 fps.
+    bay = PROCESSED / "video_bay" / "meta.json"
+    if bay.exists() and "day1" in out:
+        m = json.loads(bay.read_text())
+        out["video"] = {"clip_frames": m["frames_in"], "clip_fps": m["fps"], "cascade_sent": m["cascade_sent"],
+                        "images_per_call": 6, "airborne_s": out["day1"]["frames"] * 5, "sample_fps": 1}
     return out
 
 

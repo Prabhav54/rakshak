@@ -9,6 +9,12 @@
   "text": "Verification hover over the main gate from 00:00 for 240s (V01)"
  },
  {
+  "ts": "2026-12-08T00:02:30",
+  "type": "notify",
+  "alert_id": "A-001",
+  "text": "Notified owner and on-call guard: Attempted entry at main gate, 00:02."
+ },
+ {
   "ts": "2026-12-08T00:03:10",
   "type": "notify",
   "alert_id": "A-001",

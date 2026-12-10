@@ -1,0 +1,20 @@
+{
+ "scenario": "day3",
+ "date": "2026-12-10",
+ "frames_in": 2067,
+ "frames_processed": 2067,
+ "verification_frames": 324,
+ "patrol_frames_paused": 324,
+ "use_llm": true,
+ "use_reasoner": true,
+ "perceived_by": {
+  "gemini-3.5-flash-lite": 996,
+  "gemini-3.1-flash-lite": 1071
+ },
+ "elapsed_s": 60.0,
+ "reasoner_calls": 11,
+ "reasoner_prompt_chars": 76011,
+ "reasoner_models": [
+  "gemini-3.5-flash-lite"
+ ]
+}

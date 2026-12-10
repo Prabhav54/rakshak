@@ -2,7 +2,7 @@
  {
   "ts": "2026-12-08T11:02:40",
   "rule_id": "R11",
-  "event_id": "E-0034",
+  "event_id": "E-0035",
   "entity_id": "P-003",
   "zone": "pool",
   "decision": "suppressed",
@@ -11,7 +11,7 @@
  {
   "ts": "2026-12-08T17:37:10",
   "rule_id": "R11",
-  "event_id": "E-0081",
+  "event_id": "E-0082",
   "entity_id": "P-007",
   "zone": "backyard",
   "decision": "suppressed",
@@ -20,7 +20,7 @@
  {
   "ts": "2026-12-08T21:43:10",
   "rule_id": "R11",
-  "event_id": "E-0103",
+  "event_id": "E-0104",
   "entity_id": "A-001",
   "zone": "backyard",
   "decision": "suppressed",

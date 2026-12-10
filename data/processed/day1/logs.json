@@ -7,6 +7,13 @@
   "frame_id": "day1-00003"
  },
  {
+  "ts": "2026-12-08T00:02:30",
+  "sec": 150,
+  "text": "Person in dark hoodie trying the main gate latch, 00:02.",
+  "entity_id": "P-001",
+  "frame_id": "day1-V01-027"
+ },
+ {
   "ts": "2026-12-08T00:04:25",
   "sec": 265,
   "text": "White Tesla Model 3 spotted on driveway, 00:04.",

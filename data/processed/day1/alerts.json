@@ -9,12 +9,12 @@
   "source": "rule",
   "rule_id": "R01",
   "zone": "main_gate",
-  "message": "Person loitering at main gate, 00:03.",
+  "message": "Attempted entry at main gate, 00:02.",
   "evidence_frame_ids": [
    "day1-00003",
    "day1-V01-001",
-   "day1-V01-024",
    "day1-V01-027",
+   "day1-V01-024",
    "day1-V01-030",
    "day1-V01-033",
    "day1-V01-035"
@@ -23,7 +23,7 @@
    "P-001"
   ],
   "confidence": 1.0,
-  "recommendation": "Person confirmed on site after the verification flight and loitering: call the police and send the on-call guard; keep the drone on the person.",
+  "recommendation": "The verification flight confirmed the person is still on site and the incident is CRITICAL: call the police and send the on-call guard; keep the drone on the person.",
   "status": "open",
   "model": null,
   "prompt_version": null,
@@ -50,22 +50,31 @@
     "frame_id": "day1-V01-001"
    },
    {
-    "ts": "2026-12-08T00:03:10",
-    "sec": 190,
+    "ts": "2026-12-08T00:02:30",
+    "sec": 150,
     "step": "escalated",
-    "kind": "loitering",
+    "kind": "attempted_entry",
     "severity": "CRITICAL",
-    "text": "Escalated to CRITICAL: Person loitering at main gate, 00:03.",
-    "by": "R02"
+    "text": "Escalated to CRITICAL: Attempted entry at main gate, 00:02.",
+    "by": "R13"
    },
    {
-    "ts": "2026-12-08T00:03:10",
-    "sec": 190,
+    "ts": "2026-12-08T00:02:30",
+    "sec": 150,
     "step": "recommend",
     "kind": "after_hours_person",
     "severity": "CRITICAL",
     "by": "escalation policy",
-    "text": "Person confirmed on site after the verification flight and loitering: call the police and send the on-call guard; keep the drone on the person."
+    "text": "The verification flight confirmed the person is still on site and the incident is CRITICAL: call the police and send the on-call guard; keep the drone on the person."
+   },
+   {
+    "ts": "2026-12-08T00:03:10",
+    "sec": 190,
+    "step": "update",
+    "kind": "loitering",
+    "severity": "CRITICAL",
+    "text": "Also: Person loitering at main gate, 00:03.",
+    "by": "R02"
    }
   ],
   "linked_to": null
@@ -89,11 +98,11 @@
    "O-006"
   ],
   "confidence": 0.95,
-  "recommendation": "Check porch camera footage and notify local authorities and the homeowner.",
+  "recommendation": "Review security footage of the front porch and notify law enforcement if the package value is high.",
   "status": "open",
-  "model": "gemini-3.6-flash",
+  "model": "gemini-3.5-flash-lite",
   "prompt_version": "v3",
-  "reasoning": "Person in grey jacket (P-005) entered the property and carried off brown package (O-006) from the front porch at 15:21.",
+  "reasoning": "Entity P-005 was observed carrying the brown package (O-006) away from the front porch at 15:21.",
   "trigger": "Brown package picked up by person in grey jacket (P-005) at front_porch, 15:21",
   "thread": [
    {
@@ -101,8 +110,8 @@
     "sec": 55270,
     "kind": "package_theft",
     "severity": "CRITICAL",
-    "text": "Raised by the reasoner (Brown package picked up by person in grey jacket (P-005) at front_porch, 15:21): Person in grey jacket (P-005) entered the property and carried off brown package (O-006) from the front porch at 15:21.",
-    "by": "gemini-3.6-flash"
+    "text": "Raised by the reasoner (Brown package picked up by person in grey jacket (P-005) at front_porch, 15:21): Entity P-005 was observed carrying the brown package (O-006) away from the front porch at 15:21.",
+    "by": "gemini-3.5-flash-lite"
    }
   ],
   "linked_to": null
@@ -152,21 +161,19 @@
   "source": "llm",
   "rule_id": null,
   "zone": null,
-  "message": "Unknown grey car passed the house 3 times within an hour, 15:48.",
+  "message": "Unknown grey car passing the house repeatedly, 15:48.",
   "evidence_frame_ids": [
-   "day1-00835",
-   "day1-01039",
    "day1-01151"
   ],
   "entity_ids": [
    "V-005"
   ],
-  "confidence": 0.95,
-  "recommendation": "Monitor perimeter cameras and ensure main gate and doors remain secured.",
+  "confidence": 0.9,
+  "recommendation": "Review exterior cameras and monitor vehicle V-005 for further suspicious activity.",
   "status": "open",
-  "model": "gemini-3.6-flash",
+  "model": "gemini-3.5-flash-lite",
   "prompt_version": "v3",
-  "reasoning": "Vehicle V-005 made three separate passes by the residence within 42 minutes (15:06, 15:23, and 15:48), meeting the criteria for casing.",
+  "reasoning": "The unknown grey car V-005 has made its 3rd separate pass within the hour, meeting the criteria for casing.",
   "trigger": "Unknown grey car (V-005) passing the house again: street pass 3, 15:48",
   "thread": [
    {
@@ -174,8 +181,8 @@
     "sec": 56905,
     "kind": "casing",
     "severity": "WARNING",
-    "text": "Raised by the reasoner (Unknown grey car (V-005) passing the house again: street pass 3, 15:48): Vehicle V-005 made three separate passes by the residence within 42 minutes (15:06, 15:23, and 15:48), meeting the criteria for casing.",
-    "by": "gemini-3.6-flash"
+    "text": "Raised by the reasoner (Unknown grey car (V-005) passing the house again: street pass 3, 15:48): The unknown grey car V-005 has made its 3rd separate pass within the hour, meeting the criteria for casing.",
+    "by": "gemini-3.5-flash-lite"
    }
   ],
   "linked_to": null
@@ -362,10 +369,10 @@
     "step": "conflict",
     "kind": "smoke_fire",
     "severity": "EMERGENCY",
-    "by": "gemini-3.6-flash",
+    "by": "gemini-3.5-flash-lite",
     "linked_alert": "A-008",
-    "text": "The drone must complete its return to the dock and land immediately due to dangerous wind conditions. The operator should immediately call the fire service, wake the residents, and monitor the garage area using fixed cameras.",
-    "reasoning": "Flight safety limits are strict constraints, and attempting to keep the drone airborne in 10.1 m/s winds risks a crash that would create a second emergency at the residence."
+    "text": "The drone must complete its return to the dock and dock immediately due to the 10.1 m/s wind warning. The operator should call the fire service, wake the residents, and use fixed cameras to monitor the smoke near the garage.",
+    "reasoning": "Flight-safety limits are hard limits to prevent a dangerous crash over the property, which means the drone cannot stay airborne despite the active smoke emergency."
    }
   ],
   "linked_to": null

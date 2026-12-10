@@ -10,10 +10,10 @@
  "perceived_by": {
   "gemini-3.1-flash-lite": 1158
  },
- "elapsed_s": 198.7,
+ "elapsed_s": 2.0,
  "reasoner_calls": 8,
- "reasoner_prompt_chars": 46614,
+ "reasoner_prompt_chars": 45557,
  "reasoner_models": [
-  "gemini-3.6-flash"
+  "gemini-3.5-flash-lite"
  ]
 }

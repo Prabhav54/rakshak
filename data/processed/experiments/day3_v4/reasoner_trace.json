@@ -1,0 +1,264 @@
+[
+ {
+  "mission_id": null,
+  "trigger": "Unknown person in black cap (P-001) seen at 2 sides of the perimeter (perimeter_fence_east, perimeter_fence_north), 01:18",
+  "ts": "2026-12-10T01:18:15",
+  "prompt_chars": 2488,
+  "ok": true,
+  "model": "gemini-3.5-flash-lite",
+  "latency_ms": 1163,
+  "in_tokens": 688,
+  "out_tokens": 239,
+  "cached": false,
+  "raw": [
+   {
+    "kind": "perimeter_probing",
+    "severity": "WARNING",
+    "zone": "perimeter_fence_east",
+    "message": "Unknown person in black cap observed at multiple perimeter sides, 01:18.",
+    "evidence_frame_ids": [
+     "day3-00063",
+     "day3-00220"
+    ],
+    "entity_ids": [
+     "P-001"
+    ],
+    "confidence": 0.95,
+    "recommendation": "Review perimeter security camera feeds and check all exterior access points.",
+    "reasoning": "The unknown person P-001 was sighted tampering at the north fence at 01:05 and subsequently at the east fence at 01:18, fulfilling the criteria for perimeter probing."
+   }
+  ],
+  "summary": "An unknown person in a black cap was observed tampering with two different sides of the perimeter, indicating possible perimeter probing.",
+  "dropped": [
+   [
+    "Unknown person in black cap observed at multiple perimeter sides, 01:18.",
+    "duplicate of A-001"
+   ]
+  ],
+  "published": []
+ },
+ {
+  "mission_id": "P01",
+  "trigger": "patrol_end",
+  "ts": "2026-12-10T01:41:50",
+  "prompt_chars": 4797,
+  "ok": true,
+  "model": "gemini-3.5-flash-lite",
+  "latency_ms": 1424,
+  "in_tokens": 1615,
+  "out_tokens": 287,
+  "cached": false,
+  "raw": [
+   {
+    "kind": "perimeter_probing",
+    "severity": "CRITICAL",
+    "zone": "perimeter_fence_south",
+    "message": "Perimeter probing by unknown person at multiple fence zones, 01:34.",
+    "evidence_frame_ids": [
+     "day3-00063",
+     "day3-00220",
+     "day3-00414"
+    ],
+    "entity_ids": [
+     "P-001"
+    ],
+    "confidence": 0.95,
+    "recommendation": "Dispatch local security patrol to inspect the perimeter fences immediately.",
+    "reasoning": "The person in black cap (P-001) was observed tampering with the north, east, and south perimeter fences sequentially across the mission."
+   }
+  ],
+  "summary": "During mission P01 between 01:00 and 01:41, an unknown person in a black cap tampered with the north, east, and south perimeter fences. Additionally, an unknown individual was spotted at the east fence, a red fox moved through the backyard, and the garage door and dock lid were logged.",
+  "dropped": [
+   [
+    "Perimeter probing by unknown person at multiple fence zones, 01:34.",
+    "duplicate of A-001"
+   ]
+  ],
+  "published": []
+ },
+ {
+  "mission_id": null,
+  "trigger": "Unknown person (P-003) on foot at the gate right after white tesla model 3 (V-001) drove in, 08:41",
+  "ts": "2026-12-10T08:41:10",
+  "prompt_chars": 2562,
+  "ok": true,
+  "model": "gemini-3.5-flash-lite",
+  "latency_ms": 1879,
+  "in_tokens": 721,
+  "out_tokens": 238,
+  "cached": false,
+  "raw": [
+   {
+    "kind": "tailgating",
+    "severity": "WARNING",
+    "zone": "main_gate",
+    "message": "Unknown person entered behind vehicle at main gate, 08:41.",
+    "evidence_frame_ids": [
+     "day3-00578"
+    ],
+    "entity_ids": [
+     "P-003",
+     "V-001"
+    ],
+    "confidence": 0.95,
+    "recommendation": "Review main gate camera footage and verify the identity of the person who entered behind the vehicle.",
+    "reasoning": "The unknown person P-003 was observed walking through the main gate at 08:41 right after the resident vehicle V-001 entered, matching the tailgating pattern."
+   }
+  ],
+  "summary": "An unknown person entered the property on foot immediately behind a resident vehicle, representing a tailgating security event at the main gate.",
+  "dropped": [],
+  "published": [
+   "L-001"
+  ]
+ },
+ {
+  "mission_id": "P02",
+  "trigger": "patrol_end",
+  "ts": "2026-12-10T08:57:50",
+  "prompt_chars": 6480,
+  "ok": true,
+  "model": "gemini-3.5-flash-lite",
+  "latency_ms": 1611,
+  "in_tokens": 2313,
+  "out_tokens": 93,
+  "cached": false,
+  "raw": [],
+  "summary": "During mission P02 between 08:35 and 08:57, the resident car and an unknown white car entered through the main gate, accompanied by an unknown person in a green parka who tailgated in at 08:41. The unknown person subsequently wandered into the backyard before leaving the property at 08:54.",
+  "dropped": [],
+  "published": []
+ },
+ {
+  "mission_id": "P03",
+  "trigger": "patrol_end",
+  "ts": "2026-12-10T09:39:50",
+  "prompt_chars": 6301,
+  "ok": true,
+  "model": "gemini-3.5-flash-lite",
+  "latency_ms": 1305,
+  "in_tokens": 2189,
+  "out_tokens": 79,
+  "cached": false,
+  "raw": [],
+  "summary": "During mission P03 between 09:25 and 09:39, the blue Ford F150 belonging to the handyman entered through the main gate at 09:28 and parked by the garage. Resident vehicles and dock status logs remained consistent throughout the patrol period.",
+  "dropped": [],
+  "published": []
+ },
+ {
+  "mission_id": "P04",
+  "trigger": "patrol_end",
+  "ts": "2026-12-10T11:19:50",
+  "prompt_chars": 7193,
+  "ok": true,
+  "model": "gemini-3.5-flash-lite",
+  "latency_ms": 1008,
+  "in_tokens": 2588,
+  "out_tokens": 76,
+  "cached": false,
+  "raw": [],
+  "summary": "During mission P04 between 11:05 and 11:19, the resident car and handyman's blue Ford F150 remained parked on the property. Expected pool maintenance was observed at the pool, and gate state changes were logged at the main gate.",
+  "dropped": [],
+  "published": []
+ },
+ {
+  "mission_id": "P05",
+  "trigger": "patrol_end",
+  "ts": "2026-12-10T14:29:50",
+  "prompt_chars": 8238,
+  "ok": true,
+  "model": "gemini-3.5-flash-lite",
+  "latency_ms": 943,
+  "in_tokens": 3049,
+  "out_tokens": 85,
+  "cached": false,
+  "raw": [],
+  "summary": "During mission P05 from 14:15 to 14:29, the resident vehicle and handyman's truck remained parked, a white van was observed on the street, and a person in a yellow vest dropped off a brown package at the front porch at 14:20, which remained there.",
+  "dropped": [],
+  "published": []
+ },
+ {
+  "mission_id": "P06",
+  "trigger": "patrol_end",
+  "ts": "2026-12-10T14:59:50",
+  "prompt_chars": 8709,
+  "ok": true,
+  "model": "gemini-3.5-flash-lite",
+  "latency_ms": 1024,
+  "in_tokens": 3230,
+  "out_tokens": 78,
+  "cached": false,
+  "raw": [],
+  "summary": "During mission P06 from 14:45 to 14:59, the resident vehicle and handyman's truck remained parked, the main gate status changed multiple times, and resident Anita picked up the previously delivered brown package from the front porch at 14:50.",
+  "dropped": [],
+  "published": []
+ },
+ {
+  "mission_id": "P07",
+  "trigger": "patrol_end",
+  "ts": "2026-12-10T17:49:50",
+  "prompt_chars": 9714,
+  "ok": true,
+  "model": "gemini-3.5-flash-lite",
+  "latency_ms": 914,
+  "in_tokens": 3645,
+  "out_tokens": 72,
+  "cached": false,
+  "raw": [],
+  "summary": "During mission P07 between 17:37 and 17:49, resident Rahul was observed working in the backyard, while resident and handyman vehicles remained parked. Additionally, a grey car passed on the street and multiple main gate state changes were logged.",
+  "dropped": [],
+  "published": []
+ },
+ {
+  "mission_id": "P08",
+  "trigger": "patrol_end",
+  "ts": "2026-12-10T23:15:50",
+  "prompt_chars": 9644,
+  "ok": true,
+  "model": "gemini-3.5-flash-lite",
+  "latency_ms": 1532,
+  "in_tokens": 3589,
+  "out_tokens": 75,
+  "cached": false,
+  "raw": [],
+  "summary": "During mission P08 between 23:00 and 23:15, the drone monitored the main gate closing and observed an unknown person in a white cap loitering at the main gate during quiet hours, while resident and handyman vehicles remained parked on the property.",
+  "dropped": [],
+  "published": []
+ },
+ {
+  "mission_id": "P09",
+  "trigger": "patrol_end",
+  "ts": "2026-12-10T23:51:50",
+  "prompt_chars": 9885,
+  "ok": true,
+  "model": "gemini-3.5-flash-lite",
+  "latency_ms": 1373,
+  "in_tokens": 3650,
+  "out_tokens": 246,
+  "cached": false,
+  "raw": [
+   {
+    "kind": "return_after_warning",
+    "severity": "CRITICAL",
+    "zone": "main_gate",
+    "message": "Person in white cap returned to main gate, 23:38.",
+    "evidence_frame_ids": [
+     "day3-01909",
+     "day3-V07-015"
+    ],
+    "entity_ids": [
+     "P-008"
+    ],
+    "confidence": 0.95,
+    "recommendation": "Dispatch security personnel immediately and contact local authorities regarding the repeat trespasser.",
+    "reasoning": "The unknown person in a white cap who was previously logged loitering at the main gate returned and began tampering with the gate during quiet hours."
+   }
+  ],
+  "summary": "During mission P09 ending at 23:51, the drone monitored parked resident and handyman vehicles and observed the person in white cap returning to tamper with the main gate during quiet hours.",
+  "dropped": [
+   [
+    "Person in white cap returned to main gate, 23:38.",
+    "duplicate of A-005"
+   ]
+  ],
+  "published": []
+ }
+]

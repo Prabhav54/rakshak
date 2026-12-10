@@ -1,0 +1,20 @@
+[
+ {
+  "ts": "2026-12-10T01:24:00",
+  "rule_id": "R03",
+  "event_id": "E-0015",
+  "entity_id": "A-001",
+  "zone": "backyard",
+  "decision": "suppressed",
+  "reason": "S01: Wildlife is logged but never raises a security alert."
+ },
+ {
+  "ts": "2026-12-10T11:07:55",
+  "rule_id": "R11",
+  "event_id": "E-0062",
+  "entity_id": "P-004",
+  "zone": "pool",
+  "decision": "suppressed",
+  "reason": "expected visitor (pool maintenance (11:00-12:00))"
+ }
+]

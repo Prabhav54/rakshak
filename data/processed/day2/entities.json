@@ -21,6 +21,7 @@
   "exits": [],
   "on_site": false,
   "carried_by": null,
+  "carrying": [],
   "notes": "",
   "name": "Dock lid"
  },
@@ -140,6 +141,7 @@
   "exits": [],
   "on_site": false,
   "carried_by": null,
+  "carrying": [],
   "notes": "",
   "name": "Gate"
  },
@@ -205,6 +207,7 @@
   ],
   "on_site": false,
   "carried_by": null,
+  "carrying": [],
   "notes": "",
   "name": "White Tesla Model 3"
  },
@@ -284,6 +287,7 @@
   "exits": [],
   "on_site": true,
   "carried_by": null,
+  "carrying": [],
   "notes": "",
   "name": "Person in black clothes"
  },
@@ -323,6 +327,7 @@
   "exits": [],
   "on_site": true,
   "carried_by": null,
+  "carrying": [],
   "notes": "",
   "name": "Anita (resident)"
  },
@@ -464,6 +469,7 @@
   "exits": [],
   "on_site": true,
   "carried_by": null,
+  "carrying": [],
   "notes": "",
   "name": "Blue Ford F-150"
  },
@@ -494,6 +500,7 @@
   "exits": [],
   "on_site": true,
   "carried_by": null,
+  "carrying": [],
   "notes": "",
   "name": "Person in yellow vest"
  },
@@ -545,6 +552,7 @@
   "exits": [],
   "on_site": false,
   "carried_by": "P-002",
+  "carrying": [],
   "notes": "",
   "name": "Brown package"
  },
@@ -587,6 +595,7 @@
   "exits": [],
   "on_site": false,
   "carried_by": null,
+  "carrying": [],
   "notes": "",
   "name": "Red fox"
  },
@@ -617,6 +626,7 @@
   "exits": [],
   "on_site": false,
   "carried_by": null,
+  "carrying": [],
   "notes": "",
   "name": "Grey car"
  }
