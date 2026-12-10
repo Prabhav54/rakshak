@@ -87,8 +87,7 @@ function Chat() {
     <div className="mx-auto max-w-4xl">
       <PageTitle eyebrow="Analyst agent · Gemini function calling over the index" title="Ask about" accent="the day" />
       <p className="-mt-2 mb-5 text-sm text-text-2">
-        The agent answers by calling tools (index search, entity history, timeline, summaries, alert explanations, a simulated
-        verification flight) and must cite frame ids. Citations are checked against the index; anything it makes up is removed.
+        Answers come from tool calls and cite frame ids; citations not in the index are removed.
         {!API || isLive === false ? " The live API is offline right now, so the suggested questions below answer from cache." : ""}
       </p>
 

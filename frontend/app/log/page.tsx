@@ -25,11 +25,7 @@ export default function LogPage() {
           ))}
         </div>
       </PageTitle>
-      <p className="-mt-2 mb-5 max-w-3xl text-sm text-text-2">
-        Three levels of the same memory. Log lines are written when something changes. Five-minute windows group them. Mission
-        summaries are written by the reasoner at the end of each patrol, and the day digest sits on top. The agent answers from
-        whichever level fits the question.
-      </p>
+      <p className="-mt-2 mb-5 text-sm text-text-2">One memory at four levels: log lines, 5-minute windows, mission summaries, the day digest.</p>
 
       {view === "lines" && (
         <>

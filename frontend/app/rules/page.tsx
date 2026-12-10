@@ -86,11 +86,7 @@ export default function RulesPage() {
   return (
     <div>
       <PageTitle eyebrow="Brain 1 · deterministic rules" title="Rules you can" accent="read" />
-      <p className="-mt-2 mb-6 max-w-3xl text-sm text-text-2">
-        Single-moment alerts come from these YAML rules: fast, auditable, and never overridden by the LLM. The first version of
-        this file was drafted by Gemini from the rule schema and then reviewed by hand (each change is marked in the file). The
-        LLM reasoner only adds pattern alerts on top.
-      </p>
+      <p className="-mt-2 mb-6 text-sm text-text-2">Deterministic YAML rules, drafted by Gemini and reviewed by hand; the LLM never overrides them.</p>
 
       <section className="card mb-10 p-5">
         <div className="eyebrow">Write a rule in plain English</div>
