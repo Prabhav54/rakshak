@@ -1,0 +1,56 @@
+[
+ {
+  "alert_id": "A-001",
+  "ts": "2026-12-08T10:15:10",
+  "sec": 36910,
+  "kind": "forklift_at_kerb",
+  "severity": "WARNING",
+  "category": "safety",
+  "source": "rule",
+  "rule_id": "VR2",
+  "zone": "loading_bay",
+  "message": "Forklift working at the kerb beside a live road, 10:15:10.",
+  "evidence_frame_ids": [
+   "video_bay-0042"
+  ],
+  "entity_ids": [
+   "V-004"
+  ],
+  "confidence": 1.0,
+  "recommendation": "Cone off the kerb lane and post a banksman while the forklift works next to the road.",
+  "status": "open",
+  "model": null,
+  "prompt_version": null,
+  "reasoning": "",
+  "trigger": null,
+  "thread": [],
+  "linked_to": null
+ },
+ {
+  "alert_id": "A-002",
+  "ts": "2026-12-08T10:15:14",
+  "sec": 36914,
+  "kind": "person_near_machine",
+  "severity": "WARNING",
+  "category": "safety",
+  "source": "rule",
+  "rule_id": "VR3",
+  "zone": "loading_bay",
+  "message": "Person close to a working forklift at the loading bay, 10:15:14.",
+  "evidence_frame_ids": [
+   "video_bay-0060"
+  ],
+  "entity_ids": [
+   "P-001"
+  ],
+  "confidence": 1.0,
+  "recommendation": "Tell the forklift driver to stop until the person is clear; remind the crew of the exclusion zone.",
+  "status": "open",
+  "model": null,
+  "prompt_version": null,
+  "reasoning": "",
+  "trigger": null,
+  "thread": [],
+  "linked_to": null
+ }
+]

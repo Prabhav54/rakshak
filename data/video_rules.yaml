@@ -1,0 +1,56 @@
+# Rules for the real-video site (a warehouse loading bay). Same schema and engine as data/rules.yaml.
+# The camera is on a moving drone, so zones come from the VLM's per-object location, not from polygons.
+# The loading bay is the restricted area: only the forklift crew should be in it while loading.
+rules:
+  - id: VR1
+    kind: vehicle_dwell_bay
+    category: security
+    severity: INFO
+    when:
+      event: [DWELL]
+      entity_kind: [vehicle]
+      zones: [loading_bay]
+      min_dwell_min: 0.15
+    message: "{name} standing at the loading bay, {time_s}."
+    recommendation: "Check it against today's delivery schedule."
+    action: {type: none}
+    cooldown_min: 30
+
+  - id: VR2
+    kind: forklift_at_kerb
+    category: safety
+    severity: WARNING
+    when:
+      event: [FORKLIFT_AT_KERB]
+    message: "Forklift working at the kerb beside a live road, {time_s}."
+    recommendation: "Cone off the kerb lane and post a banksman while the forklift works next to the road."
+    action: {type: notify}
+    cooldown_min: 30
+    cooldown_by: rule
+
+  - id: VR3
+    kind: person_near_machine
+    category: safety
+    severity: WARNING
+    when:
+      event: [PERSON_NEAR_MACHINE]
+      entity_kind: [person]
+    message: "Person close to a working forklift at the loading bay, {time_s}."
+    recommendation: "Tell the forklift driver to stop until the person is clear; remind the crew of the exclusion zone."
+    action: {type: notify}
+    cooldown_min: 10
+
+  - id: VR4
+    kind: person_in_traffic_lane
+    category: safety
+    severity: WARNING
+    when:
+      event: [FIRST_SEEN, ZONE_SIGHTING]
+      entity_kind: [person]
+      zones: [street]
+    message: "Person in the traffic lane, {time_s}."
+    recommendation: "Warn the person over the drone speaker and alert the site supervisor."
+    action: {type: notify}
+    cooldown_min: 10
+
+suppress: []

@@ -195,7 +195,7 @@ def eval_report():
 
 
 @app.get("/api/video")
-def video():
-    if not (PROCESSED / "video_oakpark" / "meta.json").exists():
-        raise HTTPException(404, "no video processed")
-    return views.video("video_oakpark")
+def video(name: str = "video_bay"):
+    if name not in views.VIDEOS or not (PROCESSED / name / "meta.json").exists():
+        raise HTTPException(404, "no such video")
+    return views.video(name)

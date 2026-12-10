@@ -1,0 +1,2029 @@
+{
+ "video_bay-0001": {
+  "frame_id": "video_bay-0001",
+  "changes": "A flatbed truck is parked in the loading bay, and several cars are parked on the street.",
+  "tracks": [
+   {
+    "track_id": "T1",
+    "real": false,
+    "kind": "object",
+    "label": "rooftop unit",
+    "color": null,
+    "clothing": null,
+    "action": "parked",
+    "zone": "roof",
+    "position": "top left",
+    "same_as": null
+   },
+   {
+    "track_id": "T4",
+    "real": true,
+    "kind": "person",
+    "label": "worker",
+    "color": null,
+    "clothing": null,
+    "action": "standing",
+    "zone": "warehouse_interior",
+    "position": "top center",
+    "same_as": null
+   },
+   {
+    "track_id": "T6",
+    "real": true,
+    "kind": "vehicle",
+    "label": "flatbed truck",
+    "color": null,
+    "clothing": null,
+    "action": "parked",
+    "zone": "loading_bay",
+    "position": "center",
+    "same_as": null
+   },
+   {
+    "track_id": "T2",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   },
+   {
+    "track_id": "T5",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   }
+  ],
+  "visibility": "good"
+ },
+ "video_bay-0002": {
+  "frame_id": "video_bay-0002",
+  "changes": "A new rooftop unit is identified by the tracker.",
+  "tracks": [
+   {
+    "track_id": "T1",
+    "real": false,
+    "kind": "object",
+    "label": "rooftop unit",
+    "color": null,
+    "clothing": null,
+    "action": "parked",
+    "zone": "roof",
+    "position": "top left",
+    "same_as": null
+   },
+   {
+    "track_id": "T7",
+    "real": false,
+    "kind": "object",
+    "label": "rooftop unit",
+    "color": null,
+    "clothing": null,
+    "action": "parked",
+    "zone": "roof",
+    "position": "top left",
+    "same_as": null
+   },
+   {
+    "track_id": "T4",
+    "real": true,
+    "kind": "person",
+    "label": "worker",
+    "color": null,
+    "clothing": null,
+    "action": "standing",
+    "zone": "warehouse_interior",
+    "position": "top center",
+    "same_as": null
+   },
+   {
+    "track_id": "T6",
+    "real": true,
+    "kind": "vehicle",
+    "label": "flatbed truck",
+    "color": null,
+    "clothing": null,
+    "action": "parked",
+    "zone": "loading_bay",
+    "position": "center",
+    "same_as": null
+   },
+   {
+    "track_id": "T2",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   },
+   {
+    "track_id": "T3",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": "T5"
+   }
+  ],
+  "visibility": "good"
+ },
+ "video_bay-0003": {
+  "frame_id": "video_bay-0003",
+  "changes": "The tracker has re-labeled the rooftop units.",
+  "tracks": [
+   {
+    "track_id": "T1",
+    "real": false,
+    "kind": "object",
+    "label": "rooftop unit",
+    "color": null,
+    "clothing": null,
+    "action": "parked",
+    "zone": "roof",
+    "position": "top left",
+    "same_as": null
+   },
+   {
+    "track_id": "T8",
+    "real": false,
+    "kind": "object",
+    "label": "rooftop unit",
+    "color": null,
+    "clothing": null,
+    "action": "parked",
+    "zone": "roof",
+    "position": "top left",
+    "same_as": "T7"
+   },
+   {
+    "track_id": "T4",
+    "real": true,
+    "kind": "person",
+    "label": "worker",
+    "color": null,
+    "clothing": null,
+    "action": "standing",
+    "zone": "warehouse_interior",
+    "position": "top center",
+    "same_as": null
+   },
+   {
+    "track_id": "T6",
+    "real": true,
+    "kind": "vehicle",
+    "label": "flatbed truck",
+    "color": null,
+    "clothing": null,
+    "action": "parked",
+    "zone": "loading_bay",
+    "position": "center",
+    "same_as": null
+   },
+   {
+    "track_id": "T2",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   },
+   {
+    "track_id": "T5",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": "T3"
+   }
+  ],
+  "visibility": "good"
+ },
+ "video_bay-0009": {
+  "frame_id": "video_bay-0009",
+  "changes": "No change.",
+  "tracks": [
+   {
+    "track_id": "T8",
+    "real": false,
+    "kind": "object",
+    "label": "rooftop unit",
+    "color": null,
+    "clothing": null,
+    "action": "parked",
+    "zone": "roof",
+    "position": "top left",
+    "same_as": null
+   },
+   {
+    "track_id": "T7",
+    "real": false,
+    "kind": "object",
+    "label": "rooftop unit",
+    "color": null,
+    "clothing": null,
+    "action": "parked",
+    "zone": "roof",
+    "position": "top left",
+    "same_as": null
+   },
+   {
+    "track_id": "T4",
+    "real": true,
+    "kind": "person",
+    "label": "worker",
+    "color": null,
+    "clothing": null,
+    "action": "standing",
+    "zone": "warehouse_interior",
+    "position": "top center",
+    "same_as": null
+   },
+   {
+    "track_id": "T6",
+    "real": true,
+    "kind": "vehicle",
+    "label": "flatbed truck",
+    "color": null,
+    "clothing": null,
+    "action": "parked",
+    "zone": "loading_bay",
+    "position": "center",
+    "same_as": null
+   },
+   {
+    "track_id": "T2",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   },
+   {
+    "track_id": "T5",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   }
+  ],
+  "visibility": "good"
+ },
+ "video_bay-0012": {
+  "frame_id": "video_bay-0012",
+  "changes": "No change.",
+  "tracks": [
+   {
+    "track_id": "T8",
+    "real": false,
+    "kind": "object",
+    "label": "rooftop unit",
+    "color": null,
+    "clothing": null,
+    "action": "parked",
+    "zone": "roof",
+    "position": "top left",
+    "same_as": null
+   },
+   {
+    "track_id": "T7",
+    "real": false,
+    "kind": "object",
+    "label": "rooftop unit",
+    "color": null,
+    "clothing": null,
+    "action": "parked",
+    "zone": "roof",
+    "position": "top left",
+    "same_as": null
+   },
+   {
+    "track_id": "T4",
+    "real": true,
+    "kind": "person",
+    "label": "worker",
+    "color": null,
+    "clothing": null,
+    "action": "standing",
+    "zone": "warehouse_interior",
+    "position": "top center",
+    "same_as": null
+   },
+   {
+    "track_id": "T6",
+    "real": true,
+    "kind": "vehicle",
+    "label": "flatbed truck",
+    "color": null,
+    "clothing": null,
+    "action": "parked",
+    "zone": "loading_bay",
+    "position": "center",
+    "same_as": null
+   },
+   {
+    "track_id": "T2",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   },
+   {
+    "track_id": "T9",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": "T5"
+   }
+  ],
+  "visibility": "good"
+ },
+ "video_bay-0014": {
+  "frame_id": "video_bay-0014",
+  "changes": "No change.",
+  "tracks": [
+   {
+    "track_id": "T10",
+    "real": false,
+    "kind": "object",
+    "label": "rooftop unit",
+    "color": null,
+    "clothing": null,
+    "action": "parked",
+    "zone": "roof",
+    "position": "top left",
+    "same_as": null
+   },
+   {
+    "track_id": "T4",
+    "real": true,
+    "kind": "person",
+    "label": "worker",
+    "color": null,
+    "clothing": null,
+    "action": "standing",
+    "zone": "warehouse_interior",
+    "position": "top center",
+    "same_as": null
+   },
+   {
+    "track_id": "T6",
+    "real": true,
+    "kind": "vehicle",
+    "label": "flatbed truck",
+    "color": null,
+    "clothing": null,
+    "action": "parked",
+    "zone": "loading_bay",
+    "position": "center",
+    "same_as": null
+   },
+   {
+    "track_id": "T2",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   },
+   {
+    "track_id": "T5",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": "T9"
+   }
+  ],
+  "visibility": "good"
+ },
+ "video_bay-0017": {
+  "frame_id": "video_bay-0017",
+  "changes": "A flatbed truck is parked in the loading bay, and two cars are parked on the street.",
+  "tracks": [
+   {
+    "track_id": "T10",
+    "real": false,
+    "kind": "rooftop unit",
+    "label": "rooftop unit",
+    "color": null,
+    "clothing": null,
+    "action": "stationary",
+    "zone": "roof",
+    "position": "top left",
+    "same_as": null
+   },
+   {
+    "track_id": "T4",
+    "real": false,
+    "kind": "rooftop unit",
+    "label": "rooftop unit",
+    "color": null,
+    "clothing": null,
+    "action": "stationary",
+    "zone": "roof",
+    "position": "top center",
+    "same_as": null
+   },
+   {
+    "track_id": "T6",
+    "real": true,
+    "kind": "vehicle",
+    "label": "flatbed truck",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "loading_bay",
+    "position": "center",
+    "same_as": null
+   },
+   {
+    "track_id": "T2",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   },
+   {
+    "track_id": "T9",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   }
+  ],
+  "visibility": "clear"
+ },
+ "video_bay-0019": {
+  "frame_id": "video_bay-0019",
+  "changes": "No change.",
+  "tracks": [
+   {
+    "track_id": "T10",
+    "real": false,
+    "kind": "rooftop unit",
+    "label": "rooftop unit",
+    "color": null,
+    "clothing": null,
+    "action": "stationary",
+    "zone": "roof",
+    "position": "top left",
+    "same_as": null
+   },
+   {
+    "track_id": "T6",
+    "real": true,
+    "kind": "vehicle",
+    "label": "flatbed truck",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "loading_bay",
+    "position": "center",
+    "same_as": null
+   },
+   {
+    "track_id": "T2",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   },
+   {
+    "track_id": "T9",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   }
+  ],
+  "visibility": "clear"
+ },
+ "video_bay-0020": {
+  "frame_id": "video_bay-0020",
+  "changes": "No change.",
+  "tracks": [
+   {
+    "track_id": "T10",
+    "real": false,
+    "kind": "rooftop unit",
+    "label": "rooftop unit",
+    "color": null,
+    "clothing": null,
+    "action": "stationary",
+    "zone": "roof",
+    "position": "top left",
+    "same_as": null
+   },
+   {
+    "track_id": "T6",
+    "real": true,
+    "kind": "vehicle",
+    "label": "flatbed truck",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "loading_bay",
+    "position": "center",
+    "same_as": null
+   },
+   {
+    "track_id": "T2",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   },
+   {
+    "track_id": "T9",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   }
+  ],
+  "visibility": "clear"
+ },
+ "video_bay-0025": {
+  "frame_id": "video_bay-0025",
+  "changes": "A forklift has emerged from the warehouse interior carrying a large green crate.",
+  "tracks": [
+   {
+    "track_id": "T10",
+    "real": false,
+    "kind": "rooftop unit",
+    "label": "rooftop unit",
+    "color": null,
+    "clothing": null,
+    "action": "stationary",
+    "zone": "roof",
+    "position": "top left",
+    "same_as": null
+   },
+   {
+    "track_id": "T6",
+    "real": true,
+    "kind": "vehicle",
+    "label": "flatbed truck",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "loading_bay",
+    "position": "center",
+    "same_as": null
+   },
+   {
+    "track_id": "T11",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": "T2"
+   },
+   {
+    "track_id": "T12",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": "T9"
+   }
+  ],
+  "visibility": "clear"
+ },
+ "video_bay-0029": {
+  "frame_id": "video_bay-0029",
+  "changes": "The forklift is moving the green crate further out of the warehouse toward the truck.",
+  "tracks": [
+   {
+    "track_id": "T10",
+    "real": false,
+    "kind": "rooftop unit",
+    "label": "rooftop unit",
+    "color": null,
+    "clothing": null,
+    "action": "stationary",
+    "zone": "roof",
+    "position": "top left",
+    "same_as": null
+   },
+   {
+    "track_id": "T6",
+    "real": true,
+    "kind": "vehicle",
+    "label": "flatbed truck",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "loading_bay",
+    "position": "center",
+    "same_as": null
+   },
+   {
+    "track_id": "T11",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": "T2"
+   },
+   {
+    "track_id": "T5",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": "T9"
+   },
+   {
+    "track_id": "T9",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": "T9"
+   },
+   {
+    "track_id": "T13",
+    "real": false,
+    "kind": "rooftop unit",
+    "label": "rooftop unit",
+    "color": null,
+    "clothing": null,
+    "action": "stationary",
+    "zone": "roof",
+    "position": "top right",
+    "same_as": null
+   }
+  ],
+  "visibility": "clear"
+ },
+ "video_bay-0030": {
+  "frame_id": "video_bay-0030",
+  "changes": "No change.",
+  "tracks": [
+   {
+    "track_id": "T10",
+    "real": false,
+    "kind": "rooftop unit",
+    "label": "rooftop unit",
+    "color": null,
+    "clothing": null,
+    "action": "stationary",
+    "zone": "roof",
+    "position": "top left",
+    "same_as": null
+   },
+   {
+    "track_id": "T6",
+    "real": true,
+    "kind": "vehicle",
+    "label": "flatbed truck",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "loading_bay",
+    "position": "center",
+    "same_as": null
+   },
+   {
+    "track_id": "T11",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": "T2"
+   },
+   {
+    "track_id": "T5",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": "T9"
+   },
+   {
+    "track_id": "T12",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": "T9"
+   }
+  ],
+  "visibility": "clear"
+ },
+ "video_bay-0031": {
+  "frame_id": "video_bay-0031",
+  "changes": "The forklift is moving the green crate further out of the warehouse toward the truck.",
+  "tracks": [
+   {
+    "track_id": "T6",
+    "real": true,
+    "kind": "vehicle",
+    "label": "flatbed truck",
+    "color": "grey",
+    "clothing": null,
+    "action": "parked",
+    "zone": "loading_bay",
+    "position": "center",
+    "same_as": null
+   },
+   {
+    "track_id": "T11",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   },
+   {
+    "track_id": "T12",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   },
+   {
+    "track_id": "T13",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   },
+   {
+    "track_id": "T14",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   },
+   {
+    "track_id": "T15",
+    "real": true,
+    "kind": "vehicle",
+    "label": "forklift",
+    "color": "yellow",
+    "clothing": null,
+    "action": "carrying",
+    "zone": "warehouse_interior",
+    "position": "top left",
+    "same_as": null
+   }
+  ],
+  "visibility": "good"
+ },
+ "video_bay-0032": {
+  "frame_id": "video_bay-0032",
+  "changes": "No change.",
+  "tracks": [
+   {
+    "track_id": "T6",
+    "real": true,
+    "kind": "vehicle",
+    "label": "flatbed truck",
+    "color": "grey",
+    "clothing": null,
+    "action": "parked",
+    "zone": "loading_bay",
+    "position": "center",
+    "same_as": null
+   },
+   {
+    "track_id": "T11",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   },
+   {
+    "track_id": "T15",
+    "real": true,
+    "kind": "vehicle",
+    "label": "forklift",
+    "color": "yellow",
+    "clothing": null,
+    "action": "carrying",
+    "zone": "warehouse_interior",
+    "position": "top left",
+    "same_as": null
+   }
+  ],
+  "visibility": "good"
+ },
+ "video_bay-0035": {
+  "frame_id": "video_bay-0035",
+  "changes": "The forklift has moved slightly closer to the truck with the crate.",
+  "tracks": [
+   {
+    "track_id": "T6",
+    "real": true,
+    "kind": "vehicle",
+    "label": "flatbed truck",
+    "color": "grey",
+    "clothing": null,
+    "action": "parked",
+    "zone": "loading_bay",
+    "position": "center",
+    "same_as": null
+   },
+   {
+    "track_id": "T11",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   },
+   {
+    "track_id": "T14",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   },
+   {
+    "track_id": "T16",
+    "real": true,
+    "kind": "vehicle",
+    "label": "forklift",
+    "color": "yellow",
+    "clothing": null,
+    "action": "carrying",
+    "zone": "warehouse_interior",
+    "position": "top left",
+    "same_as": "T15"
+   },
+   {
+    "track_id": "T17",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   }
+  ],
+  "visibility": "good"
+ },
+ "video_bay-0037": {
+  "frame_id": "video_bay-0037",
+  "changes": "The forklift has moved further out of the warehouse.",
+  "tracks": [
+   {
+    "track_id": "T6",
+    "real": true,
+    "kind": "vehicle",
+    "label": "flatbed truck",
+    "color": "grey",
+    "clothing": null,
+    "action": "parked",
+    "zone": "loading_bay",
+    "position": "center",
+    "same_as": null
+   },
+   {
+    "track_id": "T11",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   },
+   {
+    "track_id": "T13",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   },
+   {
+    "track_id": "T16",
+    "real": true,
+    "kind": "vehicle",
+    "label": "forklift",
+    "color": "yellow",
+    "clothing": null,
+    "action": "carrying",
+    "zone": "warehouse_interior",
+    "position": "top left",
+    "same_as": null
+   },
+   {
+    "track_id": "T18",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   }
+  ],
+  "visibility": "good"
+ },
+ "video_bay-0038": {
+  "frame_id": "video_bay-0038",
+  "changes": "The forklift is now positioned closer to the edge of the warehouse.",
+  "tracks": [
+   {
+    "track_id": "T6",
+    "real": true,
+    "kind": "vehicle",
+    "label": "flatbed truck",
+    "color": "grey",
+    "clothing": null,
+    "action": "parked",
+    "zone": "loading_bay",
+    "position": "center",
+    "same_as": null
+   },
+   {
+    "track_id": "T13",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   },
+   {
+    "track_id": "T17",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   },
+   {
+    "track_id": "T18",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   },
+   {
+    "track_id": "T19",
+    "real": true,
+    "kind": "vehicle",
+    "label": "forklift",
+    "color": "yellow",
+    "clothing": null,
+    "action": "carrying",
+    "zone": "warehouse_interior",
+    "position": "top left",
+    "same_as": "T16"
+   },
+   {
+    "track_id": "T20",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   }
+  ],
+  "visibility": "good"
+ },
+ "video_bay-0039": {
+  "frame_id": "video_bay-0039",
+  "changes": "No change.",
+  "tracks": [
+   {
+    "track_id": "T6",
+    "real": true,
+    "kind": "vehicle",
+    "label": "flatbed truck",
+    "color": "grey",
+    "clothing": null,
+    "action": "parked",
+    "zone": "loading_bay",
+    "position": "center",
+    "same_as": null
+   },
+   {
+    "track_id": "T13",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   },
+   {
+    "track_id": "T17",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   },
+   {
+    "track_id": "T18",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   },
+   {
+    "track_id": "T19",
+    "real": true,
+    "kind": "vehicle",
+    "label": "forklift",
+    "color": "yellow",
+    "clothing": null,
+    "action": "carrying",
+    "zone": "warehouse_interior",
+    "position": "top left",
+    "same_as": null
+   },
+   {
+    "track_id": "T20",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   }
+  ],
+  "visibility": "good"
+ },
+ "video_bay-0042": {
+  "frame_id": "video_bay-0042",
+  "changes": "The forklift is now positioned closer to the edge of the warehouse.",
+  "tracks": [
+   {
+    "track_id": "T6",
+    "real": true,
+    "kind": "vehicle",
+    "label": "crate",
+    "color": "green",
+    "clothing": null,
+    "action": "carrying",
+    "zone": "loading_bay",
+    "position": "center",
+    "same_as": null
+   },
+   {
+    "track_id": "T13",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   },
+   {
+    "track_id": "T17",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   },
+   {
+    "track_id": "T18",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   },
+   {
+    "track_id": "T19",
+    "real": true,
+    "kind": "vehicle",
+    "label": "forklift",
+    "color": "yellow",
+    "clothing": null,
+    "action": "loading",
+    "zone": "loading_bay",
+    "position": "center left",
+    "same_as": null
+   },
+   {
+    "track_id": "T20",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   }
+  ],
+  "visibility": "good"
+ },
+ "video_bay-0046": {
+  "frame_id": "video_bay-0046",
+  "changes": "The forklift has moved slightly forward while carrying the green crate.",
+  "tracks": [
+   {
+    "track_id": "T17",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   },
+   {
+    "track_id": "T18",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   },
+   {
+    "track_id": "T19",
+    "real": true,
+    "kind": "vehicle",
+    "label": "forklift",
+    "color": "yellow",
+    "clothing": null,
+    "action": "loading",
+    "zone": "loading_bay",
+    "position": "center left",
+    "same_as": null
+   },
+   {
+    "track_id": "T20",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   },
+   {
+    "track_id": "T21",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   },
+   {
+    "track_id": "T22",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   }
+  ],
+  "visibility": "good"
+ },
+ "video_bay-0049": {
+  "frame_id": "video_bay-0049",
+  "changes": "The forklift is now positioned over the flatbed truck.",
+  "tracks": [
+   {
+    "track_id": "T19",
+    "real": true,
+    "kind": "vehicle",
+    "label": "forklift",
+    "color": "yellow",
+    "clothing": null,
+    "action": "loading",
+    "zone": "loading_bay",
+    "position": "center left",
+    "same_as": null
+   },
+   {
+    "track_id": "T20",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   },
+   {
+    "track_id": "T21",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   },
+   {
+    "track_id": "T22",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   },
+   {
+    "track_id": "T23",
+    "real": true,
+    "kind": "vehicle",
+    "label": "flatbed truck",
+    "color": "grey",
+    "clothing": null,
+    "action": "parked",
+    "zone": "loading_bay",
+    "position": "center",
+    "same_as": null
+   },
+   {
+    "track_id": "T24",
+    "real": true,
+    "kind": "vehicle",
+    "label": "crate",
+    "color": "green",
+    "clothing": null,
+    "action": "carrying",
+    "zone": "loading_bay",
+    "position": "center",
+    "same_as": null
+   }
+  ],
+  "visibility": "good"
+ },
+ "video_bay-0051": {
+  "frame_id": "video_bay-0051",
+  "changes": "The forklift is lowering the green crate onto the flatbed truck.",
+  "tracks": [
+   {
+    "track_id": "T19",
+    "real": true,
+    "kind": "vehicle",
+    "label": "forklift",
+    "color": "yellow",
+    "clothing": null,
+    "action": "loading",
+    "zone": "loading_bay",
+    "position": "center left",
+    "same_as": null
+   },
+   {
+    "track_id": "T20",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   },
+   {
+    "track_id": "T21",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   },
+   {
+    "track_id": "T22",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   },
+   {
+    "track_id": "T23",
+    "real": true,
+    "kind": "vehicle",
+    "label": "flatbed truck",
+    "color": "grey",
+    "clothing": null,
+    "action": "parked",
+    "zone": "loading_bay",
+    "position": "center",
+    "same_as": null
+   },
+   {
+    "track_id": "T24",
+    "real": true,
+    "kind": "vehicle",
+    "label": "crate",
+    "color": "green",
+    "clothing": null,
+    "action": "loading",
+    "zone": "loading_bay",
+    "position": "center",
+    "same_as": null
+   }
+  ],
+  "visibility": "good"
+ },
+ "video_bay-0054": {
+  "frame_id": "video_bay-0054",
+  "changes": "The crate is now resting on the flatbed truck.",
+  "tracks": [
+   {
+    "track_id": "T19",
+    "real": true,
+    "kind": "vehicle",
+    "label": "forklift",
+    "color": "yellow",
+    "clothing": null,
+    "action": "loading",
+    "zone": "loading_bay",
+    "position": "center left",
+    "same_as": null
+   },
+   {
+    "track_id": "T20",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   },
+   {
+    "track_id": "T21",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   },
+   {
+    "track_id": "T23",
+    "real": true,
+    "kind": "vehicle",
+    "label": "flatbed truck",
+    "color": "grey",
+    "clothing": null,
+    "action": "parked",
+    "zone": "loading_bay",
+    "position": "center",
+    "same_as": null
+   }
+  ],
+  "visibility": "good"
+ },
+ "video_bay-0057": {
+  "frame_id": "video_bay-0057",
+  "changes": "The forklift is backing away from the flatbed truck.",
+  "tracks": [
+   {
+    "track_id": "T19",
+    "real": true,
+    "kind": "vehicle",
+    "label": "forklift",
+    "color": "yellow",
+    "clothing": null,
+    "action": "moving",
+    "zone": "loading_bay",
+    "position": "center left",
+    "same_as": null
+   },
+   {
+    "track_id": "T20",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   },
+   {
+    "track_id": "T21",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   },
+   {
+    "track_id": "T23",
+    "real": true,
+    "kind": "vehicle",
+    "label": "flatbed truck",
+    "color": "grey",
+    "clothing": null,
+    "action": "parked",
+    "zone": "loading_bay",
+    "position": "center",
+    "same_as": null
+   }
+  ],
+  "visibility": "good"
+ },
+ "video_bay-0060": {
+  "frame_id": "video_bay-0060",
+  "changes": "The forklift is positioned next to the flatbed truck with a green crate on its forks.",
+  "tracks": [
+   {
+    "track_id": "T18",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   },
+   {
+    "track_id": "T19",
+    "real": true,
+    "kind": "vehicle",
+    "label": "forklift",
+    "color": "yellow",
+    "clothing": null,
+    "action": "loading",
+    "zone": "loading_bay",
+    "position": "center left",
+    "same_as": null
+   },
+   {
+    "track_id": "T20",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top center",
+    "same_as": null
+   },
+   {
+    "track_id": "T21",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "silver",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "bottom right",
+    "same_as": null
+   },
+   {
+    "track_id": "T22",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   },
+   {
+    "track_id": "T25",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "grey",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   },
+   {
+    "track_id": "T26",
+    "real": true,
+    "kind": "person",
+    "label": "worker",
+    "color": null,
+    "clothing": "blue shirt",
+    "action": "working",
+    "zone": "loading_bay",
+    "position": "center left",
+    "same_as": null
+   }
+  ],
+  "visibility": "clear"
+ },
+ "video_bay-0061": {
+  "frame_id": "video_bay-0061",
+  "changes": "The forklift has moved slightly closer to the flatbed truck.",
+  "tracks": [
+   {
+    "track_id": "T18",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   },
+   {
+    "track_id": "T19",
+    "real": true,
+    "kind": "vehicle",
+    "label": "forklift",
+    "color": "yellow",
+    "clothing": null,
+    "action": "loading",
+    "zone": "loading_bay",
+    "position": "center left",
+    "same_as": null
+   },
+   {
+    "track_id": "T20",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top center",
+    "same_as": null
+   },
+   {
+    "track_id": "T21",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "silver",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "bottom right",
+    "same_as": null
+   },
+   {
+    "track_id": "T23",
+    "real": true,
+    "kind": "vehicle",
+    "label": "flatbed truck",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "loading_bay",
+    "position": "center right",
+    "same_as": null
+   },
+   {
+    "track_id": "T25",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "grey",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   },
+   {
+    "track_id": "T26",
+    "real": true,
+    "kind": "person",
+    "label": "worker",
+    "color": null,
+    "clothing": "blue shirt",
+    "action": "working",
+    "zone": "loading_bay",
+    "position": "center left",
+    "same_as": null
+   }
+  ],
+  "visibility": "clear"
+ },
+ "video_bay-0065": {
+  "frame_id": "video_bay-0065",
+  "changes": "The forklift has placed the green crate onto the flatbed truck.",
+  "tracks": [
+   {
+    "track_id": "T16",
+    "real": true,
+    "kind": "vehicle",
+    "label": "forklift",
+    "color": "yellow",
+    "clothing": null,
+    "action": "loading",
+    "zone": "loading_bay",
+    "position": "center left",
+    "same_as": "T19"
+   },
+   {
+    "track_id": "T18",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   },
+   {
+    "track_id": "T20",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top center",
+    "same_as": null
+   },
+   {
+    "track_id": "T21",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "silver",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "bottom right",
+    "same_as": null
+   },
+   {
+    "track_id": "T25",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "grey",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   }
+  ],
+  "visibility": "clear"
+ },
+ "video_bay-0066": {
+  "frame_id": "video_bay-0066",
+  "changes": "No change.",
+  "tracks": [
+   {
+    "track_id": "T16",
+    "real": true,
+    "kind": "vehicle",
+    "label": "forklift",
+    "color": "yellow",
+    "clothing": null,
+    "action": "loading",
+    "zone": "loading_bay",
+    "position": "center left",
+    "same_as": null
+   },
+   {
+    "track_id": "T9",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": "T18"
+   },
+   {
+    "track_id": "T20",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top center",
+    "same_as": null
+   },
+   {
+    "track_id": "T25",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "grey",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   }
+  ],
+  "visibility": "clear"
+ },
+ "video_bay-0070": {
+  "frame_id": "video_bay-0070",
+  "changes": "The forklift is backing away from the flatbed truck.",
+  "tracks": [
+   {
+    "track_id": "T19",
+    "real": true,
+    "kind": "vehicle",
+    "label": "forklift",
+    "color": "yellow",
+    "clothing": null,
+    "action": "moving",
+    "zone": "loading_bay",
+    "position": "center left",
+    "same_as": "T16"
+   },
+   {
+    "track_id": "T9",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   },
+   {
+    "track_id": "T20",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "white",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top center",
+    "same_as": null
+   },
+   {
+    "track_id": "T25",
+    "real": true,
+    "kind": "vehicle",
+    "label": "car",
+    "color": "grey",
+    "clothing": null,
+    "action": "parked",
+    "zone": "street",
+    "position": "top right",
+    "same_as": null
+   }
+  ],
+  "visibility": "clear"
+ }
+}

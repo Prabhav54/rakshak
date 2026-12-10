@@ -1,0 +1,180 @@
+[
+ {
+  "event_id": "E-0001",
+  "ts": "2026-12-08T10:15:00",
+  "sec": 36900,
+  "type": "FIRST_SEEN",
+  "entity_id": "P-001",
+  "zone": "warehouse_interior",
+  "frame_ids": [
+   "video_bay-0001"
+  ],
+  "details": {
+   "label": "worker",
+   "kind": "person"
+  }
+ },
+ {
+  "event_id": "E-0002",
+  "ts": "2026-12-08T10:15:14",
+  "sec": 36914,
+  "type": "ZONE_SIGHTING",
+  "entity_id": "P-001",
+  "zone": "loading_bay",
+  "frame_ids": [
+   "video_bay-0060"
+  ],
+  "details": {
+   "action": "working",
+   "label": "worker"
+  }
+ },
+ {
+  "event_id": "E-0003",
+  "ts": "2026-12-08T10:15:00",
+  "sec": 36900,
+  "type": "FIRST_SEEN",
+  "entity_id": "V-001",
+  "zone": "loading_bay",
+  "frame_ids": [
+   "video_bay-0001"
+  ],
+  "details": {
+   "label": "flatbed truck",
+   "kind": "vehicle"
+  }
+ },
+ {
+  "event_id": "E-0004",
+  "ts": "2026-12-08T10:15:00",
+  "sec": 36900,
+  "type": "FIRST_SEEN",
+  "entity_id": "V-002",
+  "zone": "street",
+  "frame_ids": [
+   "video_bay-0001"
+  ],
+  "details": {
+   "label": "row of parked cars",
+   "kind": "vehicle"
+  }
+ },
+ {
+  "event_id": "E-0005",
+  "ts": "2026-12-08T10:15:10",
+  "sec": 36910,
+  "type": "DWELL",
+  "entity_id": "V-002",
+  "zone": "street",
+  "frame_ids": [
+   "video_bay-0042"
+  ],
+  "details": {
+   "minutes": 0.17,
+   "seconds": 10
+  }
+ },
+ {
+  "event_id": "E-0006",
+  "ts": "2026-12-08T10:15:07",
+  "sec": 36907,
+  "type": "FIRST_SEEN",
+  "entity_id": "V-003",
+  "zone": "street",
+  "frame_ids": [
+   "video_bay-0029"
+  ],
+  "details": {
+   "label": "car",
+   "kind": "vehicle"
+  }
+ },
+ {
+  "event_id": "E-0007",
+  "ts": "2026-12-08T10:15:07",
+  "sec": 36907,
+  "type": "FIRST_SEEN",
+  "entity_id": "V-004",
+  "zone": "warehouse_interior",
+  "frame_ids": [
+   "video_bay-0031"
+  ],
+  "details": {
+   "label": "forklift",
+   "kind": "vehicle"
+  }
+ },
+ {
+  "event_id": "E-0008",
+  "ts": "2026-12-08T10:15:10",
+  "sec": 36910,
+  "type": "ZONE_SIGHTING",
+  "entity_id": "V-004",
+  "zone": "loading_bay",
+  "frame_ids": [
+   "video_bay-0042"
+  ],
+  "details": {
+   "action": "loading",
+   "label": "forklift"
+  }
+ },
+ {
+  "event_id": "E-0009",
+  "ts": "2026-12-08T10:15:12",
+  "sec": 36912,
+  "type": "FIRST_SEEN",
+  "entity_id": "O-001",
+  "zone": "loading_bay",
+  "frame_ids": [
+   "video_bay-0049"
+  ],
+  "details": {
+   "label": "crate",
+   "kind": "object"
+  }
+ },
+ {
+  "event_id": "E-0010",
+  "ts": "2026-12-08T10:15:10",
+  "sec": 36910,
+  "type": "FORKLIFT_AT_KERB",
+  "entity_id": "V-004",
+  "zone": "loading_bay",
+  "frame_ids": [
+   "video_bay-0042"
+  ],
+  "details": {
+   "truck": "V-001"
+  }
+ },
+ {
+  "event_id": "E-0011",
+  "ts": "2026-12-08T10:15:14",
+  "sec": 36914,
+  "type": "LOAD_COMPLETE",
+  "entity_id": "O-001",
+  "zone": "loading_bay",
+  "frame_ids": [
+   "video_bay-0057"
+  ],
+  "details": {
+   "onto": "V-001"
+  }
+ },
+ {
+  "event_id": "E-0012",
+  "ts": "2026-12-08T10:15:14",
+  "sec": 36914,
+  "type": "PERSON_NEAR_MACHINE",
+  "entity_id": "P-001",
+  "zone": "loading_bay",
+  "frame_ids": [
+   "video_bay-0060"
+  ],
+  "details": {
+   "machine": "V-004",
+   "gap_px": 12
+  }
+ }
+]

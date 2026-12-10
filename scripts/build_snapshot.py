@@ -41,10 +41,13 @@ def main():
             shutil.copy(PROCESSED / src, OUT / dst)
     shutil.copy(ROOT / "data" / "agent_questions.json", OUT / "agent_questions.json")
 
-    video = PROCESSED / "video_oakpark"
-    if (video / "meta.json").exists():
-        write(OUT / "video.json", views.video("video_oakpark"))
-        shutil.copytree(PROCESSED / "media" / "video_oakpark", OUT / "media" / "video_oakpark")
+    for name in views.VIDEOS:
+        if (PROCESSED / name / "meta.json").exists():
+            # video.json is the default clip (the page's first fetch); each clip also has its own file.
+            if name == views.VIDEOS[0]:
+                write(OUT / "video.json", views.video(name))
+            write(OUT / f"video_{name}.json", views.video(name))
+            shutil.copytree(PROCESSED / "media" / name, OUT / "media" / name, dirs_exist_ok=True)
 
     size = sum(p.stat().st_size for p in OUT.rglob("*") if p.is_file())
     print(f"snapshot written to {OUT} ({size / 1e6:.1f} MB)")

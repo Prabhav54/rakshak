@@ -115,3 +115,31 @@ Median latency of real calls, cache hits excluded:
 `gemini-3.8-flash` was often overloaded (503) and used its 20 requests for the day during the second run
 (429). The fallback chain moved to `gemini-3.6-flash` without any change to the code. Without LLM calls, the
 pipeline costs 0.08–0.15 ms per frame on a laptop CPU.
+
+## E8. Warehouse clip: tracker, track-based cascade, vision prompt v3 (2026-12-10)
+
+Clip: Pexels 39966866, 18.25 s, a forklift loads a crate onto a flatbed at a kerbside loading bay. Sampled at
+4 fps (73 frames). DETR boxes, linked into tracks; VLM `gemini-3.1-flash-lite` (Flash quota was spent that
+morning, so the fallback model did this run; recorded in meta.json). All numbers from `backend/video/scene.py`.
+
+| What | Before | After |
+|---|---|---|
+| Tracks from 73 frames (plain IoU → camera-shift compensation + drop tracks < 1 s) | 57 | 26 |
+| Entities (one per track group → VLM "same as" + one-per-frame labels + parked-car row) | 17 | 6 |
+| Frames sent to the VLM (old cascade: counts + CLIP → new: a stable track starts/ends, or 4 s) | 37 | 29 |
+| Distinct frame texts among the described frames (v2 whole scene → v3 "what changed") | 20.7% | 62.1% |
+| VLM says a person is present when DETR does (v2 → v3) | 86.2% | 96.6% |
+
+- v3 sees the numbered boxes, so part of its agreement with DETR is by construction; the honest gain is
+  that it says what changed instead of repeating the scene (v2 described 29 frames with 6 distinct texts).
+- The first v3 run spent its "changes" on the tracker ("T7 re-labelled"). One sentence in the prompt (a new
+  box number is not a change in the world) fixed it.
+- The VLM rejected 3 track groups as rooftop units (DETR called them cars/trucks).
+- Parked cars: as the drone pans, each car is re-detected as new tracks (11 "white car" entities). We cannot
+  tell which fragment is which car, so they are one entity, counted by the most seen at once (5): a lower
+  bound, not a guess.
+- Zone hysteresis: one-off "roof" answers had moved a person and a car onto the roof. A new zone now counts
+  only after two readings in a row; the stray lines are gone and a real roof visit would still show.
+- Alerts (rules in `data/video_rules.yaml`): forklift working at the kerb beside a live road (10:15:10) and a
+  person close to the working forklift (10:15:14). A "traffic passes during loading" rule never fired,
+  because no car drives past in this clip, so it was dropped rather than forced.

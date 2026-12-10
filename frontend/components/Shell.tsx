@@ -19,7 +19,7 @@ const NAV = [
   ["/how", "How it works"],
 ];
 
-const LABELS: Record<string, string> = { day1: "Day 1 · 8 Dec", day2: "Day 2 · 9 Dec", video_oakpark: "Real video" };
+const LABELS: Record<string, string> = { day1: "Day 1 · 8 Dec", day2: "Day 2 · 9 Dec", video_oakpark: "Oak Park clip", video_bay: "Warehouse clip" };
 
 export default function Shell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
@@ -119,7 +119,7 @@ function Footer() {
       </div>
       <p className="relative z-10 px-8 pb-6 text-[11px] text-muted">
         RAKSHAK is a prototype built by Prabhav Khare for the FlytBase Agentic AI Engineer assignment. Not an official FlytBase product.
-        Property, people and events are simulated; the real video is CC BY 3.0 (see Real video page).
+        Property, people and events are simulated; the real clips are Pexels License and CC BY 3.0 (see Real video page).
       </p>
       <div aria-hidden className="pointer-events-none absolute -bottom-[0.18em] left-0 w-full select-none whitespace-nowrap text-center font-sans text-[19vw] leading-none font-semibold tracking-tight text-[#232323]">
         rakshak

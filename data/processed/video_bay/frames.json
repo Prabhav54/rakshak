@@ -1,0 +1,2947 @@
+[
+ {
+  "frame_id": "video_bay-0001",
+  "ts": "2026-12-08T10:15:00",
+  "sec": 36900,
+  "t": 0.0,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "A flatbed truck is parked in the loading bay, and several cars are parked on the street.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 88.0,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0001.jpg",
+  "detector": {
+   "car": 4,
+   "person": 1,
+   "truck": 2
+  },
+  "cascade": {
+   "send": true,
+   "why": "first frame"
+  },
+  "old_cascade": {
+   "send": true,
+   "why": "first frame",
+   "pixel": null,
+   "clip": null
+  },
+  "described": true
+ },
+ {
+  "frame_id": "video_bay-0002",
+  "ts": "2026-12-08T10:15:00",
+  "sec": 36900,
+  "t": 0.25,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "A new rooftop unit is identified by the tracker.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 88.0,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0002.jpg",
+  "detector": {
+   "car": 5,
+   "person": 1,
+   "truck": 1
+  },
+  "cascade": {
+   "send": true,
+   "why": "a tracked object came into view"
+  },
+  "old_cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.005,
+   "clip": 0.012
+  },
+  "described": true
+ },
+ {
+  "frame_id": "video_bay-0003",
+  "ts": "2026-12-08T10:15:00",
+  "sec": 36900,
+  "t": 0.5,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The tracker has re-labeled the rooftop units.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 88.0,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0003.jpg",
+  "detector": {
+   "car": 6,
+   "person": 1,
+   "truck": 1
+  },
+  "cascade": {
+   "send": true,
+   "why": "a tracked object came into view"
+  },
+  "old_cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.006,
+   "clip": 0.014
+  },
+  "described": true
+ },
+ {
+  "frame_id": "video_bay-0004",
+  "ts": "2026-12-08T10:15:00",
+  "sec": 36900,
+  "t": 0.75,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The tracker has re-labeled the rooftop units.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 88.0,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0004.jpg",
+  "detector": {
+   "car": 5,
+   "person": 1,
+   "truck": 1
+  },
+  "cascade": {
+   "send": false,
+   "why": "no tracked change"
+  },
+  "old_cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.008,
+   "clip": 0.026
+  },
+  "described": false
+ },
+ {
+  "frame_id": "video_bay-0005",
+  "ts": "2026-12-08T10:15:01",
+  "sec": 36901,
+  "t": 1.0,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The tracker has re-labeled the rooftop units.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 88.0,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0005.jpg",
+  "detector": {
+   "car": 6,
+   "person": 1,
+   "truck": 2
+  },
+  "cascade": {
+   "send": false,
+   "why": "no tracked change"
+  },
+  "old_cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.008,
+   "clip": 0.022
+  },
+  "described": false
+ },
+ {
+  "frame_id": "video_bay-0006",
+  "ts": "2026-12-08T10:15:01",
+  "sec": 36901,
+  "t": 1.25,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The tracker has re-labeled the rooftop units.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 88.0,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0006.jpg",
+  "detector": {
+   "car": 7,
+   "person": 1,
+   "truck": 1
+  },
+  "cascade": {
+   "send": false,
+   "why": "no tracked change"
+  },
+  "old_cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 4, 'person': 1, 'truck': 2} -> {'car': 7, 'person': 1, 'truck': 1}",
+   "pixel": 0.079,
+   "clip": 0.093
+  },
+  "described": false
+ },
+ {
+  "frame_id": "video_bay-0007",
+  "ts": "2026-12-08T10:15:01",
+  "sec": 36901,
+  "t": 1.5,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The tracker has re-labeled the rooftop units.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.9,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0007.jpg",
+  "detector": {
+   "car": 6,
+   "person": 1,
+   "truck": 1
+  },
+  "cascade": {
+   "send": false,
+   "why": "no tracked change"
+  },
+  "old_cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.019,
+   "clip": 0.026
+  },
+  "described": false
+ },
+ {
+  "frame_id": "video_bay-0008",
+  "ts": "2026-12-08T10:15:01",
+  "sec": 36901,
+  "t": 1.75,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The tracker has re-labeled the rooftop units.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.9,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0008.jpg",
+  "detector": {
+   "car": 6,
+   "truck": 1,
+   "person": 1
+  },
+  "cascade": {
+   "send": false,
+   "why": "no tracked change"
+  },
+  "old_cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 7, 'person': 1, 'truck': 1} -> {'car': 6, 'truck': 1, 'person': 1}",
+   "pixel": 0.099,
+   "clip": 0.081
+  },
+  "described": false
+ },
+ {
+  "frame_id": "video_bay-0009",
+  "ts": "2026-12-08T10:15:02",
+  "sec": 36902,
+  "t": 2.0,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The tracker has re-labeled the rooftop units.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.9,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0009.jpg",
+  "detector": {
+   "truck": 2,
+   "car": 6,
+   "person": 1
+  },
+  "cascade": {
+   "send": true,
+   "why": "a tracked object left view"
+  },
+  "old_cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 6, 'truck': 1, 'person': 1} -> {'truck': 2, 'car': 6, 'person': 1}",
+   "pixel": 0.066,
+   "clip": 0.047
+  },
+  "described": true
+ },
+ {
+  "frame_id": "video_bay-0010",
+  "ts": "2026-12-08T10:15:02",
+  "sec": 36902,
+  "t": 2.25,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The tracker has re-labeled the rooftop units.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.9,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0010.jpg",
+  "detector": {
+   "car": 5,
+   "person": 1,
+   "truck": 1
+  },
+  "cascade": {
+   "send": false,
+   "why": "no tracked change"
+  },
+  "old_cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.004,
+   "clip": 0.004
+  },
+  "described": false
+ },
+ {
+  "frame_id": "video_bay-0011",
+  "ts": "2026-12-08T10:15:02",
+  "sec": 36902,
+  "t": 2.5,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The tracker has re-labeled the rooftop units.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.9,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0011.jpg",
+  "detector": {
+   "car": 5,
+   "person": 1,
+   "truck": 1
+  },
+  "cascade": {
+   "send": false,
+   "why": "no tracked change"
+  },
+  "old_cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.007,
+   "clip": 0.009
+  },
+  "described": false
+ },
+ {
+  "frame_id": "video_bay-0012",
+  "ts": "2026-12-08T10:15:02",
+  "sec": 36902,
+  "t": 2.75,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The tracker has re-labeled the rooftop units.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.9,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0012.jpg",
+  "detector": {
+   "truck": 2,
+   "car": 5,
+   "person": 1
+  },
+  "cascade": {
+   "send": true,
+   "why": "a tracked object came into view"
+  },
+  "old_cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.009,
+   "clip": 0.009
+  },
+  "described": true
+ },
+ {
+  "frame_id": "video_bay-0013",
+  "ts": "2026-12-08T10:15:03",
+  "sec": 36903,
+  "t": 3.0,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The tracker has re-labeled the rooftop units.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.9,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0013.jpg",
+  "detector": {
+   "car": 5,
+   "person": 1,
+   "truck": 1
+  },
+  "cascade": {
+   "send": false,
+   "why": "no tracked change"
+  },
+  "old_cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.012,
+   "clip": 0.023
+  },
+  "described": false
+ },
+ {
+  "frame_id": "video_bay-0014",
+  "ts": "2026-12-08T10:15:03",
+  "sec": 36903,
+  "t": 3.25,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The tracker has re-labeled the rooftop units.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.9,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0014.jpg",
+  "detector": {
+   "car": 6,
+   "person": 1,
+   "truck": 1
+  },
+  "cascade": {
+   "send": true,
+   "why": "a tracked object came into view"
+  },
+  "old_cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.015,
+   "clip": 0.024
+  },
+  "described": true
+ },
+ {
+  "frame_id": "video_bay-0015",
+  "ts": "2026-12-08T10:15:03",
+  "sec": 36903,
+  "t": 3.5,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The tracker has re-labeled the rooftop units.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.9,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0015.jpg",
+  "detector": {
+   "car": 5,
+   "person": 1,
+   "truck": 1
+  },
+  "cascade": {
+   "send": false,
+   "why": "no tracked change"
+  },
+  "old_cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.015,
+   "clip": 0.015
+  },
+  "described": false
+ },
+ {
+  "frame_id": "video_bay-0016",
+  "ts": "2026-12-08T10:15:03",
+  "sec": 36903,
+  "t": 3.75,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The tracker has re-labeled the rooftop units.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.8,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0016.jpg",
+  "detector": {
+   "truck": 2,
+   "car": 5,
+   "person": 1
+  },
+  "cascade": {
+   "send": false,
+   "why": "no tracked change"
+  },
+  "old_cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.013,
+   "clip": 0.016
+  },
+  "described": false
+ },
+ {
+  "frame_id": "video_bay-0017",
+  "ts": "2026-12-08T10:15:04",
+  "sec": 36904,
+  "t": 4.0,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "A flatbed truck is parked in the loading bay, and two cars are parked on the street.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.8,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0017.jpg",
+  "detector": {
+   "car": 5,
+   "person": 1,
+   "truck": 1
+  },
+  "cascade": {
+   "send": true,
+   "why": "a tracked object left view"
+  },
+  "old_cascade": {
+   "send": true,
+   "why": "8s since last description",
+   "pixel": 0.009,
+   "clip": 0.008
+  },
+  "described": true
+ },
+ {
+  "frame_id": "video_bay-0018",
+  "ts": "2026-12-08T10:15:04",
+  "sec": 36904,
+  "t": 4.25,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "A flatbed truck is parked in the loading bay, and two cars are parked on the street.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.8,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0018.jpg",
+  "detector": {
+   "truck": 2,
+   "car": 6,
+   "person": 1
+  },
+  "cascade": {
+   "send": false,
+   "why": "no tracked change"
+  },
+  "old_cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.016,
+   "clip": 0.02
+  },
+  "described": false
+ },
+ {
+  "frame_id": "video_bay-0019",
+  "ts": "2026-12-08T10:15:04",
+  "sec": 36904,
+  "t": 4.5,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "A flatbed truck is parked in the loading bay, and two cars are parked on the street.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.8,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0019.jpg",
+  "detector": {
+   "car": 6,
+   "truck": 1
+  },
+  "cascade": {
+   "send": true,
+   "why": "a tracked object left view"
+  },
+  "old_cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 5, 'person': 1, 'truck': 1} -> {'car': 6, 'truck': 1}",
+   "pixel": 0.031,
+   "clip": 0.02
+  },
+  "described": true
+ },
+ {
+  "frame_id": "video_bay-0020",
+  "ts": "2026-12-08T10:15:04",
+  "sec": 36904,
+  "t": 4.75,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "A flatbed truck is parked in the loading bay, and two cars are parked on the street.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.8,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0020.jpg",
+  "detector": {
+   "car": 4,
+   "truck": 1
+  },
+  "cascade": {
+   "send": true,
+   "why": "a tracked object left view"
+  },
+  "old_cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.016,
+   "clip": 0.018
+  },
+  "described": true
+ },
+ {
+  "frame_id": "video_bay-0021",
+  "ts": "2026-12-08T10:15:05",
+  "sec": 36905,
+  "t": 5.0,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "A flatbed truck is parked in the loading bay, and two cars are parked on the street.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.8,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0021.jpg",
+  "detector": {
+   "car": 6,
+   "truck": 1
+  },
+  "cascade": {
+   "send": false,
+   "why": "no tracked change"
+  },
+  "old_cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.028,
+   "clip": 0.021
+  },
+  "described": false
+ },
+ {
+  "frame_id": "video_bay-0022",
+  "ts": "2026-12-08T10:15:05",
+  "sec": 36905,
+  "t": 5.25,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "A flatbed truck is parked in the loading bay, and two cars are parked on the street.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.8,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0022.jpg",
+  "detector": {
+   "car": 5,
+   "truck": 1
+  },
+  "cascade": {
+   "send": false,
+   "why": "no tracked change"
+  },
+  "old_cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.03,
+   "clip": 0.027
+  },
+  "described": false
+ },
+ {
+  "frame_id": "video_bay-0023",
+  "ts": "2026-12-08T10:15:05",
+  "sec": 36905,
+  "t": 5.5,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "A flatbed truck is parked in the loading bay, and two cars are parked on the street.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.8,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0023.jpg",
+  "detector": {
+   "car": 6,
+   "truck": 1
+  },
+  "cascade": {
+   "send": false,
+   "why": "no tracked change"
+  },
+  "old_cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.031,
+   "clip": 0.036
+  },
+  "described": false
+ },
+ {
+  "frame_id": "video_bay-0024",
+  "ts": "2026-12-08T10:15:05",
+  "sec": 36905,
+  "t": 5.75,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "A flatbed truck is parked in the loading bay, and two cars are parked on the street.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.8,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0024.jpg",
+  "detector": {
+   "car": 5,
+   "truck": 1
+  },
+  "cascade": {
+   "send": false,
+   "why": "no tracked change"
+  },
+  "old_cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 6, 'truck': 1} -> {'car': 5, 'truck': 1}",
+   "pixel": 0.036,
+   "clip": 0.041
+  },
+  "described": false
+ },
+ {
+  "frame_id": "video_bay-0025",
+  "ts": "2026-12-08T10:15:06",
+  "sec": 36906,
+  "t": 6.0,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "A forklift has emerged from the warehouse interior carrying a large green crate.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.8,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0025.jpg",
+  "detector": {
+   "truck": 3,
+   "car": 7
+  },
+  "cascade": {
+   "send": true,
+   "why": "a tracked object came into view"
+  },
+  "old_cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.014,
+   "clip": 0.013
+  },
+  "described": true
+ },
+ {
+  "frame_id": "video_bay-0026",
+  "ts": "2026-12-08T10:15:06",
+  "sec": 36906,
+  "t": 6.25,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "A forklift has emerged from the warehouse interior carrying a large green crate.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.8,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0026.jpg",
+  "detector": {
+   "car": 7,
+   "truck": 1
+  },
+  "cascade": {
+   "send": false,
+   "why": "no tracked change"
+  },
+  "old_cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.029,
+   "clip": 0.025
+  },
+  "described": false
+ },
+ {
+  "frame_id": "video_bay-0027",
+  "ts": "2026-12-08T10:15:06",
+  "sec": 36906,
+  "t": 6.5,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "A forklift has emerged from the warehouse interior carrying a large green crate.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.7,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0027.jpg",
+  "detector": {
+   "car": 4,
+   "truck": 1
+  },
+  "cascade": {
+   "send": false,
+   "why": "no tracked change"
+  },
+  "old_cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 5, 'truck': 1} -> {'car': 4, 'truck': 1}",
+   "pixel": 0.047,
+   "clip": 0.028
+  },
+  "described": false
+ },
+ {
+  "frame_id": "video_bay-0028",
+  "ts": "2026-12-08T10:15:06",
+  "sec": 36906,
+  "t": 6.75,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "A forklift has emerged from the warehouse interior carrying a large green crate.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.7,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0028.jpg",
+  "detector": {
+   "car": 5,
+   "truck": 1
+  },
+  "cascade": {
+   "send": false,
+   "why": "no tracked change"
+  },
+  "old_cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.026,
+   "clip": 0.014
+  },
+  "described": false
+ },
+ {
+  "frame_id": "video_bay-0029",
+  "ts": "2026-12-08T10:15:07",
+  "sec": 36907,
+  "t": 7.0,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The forklift is moving the green crate further out of the warehouse toward the truck.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.7,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0029.jpg",
+  "detector": {
+   "truck": 2,
+   "car": 6
+  },
+  "cascade": {
+   "send": true,
+   "why": "a tracked object came into view"
+  },
+  "old_cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 4, 'truck': 1} -> {'truck': 2, 'car': 6}",
+   "pixel": 0.051,
+   "clip": 0.037
+  },
+  "described": true
+ },
+ {
+  "frame_id": "video_bay-0030",
+  "ts": "2026-12-08T10:15:07",
+  "sec": 36907,
+  "t": 7.25,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The forklift is moving the green crate further out of the warehouse toward the truck.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.7,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0030.jpg",
+  "detector": {
+   "car": 5,
+   "truck": 1
+  },
+  "cascade": {
+   "send": true,
+   "why": "a tracked object left view"
+  },
+  "old_cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.029,
+   "clip": 0.017
+  },
+  "described": true
+ },
+ {
+  "frame_id": "video_bay-0031",
+  "ts": "2026-12-08T10:15:07",
+  "sec": 36907,
+  "t": 7.5,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The forklift is moving the green crate further out of the warehouse toward the truck.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.7,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0031.jpg",
+  "detector": {
+   "car": 6,
+   "truck": 2
+  },
+  "cascade": {
+   "send": true,
+   "why": "a tracked object came into view"
+  },
+  "old_cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.055,
+   "clip": 0.022
+  },
+  "described": true
+ },
+ {
+  "frame_id": "video_bay-0032",
+  "ts": "2026-12-08T10:15:07",
+  "sec": 36907,
+  "t": 7.75,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The forklift is moving the green crate further out of the warehouse toward the truck.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.7,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0032.jpg",
+  "detector": {
+   "car": 5,
+   "truck": 1
+  },
+  "cascade": {
+   "send": true,
+   "why": "a tracked object left view"
+  },
+  "old_cascade": {
+   "send": true,
+   "why": "detector counts changed {'truck': 2, 'car': 6} -> {'car': 5, 'truck': 1}",
+   "pixel": 0.076,
+   "clip": 0.051
+  },
+  "described": true
+ },
+ {
+  "frame_id": "video_bay-0033",
+  "ts": "2026-12-08T10:15:08",
+  "sec": 36908,
+  "t": 8.0,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The forklift is moving the green crate further out of the warehouse toward the truck.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.7,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0033.jpg",
+  "detector": {
+   "car": 7,
+   "truck": 1
+  },
+  "cascade": {
+   "send": false,
+   "why": "no tracked change"
+  },
+  "old_cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 5, 'truck': 1} -> {'car': 7, 'truck': 1}",
+   "pixel": 0.032,
+   "clip": 0.027
+  },
+  "described": false
+ },
+ {
+  "frame_id": "video_bay-0034",
+  "ts": "2026-12-08T10:15:08",
+  "sec": 36908,
+  "t": 8.25,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The forklift is moving the green crate further out of the warehouse toward the truck.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.7,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0034.jpg",
+  "detector": {
+   "car": 5,
+   "truck": 1
+  },
+  "cascade": {
+   "send": false,
+   "why": "no tracked change"
+  },
+  "old_cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 7, 'truck': 1} -> {'car': 5, 'truck': 1}",
+   "pixel": 0.03,
+   "clip": 0.023
+  },
+  "described": false
+ },
+ {
+  "frame_id": "video_bay-0035",
+  "ts": "2026-12-08T10:15:08",
+  "sec": 36908,
+  "t": 8.5,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The forklift has moved slightly closer to the truck with the crate.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.7,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0035.jpg",
+  "detector": {
+   "truck": 3,
+   "car": 6
+  },
+  "cascade": {
+   "send": true,
+   "why": "a tracked object came into view"
+  },
+  "old_cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 5, 'truck': 1} -> {'truck': 3, 'car': 6}",
+   "pixel": 0.034,
+   "clip": 0.017
+  },
+  "described": true
+ },
+ {
+  "frame_id": "video_bay-0036",
+  "ts": "2026-12-08T10:15:08",
+  "sec": 36908,
+  "t": 8.75,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The forklift has moved slightly closer to the truck with the crate.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.7,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0036.jpg",
+  "detector": {
+   "car": 5,
+   "truck": 2
+  },
+  "cascade": {
+   "send": false,
+   "why": "no tracked change"
+  },
+  "old_cascade": {
+   "send": true,
+   "why": "detector counts changed {'truck': 3, 'car': 6} -> {'car': 5, 'truck': 2}",
+   "pixel": 0.031,
+   "clip": 0.025
+  },
+  "described": false
+ },
+ {
+  "frame_id": "video_bay-0037",
+  "ts": "2026-12-08T10:15:09",
+  "sec": 36909,
+  "t": 9.0,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The forklift has moved further out of the warehouse.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.6,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0037.jpg",
+  "detector": {
+   "car": 5,
+   "truck": 3
+  },
+  "cascade": {
+   "send": true,
+   "why": "a tracked object came into view"
+  },
+  "old_cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 5, 'truck': 2} -> {'car': 5, 'truck': 3}",
+   "pixel": 0.032,
+   "clip": 0.033
+  },
+  "described": true
+ },
+ {
+  "frame_id": "video_bay-0038",
+  "ts": "2026-12-08T10:15:09",
+  "sec": 36909,
+  "t": 9.25,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The forklift is now positioned closer to the edge of the warehouse.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.6,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0038.jpg",
+  "detector": {
+   "truck": 5,
+   "car": 5
+  },
+  "cascade": {
+   "send": true,
+   "why": "a tracked object came into view"
+  },
+  "old_cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 5, 'truck': 3} -> {'truck': 5, 'car': 5}",
+   "pixel": 0.03,
+   "clip": 0.026
+  },
+  "described": true
+ },
+ {
+  "frame_id": "video_bay-0039",
+  "ts": "2026-12-08T10:15:09",
+  "sec": 36909,
+  "t": 9.5,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The forklift is now positioned closer to the edge of the warehouse.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.6,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0039.jpg",
+  "detector": {
+   "car": 6,
+   "truck": 3
+  },
+  "cascade": {
+   "send": true,
+   "why": "a tracked object came into view"
+  },
+  "old_cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.03,
+   "clip": 0.038
+  },
+  "described": true
+ },
+ {
+  "frame_id": "video_bay-0040",
+  "ts": "2026-12-08T10:15:09",
+  "sec": 36909,
+  "t": 9.75,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The forklift is now positioned closer to the edge of the warehouse.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.6,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0040.jpg",
+  "detector": {
+   "car": 5,
+   "truck": 3
+  },
+  "cascade": {
+   "send": false,
+   "why": "no tracked change"
+  },
+  "old_cascade": {
+   "send": true,
+   "why": "detector counts changed {'truck': 5, 'car': 5} -> {'car': 5, 'truck': 3}",
+   "pixel": 0.056,
+   "clip": 0.026
+  },
+  "described": false
+ },
+ {
+  "frame_id": "video_bay-0041",
+  "ts": "2026-12-08T10:15:10",
+  "sec": 36910,
+  "t": 10.0,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The forklift is now positioned closer to the edge of the warehouse.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.6,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0041.jpg",
+  "detector": {
+   "car": 5,
+   "truck": 4
+  },
+  "cascade": {
+   "send": false,
+   "why": "no tracked change"
+  },
+  "old_cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 5, 'truck': 3} -> {'car': 5, 'truck': 4}",
+   "pixel": 0.034,
+   "clip": 0.017
+  },
+  "described": false
+ },
+ {
+  "frame_id": "video_bay-0042",
+  "ts": "2026-12-08T10:15:10",
+  "sec": 36910,
+  "t": 10.25,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The forklift is now positioned closer to the edge of the warehouse.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.6,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0042.jpg",
+  "detector": {
+   "truck": 3,
+   "car": 6
+  },
+  "cascade": {
+   "send": true,
+   "why": "a tracked object left view"
+  },
+  "old_cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 5, 'truck': 4} -> {'truck': 3, 'car': 6}",
+   "pixel": 0.031,
+   "clip": 0.017
+  },
+  "described": true
+ },
+ {
+  "frame_id": "video_bay-0043",
+  "ts": "2026-12-08T10:15:10",
+  "sec": 36910,
+  "t": 10.5,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The forklift is now positioned closer to the edge of the warehouse.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.6,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0043.jpg",
+  "detector": {
+   "car": 6,
+   "truck": 3
+  },
+  "cascade": {
+   "send": false,
+   "why": "no tracked change"
+  },
+  "old_cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.032,
+   "clip": 0.024
+  },
+  "described": false
+ },
+ {
+  "frame_id": "video_bay-0044",
+  "ts": "2026-12-08T10:15:10",
+  "sec": 36910,
+  "t": 10.75,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The forklift is now positioned closer to the edge of the warehouse.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.6,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0044.jpg",
+  "detector": {
+   "truck": 3,
+   "person": 1,
+   "car": 6
+  },
+  "cascade": {
+   "send": false,
+   "why": "no tracked change"
+  },
+  "old_cascade": {
+   "send": true,
+   "why": "detector counts changed {'truck': 3, 'car': 6} -> {'truck': 3, 'person': 1, 'car': 6}",
+   "pixel": 0.056,
+   "clip": 0.036
+  },
+  "described": false
+ },
+ {
+  "frame_id": "video_bay-0045",
+  "ts": "2026-12-08T10:15:11",
+  "sec": 36911,
+  "t": 11.0,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The forklift is now positioned closer to the edge of the warehouse.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.6,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0045.jpg",
+  "detector": {
+   "car": 7,
+   "truck": 3
+  },
+  "cascade": {
+   "send": false,
+   "why": "no tracked change"
+  },
+  "old_cascade": {
+   "send": true,
+   "why": "detector counts changed {'truck': 3, 'person': 1, 'car': 6} -> {'car': 7, 'truck': 3}",
+   "pixel": 0.031,
+   "clip": 0.019
+  },
+  "described": false
+ },
+ {
+  "frame_id": "video_bay-0046",
+  "ts": "2026-12-08T10:15:11",
+  "sec": 36911,
+  "t": 11.25,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The forklift has moved slightly forward while carrying the green crate.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.5,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0046.jpg",
+  "detector": {
+   "car": 8,
+   "truck": 2
+  },
+  "cascade": {
+   "send": true,
+   "why": "a tracked object came into view"
+  },
+  "old_cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.025,
+   "clip": 0.023
+  },
+  "described": true
+ },
+ {
+  "frame_id": "video_bay-0047",
+  "ts": "2026-12-08T10:15:11",
+  "sec": 36911,
+  "t": 11.5,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The forklift has moved slightly forward while carrying the green crate.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.5,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0047.jpg",
+  "detector": {
+   "car": 7,
+   "truck": 2
+  },
+  "cascade": {
+   "send": false,
+   "why": "no tracked change"
+  },
+  "old_cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 7, 'truck': 3} -> {'car': 7, 'truck': 2}",
+   "pixel": 0.045,
+   "clip": 0.035
+  },
+  "described": false
+ },
+ {
+  "frame_id": "video_bay-0048",
+  "ts": "2026-12-08T10:15:11",
+  "sec": 36911,
+  "t": 11.75,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The forklift has moved slightly forward while carrying the green crate.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.5,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0048.jpg",
+  "detector": {
+   "car": 7,
+   "truck": 2
+  },
+  "cascade": {
+   "send": false,
+   "why": "no tracked change"
+  },
+  "old_cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.024,
+   "clip": 0.016
+  },
+  "described": false
+ },
+ {
+  "frame_id": "video_bay-0049",
+  "ts": "2026-12-08T10:15:12",
+  "sec": 36912,
+  "t": 12.0,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The forklift is now positioned over the flatbed truck.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.5,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0049.jpg",
+  "detector": {
+   "truck": 6,
+   "car": 7
+  },
+  "cascade": {
+   "send": true,
+   "why": "a tracked object came into view"
+  },
+  "old_cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 7, 'truck': 2} -> {'truck': 6, 'car': 7}",
+   "pixel": 0.042,
+   "clip": 0.018
+  },
+  "described": true
+ },
+ {
+  "frame_id": "video_bay-0050",
+  "ts": "2026-12-08T10:15:12",
+  "sec": 36912,
+  "t": 12.25,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The forklift is now positioned over the flatbed truck.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.5,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0050.jpg",
+  "detector": {
+   "car": 7,
+   "person": 1,
+   "truck": 4
+  },
+  "cascade": {
+   "send": false,
+   "why": "no tracked change"
+  },
+  "old_cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.019,
+   "clip": 0.01
+  },
+  "described": false
+ },
+ {
+  "frame_id": "video_bay-0051",
+  "ts": "2026-12-08T10:15:12",
+  "sec": 36912,
+  "t": 12.5,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The forklift is lowering the green crate onto the flatbed truck.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.5,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0051.jpg",
+  "detector": {
+   "car": 8,
+   "truck": 3
+  },
+  "cascade": {
+   "send": true,
+   "why": "a tracked object left view"
+  },
+  "old_cascade": {
+   "send": true,
+   "why": "detector counts changed {'truck': 6, 'car': 7} -> {'car': 8, 'truck': 3}",
+   "pixel": 0.035,
+   "clip": 0.019
+  },
+  "described": true
+ },
+ {
+  "frame_id": "video_bay-0052",
+  "ts": "2026-12-08T10:15:12",
+  "sec": 36912,
+  "t": 12.75,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The forklift is lowering the green crate onto the flatbed truck.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.5,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0052.jpg",
+  "detector": {
+   "car": 7,
+   "truck": 2
+  },
+  "cascade": {
+   "send": false,
+   "why": "no tracked change"
+  },
+  "old_cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.018,
+   "clip": 0.012
+  },
+  "described": false
+ },
+ {
+  "frame_id": "video_bay-0053",
+  "ts": "2026-12-08T10:15:13",
+  "sec": 36913,
+  "t": 13.0,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The forklift is lowering the green crate onto the flatbed truck.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.5,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0053.jpg",
+  "detector": {
+   "truck": 4,
+   "car": 6
+  },
+  "cascade": {
+   "send": false,
+   "why": "no tracked change"
+  },
+  "old_cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 8, 'truck': 3} -> {'truck': 4, 'car': 6}",
+   "pixel": 0.034,
+   "clip": 0.016
+  },
+  "described": false
+ },
+ {
+  "frame_id": "video_bay-0054",
+  "ts": "2026-12-08T10:15:13",
+  "sec": 36913,
+  "t": 13.25,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The crate is now resting on the flatbed truck.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.5,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0054.jpg",
+  "detector": {
+   "car": 8,
+   "truck": 2
+  },
+  "cascade": {
+   "send": true,
+   "why": "a tracked object came into view"
+  },
+  "old_cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.021,
+   "clip": 0.01
+  },
+  "described": true
+ },
+ {
+  "frame_id": "video_bay-0055",
+  "ts": "2026-12-08T10:15:13",
+  "sec": 36913,
+  "t": 13.5,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The crate is now resting on the flatbed truck.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.5,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0055.jpg",
+  "detector": {
+   "car": 8,
+   "truck": 2
+  },
+  "cascade": {
+   "send": false,
+   "why": "no tracked change"
+  },
+  "old_cascade": {
+   "send": true,
+   "why": "detector counts changed {'truck': 4, 'car': 6} -> {'car': 8, 'truck': 2}",
+   "pixel": 0.038,
+   "clip": 0.023
+  },
+  "described": false
+ },
+ {
+  "frame_id": "video_bay-0056",
+  "ts": "2026-12-08T10:15:13",
+  "sec": 36913,
+  "t": 13.75,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The crate is now resting on the flatbed truck.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.5,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0056.jpg",
+  "detector": {
+   "car": 9,
+   "truck": 2
+  },
+  "cascade": {
+   "send": false,
+   "why": "no tracked change"
+  },
+  "old_cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.026,
+   "clip": 0.021
+  },
+  "described": false
+ },
+ {
+  "frame_id": "video_bay-0057",
+  "ts": "2026-12-08T10:15:14",
+  "sec": 36914,
+  "t": 14.0,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The forklift is backing away from the flatbed truck.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.4,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0057.jpg",
+  "detector": {
+   "car": 8,
+   "truck": 2
+  },
+  "cascade": {
+   "send": true,
+   "why": "a tracked object left view"
+  },
+  "old_cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.044,
+   "clip": 0.019
+  },
+  "described": true
+ },
+ {
+  "frame_id": "video_bay-0058",
+  "ts": "2026-12-08T10:15:14",
+  "sec": 36914,
+  "t": 14.25,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The forklift is backing away from the flatbed truck.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.4,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0058.jpg",
+  "detector": {
+   "car": 7,
+   "truck": 2
+  },
+  "cascade": {
+   "send": false,
+   "why": "no tracked change"
+  },
+  "old_cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 8, 'truck': 2} -> {'car': 7, 'truck': 2}",
+   "pixel": 0.055,
+   "clip": 0.027
+  },
+  "described": false
+ },
+ {
+  "frame_id": "video_bay-0059",
+  "ts": "2026-12-08T10:15:14",
+  "sec": 36914,
+  "t": 14.5,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The forklift is backing away from the flatbed truck.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.4,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0059.jpg",
+  "detector": {
+   "car": 7,
+   "truck": 2
+  },
+  "cascade": {
+   "send": false,
+   "why": "no tracked change"
+  },
+  "old_cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.034,
+   "clip": 0.004
+  },
+  "described": false
+ },
+ {
+  "frame_id": "video_bay-0060",
+  "ts": "2026-12-08T10:15:14",
+  "sec": 36914,
+  "t": 14.75,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The forklift is positioned next to the flatbed truck with a green crate on its forks.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.4,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0060.jpg",
+  "detector": {
+   "car": 7,
+   "truck": 2,
+   "person": 1
+  },
+  "cascade": {
+   "send": true,
+   "why": "a tracked object came into view"
+  },
+  "old_cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 7, 'truck': 2} -> {'car': 7, 'truck': 2, 'person': 1}",
+   "pixel": 0.057,
+   "clip": 0.016
+  },
+  "described": true
+ },
+ {
+  "frame_id": "video_bay-0061",
+  "ts": "2026-12-08T10:15:15",
+  "sec": 36915,
+  "t": 15.0,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The forklift has moved slightly closer to the flatbed truck.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.4,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0061.jpg",
+  "detector": {
+   "car": 6,
+   "truck": 1,
+   "person": 1
+  },
+  "cascade": {
+   "send": true,
+   "why": "a tracked object left view"
+  },
+  "old_cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 7, 'truck': 2, 'person': 1} -> {'car': 6, 'truck': 1, 'person': 1}",
+   "pixel": 0.052,
+   "clip": 0.017
+  },
+  "described": true
+ },
+ {
+  "frame_id": "video_bay-0062",
+  "ts": "2026-12-08T10:15:15",
+  "sec": 36915,
+  "t": 15.25,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The forklift has moved slightly closer to the flatbed truck.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.4,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0062.jpg",
+  "detector": {
+   "truck": 3,
+   "car": 6,
+   "person": 1
+  },
+  "cascade": {
+   "send": false,
+   "why": "no tracked change"
+  },
+  "old_cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 6, 'truck': 1, 'person': 1} -> {'truck': 3, 'car': 6, 'person': 1}",
+   "pixel": 0.052,
+   "clip": 0.02
+  },
+  "described": false
+ },
+ {
+  "frame_id": "video_bay-0063",
+  "ts": "2026-12-08T10:15:15",
+  "sec": 36915,
+  "t": 15.5,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The forklift has moved slightly closer to the flatbed truck.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.4,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0063.jpg",
+  "detector": {
+   "car": 6,
+   "truck": 2
+  },
+  "cascade": {
+   "send": false,
+   "why": "no tracked change"
+  },
+  "old_cascade": {
+   "send": true,
+   "why": "detector counts changed {'truck': 3, 'car': 6, 'person': 1} -> {'car': 6, 'truck': 2}",
+   "pixel": 0.045,
+   "clip": 0.018
+  },
+  "described": false
+ },
+ {
+  "frame_id": "video_bay-0064",
+  "ts": "2026-12-08T10:15:15",
+  "sec": 36915,
+  "t": 15.75,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The forklift has moved slightly closer to the flatbed truck.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.4,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0064.jpg",
+  "detector": {
+   "car": 6,
+   "truck": 2,
+   "person": 1
+  },
+  "cascade": {
+   "send": false,
+   "why": "no tracked change"
+  },
+  "old_cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 6, 'truck': 2} -> {'car': 6, 'truck': 2, 'person': 1}",
+   "pixel": 0.04,
+   "clip": 0.017
+  },
+  "described": false
+ },
+ {
+  "frame_id": "video_bay-0065",
+  "ts": "2026-12-08T10:15:16",
+  "sec": 36916,
+  "t": 16.0,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The forklift has placed the green crate onto the flatbed truck.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.4,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0065.jpg",
+  "detector": {
+   "truck": 1,
+   "car": 7
+  },
+  "cascade": {
+   "send": true,
+   "why": "a tracked object left view"
+  },
+  "old_cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 6, 'truck': 2, 'person': 1} -> {'truck': 1, 'car': 7}",
+   "pixel": 0.035,
+   "clip": 0.016
+  },
+  "described": true
+ },
+ {
+  "frame_id": "video_bay-0066",
+  "ts": "2026-12-08T10:15:16",
+  "sec": 36916,
+  "t": 16.25,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The forklift has placed the green crate onto the flatbed truck.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.3,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0066.jpg",
+  "detector": {
+   "car": 3,
+   "truck": 1
+  },
+  "cascade": {
+   "send": true,
+   "why": "a tracked object left view"
+  },
+  "old_cascade": {
+   "send": true,
+   "why": "detector counts changed {'truck': 1, 'car': 7} -> {'car': 3, 'truck': 1}",
+   "pixel": 0.033,
+   "clip": 0.012
+  },
+  "described": true
+ },
+ {
+  "frame_id": "video_bay-0067",
+  "ts": "2026-12-08T10:15:16",
+  "sec": 36916,
+  "t": 16.5,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The forklift has placed the green crate onto the flatbed truck.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.3,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0067.jpg",
+  "detector": {
+   "truck": 1,
+   "car": 3
+  },
+  "cascade": {
+   "send": false,
+   "why": "no tracked change"
+  },
+  "old_cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.025,
+   "clip": 0.01
+  },
+  "described": false
+ },
+ {
+  "frame_id": "video_bay-0068",
+  "ts": "2026-12-08T10:15:16",
+  "sec": 36916,
+  "t": 16.75,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The forklift has placed the green crate onto the flatbed truck.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.3,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0068.jpg",
+  "detector": {
+   "car": 5,
+   "truck": 1
+  },
+  "cascade": {
+   "send": false,
+   "why": "no tracked change"
+  },
+  "old_cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 3, 'truck': 1} -> {'car': 5, 'truck': 1}",
+   "pixel": 0.047,
+   "clip": 0.018
+  },
+  "described": false
+ },
+ {
+  "frame_id": "video_bay-0069",
+  "ts": "2026-12-08T10:15:17",
+  "sec": 36917,
+  "t": 17.0,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The forklift has placed the green crate onto the flatbed truck.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.3,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0069.jpg",
+  "detector": {
+   "car": 4,
+   "truck": 2,
+   "person": 1
+  },
+  "cascade": {
+   "send": false,
+   "why": "no tracked change"
+  },
+  "old_cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 5, 'truck': 1} -> {'car': 4, 'truck': 2, 'person': 1}",
+   "pixel": 0.034,
+   "clip": 0.03
+  },
+  "described": false
+ },
+ {
+  "frame_id": "video_bay-0070",
+  "ts": "2026-12-08T10:15:17",
+  "sec": 36917,
+  "t": 17.25,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The forklift is backing away from the flatbed truck.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.3,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0070.jpg",
+  "detector": {
+   "car": 3,
+   "truck": 1
+  },
+  "cascade": {
+   "send": true,
+   "why": "a tracked object left view"
+  },
+  "old_cascade": {
+   "send": true,
+   "why": "detector counts changed {'car': 4, 'truck': 2, 'person': 1} -> {'car': 3, 'truck': 1}",
+   "pixel": 0.04,
+   "clip": 0.018
+  },
+  "described": true
+ },
+ {
+  "frame_id": "video_bay-0071",
+  "ts": "2026-12-08T10:15:17",
+  "sec": 36917,
+  "t": 17.5,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The forklift is backing away from the flatbed truck.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.3,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0071.jpg",
+  "detector": {
+   "car": 3,
+   "truck": 1
+  },
+  "cascade": {
+   "send": false,
+   "why": "no tracked change"
+  },
+  "old_cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.045,
+   "clip": 0.021
+  },
+  "described": false
+ },
+ {
+  "frame_id": "video_bay-0072",
+  "ts": "2026-12-08T10:15:17",
+  "sec": 36917,
+  "t": 17.75,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The forklift is backing away from the flatbed truck.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.3,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0072.jpg",
+  "detector": {
+   "car": 3,
+   "truck": 1
+  },
+  "cascade": {
+   "send": false,
+   "why": "no tracked change"
+  },
+  "old_cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.061,
+   "clip": 0.033
+  },
+  "described": false
+ },
+ {
+  "frame_id": "video_bay-0073",
+  "ts": "2026-12-08T10:15:18",
+  "sec": 36918,
+  "t": 18.0,
+  "mission_id": "VID2",
+  "parent_mission": "VID2",
+  "zone": "loading_bay",
+  "description": "The forklift is backing away from the flatbed truck.",
+  "telemetry": {
+   "mission_id": "VID2",
+   "phase": "HOVER",
+   "x_m": null,
+   "y_m": null,
+   "alt_m": 25.0,
+   "heading_deg": 30.0,
+   "gimbal_pitch_deg": -40.0,
+   "battery_pct": 87.3,
+   "wind_mps": 2.4,
+   "gps_ok": true
+  },
+  "lighting": "day",
+  "visibility": "good",
+  "image": "/media/video_bay/f0073.jpg",
+  "detector": {
+   "car": 3,
+   "truck": 1
+  },
+  "cascade": {
+   "send": false,
+   "why": "no tracked change"
+  },
+  "old_cascade": {
+   "send": false,
+   "why": "no meaningful change",
+   "pixel": 0.067,
+   "clip": 0.038
+  },
+  "described": false
+ }
+]

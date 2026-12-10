@@ -92,8 +92,9 @@ def list_objects(scenario: str, source: str = "day") -> dict:
     """source='video' answers for the real-video clip, whatever scenario the user is looking at."""
     out = inventory(scenario)
     if source == "video" and not scenario.startswith("video"):
-        out["real_video_clip"] = inventory("video_oakpark") | {
-            "note": "The real-video clip (Oak Park flyover) is separate from this scripted day."}
+        out["real_video_clip"] = inventory("video_bay") | {
+            "note": "The real-video clip (a warehouse loading bay, 18 s) is separate from this scripted day. "
+                    "Parked cars along the street are one entity: the drone pans, so separate cars cannot be told apart."}
     return out
 
 

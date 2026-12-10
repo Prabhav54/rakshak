@@ -9,7 +9,7 @@ from pathlib import Path
 import yaml
 from pydantic import BaseModel, Field
 
-from backend.core.clock import hhmm, in_window
+from backend.core.clock import hhmm, hhmmss, in_window
 from backend.core.memory import Memory
 from backend.core.schemas import Alert, Event, Severity
 from backend.core.site import load_site, zone_name
@@ -143,7 +143,7 @@ class RuleEngine:
     def _make_alert(self, rule: Rule, ev: Event, ent) -> Alert:
         self.count += 1
         fields = {
-            "zone": zone_name(ev.zone) if ev.zone else "", "time": hhmm(ev.sec),
+            "zone": zone_name(ev.zone) if ev.zone else "", "time": hhmm(ev.sec), "time_s": hhmmss(ev.sec),
             "name": self.mem.display_name(ent) if ent else "", "battery": ev.details.get("battery", ""),
             "wind": ev.details.get("wind", ""), "minutes": ev.details.get("minutes", ""),
             "label": ev.details.get("label", ""), "Label": str(ev.details.get("label", "")).capitalize(),

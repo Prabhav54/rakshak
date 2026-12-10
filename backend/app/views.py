@@ -58,26 +58,37 @@ def extras(scenario: str) -> dict:
     return {k: load(scenario, k) for k in ("actions", "decisions", "reasoner_trace", "meta")}
 
 
-def video(name: str = "video_oakpark") -> dict:
+VIDEOS = ("video_bay", "video_oakpark")
+
+
+def video(name: str = "video_bay") -> dict:
     meta = load(name, "meta")
     obs = {o["frame_id"]: o for o in load(name, "observations")}
     summary = load(name, "summaries")["day"]
+    fps = meta.get("fps", 1)
     frames = []
     for i, f in enumerate(load(name, "frames")):
         o = obs[f["frame_id"]]
         c = f.get("cascade", {})
         sent = o.get("perceived_by") == "vlm"
         frames.append({
-            "frame_id": f["frame_id"], "t": i,
+            "frame_id": f["frame_id"], "t": round(i / fps, 2), "sec": f["sec"],
             "img": f.get("image"), "sent_to_vlm": sent, "reason": c.get("why", ""),
-            "description": f["description"] if sent else None,
+            "description": f["description"] if sent else None, "entity_ids": [e for e in o.get("entity_ids", []) if e],
             "objects": "; ".join(object_text(x) for x in o["objects"]), "detr": f.get("detector"),
         })
     objects = sorted(meta.get("object_counts", {}), key=lambda k: -meta["object_counts"][k])
-    return {
-        "name": name, "source": meta.get("source", ""), "duration_s": len(frames), "frames": frames,
+    out = {
+        "name": name, "source": meta.get("source", ""), "site": meta.get("site", ""), "fps": fps,
+        "duration_s": round(len(frames) / fps, 1), "frames": frames, "video": meta.get("video"),
         "summary": {"one_sentence": summary.get("one_sentence", ""), "summary": summary.get("digest", ""),
                     "objects": objects, "model": summary.get("model", "")} if summary.get("one_sentence") else None,
         "stats": {"extracted": meta["frames_in"], "sent_to_vlm": meta["cascade_sent"],
                   "calls_saved_pct": meta["calls_saved_pct"], "vlm_model": ", ".join(meta.get("vlm_models", []))},
+        "others": [v for v in VIDEOS if v != name and (PROCESSED / v / "meta.json").exists()],
     }
+    if (PROCESSED / name / "overlay.json").exists():  # tracked clips: boxes, entities, log, alerts
+        out |= {"overlay": load(name, "overlay"), "entities": load(name, "entities"), "logs": load(name, "logs"),
+                "alerts": load(name, "alerts"), "events": load(name, "events"),
+                "experiment": meta.get("experiment", {})}
+    return out
