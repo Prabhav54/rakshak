@@ -5,14 +5,14 @@ import { FrameChip } from "@/components/ui";
 
 // Agent answers use a small slice of Markdown: paragraphs, "-"/"*"/"1." lists, **bold**, *italic*,
 // and frame ids in brackets. A full Markdown library would be overkill for that.
-const FRAME = /\[?((?:day\d|video_\w+?)-[0-9A-Za-z_]*\d)\]?/g;
+const FRAME = /\[?((?:day\d|video_\w+?)-[0-9A-Za-z_-]*\d)\]?/g;
 
 type OnFrame = ((id: string) => void) | undefined;
 
 function inline(text: string, onFrame?: OnFrame): ReactNode[] {
   const out: ReactNode[] = [];
   // Split on bold, italic and frame ids, keeping the matches.
-  const parts = text.split(/(\*\*[^*]+\*\*|\*[^*\s][^*]*\*|\[?(?:day\d|video_\w+?)-[0-9A-Za-z_]*\d\]?)/g);
+  const parts = text.split(/(\*\*[^*]+\*\*|\*[^*\s][^*]*\*|\[?(?:day\d|video_\w+?)-[0-9A-Za-z_-]*\d\]?)/g);
   parts.forEach((p, i) => {
     if (!p) return;
     if (p.startsWith("**") && p.endsWith("**")) out.push(<strong key={i} className="text-text">{inline(p.slice(2, -2), onFrame)}</strong>);

@@ -9,24 +9,26 @@ import type { Severity } from "@/lib/types";
 interface Step {
   frame_id: string; time: string; zone: string; perceived_by: string; visibility: string;
   objects: { label: string; kind: string; color?: string; make?: string; model?: string; clothing?: string; action?: string }[];
-  entities: { id: string; name: string; new: boolean; first_seen: string; sightings: number; status: string }[];
+  entities: { id: string; name: string; new: boolean; first_seen: string; sightings: number; status: string; carrying?: string[] }[];
   events: { type: string; entity_id: string | null; zone: string | null }[];
   logs: string[];
-  alerts: { severity: Severity; message: string; rule_id: string; recommendation: string }[];
+  alerts: { severity: Severity; message: string; rule_id: string; recommendation: string; incident: string | null; minor: boolean }[];
   suppressed: { reason: string; rule_id: string }[];
 }
 interface Frame { description: string; zone: string }
 
 const ZONES = ["main_gate", "driveway", "garage", "front_porch", "front_lawn", "backyard", "pool", "street",
   "perimeter_fence_north", "perimeter_fence_east", "perimeter_fence_south", "perimeter_fence_west"];
-const SAMPLES: [string, Frame[]][] = [
-  ["Hoodie returns at night", [
+// [label, time, frames]. The times sit after day 1's 00:00 loitering incident, so memory has something to say.
+const SAMPLES: [string, string, Frame[]][] = [
+  ["Hoodie returns at night", "02:14", [
     { description: "a person in a dark hoodie standing at the main gate", zone: "main_gate" },
     { description: "the person in the dark hoodie is trying the gate latch", zone: "main_gate" },
   ]],
-  ["Handyman's F150 again", [{ description: "blue Ford F-150 pickup driving in through the main gate", zone: "main_gate" }]],
-  ["Someone by the pool", [{ description: "a man in a black jacket walking along the pool edge", zone: "pool" }]],
-  ["Fox in the yard", [{ description: "a fox trotting across the backyard", zone: "backyard" }]],
+  ["Crowbar at the fence", "02:14", [{ description: "someone in a black hoodie with a crowbar climbing over the fence", zone: "perimeter_fence_north" }]],
+  ["Handyman's F150 again", "17:50", [{ description: "blue Ford F-150 pickup driving in through the main gate", zone: "main_gate" }]],
+  ["Someone by the pool", "16:30", [{ description: "a man in a black jacket walking along the pool edge", zone: "pool" }]],
+  ["Fox in the yard", "23:30", [{ description: "a fox trotting across the backyard", zone: "backyard" }]],
 ];
 const IMAGES = ["bay_truck", "bay_forklift", "bay_passing_car", "street_houses", "street_cars", "street_trees"];
 
@@ -39,12 +41,12 @@ export default function TryPage() {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
 
-  async function run(list: Frame[]) {
+  async function run(list: Frame[], at = time) {
     if (!list.length) return;
     setBusy(true);
     setErr(null);
     try {
-      const r = await live<{ steps: Step[] }>("/api/inject", { scenario, time, frames: list });
+      const r = await live<{ steps: Step[] }>("/api/inject", { scenario, time: at, frames: list });
       setSteps(r.steps);
     } catch (e) {
       const msg = e instanceof Error ? e.message : "";
@@ -64,9 +66,9 @@ export default function TryPage() {
         <section className="card space-y-3 p-4">
           <div className="eyebrow">Inject frames</div>
           <div className="flex flex-wrap gap-1.5">
-            {SAMPLES.map(([label, f]) => (
+            {SAMPLES.map(([label, at, f]) => (
               <button key={label} className="mono rounded-sm border border-line px-2 py-1 text-[11px] text-text-2 hover:border-brand"
-                onClick={() => { setFrames(f); run(f); }}>{label}</button>
+                onClick={() => { setTime(at); setFrames(f); run(f, at); }}>{label} · {at}</button>
             ))}
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -111,14 +113,21 @@ export default function TryPage() {
                       <span key={e.id} className="mr-3">
                         <span className="mono text-brand">{e.id}</span> {e.name}{" "}
                         <span className="text-muted">{e.new ? "new" : `remembered since ${e.first_seen}, ${e.sightings} sightings`} · {e.status}</span>
+                        {!!e.carrying?.length && <span className="text-critical"> · carrying {e.carrying.join(", ")}</span>}
                       </span>
                     ))}
                   </Row>
                   <Row label="Events">{s.events.map((e) => `${e.type}${e.entity_id ? ` ${e.entity_id}` : ""}`).join(", ") || "-"}</Row>
                   <Row label="Log">{s.logs.join(" ") || "-"}</Row>
-                  <div className="mt-2 space-y-1">
-                    {s.alerts.map((a, i) => (
-                      <p key={i} className="text-sm"><SeverityBadge s={a.severity} /> {a.message} <span className="mono text-[11px] text-muted">{a.rule_id}</span></p>
+                  <div className="mt-2 space-y-2">
+                    {s.alerts.map((a, i) => a.minor ? (
+                      <p key={i} className="mono text-xs text-muted">{a.rule_id} also matched ({a.message}); added to incident {a.incident} instead of a new alert</p>
+                    ) : (
+                      <div key={i} className="rounded-sm border border-line p-2.5">
+                        <p className="text-sm"><SeverityBadge s={a.severity} /> {a.message} <span className="mono text-[11px] text-muted">{a.rule_id}</span></p>
+                        {a.recommendation && <p className="mt-1 text-sm text-text-2"><span className="mono mr-2 text-[10px] tracking-wider text-muted uppercase">Recommended</span>{a.recommendation}</p>}
+                        {a.incident && <p className="mono mt-1 text-[11px] text-brand">joins incident {a.incident} from earlier today (one incident, one alert)</p>}
+                      </div>
                     ))}
                     {!s.alerts.length && s.suppressed.map((d, i) => <p key={i} className="mono text-xs text-ok">no alert: {d.reason} ({d.rule_id})</p>)}
                     {!s.alerts.length && !s.suppressed.length && <p className="mono text-xs text-muted">no rule matched</p>}

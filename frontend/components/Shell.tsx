@@ -28,7 +28,7 @@ const NAV_GROUPS: [string, string[][]][] = [
 ];
 const NAV = NAV_GROUPS.flatMap(([, items]) => items);
 
-const LABELS: Record<string, string> = { day1: "Day 1 · 8 Dec", day2: "Day 2 · 9 Dec", day3: "Day 3 · 10 Dec", video_oakpark: "Oak Park clip", video_bay: "Warehouse clip" };
+const LABELS: Record<string, string> = { day1: "Day 1 · 8 Dec", day2: "Day 2 · 9 Dec", day3: "Day 3 · unseen", video_oakpark: "Oak Park clip", video_bay: "Warehouse clip" };
 
 export default function Shell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
@@ -90,6 +90,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
                   key={s.id}
                   onClick={() => setScenario(s.id)}
                   aria-pressed={scenario === s.id}
+                  title={s.id === "day3" ? "10 Dec. Never used while building; run once cold, so its numbers are lower than days 1 and 2." : undefined}
                   className={`mono rounded-sm px-3 py-1.5 text-[11px] tracking-wider ${scenario === s.id ? "bg-brand text-white" : "text-text-2 hover:bg-surface"}`}
                 >
                   {LABELS[s.id] || s.id}

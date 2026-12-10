@@ -71,6 +71,7 @@ function Scale() {
     fetch("/snapshot/scale.json").then((r) => (r.ok ? r.json() : null)).then(setDays).catch(() => {});
   }, []);
   const d = days?.day1;
+  const v = days?.video as unknown as VideoScaleData | undefined;
   if (!d) return null;
   const llmPerSite = d.perception_calls + d.reasoner_calls + 1;
   const cpuS = (sites * d.frames * (d.ms_per_frame_without_llm || 0)) / 1000;
@@ -79,7 +80,7 @@ function Scale() {
   return (
     <section className="card mt-4 p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="eyebrow">Measured on day1, multiplied out</div>
+        <div className="eyebrow">Scripted day1 (text frames), multiplied out</div>
         <label className="mono flex items-center gap-2 text-xs">
           sites <input type="range" min={1} max={500} value={sites} onChange={(e) => setSites(Number(e.target.value))} aria-label="Number of sites" />
           <span className="w-10 text-right text-brand">{sites}</span>
@@ -95,7 +96,33 @@ function Scale() {
         Perception calls drop because identical descriptions are cached: {fmt(d.frames)} frames had {d.distinct_descriptions} distinct texts. Projection = measured
         per-site numbers × sites; it ignores queueing and assumes sites look like day1.
       </p>
+      {v && <VideoScale v={v} sites={sites} reasoner={d.reasoner_calls} fmt={fmt} />}
     </section>
+  );
+}
+
+interface VideoScaleData { clip_frames: number; clip_fps: number; cascade_sent: number; images_per_call: number; airborne_s: number; sample_fps: number }
+
+// Real video, not scripted text: every frame is new, so nothing is saved by caching identical descriptions.
+function VideoScale({ v, sites, reasoner, fmt }: { v: VideoScaleData; sites: number; reasoner: number; fmt: (n: number) => string }) {
+  const frames = v.airborne_s * v.sample_fps;
+  const rate = v.cascade_sent / v.clip_frames;
+  const vlmCalls = Math.ceil((frames * rate) / v.images_per_call);
+  const perSite = vlmCalls + reasoner + 1;
+  return (
+    <div className="mt-5 border-t border-line pt-4">
+      <div className="eyebrow">Same day as real video, from the warehouse clip</div>
+      <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <Num label="Frames / day" value={fmt(sites * frames)} note={`${fmt(frames)} per site: ${fmt(v.airborne_s / 3600)} h airborne at ${v.sample_fps} fps`} />
+        <Num label="Sent to the VLM" value={`${Math.round(rate * 100)}%`} note={`cascade measured on the clip: ${v.cascade_sent} of ${v.clip_frames} frames (filmed at ${v.clip_fps} fps)`} />
+        <Num label="VLM calls / day" value={fmt(sites * vlmCalls)} note={`${fmt(vlmCalls)} per site at ${v.images_per_call} images per call`} />
+        <Num label="All LLM calls / day" value={fmt(sites * perSite)} note={`${fmt(perSite)} per site: VLM + ${reasoner} reasoner + 1 digest`} />
+      </div>
+      <p className="mt-3 text-xs text-muted">
+        The send rate was measured at {v.clip_fps} fps, where neighbouring frames are near copies; at {v.sample_fps} fps more frames will differ, so treat this as a lower bound.
+        This is the number that decides cost at scale, and it is why the cascade (cheap detector first, VLM only on change) matters.
+      </p>
+    </div>
   );
 }
 
@@ -148,7 +175,7 @@ export default function HowPage() {
         <tbody className="text-text-2">
           {[
             ["Text perception", "gemini-3.1-flash-lite, then regex", "offline, batched 25 per call"],
-            ["Pattern reasoner and daily digest", "gemini-3.8-flash, then 3.6 / 3.5 flash", "offline, once per patrol"],
+            ["Pattern reasoner and daily digest", "shipped days: gemini-3.5-flash-lite (Flash chain 3.8 / 3.6 / 3.5 in earlier runs, see Evaluation)", "during the run: on high-signal events (parcel picked up, repeat street pass, fence probing, tailgating) and once at the end of each patrol"],
             ["Real video frames and summary", "Flash-Lite VLM (6 images per call), Flash summary", "offline"],
             ["Rule drafting (AI-generated component)", "gemini-3.6-flash", "once, reviewed by hand"],
             ["Agent Q&A and rule compiler", "gemini-3.1-flash-lite, then 3.5-flash-lite", "live, rate-limited and cached"],

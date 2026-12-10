@@ -76,7 +76,7 @@ export default function EvaluationPage() {
 
   return (
     <div>
-      <PageTitle eyebrow={`Evaluation · generated ${r.generated_at}`} title="Does it" accent="work?">
+      <PageTitle eyebrow={`Generated ${r.generated_at}`} title="Evaluation">
         <div className="flex gap-1" role="group" aria-label="Day">
           {Object.keys(r.days).map((k) => (
             <button key={k} className={`btn ${day === k ? "" : "btn-ghost"}`} onClick={() => setDay(k)} aria-pressed={day === k}>
@@ -87,7 +87,7 @@ export default function EvaluationPage() {
       </PageTitle>
       <p className="-mt-2 mb-6 max-w-4xl text-sm text-text-2">
         Every number is computed by eval/run_eval.py against answer keys written before the agent ran.
-        {day === "day3" && " Day 3 was kept out of development: its answer key was committed first and the agent ran on it once. Its first run is the result shown; the row \"rerun after re-ID fix\" was run after looking at it."}
+        {day === "day3" && " Day 3 was kept out of development: its answer key was committed first and the agent ran on it once. Its first run is the \"shipped\" row and the held-out result. Everything else in the table was run after looking at it, with later code: the ablation rows and \"after v4 fixes\" use the current code (return, tampering and carried-item rules), \"rerun after re-ID fix\" the code before v4."}
         {day !== "day3" && " Days 1 and 2 were used while building, so their scores are optimistic; Day 3 is the unseen test."}
       </p>
 

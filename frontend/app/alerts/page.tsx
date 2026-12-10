@@ -8,6 +8,7 @@ import type { Alert, Extras } from "@/lib/types";
 type Status = "open" | "acked" | "dismissed" | "false_positive";
 const STEP_LABEL: Record<string, string> = {
   raised: "Raised", escalated: "Escalated", verified: "Verified", recommend: "Recommended", conflict: "Conflict resolved",
+  returned: "Returned", update: "Also seen",
 };
 
 export default function AlertsPage() {
@@ -81,7 +82,7 @@ export default function AlertsPage() {
                   className={`block w-full px-3 py-2.5 text-left hover:bg-surface-2 ${a.alert_id === current?.alert_id ? "bg-surface-2 shadow-[inset_2px_0_0_var(--brand)]" : ""} ${st !== "open" ? "opacity-50" : ""}`}>
                   <div className="flex items-center gap-2">
                     <SeverityBadge s={a.severity} />
-                    <span className="mono text-[11px] text-muted">{hhmm(a.sec)}</span>
+                    <span className="mono text-[11px] text-muted">{steps > 0 ? `started ${hhmm(a.sec)}` : hhmm(a.sec)}</span>
                     {a.source === "llm" && <span className="mono text-[10px] text-brand">LLM</span>}
                     {steps > 0 && <span className="mono text-[10px] text-info">+{steps} step{steps > 1 ? "s" : ""}</span>}
                   </div>
@@ -129,11 +130,11 @@ function Detail({ a, extras, status, mark, linked, onLinked }: {
       <div className="flex flex-wrap items-center gap-2">
         <SeverityBadge s={a.severity} />
         <SourceBadge source={a.source} confidence={a.source === "llm" ? a.confidence : undefined} />
-        <span className="mono text-[11px] text-muted">{a.alert_id} · {hhmm(a.sec)} · {a.category} · {zoneName(a.zone)}</span>
+        <span className="mono text-[11px] text-muted">{a.alert_id} · {(a.thread || []).length > 1 ? `started ${hhmm(a.sec)}` : hhmm(a.sec)} · {a.category} · {zoneName(a.zone)}</span>
         {status !== "open" && <span className="mono text-[11px] text-ok uppercase">{status.replace("_", " ")}</span>}
       </div>
       <h2 className="mt-3 text-xl">{a.message}</h2>
-      {a.recommendation && <p className="mt-2 text-sm text-text-2"><span className="eyebrow mr-2">Do</span>{a.recommendation}</p>}
+      {a.recommendation && <p className="mt-2 text-sm text-text-2"><span className="eyebrow mr-2">Recommended</span>{a.recommendation}</p>}
       {actions.map((x, i) => <p key={i} className="mono mt-1 text-xs text-info">↳ {x.text}</p>)}
       {linked && (
         <p className="mt-2 text-sm text-text-2">
