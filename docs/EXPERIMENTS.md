@@ -182,3 +182,39 @@ Perception v2 adds one rule (a named model states its make). Same descriptions, 
 - Small gain on day1, clear gain on day2; v2 is now the default. The regex fallback still scores 100% on
   make because its keyword table maps F150 to Ford deterministically.
 - Old-metric numbers stay in eval_report.json ("perception_old_metric") for comparison.
+
+## E10. Day3, the held-out day: run once, cold (2026-12-10 13:32 IST)
+Truth (7 alerts, 8 must-not cases) committed in 1952df4 before any run. One run, reasoner pinned to
+gemini-3.8-flash (13 calls, none failed), perception Flash-Lite v2. Nothing was tuned on day3 before this.
+
+| | Found | Missed | False + | Duplicates | Precision | Recall | F1 | Mean time to alert |
+|---|---|---|---|---|---|---|---|---|
+| day3, shipped agent | 5/7 | 2 | 1 | 9 | 83% | 71% | 0.77 | 67 s |
+
+- Found: fence intrusion (rule), tailgating (LLM, 08:41, same minute), unknown person in the backyard, after-hours
+  person and loitering at 23:03-23:06.
+- Missed: perimeter probing. The reasoner did write "fence probed at north, east and south sides", but only at
+  08:57, seven hours after it happened, so it scores as a miss plus a false positive.
+- Missed: return after warning. The returner came back at 23:37 and was remembered as a new person.
+- Two must-not cases alerted (the scorer files them under duplicates): the pool technician at 11:07 (expected
+  visitor) and Rahul at 17:37.
+- Day1 and day2 were in-distribution (the same phrasing that the prompts were written against); day3 is the
+  honest number.
+
+Root cause, one for all three problems: messy wording split one person into several entities. Clothing
+matching required a shared word, so "black cap" / "black hat", "white cap" / "white hat", "blue outfit" /
+"blue uniform", "green parka" / "green jacket" / "green coat" and the typo "navy swetr" became 14 persons for 7.
+
+### Re-ID v2 (garment groups + typo tolerance), measured after seeing day3
+Flag REID_V2=1, off in the shipped runs. Rules only (no reasoner calls), so only rule alerts are compared:
+
+| Day | Re-ID | Persons (truth) | Rule alerts found | Duplicates |
+|---|---|---|---|---|
+| day1 | v1 / v2 | 7 / 7 | 9 of 11 / 9 of 11 | 0 / 0 |
+| day2 | v1 / v2 | 3 / 3 | 3 of 3 / 3 of 3 | 0 / 0 |
+| day3 | v1 / v2 | 14 / 8 (7) | 4 of 7 / 4 of 7 | 9 / 4 |
+
+- No change on day1 and day2; day3 entities nearly right, the pool-tech false alert goes away.
+- Rahul's first frame says only "Man w/ glasses watering plants"; nothing ties it to him, so it still alerts.
+- Not shipped yet: the full day3 run with the reasoner needs 13 more Flash calls and today's quota is spent.
+  Because v2 was designed after seeing day3, its day3 numbers are no longer a held-out result.

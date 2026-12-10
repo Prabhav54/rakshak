@@ -13,7 +13,9 @@ remembered entity of the same kind and take the best match above MATCH_THRESHOLD
 Missing attributes score 0, so "a blue pickup truck" still matches a remembered "blue Ford F150".
 Contradictions cost more than agreements earn, so a grey car never merges into the white Tesla.
 """
+import os
 import re
+from difflib import SequenceMatcher
 
 from backend.core.clock import in_window, sec_of_iso
 from backend.core.schemas import Entity, ObjectObs
@@ -52,9 +54,30 @@ def norm(s: str | None) -> str | None:
 CLOTHING_COLORS = {"red", "blue", "navy", "grey", "gray", "black", "white", "yellow", "green", "brown", "dark", "orange"}
 
 
+# Re-ID v2 (experiment, off unless REID_V2=1): the held-out day3 showed one person split into several
+# entities by wording alone ("black cap" / "black hat", "blue outfit" / "blue uniform", "navy swetr").
+REID_V2 = os.getenv("REID_V2") == "1"
+GARMENT_GROUPS = [{"cap", "hat", "beanie", "baseball"}, {"parka", "jacket", "coat", "windbreaker", "anorak"},
+                  {"outfit", "uniform", "overalls", "coveralls", "workwear"}, {"hoodie", "sweatshirt", "sweater", "jumper"},
+                  {"vest", "hivis", "tabard"}]
+
+
+def canon(w: str) -> str:
+    """Map a word to its garment group (or a near-spelling of a known word) when REID_V2 is on."""
+    for i, g in enumerate(GARMENT_GROUPS):
+        if w in g:
+            return f"g{i}"
+    for i, g in enumerate(GARMENT_GROUPS):
+        if any(SequenceMatcher(None, w, x).ratio() >= 0.8 for x in g):
+            return f"g{i}"
+    return w
+
+
 def clothing_match(a: str, b: str) -> bool:
     """'grey jacket' vs 'red jacket' must NOT match: colours must agree and garments must agree."""
     wa, wb = words(a), words(b)
+    if REID_V2:
+        wa, wb = {canon(w) for w in wa}, {canon(w) for w in wb}
     ca, cb = wa & CLOTHING_COLORS, wb & CLOTHING_COLORS
     ga, gb = wa - CLOTHING_COLORS, wb - CLOTHING_COLORS
     if ca and cb and not ca & cb:

@@ -1099,3 +1099,105 @@
 {"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:09:43"}
 {"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:09:43"}
 {"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:09:43"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "ok": false, "cached": false, "error": "503", "latency_ms": 3431, "at": "2026-12-10T13:32:13"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "ok": false, "cached": false, "error": "503", "latency_ms": 7096, "at": "2026-12-10T13:32:28"}
+{"job": "perception", "model": "gemini-3.5-flash-lite", "ok": true, "cached": false, "latency_ms": 101522, "in_tokens": 899, "out_tokens": 531, "at": "2026-12-10T13:34:10"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "ok": false, "cached": false, "error": "503", "latency_ms": 2482, "at": "2026-12-10T13:34:12"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "ok": false, "cached": false, "error": "503", "latency_ms": 4964, "at": "2026-12-10T13:34:25"}
+{"job": "perception", "model": "gemini-3.5-flash-lite", "ok": true, "cached": false, "latency_ms": 2811, "in_tokens": 892, "out_tokens": 1118, "at": "2026-12-10T13:34:28"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "ok": true, "cached": false, "latency_ms": 4224, "in_tokens": 793, "out_tokens": 635, "at": "2026-12-10T13:34:32"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "ok": true, "cached": false, "latency_ms": 7384, "in_tokens": 1089, "out_tokens": 2765, "at": "2026-12-10T13:34:40"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "ok": true, "cached": false, "latency_ms": 7403, "in_tokens": 945, "out_tokens": 2023, "at": "2026-12-10T13:34:47"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "ok": false, "cached": false, "error": "503", "latency_ms": 1229, "at": "2026-12-10T13:34:49"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "ok": false, "cached": false, "error": "503", "latency_ms": 1805, "at": "2026-12-10T13:34:59"}
+{"job": "perception", "model": "gemini-3.5-flash-lite", "ok": true, "cached": false, "latency_ms": 2699, "in_tokens": 958, "out_tokens": 1150, "at": "2026-12-10T13:35:01"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "ok": true, "cached": false, "latency_ms": 4595, "in_tokens": 646, "out_tokens": 508, "at": "2026-12-10T13:35:06"}
+{"job": "reasoner_focus", "model": "gemini-3.8-flash", "ok": false, "cached": false, "error": "503", "latency_ms": 1275, "at": "2026-12-10T13:35:07"}
+{"job": "reasoner_focus", "model": "gemini-3.8-flash", "ok": false, "cached": false, "error": "503", "latency_ms": 6458, "at": "2026-12-10T13:35:25"}
+{"job": "reasoner_focus", "model": "gemini-3.8-flash", "ok": true, "cached": false, "latency_ms": 150402, "in_tokens": 731, "out_tokens": 250, "at": "2026-12-10T13:38:01"}
+{"job": "reasoner", "model": "gemini-3.8-flash", "ok": false, "cached": false, "error": "503", "latency_ms": 27477, "at": "2026-12-10T13:38:29"}
+{"job": "reasoner", "model": "gemini-3.8-flash", "ok": false, "cached": false, "error": "503", "latency_ms": 2162, "at": "2026-12-10T13:38:39"}
+{"job": "reasoner_focus", "model": "gemini-3.8-flash", "ok": true, "cached": false, "latency_ms": 45563, "in_tokens": 822, "out_tokens": 241, "at": "2026-12-10T13:39:35"}
+{"job": "reasoner", "model": "gemini-3.8-flash", "ok": false, "cached": false, "error": "503", "latency_ms": 7893, "at": "2026-12-10T13:39:43"}
+{"job": "reasoner", "model": "gemini-3.8-flash", "ok": true, "cached": false, "latency_ms": 254896, "in_tokens": 2806, "out_tokens": 416, "at": "2026-12-10T13:44:06"}
+{"job": "reasoner", "model": "gemini-3.8-flash", "ok": false, "cached": false, "error": "503", "latency_ms": 5780, "at": "2026-12-10T13:44:12"}
+{"job": "reasoner", "model": "gemini-3.8-flash", "ok": false, "cached": false, "error": "503", "latency_ms": 1922, "at": "2026-12-10T13:44:21"}
+{"job": "reasoner", "model": "gemini-3.8-flash", "ok": true, "cached": false, "latency_ms": 197272, "in_tokens": 3340, "out_tokens": 77, "at": "2026-12-10T13:47:49"}
+{"job": "reasoner", "model": "gemini-3.8-flash", "ok": false, "cached": false, "error": "503", "latency_ms": 2166, "at": "2026-12-10T13:47:52"}
+{"job": "reasoner", "model": "gemini-3.8-flash", "ok": false, "cached": false, "error": "503", "latency_ms": 1186, "at": "2026-12-10T13:48:03"}
+{"job": "reasoner", "model": "gemini-3.8-flash", "ok": false, "cached": false, "error": "503", "latency_ms": 1172, "at": "2026-12-10T13:48:16"}
+{"job": "reasoner", "model": "gemini-3.8-flash", "ok": false, "cached": false, "error": "503", "latency_ms": 2872, "at": "2026-12-10T13:48:30"}
+{"job": "reasoner", "model": "gemini-3.8-flash", "ok": true, "cached": false, "latency_ms": 88989, "in_tokens": 4520, "out_tokens": 122, "at": "2026-12-10T13:50:08"}
+{"job": "reasoner", "model": "gemini-3.8-flash", "ok": false, "cached": false, "error": "503", "latency_ms": 8472, "at": "2026-12-10T13:50:17"}
+{"job": "reasoner", "model": "gemini-3.8-flash", "ok": false, "cached": false, "error": "503", "latency_ms": 4683, "at": "2026-12-10T13:50:30"}
+{"job": "reasoner_focus", "model": "gemini-3.8-flash", "ok": false, "cached": false, "error": "503", "latency_ms": 4158, "at": "2026-12-10T13:50:42"}
+{"job": "reasoner_focus", "model": "gemini-3.8-flash", "ok": false, "cached": false, "error": "503", "latency_ms": 6522, "at": "2026-12-10T13:50:56"}
+{"job": "reasoner", "model": "gemini-3.8-flash", "ok": false, "cached": false, "error": "429", "latency_ms": 4181, "at": "2026-12-10T13:51:07"}
+{"job": "digest", "model": "gemini-3.8-flash", "ok": false, "cached": false, "error": "503", "latency_ms": 16671, "at": "2026-12-10T13:51:32"}
+{"job": "digest", "model": "gemini-3.8-flash", "ok": false, "cached": false, "error": "429", "latency_ms": 2403, "at": "2026-12-10T13:51:42"}
+{"job": "digest", "model": "gemini-3.6-flash", "ok": true, "cached": false, "latency_ms": 39423, "in_tokens": 1784, "out_tokens": 308, "at": "2026-12-10T13:52:21"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:52:34"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:52:34"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:52:34"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:52:34"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:52:34"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:52:34"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:52:34"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "ok": false, "cached": false, "error": "503", "latency_ms": 2792, "at": "2026-12-10T13:52:37"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:35"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:35"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:35"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:35"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:35"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:35"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:35"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:36"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:36"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:36"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:36"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:36"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:36"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:36"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:36"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:36"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:36"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:36"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:36"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:48"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:48"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:48"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:48"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:48"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:48"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:48"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:49"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:49"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:49"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:49"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:49"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:49"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:49"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:51"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:51"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:51"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:51"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:51"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:53"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:53"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:53"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:53"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:53"}
+{"job": "perception", "model": "gemini-3.5-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:55"}
+{"job": "perception", "model": "gemini-3.5-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:55"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:55"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:55"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:55"}
+{"job": "perception", "model": "gemini-3.5-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:55"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:55"}
+{"job": "perception", "model": "gemini-3.5-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:56"}
+{"job": "perception", "model": "gemini-3.5-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:56"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:56"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:56"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:56"}
+{"job": "perception", "model": "gemini-3.5-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:56"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T13:53:56"}

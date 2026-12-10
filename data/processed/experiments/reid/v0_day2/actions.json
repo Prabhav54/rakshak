@@ -1,0 +1,23 @@
+[
+ {
+  "ts": "2026-12-09T02:02:00",
+  "type": "verify",
+  "alert_id": "A-001",
+  "mission_id": "V01",
+  "zone": "perimeter_fence_west",
+  "frames": 60,
+  "text": "Verification hover over the west fence from 02:02 for 300s (V01)"
+ },
+ {
+  "ts": "2026-12-09T13:12:40",
+  "type": "notify",
+  "alert_id": "A-002",
+  "text": "Notified owner and on-call guard: Battery at 24.9%, drone returning to dock, 13:12."
+ },
+ {
+  "ts": "2026-12-09T23:00:10",
+  "type": "notify",
+  "alert_id": "A-003",
+  "text": "Notified owner and on-call guard: Main gate open after hours, 23:00."
+ }
+]

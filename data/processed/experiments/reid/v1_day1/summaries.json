@@ -1,0 +1,343 @@
+{
+ "windows": [
+  {
+   "level": "window",
+   "from": "00:00",
+   "to": "00:05",
+   "text": "Person in dark hoodie spotted at main gate; White car spotted on driveway",
+   "frame_ids": [
+    "day1-00003",
+    "day1-00054"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "08:10",
+   "to": "08:15",
+   "text": "Red car spotted on street; White Tesla Model 3 spotted on driveway; Blue Ford F150 entered through the main gate; Gate open; Anita (resident) spotted on driveway",
+   "frame_ids": [
+    "day1-00089",
+    "day1-00095",
+    "day1-00128",
+    "day1-00128",
+    "day1-00137"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "08:15",
+   "to": "08:20",
+   "text": "Blue Ford F150 spotted on driveway",
+   "frame_ids": [
+    "day1-00179"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "08:20",
+   "to": "08:25",
+   "text": "White Tesla Model 3 left through the main gate; Blue Ford F150 spotted at garage",
+   "frame_ids": [
+    "day1-00212",
+    "day1-00224"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "11:00",
+   "to": "11:05",
+   "text": "Gate closed; Blue Ford F150 spotted at garage; Person in blue uniform spotted at pool",
+   "frame_ids": [
+    "day1-00278",
+    "day1-00286",
+    "day1-00307"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "11:55",
+   "to": "12:00",
+   "text": "Blue Ford F150 spotted at garage",
+   "frame_ids": [
+    "day1-00465"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "12:00",
+   "to": "12:05",
+   "text": "Blue Ford F150 left through the main gate; Gate open",
+   "frame_ids": [
+    "day1-00534",
+    "day1-00534"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "12:10",
+   "to": "12:15",
+   "text": "Gate closed",
+   "frame_ids": [
+    "day1-00612"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "14:05",
+   "to": "14:10",
+   "text": "White van spotted on street; Person in yellow vest spotted on front porch; Package left on front porch",
+   "frame_ids": [
+    "day1-00662",
+    "day1-00674",
+    "day1-00674"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "14:10",
+   "to": "14:15",
+   "text": "Person in yellow vest left through the main gate",
+   "frame_ids": [
+    "day1-00701"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "15:05",
+   "to": "15:10",
+   "text": "Grey car spotted on street",
+   "frame_ids": [
+    "day1-00835"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "15:15",
+   "to": "15:20",
+   "text": "Person in grey jacket spotted at main gate",
+   "frame_ids": [
+    "day1-00991"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "15:20",
+   "to": "15:25",
+   "text": "Person in grey jacket spotted on front porch; Brown package carried by person in grey jacket on front porch",
+   "frame_ids": [
+    "day1-01006",
+    "day1-01006"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "15:45",
+   "to": "15:50",
+   "text": "Grey car spotted on street",
+   "frame_ids": [
+    "day1-01151"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "17:35",
+   "to": "17:40",
+   "text": "Person in green helmet spotted on street; Rahul (resident) spotted in backyard; Blue Ford F150 spotted at main gate; Gate open; Blue Ford F150 entered through the main gate",
+   "frame_ids": [
+    "day1-01294",
+    "day1-01315",
+    "day1-01333",
+    "day1-01333",
+    "day1-01334"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "17:40",
+   "to": "17:45",
+   "text": "Blue Ford F150 spotted on driveway",
+   "frame_ids": [
+    "day1-01384"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "17:45",
+   "to": "17:50",
+   "text": "White Tesla Model 3 entered through the main gate; Blue Ford F150 spotted at garage; Gate closed",
+   "frame_ids": [
+    "day1-01420",
+    "day1-01432",
+    "day1-01465"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "17:50",
+   "to": "17:55",
+   "text": "White Tesla Model 3 spotted on driveway",
+   "frame_ids": [
+    "day1-01471"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "21:30",
+   "to": "21:35",
+   "text": "White Tesla Model 3 spotted on driveway; Blue Ford F150 spotted at garage",
+   "frame_ids": [
+    "day1-01500",
+    "day1-01506"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "21:35",
+   "to": "21:40",
+   "text": "Unclear shape at north fence, re-scan requested; Deer spotted at north fence",
+   "frame_ids": [
+    "day1-01608",
+    "day1-V02-001"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "21:40",
+   "to": "21:45",
+   "text": "Brown deer spotted in backyard",
+   "frame_ids": [
+    "day1-01650"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "22:10",
+   "to": "22:15",
+   "text": "Gate open; White Tesla Model 3 spotted on driveway; Blue Ford F150 spotted at garage",
+   "frame_ids": [
+    "day1-01685",
+    "day1-01694",
+    "day1-01700"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "22:15",
+   "to": "22:20",
+   "text": "Smoke spotted at garage",
+   "frame_ids": [
+    "day1-01790"
+   ]
+  }
+ ],
+ "missions": [
+  {
+   "level": "mission",
+   "mission_id": "P01",
+   "from": "00:00",
+   "to": "00:06",
+   "text": "P01: Person in dark hoodie spotted at main gate, 00:00.; White car spotted on driveway, 00:04.. Alerts: Person loitering at main gate, 00:03.",
+   "by": "fallback",
+   "alert_ids": [
+    "A-001"
+   ]
+  },
+  {
+   "level": "mission",
+   "mission_id": "P02",
+   "from": "08:10",
+   "to": "08:25",
+   "text": "P02: Red car spotted on street, 08:10.; White Tesla Model 3 spotted on driveway, 08:10.; Blue Ford F150 entered through the main gate, 08:13.; Gate open, 08:13.; Anita (resident) spotted on driveway, 08:14.; Blue Ford F150 spotted on driveway, 08:17.",
+   "by": "fallback",
+   "alert_ids": []
+  },
+  {
+   "level": "mission",
+   "mission_id": "P03",
+   "from": "11:00",
+   "to": "11:14",
+   "text": "P03: Gate closed, 11:00.; Blue Ford F150 spotted at garage, 11:00.; Person in blue uniform spotted at pool, 11:02.",
+   "by": "fallback",
+   "alert_ids": []
+  },
+  {
+   "level": "mission",
+   "mission_id": "P04",
+   "from": "11:58",
+   "to": "12:11",
+   "text": "P04: Blue Ford F150 spotted at garage, 11:58.; Blue Ford F150 left through the main gate, 12:04.; Gate open, 12:04.; Gate closed, 12:11.",
+   "by": "fallback",
+   "alert_ids": []
+  },
+  {
+   "level": "mission",
+   "mission_id": "P05",
+   "from": "14:05",
+   "to": "14:15",
+   "text": "P05: White van spotted on street, 14:08.; Person in yellow vest spotted on front porch, 14:09.; Package left on front porch, 14:09.; Person in yellow vest left through the main gate, 14:11.",
+   "by": "fallback",
+   "alert_ids": []
+  },
+  {
+   "level": "mission",
+   "mission_id": "P06",
+   "from": "15:00",
+   "to": "15:29",
+   "text": "P06: Grey car spotted on street, 15:06.; Person in grey jacket spotted at main gate, 15:19.; Person in grey jacket spotted on front porch, 15:21.; Brown package carried by person in grey jacket on front porch, 15:21.. Alerts: Battery at 24.9%, drone returning to dock, 15:29.",
+   "by": "fallback",
+   "alert_ids": [
+    "A-002"
+   ]
+  },
+  {
+   "level": "mission",
+   "mission_id": "P07",
+   "from": "15:45",
+   "to": "15:59",
+   "text": "P07: Grey car spotted on street, 15:48.. Alerts: GPS signal lost, drone holding position, 15:53.",
+   "by": "fallback",
+   "alert_ids": [
+    "A-003"
+   ]
+  },
+  {
+   "level": "mission",
+   "mission_id": "P08",
+   "from": "17:35",
+   "to": "17:51",
+   "text": "P08: Person in green helmet spotted on street, 17:35.; Rahul (resident) spotted in backyard, 17:37.; Blue Ford F150 spotted at main gate, 17:38.; Gate open, 17:38.; Blue Ford F150 entered through the main gate, 17:38.; Blue Ford F150 spotted on driveway, 17:42.",
+   "by": "fallback",
+   "alert_ids": []
+  },
+  {
+   "level": "mission",
+   "mission_id": "P09",
+   "from": "21:30",
+   "to": "21:45",
+   "text": "P09: White Tesla Model 3 spotted on driveway, 21:30.; Blue Ford F150 spotted at garage, 21:31.; Unclear shape at north fence, re-scan requested, 21:39.; Deer spotted at north fence, 21:39.; Brown deer spotted in backyard, 21:43.. Alerts: Drone left the geofence, 21:38.; Low visibility at north fence, 21:39; re-scanning with spotlight.",
+   "by": "fallback",
+   "alert_ids": [
+    "A-004",
+    "A-005"
+   ]
+  },
+  {
+   "level": "mission",
+   "mission_id": "P10",
+   "from": "22:10",
+   "to": "22:23",
+   "text": "P10: Gate open, 22:10.; White Tesla Model 3 spotted on driveway, 22:10.; Blue Ford F150 spotted at garage, 22:11.; Smoke spotted at garage, 22:18.. Alerts: Main gate open after hours, 22:10.; Smoke near the garage, 22:18.; Wind 10.1 m/s, patrol aborted and drone returning to dock, 22:23.",
+   "by": "fallback",
+   "alert_ids": [
+    "A-006",
+    "A-007",
+    "A-008"
+   ]
+  }
+ ],
+ "day": {
+  "digest": "",
+  "one_sentence": "",
+  "model": "skipped"
+ }
+}

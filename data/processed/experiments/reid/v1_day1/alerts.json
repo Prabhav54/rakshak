@@ -1,0 +1,333 @@
+[
+ {
+  "alert_id": "A-001",
+  "ts": "2026-12-08T00:00:10",
+  "sec": 10,
+  "kind": "after_hours_person",
+  "severity": "CRITICAL",
+  "category": "security",
+  "source": "rule",
+  "rule_id": "R01",
+  "zone": "main_gate",
+  "message": "Person loitering at main gate, 00:03.",
+  "evidence_frame_ids": [
+   "day1-00003",
+   "day1-V01-001",
+   "day1-V01-024",
+   "day1-V01-027",
+   "day1-V01-030",
+   "day1-V01-033",
+   "day1-V01-035"
+  ],
+  "entity_ids": [
+   "P-001"
+  ],
+  "confidence": 1.0,
+  "recommendation": "Person confirmed on site after the verification flight and loitering: call the police and send the on-call guard; keep the drone on the person.",
+  "status": "open",
+  "model": null,
+  "prompt_version": null,
+  "reasoning": "",
+  "trigger": null,
+  "thread": [
+   {
+    "ts": "2026-12-08T00:00:10",
+    "sec": 10,
+    "step": "raised",
+    "kind": "after_hours_person",
+    "severity": "WARNING",
+    "text": "Unknown person at main gate after hours, 00:00.",
+    "by": "R01"
+   },
+   {
+    "ts": "2026-12-08T00:00:20",
+    "sec": 20,
+    "step": "verified",
+    "kind": "after_hours_person",
+    "severity": "WARNING",
+    "by": "V01",
+    "text": "Verification flight V01 confirms the person is still there, 00:00.",
+    "frame_id": "day1-V01-001"
+   },
+   {
+    "ts": "2026-12-08T00:03:10",
+    "sec": 190,
+    "step": "escalated",
+    "kind": "loitering",
+    "severity": "CRITICAL",
+    "text": "Escalated to CRITICAL: Person loitering at main gate, 00:03.",
+    "by": "R02"
+   },
+   {
+    "ts": "2026-12-08T00:03:10",
+    "sec": 190,
+    "step": "recommend",
+    "kind": "after_hours_person",
+    "severity": "CRITICAL",
+    "by": "escalation policy",
+    "text": "Person confirmed on site after the verification flight and loitering: call the police and send the on-call guard; keep the drone on the person."
+   }
+  ],
+  "linked_to": null
+ },
+ {
+  "alert_id": "A-002",
+  "ts": "2026-12-08T15:29:30",
+  "sec": 55770,
+  "kind": "low_battery",
+  "severity": "WARNING",
+  "category": "flight",
+  "source": "rule",
+  "rule_id": "R06",
+  "zone": "pool",
+  "message": "Battery at 24.9%, drone returning to dock, 15:29.",
+  "evidence_frame_ids": [
+   "day1-01106"
+  ],
+  "entity_ids": [],
+  "confidence": 1.0,
+  "recommendation": "Let the automatic return finish; the next patrol starts after charging.",
+  "status": "open",
+  "model": null,
+  "prompt_version": null,
+  "reasoning": "",
+  "trigger": null,
+  "thread": [
+   {
+    "ts": "2026-12-08T15:29:30",
+    "sec": 55770,
+    "step": "raised",
+    "kind": "low_battery",
+    "severity": "WARNING",
+    "text": "Battery at 24.9%, drone returning to dock, 15:29.",
+    "by": "R06"
+   }
+  ],
+  "linked_to": null
+ },
+ {
+  "alert_id": "A-003",
+  "ts": "2026-12-08T15:53:00",
+  "sec": 57180,
+  "kind": "gps_loss",
+  "severity": "CRITICAL",
+  "category": "flight",
+  "source": "rule",
+  "rule_id": "R08",
+  "zone": "unknown",
+  "message": "GPS signal lost, drone holding position, 15:53.",
+  "evidence_frame_ids": [
+   "day1-01206"
+  ],
+  "entity_ids": [],
+  "confidence": 1.0,
+  "recommendation": "Frames without GPS are kept but not placed on the map; take manual control if drift continues.",
+  "status": "open",
+  "model": null,
+  "prompt_version": null,
+  "reasoning": "",
+  "trigger": null,
+  "thread": [
+   {
+    "ts": "2026-12-08T15:53:00",
+    "sec": 57180,
+    "step": "raised",
+    "kind": "gps_loss",
+    "severity": "CRITICAL",
+    "text": "GPS signal lost, drone holding position, 15:53.",
+    "by": "R08"
+   }
+  ],
+  "linked_to": null
+ },
+ {
+  "alert_id": "A-004",
+  "ts": "2026-12-08T21:38:00",
+  "sec": 77880,
+  "kind": "geofence_breach",
+  "severity": "CRITICAL",
+  "category": "flight",
+  "source": "rule",
+  "rule_id": "R09",
+  "zone": "perimeter_fence_east",
+  "message": "Drone left the geofence, 21:38.",
+  "evidence_frame_ids": [
+   "day1-01588"
+  ],
+  "entity_ids": [],
+  "confidence": 1.0,
+  "recommendation": "Drone is returning inside the boundary; check wind and the flight log.",
+  "status": "open",
+  "model": null,
+  "prompt_version": null,
+  "reasoning": "",
+  "trigger": null,
+  "thread": [
+   {
+    "ts": "2026-12-08T21:38:00",
+    "sec": 77880,
+    "step": "raised",
+    "kind": "geofence_breach",
+    "severity": "CRITICAL",
+    "text": "Drone left the geofence, 21:38.",
+    "by": "R09"
+   }
+  ],
+  "linked_to": null
+ },
+ {
+  "alert_id": "A-005",
+  "ts": "2026-12-08T21:39:40",
+  "sec": 77980,
+  "kind": "low_visibility",
+  "severity": "INFO",
+  "category": "perception",
+  "source": "rule",
+  "rule_id": "R10",
+  "zone": "perimeter_fence_north",
+  "message": "Low visibility at north fence, 21:39; re-scanning with spotlight.",
+  "evidence_frame_ids": [
+   "day1-01608"
+  ],
+  "entity_ids": [],
+  "confidence": 1.0,
+  "recommendation": "Do not classify from this frame; use the re-scan result.",
+  "status": "open",
+  "model": null,
+  "prompt_version": null,
+  "reasoning": "",
+  "trigger": null,
+  "thread": [
+   {
+    "ts": "2026-12-08T21:39:40",
+    "sec": 77980,
+    "step": "raised",
+    "kind": "low_visibility",
+    "severity": "INFO",
+    "text": "Low visibility at north fence, 21:39; re-scanning with spotlight.",
+    "by": "R10"
+   }
+  ],
+  "linked_to": null
+ },
+ {
+  "alert_id": "A-006",
+  "ts": "2026-12-08T22:10:10",
+  "sec": 79810,
+  "kind": "gate_open_after_hours",
+  "severity": "WARNING",
+  "category": "security",
+  "source": "rule",
+  "rule_id": "R04",
+  "zone": "main_gate",
+  "message": "Main gate open after hours, 22:10.",
+  "evidence_frame_ids": [
+   "day1-01685"
+  ],
+  "entity_ids": [
+   "O-001"
+  ],
+  "confidence": 1.0,
+  "recommendation": "Close the gate remotely if it is motorised, or ask a resident to close it.",
+  "status": "open",
+  "model": null,
+  "prompt_version": null,
+  "reasoning": "",
+  "trigger": null,
+  "thread": [
+   {
+    "ts": "2026-12-08T22:10:10",
+    "sec": 79810,
+    "step": "raised",
+    "kind": "gate_open_after_hours",
+    "severity": "WARNING",
+    "text": "Main gate open after hours, 22:10.",
+    "by": "R04"
+   }
+  ],
+  "linked_to": null
+ },
+ {
+  "alert_id": "A-007",
+  "ts": "2026-12-08T22:18:55",
+  "sec": 80335,
+  "kind": "smoke_fire",
+  "severity": "EMERGENCY",
+  "category": "safety",
+  "source": "rule",
+  "rule_id": "R05",
+  "zone": "garage",
+  "message": "Smoke near the garage, 22:18.",
+  "evidence_frame_ids": [
+   "day1-01790"
+  ],
+  "entity_ids": [
+   "H-001"
+  ],
+  "confidence": 1.0,
+  "recommendation": "Call the fire service, wake the residents, keep the drone streaming from a safe distance.",
+  "status": "open",
+  "model": null,
+  "prompt_version": null,
+  "reasoning": "",
+  "trigger": null,
+  "thread": [
+   {
+    "ts": "2026-12-08T22:18:55",
+    "sec": 80335,
+    "step": "raised",
+    "kind": "smoke_fire",
+    "severity": "EMERGENCY",
+    "text": "Smoke near the garage, 22:18.",
+    "by": "R05"
+   },
+   {
+    "ts": "2026-12-08T22:23:20",
+    "sec": 80600,
+    "step": "conflict",
+    "kind": "smoke_fire",
+    "severity": "EMERGENCY",
+    "by": "default policy",
+    "linked_alert": "A-008",
+    "text": "Return to dock: flight-safety limits are not overridden. Rely on fixed cameras and the fire service; ask a resident to check from a safe place.",
+    "reasoning": "Reasoner off; default policy."
+   }
+  ],
+  "linked_to": null
+ },
+ {
+  "alert_id": "A-008",
+  "ts": "2026-12-08T22:23:20",
+  "sec": 80600,
+  "kind": "high_wind",
+  "severity": "WARNING",
+  "category": "flight",
+  "source": "rule",
+  "rule_id": "R07",
+  "zone": "front_porch",
+  "message": "Wind 10.1 m/s, patrol aborted and drone returning to dock, 22:23.",
+  "evidence_frame_ids": [
+   "day1-01843"
+  ],
+  "entity_ids": [],
+  "confidence": 1.0,
+  "recommendation": "Do not relaunch until wind drops below 8 m/s; rely on fixed cameras meanwhile.",
+  "status": "open",
+  "model": null,
+  "prompt_version": null,
+  "reasoning": "",
+  "trigger": null,
+  "thread": [
+   {
+    "ts": "2026-12-08T22:23:20",
+    "sec": 80600,
+    "step": "raised",
+    "kind": "high_wind",
+    "severity": "WARNING",
+    "text": "Wind 10.1 m/s, patrol aborted and drone returning to dock, 22:23.",
+    "by": "R07"
+   }
+  ],
+  "linked_to": "A-007"
+ }
+]
