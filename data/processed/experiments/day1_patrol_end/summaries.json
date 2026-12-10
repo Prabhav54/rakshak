@@ -1,0 +1,346 @@
+{
+ "windows": [
+  {
+   "level": "window",
+   "from": "00:00",
+   "to": "00:05",
+   "text": "Person in dark hoodie spotted at main gate; White car spotted on driveway",
+   "frame_ids": [
+    "day1-00003",
+    "day1-00054"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "08:10",
+   "to": "08:15",
+   "text": "Red car spotted on street; White Tesla Model 3 spotted on driveway; Blue Ford F150 entered through the main gate; Gate open; Anita (resident) spotted on driveway",
+   "frame_ids": [
+    "day1-00089",
+    "day1-00095",
+    "day1-00128",
+    "day1-00128",
+    "day1-00137"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "08:15",
+   "to": "08:20",
+   "text": "Blue Ford F150 spotted on driveway",
+   "frame_ids": [
+    "day1-00179"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "08:20",
+   "to": "08:25",
+   "text": "White Tesla Model 3 left through the main gate; Blue Ford F150 spotted at garage",
+   "frame_ids": [
+    "day1-00212",
+    "day1-00224"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "11:00",
+   "to": "11:05",
+   "text": "Gate closed; Blue Ford F150 spotted at garage; Person in blue uniform spotted at pool",
+   "frame_ids": [
+    "day1-00278",
+    "day1-00286",
+    "day1-00307"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "11:55",
+   "to": "12:00",
+   "text": "Blue Ford F150 spotted at garage",
+   "frame_ids": [
+    "day1-00465"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "12:00",
+   "to": "12:05",
+   "text": "Blue Ford F150 left through the main gate; Gate open",
+   "frame_ids": [
+    "day1-00534",
+    "day1-00534"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "12:10",
+   "to": "12:15",
+   "text": "Gate closed",
+   "frame_ids": [
+    "day1-00612"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "14:05",
+   "to": "14:10",
+   "text": "White van spotted on street; Person in yellow vest spotted on front porch; Package left on front porch",
+   "frame_ids": [
+    "day1-00662",
+    "day1-00674",
+    "day1-00674"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "14:10",
+   "to": "14:15",
+   "text": "Person in yellow vest left through the main gate",
+   "frame_ids": [
+    "day1-00701"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "15:05",
+   "to": "15:10",
+   "text": "Grey car spotted on street",
+   "frame_ids": [
+    "day1-00835"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "15:15",
+   "to": "15:20",
+   "text": "Person in grey jacket spotted at main gate",
+   "frame_ids": [
+    "day1-00991"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "15:20",
+   "to": "15:25",
+   "text": "Person in grey jacket spotted on front porch; Brown package carried by person in grey jacket on front porch",
+   "frame_ids": [
+    "day1-01006",
+    "day1-01006"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "15:45",
+   "to": "15:50",
+   "text": "Grey car spotted on street",
+   "frame_ids": [
+    "day1-01151"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "17:35",
+   "to": "17:40",
+   "text": "Person in green helmet spotted on street; Rahul (resident) spotted in backyard; Blue Ford F150 spotted at main gate; Gate open; Blue Ford F150 entered through the main gate",
+   "frame_ids": [
+    "day1-01294",
+    "day1-01315",
+    "day1-01333",
+    "day1-01333",
+    "day1-01334"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "17:40",
+   "to": "17:45",
+   "text": "Blue Ford F150 spotted on driveway",
+   "frame_ids": [
+    "day1-01384"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "17:45",
+   "to": "17:50",
+   "text": "White Tesla Model 3 entered through the main gate; Blue Ford F150 spotted at garage; Gate closed",
+   "frame_ids": [
+    "day1-01420",
+    "day1-01432",
+    "day1-01465"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "17:50",
+   "to": "17:55",
+   "text": "White Tesla Model 3 spotted on driveway",
+   "frame_ids": [
+    "day1-01471"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "21:30",
+   "to": "21:35",
+   "text": "White Tesla Model 3 spotted on driveway; Blue Ford F150 spotted at garage",
+   "frame_ids": [
+    "day1-01500",
+    "day1-01506"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "21:35",
+   "to": "21:40",
+   "text": "Unclear shape at north fence, re-scan requested; Deer spotted at north fence",
+   "frame_ids": [
+    "day1-01608",
+    "day1-V02-001"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "21:40",
+   "to": "21:45",
+   "text": "Brown deer spotted in backyard",
+   "frame_ids": [
+    "day1-01650"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "22:10",
+   "to": "22:15",
+   "text": "Gate open; White Tesla Model 3 spotted on driveway; Blue Ford F150 spotted at garage",
+   "frame_ids": [
+    "day1-01685",
+    "day1-01694",
+    "day1-01700"
+   ]
+  },
+  {
+   "level": "window",
+   "from": "22:15",
+   "to": "22:20",
+   "text": "Smoke spotted at garage",
+   "frame_ids": [
+    "day1-01790"
+   ]
+  }
+ ],
+ "missions": [
+  {
+   "level": "mission",
+   "mission_id": "P01",
+   "from": "00:00",
+   "to": "00:06",
+   "text": "During mission P01 from 00:00 to 00:06, an unknown person in a dark hoodie was observed standing and dwelling at the main gate between 00:00 and 00:03. A resident White Tesla Model 3 was noted parked in the driveway at 00:04. Routine checks were also completed at the garage door and pool cover by 00:06.",
+   "by": "llm",
+   "alert_ids": [
+    "A-001"
+   ]
+  },
+  {
+   "level": "mission",
+   "mission_id": "P02",
+   "from": "08:10",
+   "to": "08:25",
+   "text": "During mission P02 from 08:10 to 08:25, a resident White Tesla Model 3 departed through the main gate at 08:20 while resident Anita was walking in the driveway. The handyman's Blue Ford F150 entered at 08:13 and parked by the garage. Additionally, an unknown Red car was briefly observed passing on the street at 08:10.",
+   "by": "llm",
+   "alert_ids": []
+  },
+  {
+   "level": "mission",
+   "mission_id": "P03",
+   "from": "11:00",
+   "to": "11:14",
+   "text": "During mission P03 from 11:00 to 11:14, the main gate was set to closed and the handyman's Blue Ford F150 remained parked at the garage. An expected pool maintenance worker in a blue uniform was observed working at the pool from 11:02 to 11:10. Additionally, a white plastic bag was briefly observed on the front lawn at 11:05.",
+   "by": "llm",
+   "alert_ids": []
+  },
+  {
+   "level": "mission",
+   "mission_id": "P04",
+   "from": "11:58",
+   "to": "12:11",
+   "text": "During mission P04 from 11:58 to 12:11, the handyman's Blue Ford F150 was observed dwelling at the garage before departing through the main gate at 12:04. The main gate opened for the vehicle's departure and was subsequently closed at 12:11.",
+   "by": "llm",
+   "alert_ids": []
+  },
+  {
+   "level": "mission",
+   "mission_id": "P05",
+   "from": "14:05",
+   "to": "14:15",
+   "text": "During mission P05 from 14:05 to 14:15, a White van parked on the street at 14:08. A Person in yellow vest delivered a Brown package to the front porch at 14:09 before exiting through the main gate at 14:11. The Brown package remained on the front porch at the end of the mission.",
+   "by": "llm",
+   "alert_ids": []
+  },
+  {
+   "level": "mission",
+   "mission_id": "P06",
+   "from": "15:00",
+   "to": "15:29",
+   "text": "During mission P06, an unknown Grey car was observed passing on the street at 15:06 and 15:23. At 15:19, an unknown Person in grey jacket entered through the main gate, removed the Brown package from the front porch at 15:21, and departed with it through the main gate at 15:23.",
+   "by": "llm",
+   "alert_ids": [
+    "A-002",
+    "L-001"
+   ]
+  },
+  {
+   "level": "mission",
+   "mission_id": "P07",
+   "from": "15:45",
+   "to": "15:59",
+   "text": "P07: Grey car spotted on street, 15:48.. Alerts: GPS signal lost, drone holding position, 15:53.",
+   "by": "fallback",
+   "alert_ids": [
+    "A-003"
+   ]
+  },
+  {
+   "level": "mission",
+   "mission_id": "P08",
+   "from": "17:35",
+   "to": "17:51",
+   "text": "During mission P08 from 17:35 to 17:51, a person in green helmet passed on the street while resident Rahul was working in the backyard. The handyman's Blue Ford F150 entered through the main gate at 17:38 and parked at the garage, followed by the resident White Tesla Model 3 entering at 17:45. The main gate was closed at 17:49.",
+   "by": "llm",
+   "alert_ids": [
+    "L-002"
+   ]
+  },
+  {
+   "level": "mission",
+   "mission_id": "P09",
+   "from": "21:30",
+   "to": "21:45",
+   "text": "During mission P09 from 21:30 to 21:45, the resident White Tesla Model 3 remained parked in the driveway and the handyman's Blue Ford F150 was parked at the garage. A brown deer was observed moving along the north perimeter fence at 21:39 before entering the backyard to graze at 21:43. Routine checks were also completed at the pool cover.",
+   "by": "llm",
+   "alert_ids": [
+    "A-004",
+    "A-005"
+   ]
+  },
+  {
+   "level": "mission",
+   "mission_id": "P10",
+   "from": "22:10",
+   "to": "22:23",
+   "text": "P10: Gate open, 22:10.; White Tesla Model 3 spotted on driveway, 22:10.; Blue Ford F150 spotted at garage, 22:11.; Smoke spotted at garage, 22:18.. Alerts: Main gate open after hours, 22:10.; Smoke near the garage, 22:18.; Wind 10.1 m/s, patrol aborted and drone returning to dock, 22:23.",
+   "by": "fallback",
+   "alert_ids": [
+    "A-006",
+    "A-007",
+    "A-008"
+   ]
+  }
+ ],
+ "day": {
+  "digest": "P01 (00:00-00:06): During mission P01 from 00:00 to 00:06, an unknown person in a dark hoodie was observed standing and dwelling at the main gate between 00:00 and 00:03. A resident White Tesla Model 3 was noted parked in the driveway at 00:04. Routine checks were also completed at the garage door and pool cover by 00:06.\nP02 (08:10-08:25): During mission P02 from 08:10 to 08:25, a resident White Tesla Model 3 departed through the main gate at 08:20 while resident Anita was walking in the driveway. The handyman's Blue Ford F150 entered at 08:13 and parked by the garage. Additionally, an unknown Red car was briefly observed passing on the street at 08:10.\nP03 (11:00-11:14): During mission P03 from 11:00 to 11:14, the main gate was set to closed and the handyman's Blue Ford F150 remained parked at the garage. An expected pool maintenance worker in a blue uniform was observed working at the pool from 11:02 to 11:10. Additionally, a white plastic bag was briefly observed on the front lawn at 11:05.\nP04 (11:58-12:11): During mission P04 from 11:58 to 12:11, the handyman's Blue Ford F150 was observed dwelling at the garage before departing through the main gate at 12:04. The main gate opened for the vehicle's departure and was subsequently closed at 12:11.\nP05 (14:05-14:15): During mission P05 from 14:05 to 14:15, a White van parked on the street at 14:08. A Person in yellow vest delivered a Brown package to the front porch at 14:09 before exiting through the main gate at 14:11. The Brown package remained on the front porch at the end of the mission.\nP06 (15:00-15:29): During mission P06, an unknown Grey car was observed passing on the street at 15:06 and 15:23. At 15:19, an unknown Person in grey jacket entered through the main gate, removed the Brown package from the front porch at 15:21, and departed with it through the main gate at 15:23.\nP07 (15:45-15:59): P07: Grey car spotted on street, 15:48.. Alerts: GPS signal lost, drone holding position, 15:53.\nP08 (17:35-17:51): During mission P08 from 17:35 to 17:51, a person in green helmet passed on the street while resident Rahul was working in the backyard. The handyman's Blue Ford F150 entered through the main gate at 17:38 and parked at the garage, followed by the resident White Tesla Model 3 entering at 17:45. The main gate was closed at 17:49.\nP09 (21:30-21:45): During mission P09 from 21:30 to 21:45, the resident White Tesla Model 3 remained parked in the driveway and the handyman's Blue Ford F150 was parked at the garage. A brown deer was observed moving along the north perimeter fence at 21:39 before entering the backyard to graze at 21:43. Routine checks were also completed at the pool cover.\nP10 (22:10-22:23): P10: Gate open, 22:10.; White Tesla Model 3 spotted on driveway, 22:10.; Blue Ford F150 spotted at garage, 22:11.; Smoke spotted at garage, 22:18.. Alerts: Main gate open after hours, 22:10.; Smoke near the garage, 22:18.; Wind 10.1 m/s, patrol aborted and drone returning to dock, 22:23.",
+  "one_sentence": "10 patrols on 2026-12-08 logged 20 entities and raised 10 alerts, 5 of them critical or emergency.",
+  "model": "fallback"
+ }
+}

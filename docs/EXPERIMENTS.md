@@ -218,3 +218,26 @@ Flag REID_V2=1, off in the shipped runs. Rules only (no reasoner calls), so only
 - Rahul's first frame says only "Man w/ glasses watering plants"; nothing ties it to him, so it still alerts.
 - Not shipped yet: the full day3 run with the reasoner needs 13 more Flash calls and today's quota is spent.
   Because v2 was designed after seeing day3, its day3 numbers are no longer a held-out result.
+
+## E11. When to call the reasoner: on events vs only at patrol end (B2, day1, 2026-12-10)
+Same day, same model pinned (gemini-3.6-flash), reasoner v3, perception v2. "Event-triggered" (shipped) also
+calls the reasoner mid-patrol when something worth a look happens (package left or removed, a repeat
+passer, tailgate, a return); "patrol end" calls it once per patrol.
+
+| | Reasoner calls | Prompt chars | Found | Precision | Recall | Theft alert after it happened | Casing |
+|---|---|---|---|---|---|---|---|
+| Event-triggered (shipped) | 14 (14 ok) | 85,834 | 11/11 | 100% | 100% | 70 s | 25 s after the window opened |
+| Patrol end only | 10 (8 ok) | 74,828 | 10/11 | 91% | 91% | 585 s | 2 h late (17:51), scored as a miss |
+
+- 4 extra calls (+40%) buy a theft alert ~8 minutes sooner. That is the trade the design makes.
+- Caveat, stated plainly: 2 of the 10 patrol-end calls (P07 15:59, P10 22:23) failed with 429 (the model's
+  daily quota ran out mid-run). P07 is the patrol where the casing pattern would normally be reviewed, so the
+  casing row is not a fair comparison; the theft row is (its patrol's call succeeded).
+- The shipped day1 now scores 11/11 with no false positives or duplicates (was 10/11, 1 false positive, under
+  reasoner v2 and perception v1). Day1 is in-distribution; see E10 for the held-out day.
+
+## Quota note (2026-12-10)
+Day2 was re-run on gemini-3.5-flash and got 429 on 5 of 8 reasoner calls; a retry on gemini-3.8-flash got
+429 from the first call although only 13 of its 20 daily requests were used. The site therefore keeps the last
+complete day2 run (reasoner on Flash-Lite, 7 of 7 calls ok, 3 of 3 alerts). Re-running day2 on reasoner v3
+and the 3-run variance check (B5) wait for the next quota day.

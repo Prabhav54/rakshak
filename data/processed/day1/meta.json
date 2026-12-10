@@ -8,7 +8,13 @@
  "use_llm": true,
  "use_reasoner": true,
  "perceived_by": {
-  "gemini-3.1-flash-lite": 1846
+  "gemini-3.1-flash-lite": 1840,
+  "gemini-3.5-flash-lite": 6
  },
- "elapsed_s": 28.7
+ "elapsed_s": 421.0,
+ "reasoner_calls": 14,
+ "reasoner_prompt_chars": 85834,
+ "reasoner_models": [
+  "gemini-3.6-flash"
+ ]
 }

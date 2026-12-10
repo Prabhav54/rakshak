@@ -116,7 +116,7 @@ def run_loop(scenario: str, question: str, history: list[dict] | None, model: st
                           "result": short(result), "latency_ms": int((time.time() - t0) * 1000),
                           "llm_latency_ms": meta["latency_ms"]})
             parts.append(types.Part.from_function_response(name=call.name, response={"result": result}))
-        contents.append(types.Content(role="tool", parts=parts))
+        contents.append(types.Content(role="user", parts=parts))
     if text is None:
         text = "I ran out of steps before reaching a confident answer. Try asking more specifically."
     text, cited, bad = check_citations(scenario, text)

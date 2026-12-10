@@ -785,7 +785,7 @@
    "parent_mission": "P01"
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-V01-030",
@@ -857,7 +857,7 @@
    "parent_mission": "P01"
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-V01-033",
@@ -881,7 +881,7 @@
    "parent_mission": "P01"
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-V01-034",
@@ -929,7 +929,7 @@
    "parent_mission": "P01"
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-V01-036",
@@ -953,7 +953,7 @@
    "parent_mission": "P01"
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-V01-037",
@@ -1001,7 +1001,7 @@
    "parent_mission": "P01"
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-V01-039",
@@ -1073,7 +1073,7 @@
    "parent_mission": "P01"
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-V01-042",
@@ -1121,7 +1121,7 @@
    "parent_mission": "P01"
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-V01-044",
@@ -1145,7 +1145,7 @@
    "parent_mission": "P01"
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-V01-045",
@@ -1217,7 +1217,7 @@
    "parent_mission": "P01"
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-V01-048",
@@ -1241,7 +1241,7 @@
    "parent_mission": "P01"
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-00053",
@@ -1517,7 +1517,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-00065",
@@ -1563,7 +1563,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-00067",
@@ -1655,7 +1655,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-00071",
@@ -1678,7 +1678,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-00072",
@@ -1724,7 +1724,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-00074",
@@ -1908,7 +1908,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-00082",
@@ -1931,7 +1931,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-00083",
@@ -34361,7 +34361,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-01493",
@@ -34384,7 +34384,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-01494",
@@ -34476,7 +34476,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-01498",
@@ -34821,7 +34821,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-01513",
@@ -34913,7 +34913,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-01517",
@@ -34982,7 +34982,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-01520",
@@ -35028,7 +35028,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-01522",
@@ -35051,7 +35051,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-01523",
@@ -35833,7 +35833,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-01557",
@@ -35902,7 +35902,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-01560",
@@ -35925,7 +35925,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-01561",
@@ -36017,7 +36017,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-01565",
@@ -36040,7 +36040,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-01566",
@@ -36615,7 +36615,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-01591",
@@ -36799,7 +36799,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-01599",
@@ -36822,7 +36822,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-01600",
@@ -36891,7 +36891,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-01603",
@@ -36914,7 +36914,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-01604",
@@ -36937,7 +36937,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-01605",
@@ -37472,7 +37472,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-01628",
@@ -37909,7 +37909,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-01647",
@@ -37932,7 +37932,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-01648",
@@ -37955,7 +37955,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-01649",
@@ -38484,7 +38484,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-01672",
@@ -38530,7 +38530,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-01674",
@@ -38691,7 +38691,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-01681",
@@ -38783,7 +38783,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-01685",
@@ -38944,7 +38944,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-01692",
@@ -38990,7 +38990,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-01694",
@@ -39289,7 +39289,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-01707",
@@ -39404,7 +39404,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-01712",
@@ -39496,7 +39496,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-01716",
@@ -39542,7 +39542,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-01718",
@@ -40002,7 +40002,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-01738",
@@ -40370,7 +40370,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-01754",
@@ -40393,7 +40393,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-01755",
@@ -40416,7 +40416,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-01756",
@@ -40462,7 +40462,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-01758",
@@ -40508,7 +40508,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-01760",
@@ -40531,7 +40531,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-01761",
@@ -41014,7 +41014,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-01782",
@@ -41405,7 +41405,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-01799",
@@ -41428,7 +41428,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-01800",
@@ -41520,7 +41520,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-01804",
@@ -41566,7 +41566,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-01806",
@@ -42049,7 +42049,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-01827",
@@ -42095,7 +42095,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-01829",
@@ -42463,7 +42463,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-01845",
@@ -42486,7 +42486,7 @@
    "gps_ok": true
   },
   "lighting": "night",
-  "visibility": "good"
+  "visibility": "poor"
  },
  {
   "frame_id": "day1-01846",

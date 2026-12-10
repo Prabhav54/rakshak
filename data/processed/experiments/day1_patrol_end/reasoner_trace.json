@@ -1,0 +1,173 @@
+[
+ {
+  "mission_id": "P01",
+  "trigger": "patrol_end",
+  "ts": "2026-12-08T00:06:50",
+  "prompt_chars": 3809,
+  "ok": true,
+  "model": "gemini-3.6-flash",
+  "cached": true,
+  "raw": [],
+  "summary": "During mission P01 from 00:00 to 00:06, an unknown person in a dark hoodie was observed standing and dwelling at the main gate between 00:00 and 00:03. A resident White Tesla Model 3 was noted parked in the driveway at 00:04. Routine checks were also completed at the garage door and pool cover by 00:06.",
+  "dropped": [],
+  "published": []
+ },
+ {
+  "mission_id": "P02",
+  "trigger": "patrol_end",
+  "ts": "2026-12-08T08:25:50",
+  "prompt_chars": 5349,
+  "ok": true,
+  "model": "gemini-3.6-flash",
+  "cached": true,
+  "raw": [],
+  "summary": "During mission P02 from 08:10 to 08:25, a resident White Tesla Model 3 departed through the main gate at 08:20 while resident Anita was walking in the driveway. The handyman's Blue Ford F150 entered at 08:13 and parked by the garage. Additionally, an unknown Red car was briefly observed passing on the street at 08:10.",
+  "dropped": [],
+  "published": []
+ },
+ {
+  "mission_id": "P03",
+  "trigger": "patrol_end",
+  "ts": "2026-12-08T11:14:50",
+  "prompt_chars": 5664,
+  "ok": true,
+  "model": "gemini-3.6-flash",
+  "cached": true,
+  "raw": [],
+  "summary": "During mission P03 from 11:00 to 11:14, the main gate was set to closed and the handyman's Blue Ford F150 remained parked at the garage. An expected pool maintenance worker in a blue uniform was observed working at the pool from 11:02 to 11:10. Additionally, a white plastic bag was briefly observed on the front lawn at 11:05.",
+  "dropped": [],
+  "published": []
+ },
+ {
+  "mission_id": "P04",
+  "trigger": "patrol_end",
+  "ts": "2026-12-08T12:11:50",
+  "prompt_chars": 6007,
+  "ok": true,
+  "model": "gemini-3.6-flash",
+  "cached": true,
+  "raw": [],
+  "summary": "During mission P04 from 11:58 to 12:11, the handyman's Blue Ford F150 was observed dwelling at the garage before departing through the main gate at 12:04. The main gate opened for the vehicle's departure and was subsequently closed at 12:11.",
+  "dropped": [],
+  "published": []
+ },
+ {
+  "mission_id": "P05",
+  "trigger": "patrol_end",
+  "ts": "2026-12-08T14:15:50",
+  "prompt_chars": 6848,
+  "ok": true,
+  "model": "gemini-3.6-flash",
+  "cached": true,
+  "raw": [],
+  "summary": "During mission P05 from 14:05 to 14:15, a White van parked on the street at 14:08. A Person in yellow vest delivered a Brown package to the front porch at 14:09 before exiting through the main gate at 14:11. The Brown package remained on the front porch at the end of the mission.",
+  "dropped": [],
+  "published": []
+ },
+ {
+  "mission_id": "P06",
+  "trigger": "patrol_end",
+  "ts": "2026-12-08T15:29:45",
+  "prompt_chars": 7996,
+  "ok": true,
+  "model": "gemini-3.6-flash",
+  "latency_ms": 7052,
+  "in_tokens": 2982,
+  "out_tokens": 325,
+  "cached": false,
+  "raw": [
+   {
+    "kind": "package_theft",
+    "severity": "CRITICAL",
+    "zone": "front_porch",
+    "message": "Package taken from front porch by unknown person, 15:21.",
+    "evidence_frame_ids": [
+     "day1-00674",
+     "day1-01006",
+     "day1-01007",
+     "day1-01033"
+    ],
+    "entity_ids": [
+     "P-005",
+     "O-006"
+    ],
+    "confidence": 0.95,
+    "recommendation": "Notify residents immediately and share camera footage with law enforcement.",
+    "reasoning": "A brown package left at the front porch during mission P05 was picked up and taken off-site by an unknown person in a grey jacket at 15:21."
+   }
+  ],
+  "summary": "During mission P06, an unknown Grey car was observed passing on the street at 15:06 and 15:23. At 15:19, an unknown Person in grey jacket entered through the main gate, removed the Brown package from the front porch at 15:21, and departed with it through the main gate at 15:23.",
+  "dropped": [],
+  "published": [
+   "L-001"
+  ]
+ },
+ {
+  "mission_id": "P07",
+  "trigger": "patrol_end",
+  "ts": "2026-12-08T15:59:50",
+  "prompt_chars": 8207,
+  "ok": false,
+  "error": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g"
+ },
+ {
+  "mission_id": "P08",
+  "trigger": "patrol_end",
+  "ts": "2026-12-08T17:51:50",
+  "prompt_chars": 9372,
+  "ok": true,
+  "model": "gemini-3.6-flash",
+  "latency_ms": 11552,
+  "in_tokens": 3578,
+  "out_tokens": 312,
+  "cached": false,
+  "raw": [
+   {
+    "kind": "casing",
+    "severity": "WARNING",
+    "zone": "street",
+    "message": "Unknown grey car passed street three times within an hour, 15:48.",
+    "evidence_frame_ids": [
+     "day1-00835",
+     "day1-01039",
+     "day1-01151"
+    ],
+    "entity_ids": [
+     "V-005"
+    ],
+    "confidence": 0.9,
+    "recommendation": "Monitor street zone for returning unknown vehicle.",
+    "reasoning": "Grey car V-005 logged three distinct street passes at 15:06, 15:23, and 15:48, meeting casing criteria."
+   }
+  ],
+  "summary": "During mission P08 from 17:35 to 17:51, a person in green helmet passed on the street while resident Rahul was working in the backyard. The handyman's Blue Ford F150 entered through the main gate at 17:38 and parked at the garage, followed by the resident White Tesla Model 3 entering at 17:45. The main gate was closed at 17:49.",
+  "dropped": [],
+  "published": [
+   "L-002"
+  ]
+ },
+ {
+  "mission_id": "P09",
+  "trigger": "patrol_end",
+  "ts": "2026-12-08T21:45:50",
+  "prompt_chars": 10359,
+  "ok": true,
+  "model": "gemini-3.6-flash",
+  "latency_ms": 5893,
+  "in_tokens": 3962,
+  "out_tokens": 100,
+  "cached": false,
+  "raw": [],
+  "summary": "During mission P09 from 21:30 to 21:45, the resident White Tesla Model 3 remained parked in the driveway and the handyman's Blue Ford F150 was parked at the garage. A brown deer was observed moving along the north perimeter fence at 21:39 before entering the backyard to graze at 21:43. Routine checks were also completed at the pool cover.",
+  "dropped": [],
+  "published": []
+ },
+ {
+  "mission_id": "P10",
+  "trigger": "patrol_end",
+  "ts": "2026-12-08T22:23:35",
+  "prompt_chars": 11217,
+  "ok": false,
+  "error": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g"
+ }
+]

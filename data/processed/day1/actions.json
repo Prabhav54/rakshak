@@ -11,31 +11,31 @@
  {
   "ts": "2026-12-08T00:03:10",
   "type": "notify",
-  "alert_id": "A-002",
+  "alert_id": "A-001",
   "text": "Notified owner and on-call guard: Person loitering at main gate, 00:03."
  },
  {
   "ts": "2026-12-08T15:29:30",
   "type": "notify",
-  "alert_id": "A-003",
+  "alert_id": "A-002",
   "text": "Notified owner and on-call guard: Battery at 24.9%, drone returning to dock, 15:29."
  },
  {
   "ts": "2026-12-08T15:53:00",
   "type": "notify",
-  "alert_id": "A-004",
+  "alert_id": "A-003",
   "text": "Notified owner and on-call guard: GPS signal lost, drone holding position, 15:53."
  },
  {
   "ts": "2026-12-08T21:38:00",
   "type": "notify",
-  "alert_id": "A-005",
+  "alert_id": "A-004",
   "text": "Notified owner and on-call guard: Drone left the geofence, 21:38."
  },
  {
   "ts": "2026-12-08T21:39:40",
   "type": "rescan",
-  "alert_id": "A-006",
+  "alert_id": "A-005",
   "mission_id": "V02",
   "zone": "perimeter_fence_north",
   "frames": 6,
@@ -44,19 +44,19 @@
  {
   "ts": "2026-12-08T22:10:10",
   "type": "notify",
-  "alert_id": "A-007",
+  "alert_id": "A-006",
   "text": "Notified owner and on-call guard: Main gate open after hours, 22:10."
  },
  {
   "ts": "2026-12-08T22:18:55",
   "type": "notify",
-  "alert_id": "A-008",
+  "alert_id": "A-007",
   "text": "Notified owner and on-call guard: Smoke near the garage, 22:18."
  },
  {
   "ts": "2026-12-08T22:23:20",
   "type": "notify",
-  "alert_id": "A-009",
+  "alert_id": "A-008",
   "text": "Notified owner and on-call guard: Wind 10.1 m/s, patrol aborted and drone returning to dock, 22:23."
  }
 ]

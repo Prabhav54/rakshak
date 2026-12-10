@@ -45,7 +45,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.9
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -74,7 +74,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.9
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -103,7 +103,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.9
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -132,7 +132,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.9
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -161,7 +161,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.8
+    "confidence": 0.9
    },
    {
     "label": "gate",
@@ -173,7 +173,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.8
+    "confidence": 0.9
    }
   ],
   "lighting": "night",
@@ -203,7 +203,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.8
+    "confidence": 0.9
    },
    {
     "label": "gate",
@@ -215,7 +215,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.8
+    "confidence": 0.9
    }
   ],
   "lighting": "night",
@@ -245,7 +245,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.9
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -274,7 +274,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.8
+    "confidence": 0.9
    },
    {
     "label": "gate",
@@ -286,7 +286,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.8
+    "confidence": 0.9
    }
   ],
   "lighting": "night",
@@ -316,7 +316,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.9
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -345,7 +345,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.8
+    "confidence": 0.9
    },
    {
     "label": "gate",
@@ -357,7 +357,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.8
+    "confidence": 0.9
    }
   ],
   "lighting": "night",
@@ -387,7 +387,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.9
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -416,7 +416,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.9
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -445,7 +445,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.8
+    "confidence": 0.9
    },
    {
     "label": "gate",
@@ -457,7 +457,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.8
+    "confidence": 0.9
    }
   ],
   "lighting": "night",
@@ -487,7 +487,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.9
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -516,7 +516,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.8
+    "confidence": 0.9
    },
    {
     "label": "gate",
@@ -528,7 +528,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.8
+    "confidence": 0.9
    }
   ],
   "lighting": "night",
@@ -558,7 +558,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.9
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -587,7 +587,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.8
+    "confidence": 0.9
    },
    {
     "label": "gate",
@@ -599,7 +599,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.8
+    "confidence": 0.9
    }
   ],
   "lighting": "night",
@@ -629,7 +629,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.9
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -658,7 +658,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.9
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -687,7 +687,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.8
+    "confidence": 0.9
    },
    {
     "label": "gate",
@@ -699,7 +699,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.8
+    "confidence": 0.9
    }
   ],
   "lighting": "night",
@@ -729,7 +729,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.9
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -758,7 +758,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.9
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -787,7 +787,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.8
+    "confidence": 0.9
    },
    {
     "label": "gate",
@@ -799,7 +799,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.8
+    "confidence": 0.9
    }
   ],
   "lighting": "night",
@@ -829,7 +829,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.9
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -858,7 +858,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.8
+    "confidence": 0.9
    },
    {
     "label": "gate",
@@ -870,7 +870,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.8
+    "confidence": 0.9
    }
   ],
   "lighting": "night",
@@ -900,7 +900,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.8
+    "confidence": 0.9
    },
    {
     "label": "gate",
@@ -912,7 +912,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.8
+    "confidence": 0.9
    }
   ],
   "lighting": "night",
@@ -942,7 +942,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.9
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -971,7 +971,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.8
+    "confidence": 0.9
    },
    {
     "label": "gate",
@@ -983,7 +983,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.8
+    "confidence": 0.9
    }
   ],
   "lighting": "night",
@@ -1013,7 +1013,7 @@
     "plate": null,
     "action": "tampering",
     "state": null,
-    "confidence": 0.9
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -1042,7 +1042,7 @@
     "plate": null,
     "action": "tampering",
     "state": null,
-    "confidence": 0.9
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -1087,7 +1087,7 @@
    }
   ],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: Hooded person rattling the main gate.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
@@ -1113,7 +1113,7 @@
     "plate": null,
     "action": "tampering",
     "state": null,
-    "confidence": 0.9
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -1142,7 +1142,7 @@
     "plate": null,
     "action": "tampering",
     "state": null,
-    "confidence": 0.9
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -1187,7 +1187,7 @@
    }
   ],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: Hooded person rattling the main gate.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
@@ -1229,7 +1229,7 @@
    }
   ],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: Hooded person rattling the main gate.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
@@ -1255,7 +1255,7 @@
     "plate": null,
     "action": "tampering",
     "state": null,
-    "confidence": 0.9
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -1300,7 +1300,7 @@
    }
   ],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: Hooded person rattling the main gate.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
@@ -1342,7 +1342,7 @@
    }
   ],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: Hooded person rattling the main gate.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
@@ -1368,7 +1368,7 @@
     "plate": null,
     "action": "tampering",
     "state": null,
-    "confidence": 0.9
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -1413,7 +1413,7 @@
    }
   ],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: Hooded person rattling the main gate.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
@@ -1439,7 +1439,7 @@
     "plate": null,
     "action": "tampering",
     "state": null,
-    "confidence": 0.9
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -1468,7 +1468,7 @@
     "plate": null,
     "action": "tampering",
     "state": null,
-    "confidence": 0.9
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -1513,7 +1513,7 @@
    }
   ],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: Hooded person rattling the main gate.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
@@ -1539,7 +1539,7 @@
     "plate": null,
     "action": "tampering",
     "state": null,
-    "confidence": 0.9
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -1584,7 +1584,7 @@
    }
   ],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: Hooded person rattling the main gate.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
@@ -1626,7 +1626,7 @@
    }
   ],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: Hooded person rattling the main gate.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
@@ -1652,7 +1652,7 @@
     "plate": null,
     "action": "tampering",
     "state": null,
-    "confidence": 0.9
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -1681,7 +1681,7 @@
     "plate": null,
     "action": "tampering",
     "state": null,
-    "confidence": 0.9
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -1726,7 +1726,7 @@
    }
   ],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: Hooded person rattling the main gate.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
@@ -1768,7 +1768,7 @@
    }
   ],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: Hooded person rattling the main gate.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
@@ -1802,13 +1802,13 @@
     "label": "car",
     "kind": "vehicle",
     "color": "white",
-    "make": "Tesla",
+    "make": null,
     "model": null,
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -1831,13 +1831,13 @@
     "label": "car",
     "kind": "vehicle",
     "color": "white",
-    "make": "Tesla",
+    "make": null,
     "model": null,
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -1860,13 +1860,13 @@
     "label": "car",
     "kind": "vehicle",
     "color": "white",
-    "make": "Tesla",
+    "make": null,
     "model": null,
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -1895,7 +1895,7 @@
     "plate": "MH12 RK 4471",
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -1924,7 +1924,7 @@
     "plate": "MH12 RK 4471",
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -1947,13 +1947,13 @@
     "label": "car",
     "kind": "vehicle",
     "color": "white",
-    "make": "Tesla",
+    "make": null,
     "model": null,
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -1996,7 +1996,7 @@
     "plate": null,
     "action": "unknown",
     "state": "closed",
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -2025,7 +2025,7 @@
     "plate": null,
     "action": "unknown",
     "state": "closed",
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -2059,7 +2059,7 @@
   "source": "scripted",
   "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: Porch empty.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": []
@@ -2087,7 +2087,7 @@
   "source": "scripted",
   "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: Lawn empty, sprinklers off.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": []
@@ -2143,7 +2143,7 @@
   "source": "scripted",
   "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: West fence intact, no movement.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": []
@@ -2157,7 +2157,7 @@
   "source": "scripted",
   "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: West fence intact, no movement.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": []
@@ -2185,7 +2185,7 @@
   "source": "scripted",
   "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: No movement in the backyard.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": []
@@ -2253,12 +2253,27 @@
   "mission_id": "P01",
   "zone": "pool",
   "source": "scripted",
-  "objects": [],
+  "objects": [
+   {
+    "label": "pool cover",
+    "kind": "object",
+    "color": null,
+    "make": null,
+    "model": null,
+    "clothing": null,
+    "plate": null,
+    "action": "unknown",
+    "state": "off",
+    "confidence": 0.8
+   }
+  ],
   "lighting": "night",
   "visibility": "good",
   "raw_description": "IR night view: Pool area empty, cover off.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": []
+  "entity_ids": [
+   "O-003"
+  ]
  },
  {
   "frame_id": "day1-00079",
@@ -2281,12 +2296,27 @@
   "mission_id": "P01",
   "zone": "pool",
   "source": "scripted",
-  "objects": [],
+  "objects": [
+   {
+    "label": "pool cover",
+    "kind": "object",
+    "color": null,
+    "make": null,
+    "model": null,
+    "clothing": null,
+    "plate": null,
+    "action": "unknown",
+    "state": "off",
+    "confidence": 0.8
+   }
+  ],
   "lighting": "night",
   "visibility": "good",
   "raw_description": "IR night view: Pool area empty, cover off.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": []
+  "entity_ids": [
+   "O-003"
+  ]
  },
  {
   "frame_id": "day1-00081",
@@ -2297,7 +2327,7 @@
   "source": "scripted",
   "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: Area clear.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": []
@@ -2309,27 +2339,12 @@
   "mission_id": "P01",
   "zone": "dock",
   "source": "scripted",
-  "objects": [
-   {
-    "label": "dock lid",
-    "kind": "object",
-    "color": null,
-    "make": null,
-    "model": null,
-    "clothing": null,
-    "plate": null,
-    "action": "unknown",
-    "state": "open",
-    "confidence": 1.0
-   }
-  ],
+  "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: Dock lid open, pad clear.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": [
-   "O-003"
-  ]
+  "entity_ids": []
  },
  {
   "frame_id": "day1-00083",
@@ -2800,27 +2815,12 @@
   "mission_id": "P02",
   "zone": "garage",
   "source": "scripted",
-  "objects": [
-   {
-    "label": "garage door",
-    "kind": "object",
-    "color": null,
-    "make": null,
-    "model": null,
-    "clothing": null,
-    "plate": null,
-    "action": "unknown",
-    "state": "closed",
-    "confidence": 1.0
-   }
-  ],
+  "objects": [],
   "lighting": "day",
   "visibility": "good",
   "raw_description": "Garage door closed, area clear.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": [
-   "O-002"
-  ]
+  "entity_ids": []
  },
  {
   "frame_id": "day1-00102",
@@ -2829,27 +2829,12 @@
   "mission_id": "P02",
   "zone": "garage",
   "source": "scripted",
-  "objects": [
-   {
-    "label": "garage door",
-    "kind": "object",
-    "color": null,
-    "make": null,
-    "model": null,
-    "clothing": null,
-    "plate": null,
-    "action": "unknown",
-    "state": "closed",
-    "confidence": 1.0
-   }
-  ],
+  "objects": [],
   "lighting": "day",
   "visibility": "good",
   "raw_description": "Garage door closed, area clear.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": [
-   "O-002"
-  ]
+  "entity_ids": []
  },
  {
   "frame_id": "day1-00103",
@@ -3219,7 +3204,7 @@
     "plate": null,
     "action": "moving",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "gate",
@@ -3231,7 +3216,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -3261,7 +3246,7 @@
     "plate": null,
     "action": "entering",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "gate",
@@ -3273,7 +3258,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -3303,7 +3288,7 @@
     "plate": null,
     "action": "moving",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "gate",
@@ -3315,7 +3300,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -3345,7 +3330,7 @@
     "plate": null,
     "action": "moving",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "gate",
@@ -3357,7 +3342,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -3382,12 +3367,12 @@
     "kind": "vehicle",
     "color": "blue",
     "make": "Ford",
-    "model": "F150",
+    "model": "F-150",
     "clothing": null,
     "plate": null,
     "action": "entering",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "gate",
@@ -3399,7 +3384,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -3429,7 +3414,7 @@
     "plate": null,
     "action": "moving",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "gate",
@@ -3441,7 +3426,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -3513,7 +3498,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "person",
@@ -3525,7 +3510,7 @@
     "plate": null,
     "action": "walking",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -3555,7 +3540,7 @@
     "plate": "MH12 RK 4471",
     "action": "parked",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "person",
@@ -3567,7 +3552,7 @@
     "plate": null,
     "action": "walking",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -3597,7 +3582,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "person",
@@ -3609,7 +3594,7 @@
     "plate": null,
     "action": "walking",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -3639,7 +3624,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "person",
@@ -3651,7 +3636,7 @@
     "plate": null,
     "action": "walking",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -3681,7 +3666,7 @@
     "plate": "MH12 RK 4471",
     "action": "parked",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "person",
@@ -3693,7 +3678,7 @@
     "plate": null,
     "action": "walking",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -3723,7 +3708,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "person",
@@ -3735,7 +3720,7 @@
     "plate": null,
     "action": "walking",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -4143,7 +4128,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -4172,7 +4157,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -4201,7 +4186,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -4230,7 +4215,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -4288,7 +4273,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -4627,27 +4612,12 @@
   "mission_id": "P02",
   "zone": "garage",
   "source": "scripted",
-  "objects": [
-   {
-    "label": "garage door",
-    "kind": "object",
-    "color": null,
-    "make": null,
-    "model": null,
-    "clothing": null,
-    "plate": null,
-    "action": "unknown",
-    "state": "closed",
-    "confidence": 1.0
-   }
-  ],
+  "objects": [],
   "lighting": "day",
   "visibility": "good",
   "raw_description": "Garage door closed, area clear.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": [
-   "O-002"
-  ]
+  "entity_ids": []
  },
  {
   "frame_id": "day1-00187",
@@ -4656,27 +4626,12 @@
   "mission_id": "P02",
   "zone": "garage",
   "source": "scripted",
-  "objects": [
-   {
-    "label": "garage door",
-    "kind": "object",
-    "color": null,
-    "make": null,
-    "model": null,
-    "clothing": null,
-    "plate": null,
-    "action": "unknown",
-    "state": "closed",
-    "confidence": 1.0
-   }
-  ],
+  "objects": [],
   "lighting": "day",
   "visibility": "good",
   "raw_description": "Garage door closed, area clear.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": [
-   "O-002"
-  ]
+  "entity_ids": []
  },
  {
   "frame_id": "day1-00188",
@@ -5507,7 +5462,7 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
@@ -5878,7 +5833,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -5936,7 +5891,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -5965,7 +5920,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -5994,7 +5949,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -6188,7 +6143,7 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
@@ -6332,7 +6287,7 @@
   "raw_description": "Dock lid open, pad clear.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-003"
+   "O-004"
   ]
  },
  {
@@ -6574,7 +6529,7 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
@@ -6632,7 +6587,7 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
@@ -7459,7 +7414,7 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
@@ -7573,7 +7528,7 @@
   "raw_description": "A white plastic bag blowing across the lawn.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-004"
+   "O-005"
   ]
  },
  {
@@ -7602,7 +7557,7 @@
   "raw_description": "Something white tumbling over the lawn, looks like a bag.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-004"
+   "O-005"
   ]
  },
  {
@@ -7631,7 +7586,7 @@
   "raw_description": "A white plastic bag blowing across the lawn.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-004"
+   "O-005"
   ]
  },
  {
@@ -7660,7 +7615,7 @@
   "raw_description": "Something white tumbling over the lawn, looks like a bag.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-004"
+   "O-005"
   ]
  },
  {
@@ -7689,7 +7644,7 @@
   "raw_description": "A white plastic bag blowing across the lawn.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-004"
+   "O-005"
   ]
  },
  {
@@ -7718,7 +7673,7 @@
   "raw_description": "A white plastic bag blowing across the lawn.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-004"
+   "O-005"
   ]
  },
  {
@@ -8375,7 +8330,7 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
@@ -8518,7 +8473,7 @@
   "raw_description": "A white plastic bag blowing across the lawn.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-004"
+   "O-005"
   ]
  },
  {
@@ -9172,7 +9127,7 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
@@ -9201,7 +9156,7 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
@@ -9259,7 +9214,7 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
@@ -9813,7 +9768,7 @@
   "raw_description": "Dock lid open, pad clear.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-003"
+   "O-004"
   ]
  },
  {
@@ -10084,7 +10039,7 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
@@ -10142,7 +10097,7 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
@@ -10707,7 +10662,7 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
@@ -11223,7 +11178,7 @@
     "plate": null,
     "action": "leaving",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "gate",
@@ -11235,7 +11190,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -11265,7 +11220,7 @@
     "plate": null,
     "action": "leaving",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "gate",
@@ -11277,7 +11232,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -11307,7 +11262,7 @@
     "plate": null,
     "action": "leaving",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "gate",
@@ -11319,7 +11274,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -11349,7 +11304,7 @@
     "plate": null,
     "action": "leaving",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "gate",
@@ -11361,7 +11316,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -11391,7 +11346,7 @@
     "plate": null,
     "action": "leaving",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "gate",
@@ -11403,7 +11358,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -11433,7 +11388,7 @@
     "plate": null,
     "action": "leaving",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "gate",
@@ -11445,7 +11400,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -11576,27 +11531,12 @@
   "mission_id": "P04",
   "zone": "garage",
   "source": "scripted",
-  "objects": [
-   {
-    "label": "garage door",
-    "kind": "object",
-    "color": null,
-    "make": null,
-    "model": null,
-    "clothing": null,
-    "plate": null,
-    "action": "unknown",
-    "state": "closed",
-    "confidence": 1.0
-   }
-  ],
+  "objects": [],
   "lighting": "day",
   "visibility": "good",
   "raw_description": "Garage door closed, area clear.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": [
-   "O-002"
-  ]
+  "entity_ids": []
  },
  {
   "frame_id": "day1-00549",
@@ -11952,7 +11892,7 @@
     "plate": null,
     "action": "leaving",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "gate",
@@ -11964,7 +11904,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -11994,7 +11934,7 @@
     "plate": null,
     "action": "leaving",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "gate",
@@ -12006,7 +11946,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -12036,7 +11976,7 @@
     "plate": null,
     "action": "leaving",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "gate",
@@ -12048,7 +11988,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -12078,7 +12018,7 @@
     "plate": null,
     "action": "leaving",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "gate",
@@ -12090,7 +12030,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -12120,7 +12060,7 @@
     "plate": null,
     "action": "leaving",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "gate",
@@ -12132,7 +12072,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -12162,7 +12102,7 @@
     "plate": null,
     "action": "leaving",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "gate",
@@ -12174,7 +12114,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -12277,27 +12217,12 @@
   "mission_id": "P04",
   "zone": "garage",
   "source": "scripted",
-  "objects": [
-   {
-    "label": "garage door",
-    "kind": "object",
-    "color": null,
-    "make": null,
-    "model": null,
-    "clothing": null,
-    "plate": null,
-    "action": "unknown",
-    "state": "closed",
-    "confidence": 1.0
-   }
-  ],
+  "objects": [],
   "lighting": "day",
   "visibility": "good",
   "raw_description": "Garage door closed, area clear.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": [
-   "O-002"
-  ]
+  "entity_ids": []
  },
  {
   "frame_id": "day1-00586",
@@ -12860,7 +12785,7 @@
   "raw_description": "Dock lid open, pad clear.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-003"
+   "O-004"
   ]
  },
  {
@@ -12889,7 +12814,7 @@
   "raw_description": "Dock lid open, pad clear.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-003"
+   "O-004"
   ]
  },
  {
@@ -13070,27 +12995,12 @@
   "mission_id": "P05",
   "zone": "garage",
   "source": "scripted",
-  "objects": [
-   {
-    "label": "garage door",
-    "kind": "object",
-    "color": null,
-    "make": null,
-    "model": null,
-    "clothing": null,
-    "plate": null,
-    "action": "unknown",
-    "state": "closed",
-    "confidence": 1.0
-   }
-  ],
+  "objects": [],
   "lighting": "day",
   "visibility": "good",
   "raw_description": "Garage door closed, area clear.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": [
-   "O-002"
-  ]
+  "entity_ids": []
  },
  {
   "frame_id": "day1-00633",
@@ -13546,7 +13456,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -13575,7 +13485,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -13604,7 +13514,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -13633,7 +13543,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -13662,7 +13572,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -13691,7 +13601,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -13751,27 +13661,12 @@
   "mission_id": "P05",
   "zone": "garage",
   "source": "scripted",
-  "objects": [
-   {
-    "label": "garage door",
-    "kind": "object",
-    "color": null,
-    "make": null,
-    "model": null,
-    "clothing": null,
-    "plate": null,
-    "action": "unknown",
-    "state": "closed",
-    "confidence": 1.0
-   }
-  ],
+  "objects": [],
   "lighting": "day",
   "visibility": "good",
   "raw_description": "Garage door closed, area clear.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": [
-   "O-002"
-  ]
+  "entity_ids": []
  },
  {
   "frame_id": "day1-00672",
@@ -13780,27 +13675,12 @@
   "mission_id": "P05",
   "zone": "garage",
   "source": "scripted",
-  "objects": [
-   {
-    "label": "garage door",
-    "kind": "object",
-    "color": null,
-    "make": null,
-    "model": null,
-    "clothing": null,
-    "plate": null,
-    "action": "unknown",
-    "state": "closed",
-    "confidence": 1.0
-   }
-  ],
+  "objects": [],
   "lighting": "day",
   "visibility": "good",
   "raw_description": "Garage door closed, area clear.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": [
-   "O-002"
-  ]
+  "entity_ids": []
  },
  {
   "frame_id": "day1-00673",
@@ -13809,27 +13689,12 @@
   "mission_id": "P05",
   "zone": "garage",
   "source": "scripted",
-  "objects": [
-   {
-    "label": "garage door",
-    "kind": "object",
-    "color": null,
-    "make": null,
-    "model": null,
-    "clothing": null,
-    "plate": null,
-    "action": "unknown",
-    "state": "closed",
-    "confidence": 1.0
-   }
-  ],
+  "objects": [],
   "lighting": "day",
   "visibility": "good",
   "raw_description": "Garage door closed, area clear.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": [
-   "O-002"
-  ]
+  "entity_ids": []
  },
  {
   "frame_id": "day1-00674",
@@ -13849,7 +13714,7 @@
     "plate": null,
     "action": "dropping_off",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "package",
@@ -13859,9 +13724,9 @@
     "model": null,
     "clothing": null,
     "plate": null,
-    "action": "dropping_off",
+    "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -13870,7 +13735,7 @@
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
    "P-004",
-   "O-005"
+   "O-006"
   ]
  },
  {
@@ -13891,7 +13756,7 @@
     "plate": null,
     "action": "dropping_off",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "package",
@@ -13901,9 +13766,9 @@
     "model": null,
     "clothing": null,
     "plate": null,
-    "action": "dropping_off",
+    "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -13912,7 +13777,7 @@
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
    "P-004",
-   "O-005"
+   "O-006"
   ]
  },
  {
@@ -13933,7 +13798,7 @@
     "plate": null,
     "action": "dropping_off",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "package",
@@ -13943,9 +13808,9 @@
     "model": null,
     "clothing": null,
     "plate": null,
-    "action": "dropping_off",
+    "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -13954,7 +13819,7 @@
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
    "P-004",
-   "O-005"
+   "O-006"
   ]
  },
  {
@@ -13975,7 +13840,7 @@
     "plate": null,
     "action": "dropping_off",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "package",
@@ -13985,9 +13850,9 @@
     "model": null,
     "clothing": null,
     "plate": null,
-    "action": "dropping_off",
+    "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -13996,7 +13861,7 @@
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
    "P-004",
-   "O-005"
+   "O-006"
   ]
  },
  {
@@ -14017,7 +13882,7 @@
     "plate": null,
     "action": "dropping_off",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "package",
@@ -14027,9 +13892,9 @@
     "model": null,
     "clothing": null,
     "plate": null,
-    "action": "dropping_off",
+    "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -14038,7 +13903,7 @@
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
    "P-004",
-   "O-005"
+   "O-006"
   ]
  },
  {
@@ -14059,7 +13924,7 @@
     "plate": null,
     "action": "dropping_off",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "package",
@@ -14069,9 +13934,9 @@
     "model": null,
     "clothing": null,
     "plate": null,
-    "action": "dropping_off",
+    "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -14080,7 +13945,7 @@
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
    "P-004",
-   "O-005"
+   "O-006"
   ]
  },
  {
@@ -14395,7 +14260,7 @@
     "plate": null,
     "action": "leaving",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -14424,7 +14289,7 @@
     "plate": null,
     "action": "leaving",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -14453,7 +14318,7 @@
     "plate": null,
     "action": "walking",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -14482,7 +14347,7 @@
     "plate": null,
     "action": "walking",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -14511,7 +14376,7 @@
     "plate": null,
     "action": "walking",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -14540,7 +14405,7 @@
     "plate": null,
     "action": "leaving",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -14569,7 +14434,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -14598,7 +14463,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -14627,7 +14492,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -14656,7 +14521,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -14685,7 +14550,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -14714,7 +14579,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -14827,7 +14692,7 @@
     "plate": null,
     "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -14835,7 +14700,7 @@
   "raw_description": "Parcel left on the porch.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-005"
+   "O-006"
   ]
  },
  {
@@ -14856,7 +14721,7 @@
     "plate": null,
     "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -14864,7 +14729,7 @@
   "raw_description": "Brown box on the doormat.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-005"
+   "O-006"
   ]
  },
  {
@@ -14885,7 +14750,7 @@
     "plate": null,
     "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -14893,7 +14758,7 @@
   "raw_description": "Brown box on the doormat.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-005"
+   "O-006"
   ]
  },
  {
@@ -14914,7 +14779,7 @@
     "plate": null,
     "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -14922,7 +14787,7 @@
   "raw_description": "Brown box on the doormat.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-005"
+   "O-006"
   ]
  },
  {
@@ -14943,7 +14808,7 @@
     "plate": null,
     "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -14951,7 +14816,7 @@
   "raw_description": "A brown cardboard box sitting by the front door.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-005"
+   "O-006"
   ]
  },
  {
@@ -14972,7 +14837,7 @@
     "plate": null,
     "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -14980,7 +14845,7 @@
   "raw_description": "Brown box on the doormat.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-005"
+   "O-006"
   ]
  },
  {
@@ -15404,7 +15269,7 @@
   "raw_description": "Dock lid open, pad clear.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-003"
+   "O-004"
   ]
  },
  {
@@ -15665,7 +15530,7 @@
     "plate": null,
     "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -15673,7 +15538,7 @@
   "raw_description": "A brown cardboard box sitting by the front door.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-005"
+   "O-006"
   ]
  },
  {
@@ -15694,7 +15559,7 @@
     "plate": null,
     "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -15702,7 +15567,7 @@
   "raw_description": "Brown box on the doormat.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-005"
+   "O-006"
   ]
  },
  {
@@ -15723,7 +15588,7 @@
     "plate": null,
     "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -15731,7 +15596,7 @@
   "raw_description": "Brown box on the doormat.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-005"
+   "O-006"
   ]
  },
  {
@@ -15752,7 +15617,7 @@
     "plate": null,
     "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -15760,7 +15625,7 @@
   "raw_description": "Brown box on the doormat.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-005"
+   "O-006"
   ]
  },
  {
@@ -15781,7 +15646,7 @@
     "plate": null,
     "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -15789,7 +15654,7 @@
   "raw_description": "Brown box on the doormat.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-005"
+   "O-006"
   ]
  },
  {
@@ -15810,7 +15675,7 @@
     "plate": null,
     "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -15818,7 +15683,7 @@
   "raw_description": "A brown cardboard box sitting by the front door.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-005"
+   "O-006"
   ]
  },
  {
@@ -16263,27 +16128,12 @@
   "mission_id": "P06",
   "zone": "garage",
   "source": "scripted",
-  "objects": [
-   {
-    "label": "garage door",
-    "kind": "object",
-    "color": null,
-    "make": null,
-    "model": null,
-    "clothing": null,
-    "plate": null,
-    "action": "unknown",
-    "state": "closed",
-    "confidence": 1.0
-   }
-  ],
+  "objects": [],
   "lighting": "day",
   "visibility": "good",
   "raw_description": "Garage door closed, area clear.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": [
-   "O-002"
-  ]
+  "entity_ids": []
  },
  {
   "frame_id": "day1-00803",
@@ -16306,27 +16156,12 @@
   "mission_id": "P06",
   "zone": "garage",
   "source": "scripted",
-  "objects": [
-   {
-    "label": "garage door",
-    "kind": "object",
-    "color": null,
-    "make": null,
-    "model": null,
-    "clothing": null,
-    "plate": null,
-    "action": "unknown",
-    "state": "closed",
-    "confidence": 1.0
-   }
-  ],
+  "objects": [],
   "lighting": "day",
   "visibility": "good",
   "raw_description": "Garage door closed, area clear.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": [
-   "O-002"
-  ]
+  "entity_ids": []
  },
  {
   "frame_id": "day1-00805",
@@ -16346,7 +16181,7 @@
     "plate": null,
     "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -16354,7 +16189,7 @@
   "raw_description": "Parcel left on the porch.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-005"
+   "O-006"
   ]
  },
  {
@@ -16375,7 +16210,7 @@
     "plate": null,
     "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -16383,7 +16218,7 @@
   "raw_description": "A brown cardboard box sitting by the front door.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-005"
+   "O-006"
   ]
  },
  {
@@ -16404,7 +16239,7 @@
     "plate": null,
     "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -16412,7 +16247,7 @@
   "raw_description": "Brown box on the doormat.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-005"
+   "O-006"
   ]
  },
  {
@@ -16433,7 +16268,7 @@
     "plate": null,
     "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -16441,7 +16276,7 @@
   "raw_description": "A brown cardboard box sitting by the front door.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-005"
+   "O-006"
   ]
  },
  {
@@ -16462,7 +16297,7 @@
     "plate": null,
     "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -16470,7 +16305,7 @@
   "raw_description": "Brown box on the doormat.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-005"
+   "O-006"
   ]
  },
  {
@@ -16491,7 +16326,7 @@
     "plate": null,
     "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -16499,7 +16334,7 @@
   "raw_description": "A brown cardboard box sitting by the front door.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-005"
+   "O-006"
   ]
  },
  {
@@ -16899,9 +16734,9 @@
     "model": null,
     "clothing": null,
     "plate": null,
-    "action": "moving",
+    "action": "passing",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -16930,7 +16765,7 @@
     "plate": null,
     "action": "passing",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -16957,9 +16792,9 @@
     "model": null,
     "clothing": null,
     "plate": null,
-    "action": "moving",
+    "action": "passing",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -16986,9 +16821,9 @@
     "model": null,
     "clothing": null,
     "plate": null,
-    "action": "moving",
+    "action": "passing",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -17017,7 +16852,7 @@
     "plate": null,
     "action": "passing",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -17046,7 +16881,7 @@
     "plate": null,
     "action": "passing",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -17159,7 +16994,7 @@
     "plate": null,
     "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -17167,7 +17002,7 @@
   "raw_description": "Brown box on the doormat.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-005"
+   "O-006"
   ]
  },
  {
@@ -17188,7 +17023,7 @@
     "plate": null,
     "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -17196,7 +17031,7 @@
   "raw_description": "A brown cardboard box sitting by the front door.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-005"
+   "O-006"
   ]
  },
  {
@@ -17217,7 +17052,7 @@
     "plate": null,
     "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -17225,7 +17060,7 @@
   "raw_description": "A brown cardboard box sitting by the front door.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-005"
+   "O-006"
   ]
  },
  {
@@ -17246,7 +17081,7 @@
     "plate": null,
     "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -17254,7 +17089,7 @@
   "raw_description": "Parcel left on the porch.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-005"
+   "O-006"
   ]
  },
  {
@@ -17275,7 +17110,7 @@
     "plate": null,
     "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -17283,7 +17118,7 @@
   "raw_description": "Brown box on the doormat.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-005"
+   "O-006"
   ]
  },
  {
@@ -17304,7 +17139,7 @@
     "plate": null,
     "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -17312,7 +17147,7 @@
   "raw_description": "Parcel left on the porch.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-005"
+   "O-006"
   ]
  },
  {
@@ -17787,27 +17622,12 @@
   "mission_id": "P06",
   "zone": "garage",
   "source": "scripted",
-  "objects": [
-   {
-    "label": "garage door",
-    "kind": "object",
-    "color": null,
-    "make": null,
-    "model": null,
-    "clothing": null,
-    "plate": null,
-    "action": "unknown",
-    "state": "closed",
-    "confidence": 1.0
-   }
-  ],
+  "objects": [],
   "lighting": "day",
   "visibility": "good",
   "raw_description": "Garage door closed, area clear.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": [
-   "O-002"
-  ]
+  "entity_ids": []
  },
  {
   "frame_id": "day1-00884",
@@ -17830,27 +17650,12 @@
   "mission_id": "P06",
   "zone": "garage",
   "source": "scripted",
-  "objects": [
-   {
-    "label": "garage door",
-    "kind": "object",
-    "color": null,
-    "make": null,
-    "model": null,
-    "clothing": null,
-    "plate": null,
-    "action": "unknown",
-    "state": "closed",
-    "confidence": 1.0
-   }
-  ],
+  "objects": [],
   "lighting": "day",
   "visibility": "good",
   "raw_description": "Garage door closed, area clear.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": [
-   "O-002"
-  ]
+  "entity_ids": []
  },
  {
   "frame_id": "day1-00886",
@@ -17870,7 +17675,7 @@
     "plate": null,
     "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -17878,7 +17683,7 @@
   "raw_description": "Brown box on the doormat.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-005"
+   "O-006"
   ]
  },
  {
@@ -17899,7 +17704,7 @@
     "plate": null,
     "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -17907,7 +17712,7 @@
   "raw_description": "A brown cardboard box sitting by the front door.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-005"
+   "O-006"
   ]
  },
  {
@@ -17928,7 +17733,7 @@
     "plate": null,
     "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -17936,7 +17741,7 @@
   "raw_description": "Parcel left on the porch.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-005"
+   "O-006"
   ]
  },
  {
@@ -17957,7 +17762,7 @@
     "plate": null,
     "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -17965,7 +17770,7 @@
   "raw_description": "Brown box on the doormat.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-005"
+   "O-006"
   ]
  },
  {
@@ -17986,7 +17791,7 @@
     "plate": null,
     "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -17994,7 +17799,7 @@
   "raw_description": "Parcel left on the porch.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-005"
+   "O-006"
   ]
  },
  {
@@ -18015,7 +17820,7 @@
     "plate": null,
     "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -18023,7 +17828,7 @@
   "raw_description": "Parcel left on the porch.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-005"
+   "O-006"
   ]
  },
  {
@@ -18483,27 +18288,12 @@
   "mission_id": "P06",
   "zone": "garage",
   "source": "scripted",
-  "objects": [
-   {
-    "label": "garage door",
-    "kind": "object",
-    "color": null,
-    "make": null,
-    "model": null,
-    "clothing": null,
-    "plate": null,
-    "action": "unknown",
-    "state": "closed",
-    "confidence": 1.0
-   }
-  ],
+  "objects": [],
   "lighting": "day",
   "visibility": "good",
   "raw_description": "Garage door closed, area clear.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": [
-   "O-002"
-  ]
+  "entity_ids": []
  },
  {
   "frame_id": "day1-00923",
@@ -18551,7 +18341,7 @@
     "plate": null,
     "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -18559,7 +18349,7 @@
   "raw_description": "A brown cardboard box sitting by the front door.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-005"
+   "O-006"
   ]
  },
  {
@@ -18580,7 +18370,7 @@
     "plate": null,
     "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -18588,7 +18378,7 @@
   "raw_description": "Parcel left on the porch.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-005"
+   "O-006"
   ]
  },
  {
@@ -18609,7 +18399,7 @@
     "plate": null,
     "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -18617,7 +18407,7 @@
   "raw_description": "A brown cardboard box sitting by the front door.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-005"
+   "O-006"
   ]
  },
  {
@@ -18638,7 +18428,7 @@
     "plate": null,
     "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -18646,7 +18436,7 @@
   "raw_description": "Parcel left on the porch.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-005"
+   "O-006"
   ]
  },
  {
@@ -18667,7 +18457,7 @@
     "plate": null,
     "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -18675,7 +18465,7 @@
   "raw_description": "Parcel left on the porch.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-005"
+   "O-006"
   ]
  },
  {
@@ -18696,7 +18486,7 @@
     "plate": null,
     "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -18704,7 +18494,7 @@
   "raw_description": "Brown box on the doormat.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-005"
+   "O-006"
   ]
  },
  {
@@ -19164,27 +18954,12 @@
   "mission_id": "P06",
   "zone": "garage",
   "source": "scripted",
-  "objects": [
-   {
-    "label": "garage door",
-    "kind": "object",
-    "color": null,
-    "make": null,
-    "model": null,
-    "clothing": null,
-    "plate": null,
-    "action": "unknown",
-    "state": "closed",
-    "confidence": 1.0
-   }
-  ],
+  "objects": [],
   "lighting": "day",
   "visibility": "good",
   "raw_description": "Garage door closed, area clear.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": [
-   "O-002"
-  ]
+  "entity_ids": []
  },
  {
   "frame_id": "day1-00962",
@@ -19193,27 +18968,12 @@
   "mission_id": "P06",
   "zone": "garage",
   "source": "scripted",
-  "objects": [
-   {
-    "label": "garage door",
-    "kind": "object",
-    "color": null,
-    "make": null,
-    "model": null,
-    "clothing": null,
-    "plate": null,
-    "action": "unknown",
-    "state": "closed",
-    "confidence": 1.0
-   }
-  ],
+  "objects": [],
   "lighting": "day",
   "visibility": "good",
   "raw_description": "Garage door closed, area clear.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": [
-   "O-002"
-  ]
+  "entity_ids": []
  },
  {
   "frame_id": "day1-00963",
@@ -19247,7 +19007,7 @@
     "plate": null,
     "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -19255,7 +19015,7 @@
   "raw_description": "A brown cardboard box sitting by the front door.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-005"
+   "O-006"
   ]
  },
  {
@@ -19276,7 +19036,7 @@
     "plate": null,
     "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -19284,7 +19044,7 @@
   "raw_description": "Parcel left on the porch.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-005"
+   "O-006"
   ]
  },
  {
@@ -19305,7 +19065,7 @@
     "plate": null,
     "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -19313,7 +19073,7 @@
   "raw_description": "A brown cardboard box sitting by the front door.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-005"
+   "O-006"
   ]
  },
  {
@@ -19334,7 +19094,7 @@
     "plate": null,
     "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -19342,7 +19102,7 @@
   "raw_description": "Brown box on the doormat.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-005"
+   "O-006"
   ]
  },
  {
@@ -19363,7 +19123,7 @@
     "plate": null,
     "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -19371,7 +19131,7 @@
   "raw_description": "Brown box on the doormat.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-005"
+   "O-006"
   ]
  },
  {
@@ -19392,7 +19152,7 @@
     "plate": null,
     "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -19400,7 +19160,7 @@
   "raw_description": "Parcel left on the porch.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-005"
+   "O-006"
   ]
  },
  {
@@ -19715,7 +19475,7 @@
     "plate": null,
     "action": "walking",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -19985,7 +19745,7 @@
     "plate": null,
     "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "person",
@@ -19997,7 +19757,7 @@
     "plate": null,
     "action": "carrying",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -20005,7 +19765,7 @@
   "raw_description": "Brown box on the doormat; someone in a grey jacket walking off with the parcel.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-005",
+   "O-006",
    "P-005"
   ]
  },
@@ -20027,7 +19787,7 @@
     "plate": null,
     "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "person",
@@ -20039,7 +19799,7 @@
     "plate": null,
     "action": "picking_up",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -20047,7 +19807,7 @@
   "raw_description": "Brown box on the doormat; a person in a grey jacket picking up the box from the front door.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-005",
+   "O-006",
    "P-005"
   ]
  },
@@ -20069,7 +19829,7 @@
     "plate": null,
     "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "person",
@@ -20081,7 +19841,7 @@
     "plate": null,
     "action": "carrying",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -20089,7 +19849,7 @@
   "raw_description": "Brown box on the doormat; someone in a grey jacket walking off with the parcel.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-005",
+   "O-006",
    "P-005"
   ]
  },
@@ -20111,7 +19871,7 @@
     "plate": null,
     "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "person",
@@ -20123,7 +19883,7 @@
     "plate": null,
     "action": "picking_up",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -20131,7 +19891,7 @@
   "raw_description": "A brown cardboard box sitting by the front door; a person in a grey jacket picking up the box from the front door.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-005",
+   "O-006",
    "P-005"
   ]
  },
@@ -20153,7 +19913,7 @@
     "plate": null,
     "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "person",
@@ -20165,7 +19925,7 @@
     "plate": null,
     "action": "picking_up",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -20173,7 +19933,7 @@
   "raw_description": "Parcel left on the porch; a person in a grey jacket picking up the box from the front door.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-005",
+   "O-006",
    "P-005"
   ]
  },
@@ -20195,7 +19955,7 @@
     "plate": null,
     "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "person",
@@ -20207,7 +19967,7 @@
     "plate": null,
     "action": "carrying",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -20215,7 +19975,7 @@
   "raw_description": "A brown cardboard box sitting by the front door; someone in a grey jacket walking off with the parcel.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-005",
+   "O-006",
    "P-005"
   ]
  },
@@ -20529,9 +20289,9 @@
     "model": null,
     "clothing": "grey jacket",
     "plate": null,
-    "action": "leaving",
+    "action": "carrying",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "package",
@@ -20541,9 +20301,9 @@
     "model": null,
     "clothing": null,
     "plate": null,
-    "action": "carrying",
+    "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -20571,9 +20331,9 @@
     "model": null,
     "clothing": "grey jacket",
     "plate": null,
-    "action": "leaving",
+    "action": "carrying",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "package",
@@ -20583,9 +20343,9 @@
     "model": null,
     "clothing": null,
     "plate": null,
-    "action": "carrying",
+    "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -20613,9 +20373,9 @@
     "model": null,
     "clothing": "grey jacket",
     "plate": null,
-    "action": "leaving",
+    "action": "carrying",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "package",
@@ -20625,9 +20385,9 @@
     "model": null,
     "clothing": null,
     "plate": null,
-    "action": "carrying",
+    "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -20655,9 +20415,9 @@
     "model": null,
     "clothing": "grey jacket",
     "plate": null,
-    "action": "leaving",
+    "action": "carrying",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "package",
@@ -20667,9 +20427,9 @@
     "model": null,
     "clothing": null,
     "plate": null,
-    "action": "carrying",
+    "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -20697,9 +20457,9 @@
     "model": null,
     "clothing": "grey jacket",
     "plate": null,
-    "action": "leaving",
+    "action": "carrying",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "package",
@@ -20709,9 +20469,9 @@
     "model": null,
     "clothing": null,
     "plate": null,
-    "action": "carrying",
+    "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -20739,9 +20499,9 @@
     "model": null,
     "clothing": "grey jacket",
     "plate": null,
-    "action": "leaving",
+    "action": "carrying",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "package",
@@ -20751,9 +20511,9 @@
     "model": null,
     "clothing": null,
     "plate": null,
-    "action": "carrying",
+    "action": "unknown",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -20783,7 +20543,7 @@
     "plate": null,
     "action": "passing",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -20810,9 +20570,9 @@
     "model": null,
     "clothing": null,
     "plate": null,
-    "action": "moving",
+    "action": "passing",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -20841,7 +20601,7 @@
     "plate": null,
     "action": "passing",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -20870,7 +20630,7 @@
     "plate": null,
     "action": "passing",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -20899,7 +20659,7 @@
     "plate": null,
     "action": "passing",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -20928,7 +20688,7 @@
     "plate": null,
     "action": "passing",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -20988,27 +20748,12 @@
   "mission_id": "P06",
   "zone": "garage",
   "source": "scripted",
-  "objects": [
-   {
-    "label": "garage door",
-    "kind": "object",
-    "color": null,
-    "make": null,
-    "model": null,
-    "clothing": null,
-    "plate": null,
-    "action": "unknown",
-    "state": "closed",
-    "confidence": 1.0
-   }
-  ],
+  "objects": [],
   "lighting": "day",
   "visibility": "good",
   "raw_description": "Garage door closed, area clear.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": [
-   "O-002"
-  ]
+  "entity_ids": []
  },
  {
   "frame_id": "day1-01049",
@@ -21017,27 +20762,12 @@
   "mission_id": "P06",
   "zone": "garage",
   "source": "scripted",
-  "objects": [
-   {
-    "label": "garage door",
-    "kind": "object",
-    "color": null,
-    "make": null,
-    "model": null,
-    "clothing": null,
-    "plate": null,
-    "action": "unknown",
-    "state": "closed",
-    "confidence": 1.0
-   }
-  ],
+  "objects": [],
   "lighting": "day",
   "visibility": "good",
   "raw_description": "Garage door closed, area clear.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": [
-   "O-002"
-  ]
+  "entity_ids": []
  },
  {
   "frame_id": "day1-01050",
@@ -21046,27 +20776,12 @@
   "mission_id": "P06",
   "zone": "garage",
   "source": "scripted",
-  "objects": [
-   {
-    "label": "garage door",
-    "kind": "object",
-    "color": null,
-    "make": null,
-    "model": null,
-    "clothing": null,
-    "plate": null,
-    "action": "unknown",
-    "state": "closed",
-    "confidence": 1.0
-   }
-  ],
+  "objects": [],
   "lighting": "day",
   "visibility": "good",
   "raw_description": "Garage door closed, area clear.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": [
-   "O-002"
-  ]
+  "entity_ids": []
  },
  {
   "frame_id": "day1-01051",
@@ -21479,7 +21194,7 @@
     "plate": null,
     "action": "passing",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -21508,7 +21223,7 @@
     "plate": null,
     "action": "passing",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -21537,7 +21252,7 @@
     "plate": null,
     "action": "passing",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -21564,9 +21279,9 @@
     "model": null,
     "clothing": null,
     "plate": null,
-    "action": "moving",
+    "action": "passing",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -21593,9 +21308,9 @@
     "model": null,
     "clothing": null,
     "plate": null,
-    "action": "moving",
+    "action": "passing",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -21624,7 +21339,7 @@
     "plate": null,
     "action": "passing",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -21997,7 +21712,7 @@
   "raw_description": "Dock lid open, pad clear.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-003"
+   "O-004"
   ]
  },
  {
@@ -22026,7 +21741,7 @@
   "raw_description": "Dock lid open, pad clear.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-003"
+   "O-004"
   ]
  },
  {
@@ -22651,7 +22366,7 @@
     "plate": null,
     "action": "passing",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -22678,9 +22393,9 @@
     "model": null,
     "clothing": null,
     "plate": null,
-    "action": "moving",
+    "action": "passing",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -22709,7 +22424,7 @@
     "plate": null,
     "action": "passing",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -22736,9 +22451,9 @@
     "model": null,
     "clothing": null,
     "plate": null,
-    "action": "moving",
+    "action": "passing",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -22767,7 +22482,7 @@
     "plate": null,
     "action": "passing",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -22796,7 +22511,7 @@
     "plate": null,
     "action": "passing",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -23332,7 +23047,7 @@
     "plate": null,
     "action": "passing",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -23359,9 +23074,9 @@
     "model": null,
     "clothing": null,
     "plate": null,
-    "action": "moving",
+    "action": "passing",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -23388,9 +23103,9 @@
     "model": null,
     "clothing": null,
     "plate": null,
-    "action": "moving",
+    "action": "passing",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -23419,7 +23134,7 @@
     "plate": null,
     "action": "passing",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -23448,7 +23163,7 @@
     "plate": null,
     "action": "passing",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -23477,7 +23192,7 @@
     "plate": null,
     "action": "passing",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -23565,27 +23280,12 @@
   "mission_id": "P07",
   "zone": "garage",
   "source": "scripted",
-  "objects": [
-   {
-    "label": "garage door",
-    "kind": "object",
-    "color": null,
-    "make": null,
-    "model": null,
-    "clothing": null,
-    "plate": null,
-    "action": "unknown",
-    "state": "closed",
-    "confidence": 1.0
-   }
-  ],
+  "objects": [],
   "lighting": "day",
   "visibility": "good",
   "raw_description": "Garage door closed, area clear.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": [
-   "O-002"
-  ]
+  "entity_ids": []
  },
  {
   "frame_id": "day1-01202",
@@ -24071,27 +23771,12 @@
   "mission_id": "P07",
   "zone": "garage",
   "source": "scripted",
-  "objects": [
-   {
-    "label": "garage door",
-    "kind": "object",
-    "color": null,
-    "make": null,
-    "model": null,
-    "clothing": null,
-    "plate": null,
-    "action": "unknown",
-    "state": "closed",
-    "confidence": 1.0
-   }
-  ],
+  "objects": [],
   "lighting": "day",
   "visibility": "good",
   "raw_description": "Garage door closed, area clear.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": [
-   "O-002"
-  ]
+  "entity_ids": []
  },
  {
   "frame_id": "day1-01236",
@@ -24648,27 +24333,12 @@
   "mission_id": "P07",
   "zone": "garage",
   "source": "scripted",
-  "objects": [
-   {
-    "label": "garage door",
-    "kind": "object",
-    "color": null,
-    "make": null,
-    "model": null,
-    "clothing": null,
-    "plate": null,
-    "action": "unknown",
-    "state": "closed",
-    "confidence": 1.0
-   }
-  ],
+  "objects": [],
   "lighting": "day",
   "visibility": "good",
   "raw_description": "Garage door closed, area clear.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": [
-   "O-002"
-  ]
+  "entity_ids": []
  },
  {
   "frame_id": "day1-01274",
@@ -24906,7 +24576,7 @@
   "raw_description": "Dock lid open, pad clear.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-003"
+   "O-004"
   ]
  },
  {
@@ -24998,7 +24668,7 @@
     "plate": null,
     "action": "passing",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -25027,7 +24697,7 @@
     "plate": null,
     "action": "passing",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -25056,7 +24726,7 @@
     "plate": null,
     "action": "passing",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -25085,7 +24755,7 @@
     "plate": null,
     "action": "passing",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -25114,7 +24784,7 @@
     "plate": null,
     "action": "passing",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -25143,7 +24813,7 @@
     "plate": null,
     "action": "passing",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -25231,27 +24901,12 @@
   "mission_id": "P08",
   "zone": "garage",
   "source": "scripted",
-  "objects": [
-   {
-    "label": "garage door",
-    "kind": "object",
-    "color": null,
-    "make": null,
-    "model": null,
-    "clothing": null,
-    "plate": null,
-    "action": "unknown",
-    "state": "closed",
-    "confidence": 1.0
-   }
-  ],
+  "objects": [],
   "lighting": "day",
   "visibility": "good",
   "raw_description": "Garage door closed, area clear.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": [
-   "O-002"
-  ]
+  "entity_ids": []
  },
  {
   "frame_id": "day1-01306",
@@ -25397,7 +25052,7 @@
     "plate": null,
     "action": "working",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -25426,7 +25081,7 @@
     "plate": null,
     "action": "working",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -25455,7 +25110,7 @@
     "plate": null,
     "action": "working",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -25484,7 +25139,7 @@
     "plate": null,
     "action": "working",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -25513,7 +25168,7 @@
     "plate": null,
     "action": "working",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -25542,7 +25197,7 @@
     "plate": null,
     "action": "working",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -25733,13 +25388,13 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
     "action": "moving",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "gate",
@@ -25751,7 +25406,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -25781,7 +25436,7 @@
     "plate": null,
     "action": "entering",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "gate",
@@ -25793,7 +25448,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -25823,7 +25478,7 @@
     "plate": null,
     "action": "entering",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "gate",
@@ -25835,7 +25490,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -25865,7 +25520,7 @@
     "plate": null,
     "action": "moving",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "gate",
@@ -25877,7 +25532,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -25907,7 +25562,7 @@
     "plate": null,
     "action": "entering",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "gate",
@@ -25919,7 +25574,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -25949,7 +25604,7 @@
     "plate": null,
     "action": "moving",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "gate",
@@ -25961,7 +25616,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -26092,27 +25747,12 @@
   "mission_id": "P08",
   "zone": "garage",
   "source": "scripted",
-  "objects": [
-   {
-    "label": "garage door",
-    "kind": "object",
-    "color": null,
-    "make": null,
-    "model": null,
-    "clothing": null,
-    "plate": null,
-    "action": "unknown",
-    "state": "closed",
-    "confidence": 1.0
-   }
-  ],
+  "objects": [],
   "lighting": "day",
   "visibility": "good",
   "raw_description": "Garage door closed, area clear.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": [
-   "O-002"
-  ]
+  "entity_ids": []
  },
  {
   "frame_id": "day1-01348",
@@ -26258,7 +25898,7 @@
     "plate": null,
     "action": "working",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -26287,7 +25927,7 @@
     "plate": null,
     "action": "working",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -26316,7 +25956,7 @@
     "plate": null,
     "action": "working",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -26345,7 +25985,7 @@
     "plate": null,
     "action": "working",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -26374,7 +26014,7 @@
     "plate": null,
     "action": "working",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -26403,7 +26043,7 @@
     "plate": null,
     "action": "working",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -26629,7 +26269,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -26658,7 +26298,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -26716,7 +26356,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -26745,7 +26385,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -26816,7 +26456,7 @@
     "plate": null,
     "action": "moving",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -26845,7 +26485,7 @@
     "plate": null,
     "action": "moving",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -26874,7 +26514,7 @@
     "plate": null,
     "action": "moving",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -26903,7 +26543,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -26932,7 +26572,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -26961,7 +26601,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -27007,27 +26647,12 @@
   "mission_id": "P08",
   "zone": "garage",
   "source": "scripted",
-  "objects": [
-   {
-    "label": "garage door",
-    "kind": "object",
-    "color": null,
-    "make": null,
-    "model": null,
-    "clothing": null,
-    "plate": null,
-    "action": "unknown",
-    "state": "closed",
-    "confidence": 1.0
-   }
-  ],
+  "objects": [],
   "lighting": "day",
   "visibility": "good",
   "raw_description": "Garage door closed, area clear.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": [
-   "O-002"
-  ]
+  "entity_ids": []
  },
  {
   "frame_id": "day1-01393",
@@ -27173,7 +26798,7 @@
     "plate": null,
     "action": "working",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -27202,7 +26827,7 @@
     "plate": null,
     "action": "working",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -27231,7 +26856,7 @@
     "plate": null,
     "action": "working",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -27260,7 +26885,7 @@
     "plate": null,
     "action": "working",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -27289,7 +26914,7 @@
     "plate": null,
     "action": "working",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -27318,7 +26943,7 @@
     "plate": null,
     "action": "working",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -27515,7 +27140,7 @@
     "plate": null,
     "action": "entering",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "gate",
@@ -27527,7 +27152,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -27557,7 +27182,7 @@
     "plate": null,
     "action": "entering",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "gate",
@@ -27569,7 +27194,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -27599,7 +27224,7 @@
     "plate": null,
     "action": "entering",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "gate",
@@ -27611,7 +27236,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -27641,7 +27266,7 @@
     "plate": null,
     "action": "entering",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "gate",
@@ -27653,7 +27278,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -27683,7 +27308,7 @@
     "plate": "MH12 RK 4471",
     "action": "entering",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "gate",
@@ -27695,7 +27320,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -27725,7 +27350,7 @@
     "plate": null,
     "action": "entering",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    },
    {
     "label": "gate",
@@ -27737,7 +27362,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -27845,7 +27470,7 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
@@ -27874,7 +27499,7 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
@@ -27990,7 +27615,7 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
@@ -28151,7 +27776,7 @@
     "plate": null,
     "action": "working",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -28180,7 +27805,7 @@
     "plate": null,
     "action": "working",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -28209,7 +27834,7 @@
     "plate": null,
     "action": "working",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -28238,7 +27863,7 @@
     "plate": null,
     "action": "working",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -28267,7 +27892,7 @@
     "plate": null,
     "action": "working",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -28296,7 +27921,7 @@
     "plate": null,
     "action": "working",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "day",
@@ -28906,7 +28531,7 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
@@ -29076,7 +28701,7 @@
   "raw_description": "Dock lid open, pad clear.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-003"
+   "O-004"
   ]
  },
  {
@@ -29105,7 +28730,7 @@
   "raw_description": "Dock lid open, pad clear.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-003"
+   "O-004"
   ]
  },
  {
@@ -29115,27 +28740,12 @@
   "mission_id": "P09",
   "zone": "dock",
   "source": "scripted",
-  "objects": [
-   {
-    "label": "dock lid",
-    "kind": "object",
-    "color": null,
-    "make": null,
-    "model": null,
-    "clothing": null,
-    "plate": null,
-    "action": "unknown",
-    "state": "open",
-    "confidence": 1.0
-   }
-  ],
+  "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: Dock lid open, pad clear.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": [
-   "O-003"
-  ]
+  "entity_ids": []
  },
  {
   "frame_id": "day1-01493",
@@ -29144,27 +28754,12 @@
   "mission_id": "P09",
   "zone": "dock",
   "source": "scripted",
-  "objects": [
-   {
-    "label": "dock lid",
-    "kind": "object",
-    "color": null,
-    "make": null,
-    "model": null,
-    "clothing": null,
-    "plate": null,
-    "action": "unknown",
-    "state": "open",
-    "confidence": 1.0
-   }
-  ],
+  "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: Dock lid open, pad clear.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": [
-   "O-003"
-  ]
+  "entity_ids": []
  },
  {
   "frame_id": "day1-01494",
@@ -29184,7 +28779,7 @@
     "plate": null,
     "action": "unknown",
     "state": "closed",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -29213,7 +28808,7 @@
     "plate": null,
     "action": "unknown",
     "state": "closed",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -29242,7 +28837,7 @@
     "plate": null,
     "action": "unknown",
     "state": "closed",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -29262,7 +28857,7 @@
   "source": "scripted",
   "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: Quiet street, no traffic.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": []
@@ -29313,7 +28908,7 @@
     "plate": "MH12 RK 4471",
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -29336,13 +28931,13 @@
     "label": "car",
     "kind": "vehicle",
     "color": "white",
-    "make": "Tesla",
+    "make": null,
     "model": null,
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -29365,13 +28960,13 @@
     "label": "car",
     "kind": "vehicle",
     "color": "white",
-    "make": "Tesla",
+    "make": null,
     "model": null,
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -29400,7 +28995,7 @@
     "plate": "MH12 RK 4471",
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -29429,7 +29024,7 @@
     "plate": "MH12 RK 4471",
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -29452,13 +29047,13 @@
     "label": "car",
     "kind": "vehicle",
     "color": "white",
-    "make": "Tesla",
+    "make": null,
     "model": null,
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -29487,7 +29082,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -29510,13 +29105,13 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -29545,7 +29140,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -29574,7 +29169,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -29603,7 +29198,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -29632,7 +29227,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -29652,7 +29247,7 @@
   "source": "scripted",
   "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: Porch empty.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": []
@@ -29708,7 +29303,7 @@
   "source": "scripted",
   "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: Lawn empty, sprinklers off.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": []
@@ -29750,7 +29345,7 @@
   "source": "scripted",
   "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: West fence intact, no movement.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": []
@@ -29778,7 +29373,7 @@
   "source": "scripted",
   "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: No movement in the backyard.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": []
@@ -29792,7 +29387,7 @@
   "source": "scripted",
   "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: No movement in the backyard.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": []
@@ -29874,12 +29469,27 @@
   "mission_id": "P09",
   "zone": "pool",
   "source": "scripted",
-  "objects": [],
+  "objects": [
+   {
+    "label": "pool cover",
+    "kind": "object",
+    "color": null,
+    "make": null,
+    "model": null,
+    "clothing": null,
+    "plate": null,
+    "action": "unknown",
+    "state": "off",
+    "confidence": 0.8
+   }
+  ],
   "lighting": "night",
   "visibility": "good",
   "raw_description": "IR night view: Pool area empty, cover off.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": []
+  "entity_ids": [
+   "O-003"
+  ]
  },
  {
   "frame_id": "day1-01529",
@@ -29888,12 +29498,27 @@
   "mission_id": "P09",
   "zone": "pool",
   "source": "scripted",
-  "objects": [],
+  "objects": [
+   {
+    "label": "pool cover",
+    "kind": "object",
+    "color": null,
+    "make": null,
+    "model": null,
+    "clothing": null,
+    "plate": null,
+    "action": "unknown",
+    "state": "off",
+    "confidence": 0.8
+   }
+  ],
   "lighting": "night",
   "visibility": "good",
   "raw_description": "IR night view: Pool area empty, cover off.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": []
+  "entity_ids": [
+   "O-003"
+  ]
  },
  {
   "frame_id": "day1-01530",
@@ -29997,7 +29622,7 @@
     "plate": null,
     "action": "unknown",
     "state": "closed",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -30026,7 +29651,7 @@
     "plate": null,
     "action": "unknown",
     "state": "closed",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -30111,7 +29736,7 @@
     "plate": "MH12 RK 4471",
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -30134,13 +29759,13 @@
     "label": "car",
     "kind": "vehicle",
     "color": "white",
-    "make": "Tesla",
+    "make": null,
     "model": null,
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -30163,13 +29788,13 @@
     "label": "car",
     "kind": "vehicle",
     "color": "white",
-    "make": "Tesla",
+    "make": null,
     "model": null,
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -30192,13 +29817,13 @@
     "label": "car",
     "kind": "vehicle",
     "color": "white",
-    "make": "Tesla",
+    "make": null,
     "model": null,
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -30227,7 +29852,7 @@
     "plate": "MH12 RK 4471",
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -30256,7 +29881,7 @@
     "plate": "MH12 RK 4471",
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -30285,7 +29910,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -30314,7 +29939,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -30343,7 +29968,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -30366,13 +29991,13 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -30401,7 +30026,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -30424,13 +30049,13 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -30478,7 +30103,7 @@
   "source": "scripted",
   "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: Porch empty.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": []
@@ -30520,7 +30145,7 @@
   "source": "scripted",
   "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: Lawn empty, sprinklers off.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": []
@@ -30534,7 +30159,7 @@
   "source": "scripted",
   "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: West fence intact, no movement.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": []
@@ -30590,7 +30215,7 @@
   "source": "scripted",
   "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: No movement in the backyard.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": []
@@ -30604,7 +30229,7 @@
   "source": "scripted",
   "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: No movement in the backyard.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": []
@@ -30658,12 +30283,27 @@
   "mission_id": "P09",
   "zone": "pool",
   "source": "scripted",
-  "objects": [],
+  "objects": [
+   {
+    "label": "pool cover",
+    "kind": "object",
+    "color": null,
+    "make": null,
+    "model": null,
+    "clothing": null,
+    "plate": null,
+    "action": "unknown",
+    "state": "off",
+    "confidence": 0.8
+   }
+  ],
   "lighting": "night",
   "visibility": "good",
   "raw_description": "IR night view: Pool area empty, cover off.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": []
+  "entity_ids": [
+   "O-003"
+  ]
  },
  {
   "frame_id": "day1-01570",
@@ -30672,12 +30312,27 @@
   "mission_id": "P09",
   "zone": "pool",
   "source": "scripted",
-  "objects": [],
+  "objects": [
+   {
+    "label": "pool cover",
+    "kind": "object",
+    "color": null,
+    "make": null,
+    "model": null,
+    "clothing": null,
+    "plate": null,
+    "action": "unknown",
+    "state": "off",
+    "confidence": 0.8
+   }
+  ],
   "lighting": "night",
   "visibility": "good",
   "raw_description": "IR night view: Pool area empty, cover off.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": []
+  "entity_ids": [
+   "O-003"
+  ]
  },
  {
   "frame_id": "day1-01571",
@@ -30795,7 +30450,7 @@
     "plate": null,
     "action": "unknown",
     "state": "closed",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -30838,7 +30493,7 @@
     "plate": null,
     "action": "unknown",
     "state": "closed",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -30909,7 +30564,7 @@
     "plate": "MH12 RK 4471",
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -30932,13 +30587,13 @@
     "label": "car",
     "kind": "vehicle",
     "color": "white",
-    "make": "Tesla",
+    "make": null,
     "model": null,
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -30967,7 +30622,7 @@
     "plate": "MH12 RK 4471",
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -30996,7 +30651,7 @@
     "plate": "MH12 RK 4471",
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -31044,7 +30699,7 @@
   "source": "scripted",
   "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: Area clear.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": []
@@ -31067,7 +30722,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -31096,7 +30751,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -31125,7 +30780,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -31154,7 +30809,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -31177,13 +30832,13 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -31231,7 +30886,7 @@
   "source": "scripted",
   "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: Porch empty.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": []
@@ -31245,7 +30900,7 @@
   "source": "scripted",
   "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: Lawn empty, sprinklers off.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": []
@@ -31287,7 +30942,7 @@
   "source": "scripted",
   "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: West fence intact, no movement.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": []
@@ -31301,7 +30956,7 @@
   "source": "scripted",
   "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: West fence intact, no movement.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": []
@@ -31315,7 +30970,7 @@
   "source": "scripted",
   "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: West fence intact, no movement.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": []
@@ -31436,15 +31091,15 @@
     "model": null,
     "clothing": null,
     "plate": null,
-    "action": "climbing",
+    "action": "moving",
     "state": null,
-    "confidence": 0.95
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
   "visibility": "good",
   "raw_description": "Spotlight on: A deer stepping over the low part of the north fence.",
-  "perceived_by": "gemini-3.1-flash-lite",
+  "perceived_by": "gemini-3.5-flash-lite",
   "entity_ids": [
    "A-001"
   ]
@@ -31465,15 +31120,15 @@
     "model": null,
     "clothing": null,
     "plate": null,
-    "action": "climbing",
+    "action": "moving",
     "state": null,
-    "confidence": 0.95
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
   "visibility": "good",
   "raw_description": "Spotlight on: A deer stepping over the low part of the north fence.",
-  "perceived_by": "gemini-3.1-flash-lite",
+  "perceived_by": "gemini-3.5-flash-lite",
   "entity_ids": [
    "A-001"
   ]
@@ -31494,15 +31149,15 @@
     "model": null,
     "clothing": null,
     "plate": null,
-    "action": "climbing",
+    "action": "moving",
     "state": null,
-    "confidence": 0.95
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
   "visibility": "good",
   "raw_description": "Spotlight on: A deer stepping over the low part of the north fence.",
-  "perceived_by": "gemini-3.1-flash-lite",
+  "perceived_by": "gemini-3.5-flash-lite",
   "entity_ids": [
    "A-001"
   ]
@@ -31525,13 +31180,13 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.95
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
   "visibility": "good",
   "raw_description": "Spotlight on: A brown deer by the north fence.",
-  "perceived_by": "gemini-3.1-flash-lite",
+  "perceived_by": "gemini-3.5-flash-lite",
   "entity_ids": [
    "A-001"
   ]
@@ -31552,15 +31207,15 @@
     "model": null,
     "clothing": null,
     "plate": null,
-    "action": "climbing",
+    "action": "moving",
     "state": null,
-    "confidence": 0.95
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
   "visibility": "good",
   "raw_description": "Spotlight on: A deer stepping over the low part of the north fence.",
-  "perceived_by": "gemini-3.1-flash-lite",
+  "perceived_by": "gemini-3.5-flash-lite",
   "entity_ids": [
    "A-001"
   ]
@@ -31581,15 +31236,15 @@
     "model": null,
     "clothing": null,
     "plate": null,
-    "action": "climbing",
+    "action": "moving",
     "state": null,
-    "confidence": 0.95
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
   "visibility": "good",
   "raw_description": "Spotlight on: A deer stepping over the low part of the north fence.",
-  "perceived_by": "gemini-3.1-flash-lite",
+  "perceived_by": "gemini-3.5-flash-lite",
   "entity_ids": [
    "A-001"
   ]
@@ -31601,12 +31256,27 @@
   "mission_id": "P09",
   "zone": "pool",
   "source": "scripted",
-  "objects": [],
+  "objects": [
+   {
+    "label": "pool cover",
+    "kind": "object",
+    "color": null,
+    "make": null,
+    "model": null,
+    "clothing": null,
+    "plate": null,
+    "action": "unknown",
+    "state": "off",
+    "confidence": 0.8
+   }
+  ],
   "lighting": "night",
   "visibility": "good",
   "raw_description": "IR night view: Pool area empty, cover off.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": []
+  "entity_ids": [
+   "O-003"
+  ]
  },
  {
   "frame_id": "day1-01617",
@@ -31710,7 +31380,7 @@
     "plate": null,
     "action": "unknown",
     "state": "closed",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -31739,7 +31409,7 @@
     "plate": null,
     "action": "unknown",
     "state": "closed",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -31768,7 +31438,7 @@
     "plate": null,
     "action": "unknown",
     "state": "closed",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -31802,7 +31472,7 @@
   "source": "scripted",
   "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: Quiet street, no traffic.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": []
@@ -31839,7 +31509,7 @@
     "plate": "MH12 RK 4471",
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -31868,7 +31538,7 @@
     "plate": "MH12 RK 4471",
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -31897,7 +31567,7 @@
     "plate": "MH12 RK 4471",
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -31920,13 +31590,13 @@
     "label": "car",
     "kind": "vehicle",
     "color": "white",
-    "make": "Tesla",
+    "make": null,
     "model": null,
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -31955,7 +31625,7 @@
     "plate": "MH12 RK 4471",
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -31978,13 +31648,13 @@
     "label": "car",
     "kind": "vehicle",
     "color": "white",
-    "make": "Tesla",
+    "make": null,
     "model": null,
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -32013,7 +31683,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -32042,7 +31712,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -32065,13 +31735,13 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -32100,7 +31770,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -32129,7 +31799,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -32158,7 +31828,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -32248,7 +31918,7 @@
   "source": "scripted",
   "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: Lawn empty, sprinklers off.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": []
@@ -32262,7 +31932,7 @@
   "source": "scripted",
   "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: West fence intact, no movement.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": []
@@ -32276,7 +31946,7 @@
   "source": "scripted",
   "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: West fence intact, no movement.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": []
@@ -32313,7 +31983,7 @@
     "plate": null,
     "action": "moving",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -32342,7 +32012,7 @@
     "plate": null,
     "action": "grazing",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -32371,7 +32041,7 @@
     "plate": null,
     "action": "grazing",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -32400,7 +32070,7 @@
     "plate": null,
     "action": "moving",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -32429,7 +32099,7 @@
     "plate": null,
     "action": "moving",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -32458,7 +32128,7 @@
     "plate": null,
     "action": "grazing",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -32655,7 +32325,7 @@
     "plate": null,
     "action": "unknown",
     "state": "closed",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -32698,7 +32368,7 @@
     "plate": null,
     "action": "unknown",
     "state": "closed",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -32718,7 +32388,7 @@
   "source": "scripted",
   "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: Quiet street, no traffic.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": []
@@ -32746,7 +32416,7 @@
   "source": "scripted",
   "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: Quiet street, no traffic.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": []
@@ -32763,13 +32433,13 @@
     "label": "car",
     "kind": "vehicle",
     "color": "white",
-    "make": "Tesla",
+    "make": null,
     "model": null,
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -32792,13 +32462,13 @@
     "label": "car",
     "kind": "vehicle",
     "color": "white",
-    "make": "Tesla",
+    "make": null,
     "model": null,
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -32827,7 +32497,7 @@
     "plate": "MH12 RK 4471",
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -32856,7 +32526,7 @@
     "plate": "MH12 RK 4471",
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -32879,13 +32549,13 @@
     "label": "car",
     "kind": "vehicle",
     "color": "white",
-    "make": "Tesla",
+    "make": null,
     "model": null,
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -32908,13 +32578,13 @@
     "label": "car",
     "kind": "vehicle",
     "color": "white",
-    "make": "Tesla",
+    "make": null,
     "model": null,
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -32934,7 +32604,7 @@
   "source": "scripted",
   "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: Area clear.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": []
@@ -32988,27 +32658,12 @@
   "mission_id": "P10",
   "zone": "dock",
   "source": "scripted",
-  "objects": [
-   {
-    "label": "dock lid",
-    "kind": "object",
-    "color": null,
-    "make": null,
-    "model": null,
-    "clothing": null,
-    "plate": null,
-    "action": "unknown",
-    "state": "open",
-    "confidence": 1.0
-   }
-  ],
+  "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: Dock lid open, pad clear.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": [
-   "O-003"
-  ]
+  "entity_ids": []
  },
  {
   "frame_id": "day1-01685",
@@ -33028,7 +32683,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -33057,7 +32712,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -33086,7 +32741,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -33115,7 +32770,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -33144,7 +32799,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -33173,7 +32828,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -33193,7 +32848,7 @@
   "source": "scripted",
   "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: Quiet street, no traffic.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": []
@@ -33221,7 +32876,7 @@
   "source": "scripted",
   "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: Quiet street, no traffic.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": []
@@ -33238,13 +32893,13 @@
     "label": "car",
     "kind": "vehicle",
     "color": "white",
-    "make": "Tesla",
+    "make": null,
     "model": null,
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -33267,13 +32922,13 @@
     "label": "car",
     "kind": "vehicle",
     "color": "white",
-    "make": "Tesla",
+    "make": null,
     "model": null,
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -33302,7 +32957,7 @@
     "plate": "MH12 RK 4471",
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -33325,13 +32980,13 @@
     "label": "car",
     "kind": "vehicle",
     "color": "white",
-    "make": "Tesla",
+    "make": null,
     "model": null,
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -33360,7 +33015,7 @@
     "plate": "MH12 RK 4471",
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -33383,13 +33038,13 @@
     "label": "car",
     "kind": "vehicle",
     "color": "white",
-    "make": "Tesla",
+    "make": null,
     "model": null,
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -33412,13 +33067,13 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -33447,7 +33102,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -33476,7 +33131,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -33505,7 +33160,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -33528,13 +33183,13 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -33557,13 +33212,13 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -33583,7 +33238,7 @@
   "source": "scripted",
   "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: Porch empty.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": []
@@ -33653,7 +33308,7 @@
   "source": "scripted",
   "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: Lawn empty, sprinklers off.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": []
@@ -33709,7 +33364,7 @@
   "source": "scripted",
   "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: No movement in the backyard.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": []
@@ -33737,7 +33392,7 @@
   "source": "scripted",
   "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: No movement in the backyard.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": []
@@ -33791,12 +33446,27 @@
   "mission_id": "P10",
   "zone": "pool",
   "source": "scripted",
-  "objects": [],
+  "objects": [
+   {
+    "label": "pool cover",
+    "kind": "object",
+    "color": null,
+    "make": null,
+    "model": null,
+    "clothing": null,
+    "plate": null,
+    "action": "unknown",
+    "state": "off",
+    "confidence": 0.8
+   }
+  ],
   "lighting": "night",
   "visibility": "good",
   "raw_description": "IR night view: Pool area empty, cover off.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": []
+  "entity_ids": [
+   "O-003"
+  ]
  },
  {
   "frame_id": "day1-01722",
@@ -33928,7 +33598,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -33957,7 +33627,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -33986,7 +33656,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -34044,7 +33714,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -34073,7 +33743,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -34107,7 +33777,7 @@
   "source": "scripted",
   "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: Quiet street, no traffic.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": []
@@ -34144,7 +33814,7 @@
     "plate": "MH12 RK 4471",
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -34173,7 +33843,7 @@
     "plate": "MH12 RK 4471",
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -34202,7 +33872,7 @@
     "plate": "MH12 RK 4471",
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -34225,13 +33895,13 @@
     "label": "car",
     "kind": "vehicle",
     "color": "white",
-    "make": "Tesla",
+    "make": null,
     "model": null,
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -34254,13 +33924,13 @@
     "label": "car",
     "kind": "vehicle",
     "color": "white",
-    "make": "Tesla",
+    "make": null,
     "model": null,
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -34283,13 +33953,13 @@
     "label": "car",
     "kind": "vehicle",
     "color": "white",
-    "make": "Tesla",
+    "make": null,
     "model": null,
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -34312,13 +33982,13 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -34347,7 +34017,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -34370,13 +34040,13 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -34405,7 +34075,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -34434,7 +34104,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -34463,7 +34133,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -34511,7 +34181,7 @@
   "source": "scripted",
   "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: Porch empty.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": []
@@ -34525,7 +34195,7 @@
   "source": "scripted",
   "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: Lawn empty, sprinklers off.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": []
@@ -34539,7 +34209,7 @@
   "source": "scripted",
   "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: Lawn empty, sprinklers off.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": []
@@ -34567,7 +34237,7 @@
   "source": "scripted",
   "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: West fence intact, no movement.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": []
@@ -34595,7 +34265,7 @@
   "source": "scripted",
   "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: West fence intact, no movement.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": []
@@ -34609,7 +34279,7 @@
   "source": "scripted",
   "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: No movement in the backyard.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": []
@@ -34828,7 +34498,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -34857,7 +34527,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -34886,7 +34556,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -34915,7 +34585,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -34944,7 +34614,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -34973,7 +34643,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -34993,7 +34663,7 @@
   "source": "scripted",
   "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: Quiet street, no traffic.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": []
@@ -35038,13 +34708,13 @@
     "label": "car",
     "kind": "vehicle",
     "color": "white",
-    "make": "Tesla",
+    "make": null,
     "model": null,
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -35073,7 +34743,7 @@
     "plate": "MH12 RK 4471",
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -35102,7 +34772,7 @@
     "plate": "MH12 RK 4471",
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -35131,7 +34801,7 @@
     "plate": "MH12 RK 4471",
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -35160,7 +34830,7 @@
     "plate": "MH12 RK 4471",
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -35189,7 +34859,7 @@
     "plate": "MH12 RK 4471",
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -35251,7 +34921,7 @@
   "source": "scripted",
   "objects": [
    {
-    "label": "pickup truck",
+    "label": "truck",
     "kind": "vehicle",
     "color": "blue",
     "make": null,
@@ -35296,7 +34966,7 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
@@ -35338,7 +35008,7 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
@@ -35377,7 +35047,7 @@
   "source": "scripted",
   "objects": [
    {
-    "label": "pickup truck",
+    "label": "truck",
     "kind": "vehicle",
     "color": "blue",
     "make": null,
@@ -35419,7 +35089,7 @@
   "source": "scripted",
   "objects": [
    {
-    "label": "pickup truck",
+    "label": "truck",
     "kind": "vehicle",
     "color": "blue",
     "make": null,
@@ -35489,7 +35159,7 @@
   "source": "scripted",
   "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: Porch empty.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": []
@@ -35503,7 +35173,7 @@
   "source": "scripted",
   "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: Lawn empty, sprinklers off.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": []
@@ -35559,7 +35229,7 @@
   "source": "scripted",
   "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: West fence intact, no movement.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": []
@@ -35587,7 +35257,7 @@
   "source": "scripted",
   "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: No movement in the backyard.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": []
@@ -35893,7 +35563,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -35922,7 +35592,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -35951,7 +35621,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 1.0
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -35971,7 +35641,7 @@
   "source": "scripted",
   "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: Quiet street, no traffic.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": []
@@ -35999,7 +35669,7 @@
   "source": "scripted",
   "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: Quiet street, no traffic.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": []
@@ -36022,7 +35692,7 @@
     "plate": "MH12 RK 4471",
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -36045,13 +35715,13 @@
     "label": "car",
     "kind": "vehicle",
     "color": "white",
-    "make": "Tesla",
+    "make": null,
     "model": null,
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -36074,13 +35744,13 @@
     "label": "car",
     "kind": "vehicle",
     "color": "white",
-    "make": "Tesla",
+    "make": null,
     "model": null,
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -36109,7 +35779,7 @@
     "plate": "MH12 RK 4471",
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -36132,13 +35802,13 @@
     "label": "car",
     "kind": "vehicle",
     "color": "white",
-    "make": "Tesla",
+    "make": null,
     "model": null,
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -36161,13 +35831,13 @@
     "label": "car",
     "kind": "vehicle",
     "color": "white",
-    "make": "Tesla",
+    "make": null,
     "model": null,
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.95
+    "confidence": 0.8
    }
   ],
   "lighting": "night",
@@ -36190,7 +35860,7 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
@@ -36229,7 +35899,7 @@
   "source": "scripted",
   "objects": [
    {
-    "label": "pickup truck",
+    "label": "truck",
     "kind": "vehicle",
     "color": "blue",
     "make": null,
@@ -36274,7 +35944,7 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
@@ -36313,7 +35983,7 @@
   "source": "scripted",
   "objects": [
    {
-    "label": "pickup truck",
+    "label": "truck",
     "kind": "vehicle",
     "color": "blue",
     "make": null,
@@ -36358,7 +36028,7 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
@@ -36400,7 +36070,7 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
@@ -36481,7 +36151,7 @@
   "source": "scripted",
   "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: Area clear.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": []
@@ -36493,27 +36163,12 @@
   "mission_id": "P10",
   "zone": "dock",
   "source": "scripted",
-  "objects": [
-   {
-    "label": "dock lid",
-    "kind": "object",
-    "color": null,
-    "make": null,
-    "model": null,
-    "clothing": null,
-    "plate": null,
-    "action": "unknown",
-    "state": "open",
-    "confidence": 1.0
-   }
-  ],
+  "objects": [],
   "lighting": "night",
-  "visibility": "good",
+  "visibility": "poor",
   "raw_description": "IR night view: Dock lid open, pad clear.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": [
-   "O-003"
-  ]
+  "entity_ids": []
  },
  {
   "frame_id": "day1-01846",

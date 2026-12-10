@@ -11,7 +11,7 @@
  {
   "ts": "2026-12-08T17:37:10",
   "rule_id": "R11",
-  "event_id": "E-0089",
+  "event_id": "E-0081",
   "entity_id": "P-007",
   "zone": "backyard",
   "decision": "suppressed",
@@ -20,7 +20,7 @@
  {
   "ts": "2026-12-08T21:43:10",
   "rule_id": "R11",
-  "event_id": "E-0111",
+  "event_id": "E-0103",
   "entity_id": "A-001",
   "zone": "backyard",
   "decision": "suppressed",

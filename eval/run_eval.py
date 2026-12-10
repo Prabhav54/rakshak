@@ -266,6 +266,8 @@ def main():
         texts = {f["frame_id"]: f["description"] for f in frames}
         report["days"][day] = {
             "truth_alerts": len(truth["expected_alerts"]),
+            # A cached-only eval run cannot call the model; this shows the variant really used its reasoner.
+            "flash_lite_reasoner_calls_ok": f"{sum(1 for t in lite['reasoner_trace'] if t.get('ok'))} of {len(lite['reasoner_trace'])}",
             "variants": {
                 "rules + LLM reasoner (shipped)": score_alerts(full["alerts"], truth["expected_alerts"]),
                 "rules + Flash-Lite reasoner": score_alerts(lite["alerts"], truth["expected_alerts"]),

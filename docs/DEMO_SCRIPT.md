@@ -1,56 +1,50 @@
-# 5-minute video script
+# RAKSHAK demo script (about 4 minutes 30 seconds; the brief allows 5)
 
-Record the deployed site at 1440 × 900, browser zoom 100%. Speak plainly; each section lists what to click and
-what to say. Times are targets.
+Record https://rakshak-lemon.vercel.app at 1440 px wide, browser zoom 100%. Open /api/health once first so
+the header dot says LIVE API. Read numbers off the Evaluation page while recording; don't memorise them.
 
-## 0:00–0:25 · What it is (Mission control, paused)
-- Show the header: day switcher, one-sentence summary, status dot.
-- Say: "RAKSHAK is a security analyst agent for a docked drone. It reads the drone's frames and telemetry,
-  remembers who and what it has seen, raises alerts and answers questions about the day. This is one
-  scripted day at a fictional house: ten patrols, about 1,800 frames."
+## 0:00 Problem (20 s) - Mission control
+"A dock-based drone flies patrols over a property. Each flight produces frames and telemetry. RAKSHAK turns
+that into a log, alerts with a recommendation, and a memory you can question."
+- Point at the site map and the timeline (grey blocks are missions, ticks are alerts).
 
-## 0:25–1:20 · The day replayed (Mission control)
-- Press Play at 30 fps. Let the midnight patrol run: the person at the gate, then the loitering alert toast.
-- Point at the map: the drone, the dashed camera line, the zone lighting up, the pins.
-- Say: "The camera's ground point comes from altitude, heading and gimbal pitch, which tells us which zone
-  we're looking at. The loitering alert is a rule: same person at the gate for three minutes after hours.
-  The rule's action sends the drone to hover there, and those verification frames go back through the same
-  pipeline."
-- Jump to incident: the package theft at 15:21.
+## 0:20 One day, replayed (40 s) - Mission control
+- Press space to play; click the tick near 15:21.
+- "Every frame goes through perception, memory gives each thing a stable ID, events come from changes, and
+  two brains raise alerts: fixed rules, and an LLM reasoner over memory."
+- Use "Jump to incident" to open the package theft.
 
-## 1:20–2:10 · Two brains (Alerts)
-- Open Alerts. Show the rule alert format: "Person loitering at main gate, 00:03."
-- Open "Why?" on the package theft (LLM REASONER badge). Read one sentence of its reasoning, click an evidence frame.
-- Scroll to "Not alerted, on purpose": the pool worker (expected visitor), Rahul (resident), the deer.
-- Say: "Rules handle single moments and can't be overridden. Some threats are patterns over time, like a
-  parcel delivered at 14:09 and taken by a stranger an hour later. At the end of each patrol a stronger
-  Gemini model reads a compact memory of the day and can only add alerts, with real frame IDs as evidence."
+## 1:00 Alerts and why (40 s) - Alerts
+- Select the package-theft alert. "No single-frame rule sees this: a parcel delivered at 14:09, taken at 15:21
+  by someone else. The reasoner caught it and cites the frames."
+- Show the incident thread, the Why box (model, prompt version, trigger) and the evidence chips.
+- Press j / k; mark one alert as a false positive to show the human in the loop.
 
-## 2:10–2:50 · Memory and the index (Memory, Frame index)
-- Memory: click V-003 Blue Ford F150. Two entries, the timeline of sightings.
-- Frame index: run "show all truck events", then "between 15:00 and 16:00", then meaning search
-  "someone taking a parcel".
-- Say: "Objects are matched across frames by colour, make, model, clothing and plate, so the truck keeps one
-  ID all day. Every frame is in SQLite with full-text search and Gemini embeddings."
+## 1:40 Memory and the index (35 s) - Memory, then Frame index
+- Memory: the blue Ford F150 with two entries; the 24-hour strip shows when.
+- Frame index: type "show all truck events" (the brief's own query); it returns the indexed frames.
 
-## 2:50–3:40 · Ask the agent (Ask the agent)
-- Ask "How many times did the blue F150 enter today?", then the follow-up "Anything suspicious after 10pm?"
-- Open the reasoning trace: tool calls, arguments, latency.
-- Say: "It's a plain function-calling loop over nine tools. Answers must cite frames, and any frame ID that
-  isn't in the index is removed before you see it."
+## 2:15 Ask the agent (30 s) - Ask the agent
+- Ask "Was the parcel stolen today?", then "Who took it?". Open the trace: tool calls and cited frames.
 
-## 3:40–4:10 · Plain-English rules (Rules)
-- Compile "Alert me if anyone is near the pool after 10pm". Show the YAML diff and the backtest.
-- Say: "The starting rule file was drafted by Gemini and reviewed by me; every edit is marked in the file.
-  New rules go through the same schema, and are backtested on stored history before approval."
+## 2:45 Real video (35 s) - Real video, Warehouse clip
+- "Same pipeline on real footage: a loading bay, framed as a second, commercial property."
+- Play. Boxes come from a local Hugging Face DETR model and a simple tracker; Gemini reads the numbered boxes.
+- Two alerts: forklift at the kerb, traffic passing during loading. "The forklift's driver is not flagged:
+  we measure that the person is inside the forklift's box."
 
-## 4:10–4:35 · Real video (Real video)
-- Show the one-sentence summary and the cascade numbers (frames sent vs reused).
-- Say: "The same pipeline on real drone footage. A cheap cascade of pixel change, DETR and CLIP decides which
-  frames are worth a vision-model call."
+## 3:20 Try it (30 s) - Try it
+- Click "Hoodie returns at night": "Memory is rebuilt up to 23:30 and my frames run through it live. It
+  remembers this person from midnight, and the after-hours rule fires."
+- Click a sample image, then "Inject as a frame".
 
-## 4:35–5:00 · Proof and scale (Evaluation, How it works)
-- Evaluation: recall/precision, the ablation table, the test list.
-- Say: "Each day has a ground-truth file written before the agent ran. Rules alone miss the pattern
-  alerts; the reasoner adds them. For scale, the reasoner sees entity timelines rather than frames, so the
-  prompt grows with what is on site, not with hours of video." End on How it works.
+## 3:50 Does it work (30 s) - Evaluation
+- Day1 and day2 score high, but say they are in-distribution.
+- Click "day3 · held out": "Truth committed before the first run; one cold run." Read precision and recall.
+  "Its main failure: memory split one person into several when the wording changed. Experiment E10 measures
+  a fix."
+- Event-triggered vs patrol-end (E11): the theft alert came about 8 minutes sooner for about 40% more calls.
+
+## 4:20 Scale and close (10 s) - How it works
+- Move the sites slider: "The per-site numbers are measured; the slider only multiplies them."
+- "Built by Prabhav Khare."
