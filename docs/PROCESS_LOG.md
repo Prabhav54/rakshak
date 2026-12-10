@@ -89,3 +89,20 @@ Built with Claude Code as the coding assistant; Gemini is the only model the pro
 - Checked after the switch: "someone taking a parcel" still returns the theft frames (day1-01010 first),
   "animal at night" the deer frames; 56 tests pass.
 - Frontend: Vercel, root `frontend/`, with the snapshot bundled so the site still works if the API fails.
+
+## 9. v2 upgrade (prompts A-F), 10 Dec
+- Asked for: cut explanatory text, a real second clip with tracking, a held-out day, reasoner v3, a
+  live "try it", cleaner evaluation. I chose Flash-Lite for the live agent, a slim footer, and to review the
+  day3 truth myself before any run ("I draft, you review").
+- Video: Pexels loading-bay clip, DETR + a simple tracker + VLM v3 over numbered boxes. A hand-written truth
+  file (from a 1 fps contact sheet) found two wrong alerts: the forklift's own driver flagged as "person near
+  machine", and passing cars labelled parked. Fixed by measuring (driver box 80% inside the forklift; ground
+  speed after camera-shift correction). Clip score went from 1 of 2 right to 2 of 2, no false alerts.
+- day3: 2,067 frames, new storylines (fence probing, tailgating, a returner after a warning) and messy
+  phrasing rewritten by Flash-Lite. Truth committed (1952df4) before the agent ever ran on it.
+- Perception: the first metric blamed the model for attributes the text never said; fixed the metric
+  first, then prompt v2 (E9).
+- UI: one-screen mission control with a timeline, two-pane alerts with incident threads, memory table with
+  24 h strips, how-it-works diagram and scale panel, Ctrl+K palette, Try it page, charts on Evaluation.
+- Bug found while smoke-testing: image analysis returned 500 on Vercel because it imported a module that
+  needs Pillow, which the API does not install. Moved the schemas; fixed in 01c09cd.

@@ -80,3 +80,30 @@ Short ADR-style notes. Each one: what we chose, what else we looked at, and why.
 - **Trade-offs:** no sleeping container and no keep-warm job, but the per-IP limit and daily cap are per
   function instance rather than global, and the LLM cache starts from the committed copy in `/tmp` on each
   cold start. If the embedding call fails, the search falls back to keywords.
+
+## D12. A warehouse loading bay as the second real clip
+- The brief is about property security; the first real clip (Oak Park street) shows houses but almost
+  nothing happens in it. A security agent needs people and vehicles doing things.
+- Considered: more residential stock footage (mostly empty streets), staged footage (not available).
+- Chose a Pexels clip of a commercial loading bay (truck, forklift, people, passing traffic) and framed it as
+  a second, commercial property with its own rules (data/video_rules.yaml). Same pipeline, different site.
+- Trade-off: it is not a home. It shows the agent is not tied to one site type, which is FlytBase's market.
+
+## D13. What Hugging Face is used for
+- The brief suggests setting up Hugging Face Transformers among other tools. We run two HF models ourselves,
+  offline on a laptop: facebook/detr-resnet-50 (boxes for the tracker and the video cascade) and
+  openai/clip-vit-base-patch32 (text-to-frame search over the clip). No HF API calls, no HF hosting.
+- Dropped: HF Spaces (Docker showed as paid, D11) and MiniLM sentence embeddings (too big for a Vercel
+  function; Gemini embeddings instead). Gemini does all language work; HF does the cheap per-frame vision.
+
+## D14. A simple box tracker instead of a tracking library
+- Considered ByteTrack / DeepSORT. Both need extra dependencies and are hard to explain in a sentence.
+- Chose IoU + centre-distance matching on DETR boxes, with camera-shift compensation (FFT phase
+  correlation, since the drone moves) and a 4-frame minimum. 57 raw tracks became 26.
+- The VLM then sees numbered boxes and says which tracks are the same thing. The tracker supplies
+  "where and how long", the VLM "what it is". Ground speed and driver-inside-vehicle are measured, not asked.
+
+## D15. Try it: stateless replay instead of a server-side session
+- A "live" inject needs memory as it stood at a chosen time. Vercel functions keep no state between calls.
+- Chose: each request replays the stored observations up to that time (rules only, ~0.1 s), then runs the
+  visitor's frames on top. Nothing is written; visitors cannot affect each other or the stored day.

@@ -48,8 +48,9 @@ def lighting(sec: int) -> str:
 class DayRun:
     def __init__(self, name: str, use_llm=True, use_reasoner=True, reasoner_chain="strong",
                  perception_prompt="v2", reasoner_prompt="v3", frames_override=None, verbose=True, write=True,
-                 event_triggers=True):
+                 event_triggers=True, out_name=None):
         self.name = name
+        self.out_name = out_name or name  # ablation runs write elsewhere so the shipped outputs stay
         self.day = scenarios.load(name)
         self.use_llm = use_llm
         self.use_reasoner = use_reasoner and use_llm
@@ -298,7 +299,7 @@ class DayRun:
                  f"{len(mission_alerts)} alerts")
 
     def save(self, digest: dict) -> dict:
-        out = ROOT / "data" / "processed" / self.name
+        out = ROOT / "data" / "processed" / self.out_name
         if self.write:
             out.mkdir(parents=True, exist_ok=True)
         parsed_by = {}
@@ -322,7 +323,10 @@ class DayRun:
                      sum(1 for f in self.frame_rows if f["mission_id"].startswith("V")),
                      "patrol_frames_paused": self.skipped_for_verification, "use_llm": self.use_llm,
                      "use_reasoner": self.use_reasoner, "perceived_by": parsed_by,
-                     "elapsed_s": round(self.elapsed, 1)},
+                     "elapsed_s": round(self.elapsed, 1),
+                     "reasoner_calls": len(self.reasoner.trace),
+                     "reasoner_prompt_chars": sum(int(t.get("prompt_chars") or 0) for t in self.reasoner.trace),
+                     "reasoner_models": sorted({t["model"] for t in self.reasoner.trace if t.get("model")})},
         }
         if self.write:
             for key, value in result.items():
@@ -337,9 +341,10 @@ def main():
     ap.add_argument("--no-llm", action="store_true")
     ap.add_argument("--patrol-end-only", action="store_true", help="ablation: no event-triggered reasoner calls")
     ap.add_argument("--model", help="pin the reasoner to one model for the whole run (no fallback)")
+    ap.add_argument("--out", help="write to data/processed/<out> instead of the day's folder (for ablations)")
     args = ap.parse_args()
     run = DayRun(args.day, use_llm=not args.no_llm, use_reasoner=not args.rules_only and not args.no_llm,
-                 reasoner_chain=[args.model] if args.model else "strong", event_triggers=not args.patrol_end_only)
+                 reasoner_chain=[args.model] if args.model else "strong", event_triggers=not args.patrol_end_only, out_name=args.out)
     res = run.run()
     print("\nLOG (first 25)")
     for l in res["logs"][:25]:
