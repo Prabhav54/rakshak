@@ -140,36 +140,6 @@
  },
  {
   "event_id": "E-0010",
-  "ts": "2026-12-09T02:08:25",
-  "sec": 7705,
-  "type": "FIRST_SEEN",
-  "entity_id": "O-003",
-  "zone": "garage",
-  "frame_ids": [
-   "day2-00102"
-  ],
-  "details": {
-   "label": "garage door",
-   "kind": "object"
-  }
- },
- {
-  "event_id": "E-0011",
-  "ts": "2026-12-09T02:08:25",
-  "sec": 7705,
-  "type": "STATE_OBSERVED",
-  "entity_id": "O-003",
-  "zone": "garage",
-  "frame_ids": [
-   "day2-00102"
-  ],
-  "details": {
-   "state": "closed",
-   "label": "garage door"
-  }
- },
- {
-  "event_id": "E-0012",
   "ts": "2026-12-09T02:09:25",
   "sec": 7765,
   "type": "ZONE_SIGHTING",
@@ -184,7 +154,7 @@
   }
  },
  {
-  "event_id": "E-0013",
+  "event_id": "E-0011",
   "ts": "2026-12-09T02:11:25",
   "sec": 7885,
   "type": "DWELL",
@@ -202,22 +172,7 @@
   }
  },
  {
-  "event_id": "E-0014",
-  "ts": "2026-12-09T07:50:00",
-  "sec": 28200,
-  "type": "STATE_OBSERVED",
-  "entity_id": "O-001",
-  "zone": "dock",
-  "frame_ids": [
-   "day2-00144"
-  ],
-  "details": {
-   "state": "open",
-   "label": "dock lid"
-  }
- },
- {
-  "event_id": "E-0015",
+  "event_id": "E-0012",
   "ts": "2026-12-09T07:50:10",
   "sec": 28210,
   "type": "STATE_OBSERVED",
@@ -232,7 +187,7 @@
   }
  },
  {
-  "event_id": "E-0016",
+  "event_id": "E-0013",
   "ts": "2026-12-09T07:50:40",
   "sec": 28240,
   "type": "ZONE_SIGHTING",
@@ -247,7 +202,7 @@
   }
  },
  {
-  "event_id": "E-0017",
+  "event_id": "E-0014",
   "ts": "2026-12-09T07:51:00",
   "sec": 28260,
   "type": "FIRST_SEEN",
@@ -262,7 +217,7 @@
   }
  },
  {
-  "event_id": "E-0018",
+  "event_id": "E-0015",
   "ts": "2026-12-09T07:51:00",
   "sec": 28260,
   "type": "ZONE_SIGHTING",
@@ -272,27 +227,12 @@
    "day2-00156"
   ],
   "details": {
-   "action": "moving",
+   "action": "passing",
    "label": "person"
   }
  },
  {
-  "event_id": "E-0019",
-  "ts": "2026-12-09T07:51:10",
-  "sec": 28270,
-  "type": "STATE_OBSERVED",
-  "entity_id": "O-003",
-  "zone": "garage",
-  "frame_ids": [
-   "day2-00158"
-  ],
-  "details": {
-   "state": "closed",
-   "label": "garage door"
-  }
- },
- {
-  "event_id": "E-0020",
+  "event_id": "E-0016",
   "ts": "2026-12-09T07:53:55",
   "sec": 28435,
   "type": "DWELL",
@@ -310,7 +250,7 @@
   }
  },
  {
-  "event_id": "E-0021",
+  "event_id": "E-0017",
   "ts": "2026-12-09T07:54:00",
   "sec": 28440,
   "type": "DWELL",
@@ -327,7 +267,7 @@
   }
  },
  {
-  "event_id": "E-0022",
+  "event_id": "E-0018",
   "ts": "2026-12-09T07:56:40",
   "sec": 28600,
   "type": "STATE_CHANGE",
@@ -343,7 +283,7 @@
   }
  },
  {
-  "event_id": "E-0023",
+  "event_id": "E-0019",
   "ts": "2026-12-09T07:57:00",
   "sec": 28620,
   "type": "EXIT",
@@ -357,7 +297,7 @@
   }
  },
  {
-  "event_id": "E-0024",
+  "event_id": "E-0020",
   "ts": "2026-12-09T07:57:00",
   "sec": 28620,
   "type": "ZONE_SIGHTING",
@@ -372,7 +312,7 @@
   }
  },
  {
-  "event_id": "E-0025",
+  "event_id": "E-0021",
   "ts": "2026-12-09T08:00:00",
   "sec": 28800,
   "type": "DWELL",
@@ -389,7 +329,7 @@
   }
  },
  {
-  "event_id": "E-0026",
+  "event_id": "E-0022",
   "ts": "2026-12-09T08:03:10",
   "sec": 28990,
   "type": "STATE_CHANGE",
@@ -405,7 +345,7 @@
   }
  },
  {
-  "event_id": "E-0027",
+  "event_id": "E-0023",
   "ts": "2026-12-09T09:25:10",
   "sec": 33910,
   "type": "STATE_OBSERVED",
@@ -420,22 +360,7 @@
   }
  },
  {
-  "event_id": "E-0028",
-  "ts": "2026-12-09T09:26:00",
-  "sec": 33960,
-  "type": "STATE_OBSERVED",
-  "entity_id": "O-003",
-  "zone": "garage",
-  "frame_ids": [
-   "day2-00335"
-  ],
-  "details": {
-   "state": "closed",
-   "label": "garage door"
-  }
- },
- {
-  "event_id": "E-0029",
+  "event_id": "E-0024",
   "ts": "2026-12-09T09:28:10",
   "sec": 34090,
   "type": "STATE_CHANGE",
@@ -451,7 +376,7 @@
   }
  },
  {
-  "event_id": "E-0030",
+  "event_id": "E-0025",
   "ts": "2026-12-09T09:31:25",
   "sec": 34285,
   "type": "FIRST_SEEN",
@@ -466,7 +391,7 @@
   }
  },
  {
-  "event_id": "E-0031",
+  "event_id": "E-0026",
   "ts": "2026-12-09T09:31:25",
   "sec": 34285,
   "type": "ENTER",
@@ -480,7 +405,7 @@
   }
  },
  {
-  "event_id": "E-0032",
+  "event_id": "E-0027",
   "ts": "2026-12-09T09:31:25",
   "sec": 34285,
   "type": "ZONE_SIGHTING",
@@ -495,7 +420,7 @@
   }
  },
  {
-  "event_id": "E-0033",
+  "event_id": "E-0028",
   "ts": "2026-12-09T09:35:00",
   "sec": 34500,
   "type": "STATE_CHANGE",
@@ -511,7 +436,7 @@
   }
  },
  {
-  "event_id": "E-0034",
+  "event_id": "E-0029",
   "ts": "2026-12-09T09:35:25",
   "sec": 34525,
   "type": "ZONE_SIGHTING",
@@ -526,7 +451,7 @@
   }
  },
  {
-  "event_id": "E-0035",
+  "event_id": "E-0030",
   "ts": "2026-12-09T09:38:55",
   "sec": 34735,
   "type": "ZONE_SIGHTING",
@@ -541,7 +466,7 @@
   }
  },
  {
-  "event_id": "E-0036",
+  "event_id": "E-0031",
   "ts": "2026-12-09T13:00:10",
   "sec": 46810,
   "type": "STATE_OBSERVED",
@@ -556,7 +481,7 @@
   }
  },
  {
-  "event_id": "E-0037",
+  "event_id": "E-0032",
   "ts": "2026-12-09T13:00:55",
   "sec": 46855,
   "type": "ZONE_SIGHTING",
@@ -571,7 +496,7 @@
   }
  },
  {
-  "event_id": "E-0038",
+  "event_id": "E-0033",
   "ts": "2026-12-09T13:04:10",
   "sec": 47050,
   "type": "DWELL",
@@ -589,7 +514,7 @@
   }
  },
  {
-  "event_id": "E-0039",
+  "event_id": "E-0034",
   "ts": "2026-12-09T13:04:40",
   "sec": 47080,
   "type": "FIRST_SEEN",
@@ -604,7 +529,7 @@
   }
  },
  {
-  "event_id": "E-0040",
+  "event_id": "E-0035",
   "ts": "2026-12-09T13:04:40",
   "sec": 47080,
   "type": "ZONE_SIGHTING",
@@ -619,11 +544,11 @@
   }
  },
  {
-  "event_id": "E-0041",
+  "event_id": "E-0036",
   "ts": "2026-12-09T13:04:40",
   "sec": 47080,
   "type": "FIRST_SEEN",
-  "entity_id": "O-004",
+  "entity_id": "O-003",
   "zone": "front_porch",
   "frame_ids": [
    "day2-00558"
@@ -634,11 +559,11 @@
   }
  },
  {
-  "event_id": "E-0042",
+  "event_id": "E-0037",
   "ts": "2026-12-09T13:04:40",
   "sec": 47080,
   "type": "OBJECT_LEFT",
-  "entity_id": "O-004",
+  "entity_id": "O-003",
   "zone": "front_porch",
   "frame_ids": [
    "day2-00558"
@@ -648,11 +573,11 @@
   }
  },
  {
-  "event_id": "E-0043",
+  "event_id": "E-0038",
   "ts": "2026-12-09T13:04:40",
   "sec": 47080,
   "type": "ZONE_SIGHTING",
-  "entity_id": "O-004",
+  "entity_id": "O-003",
   "zone": "front_porch",
   "frame_ids": [
    "day2-00558"
@@ -663,7 +588,7 @@
   }
  },
  {
-  "event_id": "E-0044",
+  "event_id": "E-0039",
   "ts": "2026-12-09T13:12:40",
   "sec": 47560,
   "type": "BATTERY_LOW",
@@ -681,37 +606,7 @@
   }
  },
  {
-  "event_id": "E-0045",
-  "ts": "2026-12-09T13:12:50",
-  "sec": 47570,
-  "type": "STATE_OBSERVED",
-  "entity_id": "O-001",
-  "zone": "dock",
-  "frame_ids": [
-   "day2-00656"
-  ],
-  "details": {
-   "state": "open",
-   "label": "dock lid"
-  }
- },
- {
-  "event_id": "E-0046",
-  "ts": "2026-12-09T13:40:05",
-  "sec": 49205,
-  "type": "STATE_OBSERVED",
-  "entity_id": "O-001",
-  "zone": "dock",
-  "frame_ids": [
-   "day2-00659"
-  ],
-  "details": {
-   "state": "open",
-   "label": "dock lid"
-  }
- },
- {
-  "event_id": "E-0047",
+  "event_id": "E-0040",
   "ts": "2026-12-09T13:40:10",
   "sec": 49210,
   "type": "STATE_OBSERVED",
@@ -726,7 +621,7 @@
   }
  },
  {
-  "event_id": "E-0048",
+  "event_id": "E-0041",
   "ts": "2026-12-09T13:40:55",
   "sec": 49255,
   "type": "ZONE_SIGHTING",
@@ -741,11 +636,11 @@
   }
  },
  {
-  "event_id": "E-0049",
+  "event_id": "E-0042",
   "ts": "2026-12-09T13:41:25",
   "sec": 49285,
   "type": "ZONE_SIGHTING",
-  "entity_id": "O-004",
+  "entity_id": "O-003",
   "zone": "front_porch",
   "frame_ids": [
    "day2-00675"
@@ -756,7 +651,7 @@
   }
  },
  {
-  "event_id": "E-0050",
+  "event_id": "E-0043",
   "ts": "2026-12-09T13:44:25",
   "sec": 49465,
   "type": "DWELL",
@@ -774,7 +669,7 @@
   }
  },
  {
-  "event_id": "E-0051",
+  "event_id": "E-0044",
   "ts": "2026-12-09T13:44:55",
   "sec": 49495,
   "type": "ZONE_SIGHTING",
@@ -789,81 +684,22 @@
   }
  },
  {
-  "event_id": "E-0052",
-  "ts": "2026-12-09T13:45:05",
-  "sec": 49505,
-  "type": "OBJECT_REMOVED",
-  "entity_id": "O-004",
+  "event_id": "E-0045",
+  "ts": "2026-12-09T13:44:55",
+  "sec": 49495,
+  "type": "CARRIED",
+  "entity_id": "O-003",
   "zone": "front_porch",
   "frame_ids": [
-   "day2-00717",
-   "day2-00719"
+   "day2-00717"
   ],
   "details": {
+   "carrier": "P-002",
    "label": "package"
   }
  },
  {
-  "event_id": "E-0053",
-  "ts": "2026-12-09T13:45:10",
-  "sec": 49510,
-  "type": "FIRST_SEEN",
-  "entity_id": "O-005",
-  "zone": "front_porch",
-  "frame_ids": [
-   "day2-00720"
-  ],
-  "details": {
-   "label": "package",
-   "kind": "object"
-  }
- },
- {
-  "event_id": "E-0054",
-  "ts": "2026-12-09T13:45:10",
-  "sec": 49510,
-  "type": "OBJECT_LEFT",
-  "entity_id": "O-005",
-  "zone": "front_porch",
-  "frame_ids": [
-   "day2-00720"
-  ],
-  "details": {
-   "label": "package"
-  }
- },
- {
-  "event_id": "E-0055",
-  "ts": "2026-12-09T13:45:10",
-  "sec": 49510,
-  "type": "ZONE_SIGHTING",
-  "entity_id": "O-005",
-  "zone": "front_porch",
-  "frame_ids": [
-   "day2-00720"
-  ],
-  "details": {
-   "action": "carrying",
-   "label": "package"
-  }
- },
- {
-  "event_id": "E-0056",
-  "ts": "2026-12-09T13:48:25",
-  "sec": 49705,
-  "type": "OBJECT_REMOVED",
-  "entity_id": "O-005",
-  "zone": "front_porch",
-  "frame_ids": [
-   "day2-00721",
-   "day2-00759"
-  ],
-  "details": {
-   "label": "package"
-  }
- },
- {
-  "event_id": "E-0057",
+  "event_id": "E-0046",
   "ts": "2026-12-09T19:30:10",
   "sec": 70210,
   "type": "STATE_OBSERVED",
@@ -878,7 +714,7 @@
   }
  },
  {
-  "event_id": "E-0058",
+  "event_id": "E-0047",
   "ts": "2026-12-09T19:30:55",
   "sec": 70255,
   "type": "ZONE_SIGHTING",
@@ -893,7 +729,7 @@
   }
  },
  {
-  "event_id": "E-0059",
+  "event_id": "E-0048",
   "ts": "2026-12-09T19:32:10",
   "sec": 70330,
   "type": "FIRST_SEEN",
@@ -908,7 +744,7 @@
   }
  },
  {
-  "event_id": "E-0060",
+  "event_id": "E-0049",
   "ts": "2026-12-09T19:32:10",
   "sec": 70330,
   "type": "ZONE_SIGHTING",
@@ -923,7 +759,7 @@
   }
  },
  {
-  "event_id": "E-0061",
+  "event_id": "E-0050",
   "ts": "2026-12-09T19:34:25",
   "sec": 70465,
   "type": "DWELL",
@@ -941,7 +777,7 @@
   }
  },
  {
-  "event_id": "E-0062",
+  "event_id": "E-0051",
   "ts": "2026-12-09T19:35:40",
   "sec": 70540,
   "type": "DWELL",
@@ -959,7 +795,7 @@
   }
  },
  {
-  "event_id": "E-0063",
+  "event_id": "E-0052",
   "ts": "2026-12-09T19:37:25",
   "sec": 70645,
   "type": "FIRST_SEEN",
@@ -974,7 +810,7 @@
   }
  },
  {
-  "event_id": "E-0064",
+  "event_id": "E-0053",
   "ts": "2026-12-09T19:37:25",
   "sec": 70645,
   "type": "ZONE_SIGHTING",
@@ -989,7 +825,7 @@
   }
  },
  {
-  "event_id": "E-0065",
+  "event_id": "E-0054",
   "ts": "2026-12-09T19:44:45",
   "sec": 71085,
   "type": "STATE_OBSERVED",
@@ -1004,7 +840,7 @@
   }
  },
  {
-  "event_id": "E-0066",
+  "event_id": "E-0055",
   "ts": "2026-12-09T23:00:05",
   "sec": 82805,
   "type": "STATE_OBSERVED",
@@ -1019,7 +855,7 @@
   }
  },
  {
-  "event_id": "E-0067",
+  "event_id": "E-0056",
   "ts": "2026-12-09T23:00:10",
   "sec": 82810,
   "type": "STATE_OBSERVED",
@@ -1034,7 +870,7 @@
   }
  },
  {
-  "event_id": "E-0068",
+  "event_id": "E-0057",
   "ts": "2026-12-09T23:00:10",
   "sec": 82810,
   "type": "STATE_CHANGE",
@@ -1050,7 +886,7 @@
   }
  },
  {
-  "event_id": "E-0069",
+  "event_id": "E-0058",
   "ts": "2026-12-09T23:01:10",
   "sec": 82870,
   "type": "ZONE_SIGHTING",
@@ -1065,7 +901,7 @@
   }
  },
  {
-  "event_id": "E-0070",
+  "event_id": "E-0059",
   "ts": "2026-12-09T23:04:40",
   "sec": 83080,
   "type": "DWELL",

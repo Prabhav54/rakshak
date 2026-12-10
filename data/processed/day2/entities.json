@@ -8,12 +8,6 @@
   "last_seen": "2026-12-09T23:00:05",
   "sightings": [
    "day2-00001",
-   "day2-00144",
-   "day2-00145",
-   "day2-00321",
-   "day2-00322",
-   "day2-00656",
-   "day2-00659",
    "day2-01014",
    "day2-01017"
   ],
@@ -26,6 +20,7 @@
   "entries": [],
   "exits": [],
   "on_site": false,
+  "carried_by": null,
   "notes": "",
   "name": "Dock lid"
  },
@@ -144,6 +139,7 @@
   "entries": [],
   "exits": [],
   "on_site": false,
+  "carried_by": null,
   "notes": "",
   "name": "Gate"
  },
@@ -208,6 +204,7 @@
    "2026-12-09T07:57:00"
   ],
   "on_site": false,
+  "carried_by": null,
   "notes": "",
   "name": "White Tesla Model 3"
  },
@@ -216,7 +213,7 @@
   "kind": "person",
   "label": "person",
   "signature": {
-   "clothing": "black"
+   "clothing": "black clothes"
   },
   "first_seen": "2026-12-09T02:02:00",
   "last_seen": "2026-12-09T02:09:50",
@@ -286,38 +283,9 @@
   "entries": [],
   "exits": [],
   "on_site": true,
+  "carried_by": null,
   "notes": "",
-  "name": "Person in black"
- },
- {
-  "entity_id": "O-003",
-  "kind": "object",
-  "label": "garage door",
-  "signature": {},
-  "first_seen": "2026-12-09T02:08:25",
-  "last_seen": "2026-12-09T09:35:55",
-  "sightings": [
-   "day2-00102",
-   "day2-00104",
-   "day2-00158",
-   "day2-00197",
-   "day2-00275",
-   "day2-00312",
-   "day2-00335",
-   "day2-00413",
-   "day2-00454"
-  ],
-  "zones_visited": [
-   "garage"
-  ],
-  "known": false,
-  "known_as": null,
-  "expected": null,
-  "entries": [],
-  "exits": [],
-  "on_site": false,
-  "notes": "",
-  "name": "Garage door"
+  "name": "Person in black clothes"
  },
  {
   "entity_id": "P-002",
@@ -354,6 +322,7 @@
   "entries": [],
   "exits": [],
   "on_site": true,
+  "carried_by": null,
   "notes": "",
   "name": "Anita (resident)"
  },
@@ -494,6 +463,7 @@
   ],
   "exits": [],
   "on_site": true,
+  "carried_by": null,
   "notes": "",
   "name": "Blue Ford F-150"
  },
@@ -523,18 +493,19 @@
   "entries": [],
   "exits": [],
   "on_site": true,
+  "carried_by": null,
   "notes": "",
   "name": "Person in yellow vest"
  },
  {
-  "entity_id": "O-004",
+  "entity_id": "O-003",
   "kind": "object",
   "label": "package",
   "signature": {
    "color": "brown"
   },
   "first_seen": "2026-12-09T13:04:40",
-  "last_seen": "2026-12-09T13:44:55",
+  "last_seen": "2026-12-09T13:45:15",
   "sightings": [
    "day2-00558",
    "day2-00559",
@@ -560,28 +531,7 @@
    "day2-00678",
    "day2-00679",
    "day2-00680",
-   "day2-00717"
-  ],
-  "zones_visited": [
-   "front_porch"
-  ],
-  "known": false,
-  "known_as": null,
-  "expected": null,
-  "entries": [],
-  "exits": [],
-  "on_site": false,
-  "notes": "",
-  "name": "Brown package"
- },
- {
-  "entity_id": "O-005",
-  "kind": "object",
-  "label": "package",
-  "signature": {},
-  "first_seen": "2026-12-09T13:45:10",
-  "last_seen": "2026-12-09T13:45:15",
-  "sightings": [
+   "day2-00717",
    "day2-00720",
    "day2-00721"
   ],
@@ -594,8 +544,9 @@
   "entries": [],
   "exits": [],
   "on_site": false,
+  "carried_by": "P-002",
   "notes": "",
-  "name": "Package"
+  "name": "Brown package"
  },
  {
   "entity_id": "A-001",
@@ -635,6 +586,7 @@
   "entries": [],
   "exits": [],
   "on_site": false,
+  "carried_by": null,
   "notes": "",
   "name": "Red fox"
  },
@@ -664,6 +616,7 @@
   "entries": [],
   "exits": [],
   "on_site": false,
+  "carried_by": null,
   "notes": "",
   "name": "Grey car"
  }

@@ -1,82 +1,4 @@
 {
- "day2|was there any intrusion last night": {
-  "question": "Was there any intrusion last night?",
-  "answer": "Yes, there was a critical intrusion alert at the west fence last night.\n\n*   At 02:02, an unknown person dressed in black was detected on top of the west fence [day2-00025].\n*   The drone performed a verification hover over the west fence for 300 seconds starting at 02:02 [day2-00025].",
-  "citations": [
-   {
-    "frame_id": "day2-00025",
-    "time": "02:02",
-    "zone": "perimeter_fence_west",
-    "description": "IR night view: Someone dressed in black on top of the west fence."
-   }
-  ],
-  "removed_citations": [],
-  "trace": [
-   {
-    "step": 1,
-    "type": "tool",
-    "tool": "list_alerts",
-    "args": {},
-    "result": "{\"alerts\": [{\"id\": \"A-001\", \"time\": \"02:02\", \"severity\": \"CRITICAL\", \"source\": \"rule\", \"kind\": \"intrusion\", \"message\": \"Intruder at west fence, 02:02.\", \"evidence\": [\"day2-00025\"]}, {\"id\": \"A-002\", \"time\": \"13:12\", \"seve...",
-    "latency_ms": 11,
-    "llm_latency_ms": 3519
-   },
-   {
-    "step": 2,
-    "type": "tool",
-    "tool": "explain_alert",
-    "args": {
-     "alert_id": "A-001"
-    },
-    "result": "{\"alert\": {\"alert_id\": \"A-001\", \"ts\": \"2026-12-09T02:02:00\", \"kind\": \"intrusion\", \"severity\": \"CRITICAL\", \"source\": \"rule\", \"message\": \"Intruder at west fence, 02:02.\", \"recommendation\": \"Track the person, notify the own...",
-    "latency_ms": 61,
-    "llm_latency_ms": 3978
-   },
-   {
-    "step": 3,
-    "type": "answer",
-    "latency_ms": 5490
-   }
-  ],
-  "model": "gemini-3.1-flash-lite",
-  "tokens": {
-   "in": 4479,
-   "out": 119
-  },
-  "cached": false,
-  "latency_ms": 13068
- },
- "day2|summarise the day in one sentence": {
-  "question": "Summarise the day in one sentence.",
-  "answer": "Security activity included an intruder alert, a package delivery, and an open gate warning, while the handyman's truck remained parked on the property throughout the day.",
-  "citations": [],
-  "removed_citations": [],
-  "trace": [
-   {
-    "step": 1,
-    "type": "tool",
-    "tool": "get_summary",
-    "args": {
-     "level": "day"
-    },
-    "result": "{\"digest\": \"Please be advised that an intruder was detected climbing the west perimeter fence at 02:02, and the main gate was found left open at 23:00. Earlier in the day, Anita departed in the white Tesla Model 3 at 07:...",
-    "latency_ms": 10,
-    "llm_latency_ms": 10103
-   },
-   {
-    "step": 2,
-    "type": "answer",
-    "latency_ms": 668
-   }
-  ],
-  "model": "gemini-3.1-flash-lite",
-  "tokens": {
-   "in": 2714,
-   "out": 48
-  },
-  "cached": false,
-  "latency_ms": 10786
- },
  "video_oakpark|what objects were in the video": {
   "question": "What objects were in the video?",
   "answer": "The video captured several vehicles and people in the street area, but no specific inanimate objects were identified.\n\n*   **Vehicles:** A variety of cars were seen, including a red car [video_oakpark-0001], white cars [video_oakpark-0001, video_oakpark-0011, video_oakpark-0011, video_oakpark-0006], black cars [video_oakpark-0006, video_oakpark-0011], a blue car [video_oakpark-0035], a white van [video_oakpark-0091], and a yellow car [video_oakpark-0128].\n*   **People:** Two individuals were observed in the street at 16:30 [video_oakpark-0017].",
@@ -262,44 +184,6 @@
   },
   "cached": false,
   "latency_ms": 6217
- },
- "day2|how many vehicles came in today": {
-  "question": "How many vehicles came in today?",
-  "answer": "One vehicle entered the property today.\n\n*   The Blue Ford F-150 (V-002) entered the property at 09:31 [day2-00400].",
-  "citations": [
-   {
-    "frame_id": "day2-00400",
-    "time": "09:31",
-    "zone": "main_gate",
-    "description": "Blue Ford F-150 pickup driving in through the main gate; main gate left open."
-   }
-  ],
-  "removed_citations": [],
-  "trace": [
-   {
-    "step": 1,
-    "type": "tool",
-    "tool": "list_entities",
-    "args": {
-     "kind": "vehicle"
-    },
-    "result": "{\"totals\": {\"listed\": 3, \"with_entries\": 1, \"total_entries\": 1, \"total_exits\": 1, \"in_words\": \"1 of the 3 listed entered the property today: Blue Ford F-150 (1x).\"}, \"entities\": [{\"id\": \"V-001\", \"name\": \"White Tesla Mode...",
-    "latency_ms": 1,
-    "llm_latency_ms": 970
-   },
-   {
-    "step": 2,
-    "type": "answer",
-    "latency_ms": 4451
-   }
-  ],
-  "model": "gemini-3.1-flash-lite",
-  "tokens": {
-   "in": 2781,
-   "out": 61
-  },
-  "cached": false,
-  "latency_ms": 6048
  },
  "day1|what objects were in the video": {
   "question": "What objects were in the video?",
@@ -1151,126 +1035,6 @@
   "cached": false,
   "latency_ms": 7660
  },
- "day2|what objects were in the video": {
-  "question": "What objects were in the video?",
-  "answer": "The drone tracked 12 distinct objects during day 2, consisting of 3 vehicles, 3 people, 1 animal, 2 items, and 3 fixtures.\n\n* **Vehicles (3):** White Tesla Model 3 (02:00, [day2-00009]), Blue Ford F-150 (09:31, [day2-00400]), and Grey car (19:37, [day2-00926]).\n* **People (3):** Person in black (02:02, [day2-00025]), Anita resident (07:51, [day2-00156]), and Person in yellow vest (13:04, [day2-00558]).\n* **Animals (1):** Red fox (19:32, [day2-00863]).\n* **Items (2):** Brown package (13:04, [day2-00558]) and Package (13:45, [day2-00720]).\n* **Fixtures (3):** Dock lid (02:00, [day2-00001]), Gate (02:00, [day2-00003]), and Garage door (02:08, [day2-00102]).\n\nIn the separate real-video warehouse loading bay clip, 9 distinct entities were tracked: 6 vehicles (including a grey flatbed truck, yellow forklift, and parked cars), 2 people (a person and a forklift driver), and 1 item (a green crate) [video_bay-0001].",
-  "citations": [
-   {
-    "frame_id": "day2-00009",
-    "time": "02:00",
-    "zone": "driveway",
-    "description": "IR night view: The white Tesla sedan parked on the driveway."
-   },
-   {
-    "frame_id": "day2-00400",
-    "time": "09:31",
-    "zone": "main_gate",
-    "description": "Blue Ford F-150 pickup driving in through the main gate; main gate left open."
-   },
-   {
-    "frame_id": "day2-00926",
-    "time": "19:37",
-    "zone": "street",
-    "description": "IR night view: A grey sedan driving past on the street."
-   },
-   {
-    "frame_id": "day2-00025",
-    "time": "02:02",
-    "zone": "perimeter_fence_west",
-    "description": "IR night view: Someone dressed in black on top of the west fence."
-   },
-   {
-    "frame_id": "day2-00156",
-    "time": "07:51",
-    "zone": "driveway",
-    "description": "The white Tesla sedan parked on the driveway; woman in red jacket crossing the driveway."
-   },
-   {
-    "frame_id": "day2-00558",
-    "time": "13:04",
-    "zone": "front_porch",
-    "description": "A courier in a yellow vest leaving a box at the front door."
-   },
-   {
-    "frame_id": "day2-00863",
-    "time": "19:32",
-    "zone": "backyard",
-    "description": "IR night view: A fox trotting across the backyard."
-   },
-   {
-    "frame_id": "day2-00720",
-    "time": "13:45",
-    "zone": "front_porch",
-    "description": "A woman in red jacket carrying the parcel inside."
-   },
-   {
-    "frame_id": "day2-00001",
-    "time": "02:00",
-    "zone": "dock",
-    "description": "IR night view: Dock lid open, pad clear."
-   },
-   {
-    "frame_id": "day2-00003",
-    "time": "02:00",
-    "zone": "main_gate",
-    "description": "IR night view: Main gate shut, no activity."
-   },
-   {
-    "frame_id": "day2-00102",
-    "time": "02:08",
-    "zone": "garage",
-    "description": "IR night view: Garage door closed, area clear."
-   },
-   {
-    "frame_id": "video_bay-0001",
-    "time": "10:15",
-    "zone": "loading_bay",
-    "description": "A flatbed truck is parked in the loading bay, and several cars are parked on the street."
-   }
-  ],
-  "removed_citations": [],
-  "trace": [
-   {
-    "step": 0,
-    "type": "retry",
-    "note": "gemini-3.1-flash-lite unavailable, trying the next model"
-   },
-   {
-    "step": 1,
-    "type": "tool",
-    "tool": "list_objects",
-    "args": {
-     "source": "day"
-    },
-    "result": "{\"scenario\": \"day2\", \"counts\": {\"vehicles\": 3, \"people\": 3, \"animals\": 1, \"items\": 2, \"fixtures\": 3}, \"in_words\": \"12 distinct things tracked: 3 vehicles, 3 people, 1 animals, 2 items, 3 fixtures.\", \"groups\": {\"vehicles\"...",
-    "latency_ms": 0,
-    "llm_latency_ms": 1827
-   },
-   {
-    "step": 2,
-    "type": "tool",
-    "tool": "list_objects",
-    "args": {
-     "source": "video"
-    },
-    "result": "{\"scenario\": \"day2\", \"counts\": {\"vehicles\": 3, \"people\": 3, \"animals\": 1, \"items\": 2, \"fixtures\": 3}, \"in_words\": \"12 distinct things tracked: 3 vehicles, 3 people, 1 animals, 2 items, 3 fixtures.\", \"groups\": {\"vehicles\"...",
-    "latency_ms": 0,
-    "llm_latency_ms": 4561
-   },
-   {
-    "step": 3,
-    "type": "answer",
-    "latency_ms": 5360
-   }
-  ],
-  "model": "gemini-3.5-flash-lite",
-  "tokens": {
-   "in": 6913,
-   "out": 418
-  },
-  "cached": false,
-  "latency_ms": 13199
- },
  "day3|what happened at the fences overnight": {
   "question": "What happened at the fences overnight?",
   "answer": "Overnight on Day 3, unknown individuals were detected probing and pushing hard on the perimeter fences at three different locations (North, East, and South) in a coordinated sequence of intrusion attempts.\n\n- **01:05:** Unknown persons (including a subject in a black cap, entities P-001 and P-002) were spotted pushing hard on the panels of the north perimeter fence [day3-00063, day3-V01-003].\n- **01:18:** The activity shifted to the east perimeter fence, where unknown individuals were again seen testing and pushing on the fence panels [day3-00219, day3-V02-001].\n- **01:34 to 01:35:** The same subjects appeared at the south perimeter fence, pushing aggressively against the panels [day3-00414, day3-V03-012].\n- Critical intrusion alerts (A-001 through A-005) were automatically raised for each of these fence-probing events.",
@@ -1954,5 +1718,263 @@
   },
   "cached": false,
   "latency_ms": 13225
+ },
+ "day2|what objects were in the video": {
+  "question": "What objects were in the video?",
+  "answer": "Ten distinct objects were tracked during day 2 at Maple Residence, comprising vehicles, people, an animal, an item, and fixtures.\n\n* **Vehicles (3):** White Tesla Model 3 (first seen at 02:00, [day2-00009]), Blue Ford F-150 (first seen at 09:31, [day2-00400]), and a Grey car (first seen at 19:37, [day2-00926]).\n* **People (3):** Person in black clothes (first seen at 02:02, [day2-00025]), Anita (resident, first seen at 07:51, [day2-00156]), and a Person in yellow vest (first seen at 13:04, [day2-00558]).\n* **Animals (1):** Red fox (first seen at 19:32, [day2-00863]).\n* **Items (1):** Brown package (first seen at 13:04, [day2-00558]).\n* **Fixtures (2):** Dock lid (first seen at 02:00, [day2-00001]) and Gate (first seen at 02:00, [day2-00003]).\n\nAdditionally, the real-video clip for this environment (a warehouse loading bay) contains 9 distinct tracked objects: 6 vehicles (including a grey flatbed truck, parked cars, white cars, yellow forklift, and grey car), 2 people (a person and a forklift driver), and 1 item (a green crate) [video_bay-0001].",
+  "citations": [
+   {
+    "frame_id": "day2-00009",
+    "time": "02:00",
+    "zone": "driveway",
+    "description": "IR night view: The white Tesla sedan parked on the driveway."
+   },
+   {
+    "frame_id": "day2-00400",
+    "time": "09:31",
+    "zone": "main_gate",
+    "description": "Blue Ford F-150 pickup driving in through the main gate; main gate left open."
+   },
+   {
+    "frame_id": "day2-00926",
+    "time": "19:37",
+    "zone": "street",
+    "description": "IR night view: A grey sedan driving past on the street."
+   },
+   {
+    "frame_id": "day2-00025",
+    "time": "02:02",
+    "zone": "perimeter_fence_west",
+    "description": "IR night view: Someone dressed in black on top of the west fence."
+   },
+   {
+    "frame_id": "day2-00156",
+    "time": "07:51",
+    "zone": "driveway",
+    "description": "The white Tesla sedan parked on the driveway; woman in red jacket crossing the driveway."
+   },
+   {
+    "frame_id": "day2-00558",
+    "time": "13:04",
+    "zone": "front_porch",
+    "description": "A courier in a yellow vest leaving a box at the front door."
+   },
+   {
+    "frame_id": "day2-00863",
+    "time": "19:32",
+    "zone": "backyard",
+    "description": "IR night view: A fox trotting across the backyard."
+   },
+   {
+    "frame_id": "day2-00001",
+    "time": "02:00",
+    "zone": "dock",
+    "description": "IR night view: Dock lid open, pad clear."
+   },
+   {
+    "frame_id": "day2-00003",
+    "time": "02:00",
+    "zone": "main_gate",
+    "description": "IR night view: Main gate shut, no activity."
+   },
+   {
+    "frame_id": "video_bay-0001",
+    "time": "10:15",
+    "zone": "loading_bay",
+    "description": "A flatbed truck is parked in the loading bay, and several cars are parked on the street."
+   }
+  ],
+  "removed_citations": [],
+  "trace": [
+   {
+    "step": 0,
+    "type": "retry",
+    "note": "gemini-3.1-flash-lite unavailable, trying the next model"
+   },
+   {
+    "step": 1,
+    "type": "tool",
+    "tool": "list_objects",
+    "args": {
+     "source": "day"
+    },
+    "result": "{\"scenario\": \"day2\", \"counts\": {\"vehicles\": 3, \"people\": 3, \"animals\": 1, \"items\": 1, \"fixtures\": 2}, \"in_words\": \"10 distinct things tracked: 3 vehicles, 3 people, 1 animals, 1 items, 2 fixtures.\", \"groups\": {\"vehicles\"...",
+    "latency_ms": 0,
+    "llm_latency_ms": 928
+   },
+   {
+    "step": 1,
+    "type": "tool",
+    "tool": "list_objects",
+    "args": {
+     "source": "video"
+    },
+    "result": "{\"scenario\": \"day2\", \"counts\": {\"vehicles\": 3, \"people\": 3, \"animals\": 1, \"items\": 1, \"fixtures\": 2}, \"in_words\": \"10 distinct things tracked: 3 vehicles, 3 people, 1 animals, 1 items, 2 fixtures.\", \"groups\": {\"vehicles\"...",
+    "latency_ms": 0,
+    "llm_latency_ms": 928
+   },
+   {
+    "step": 2,
+    "type": "answer",
+    "latency_ms": 6232
+   }
+  ],
+  "model": "gemini-3.5-flash-lite",
+  "tokens": {
+   "in": 4602,
+   "out": 426
+  },
+  "cached": false,
+  "latency_ms": 8889
+ },
+ "day2|was there any intrusion last night": {
+  "question": "Was there any intrusion last night?",
+  "answer": "Yes, there was an intrusion detected last night at the west fence.\n\n* An intruder was detected at the west fence at 02:02 [day2-00025].\n* The drone performed a verification hover over the west fence starting at 02:02 [day2-V01-001].\n* The critical alert (A-001) classified the visitor as an unknown person dressed in black loitering on top of the fence during night hours.",
+  "citations": [
+   {
+    "frame_id": "day2-00025",
+    "time": "02:02",
+    "zone": "perimeter_fence_west",
+    "description": "IR night view: Someone dressed in black on top of the west fence."
+   },
+   {
+    "frame_id": "day2-V01-001",
+    "time": "02:02",
+    "zone": "perimeter_fence_west",
+    "description": "IR night view: Someone dressed in black on top of the west fence."
+   }
+  ],
+  "removed_citations": [],
+  "trace": [
+   {
+    "step": 0,
+    "type": "retry",
+    "note": "gemini-3.1-flash-lite unavailable, trying the next model"
+   },
+   {
+    "step": 1,
+    "type": "tool",
+    "tool": "list_alerts",
+    "args": {},
+    "result": "{\"alerts\": [{\"id\": \"A-001\", \"time\": \"02:02\", \"severity\": \"CRITICAL\", \"source\": \"rule\", \"kind\": \"intrusion\", \"message\": \"Intruder at west fence, 02:02.\", \"evidence\": [\"day2-00025\", \"day2-V01-001\"]}, {\"id\": \"A-002\", \"time\"...",
+    "latency_ms": 0,
+    "llm_latency_ms": 791
+   },
+   {
+    "step": 2,
+    "type": "tool",
+    "tool": "explain_alert",
+    "args": {
+     "alert_id": "A-001"
+    },
+    "result": "{\"alert\": {\"alert_id\": \"A-001\", \"ts\": \"2026-12-09T02:02:00\", \"kind\": \"intrusion\", \"severity\": \"CRITICAL\", \"source\": \"rule\", \"message\": \"Intruder at west fence, 02:02.\", \"recommendation\": \"Person confirmed on site after t...",
+    "latency_ms": 61,
+    "llm_latency_ms": 4685
+   },
+   {
+    "step": 3,
+    "type": "answer",
+    "latency_ms": 4244
+   }
+  ],
+  "model": "gemini-3.5-flash-lite",
+  "tokens": {
+   "in": 5211,
+   "out": 139
+  },
+  "cached": false,
+  "latency_ms": 12374
+ },
+ "day2|how many vehicles came in today": {
+  "question": "How many vehicles came in today?",
+  "answer": "One vehicle (the Blue Ford F-150) entered the property today [day2-00400]. \n\n* **Blue Ford F-150 (V-002):** Entered the property through the main gate at 09:31 [day2-00400] and remained on the premises through the evening.\n* **White Tesla Model 3 (V-001):** Already present at the start of the day and exited at 07:57 [day2-00228].\n* **Grey car (V-003):** Observed briefly on the street at 19:37 [day2-00926] without entering the property.",
+  "citations": [
+   {
+    "frame_id": "day2-00400",
+    "time": "09:31",
+    "zone": "main_gate",
+    "description": "Blue Ford F-150 pickup driving in through the main gate; main gate left open."
+   },
+   {
+    "frame_id": "day2-00228",
+    "time": "07:57",
+    "zone": "main_gate",
+    "description": "White Tesla Model 3 leaving through the main gate; main gate left open."
+   },
+   {
+    "frame_id": "day2-00926",
+    "time": "19:37",
+    "zone": "street",
+    "description": "IR night view: A grey sedan driving past on the street."
+   }
+  ],
+  "removed_citations": [],
+  "trace": [
+   {
+    "step": 0,
+    "type": "retry",
+    "note": "gemini-3.1-flash-lite unavailable, trying the next model"
+   },
+   {
+    "step": 1,
+    "type": "tool",
+    "tool": "list_entities",
+    "args": {
+     "kind": "vehicle"
+    },
+    "result": "{\"totals\": {\"listed\": 3, \"with_entries\": 1, \"total_entries\": 1, \"total_exits\": 1, \"in_words\": \"1 of the 3 listed entered the property today: Blue Ford F-150 (1x).\"}, \"entities\": [{\"id\": \"V-001\", \"name\": \"White Tesla Mode...",
+    "latency_ms": 0,
+    "llm_latency_ms": 2181
+   },
+   {
+    "step": 2,
+    "type": "answer",
+    "latency_ms": 3674
+   }
+  ],
+  "model": "gemini-3.5-flash-lite",
+  "tokens": {
+   "in": 3207,
+   "out": 177
+  },
+  "cached": false,
+  "latency_ms": 31416
+ },
+ "day2|summarise the day in one sentence": {
+  "question": "Summarise the day in one sentence.",
+  "answer": "On December 9, 2026, an overnight fence intruder at 02:02 and an unclosed main gate at 23:00 highlighted a day of otherwise routine resident and delivery activities.",
+  "citations": [],
+  "removed_citations": [],
+  "trace": [
+   {
+    "step": 0,
+    "type": "retry",
+    "note": "gemini-3.1-flash-lite unavailable, trying the next model"
+   },
+   {
+    "step": 1,
+    "type": "tool",
+    "tool": "get_summary",
+    "args": {
+     "level": "day",
+     "key": "day"
+    },
+    "result": "{\"digest\": \"Attention is required for an unknown person in black clothes who climbed the west perimeter fence between 02:02 and 02:05 and crouched in the backyard at 02:09, as well as the main gate detected open at 23:00...",
+    "latency_ms": 0,
+    "llm_latency_ms": 1637
+   },
+   {
+    "step": 2,
+    "type": "answer",
+    "latency_ms": 4717
+   }
+  ],
+  "model": "gemini-3.5-flash-lite",
+  "tokens": {
+   "in": 3226,
+   "out": 68
+  },
+  "cached": false,
+  "latency_ms": 7604
  }
 }

@@ -1,0 +1,312 @@
+[
+ {
+  "mission_id": null,
+  "trigger": "Unknown person in black cap (P-001) seen at 2 sides of the perimeter (perimeter_fence_east, perimeter_fence_north), 01:18",
+  "ts": "2026-12-10T01:18:15",
+  "prompt_chars": 2474,
+  "ok": true,
+  "model": "gemini-3.6-flash",
+  "latency_ms": 52991,
+  "in_tokens": 686,
+  "out_tokens": 157,
+  "cached": false,
+  "raw": [
+   {
+    "kind": "perimeter_probing",
+    "severity": "WARNING",
+    "zone": null,
+    "message": "Unknown person observed probing multiple sides of the perimeter, 01:18.",
+    "evidence_frame_ids": [
+     "day3-00063",
+     "day3-00220"
+    ],
+    "entity_ids": [
+     "P-001"
+    ],
+    "confidence": 0.95,
+    "recommendation": "Dispatch security patrol to inspect the perimeter and verify site security.",
+    "reasoning": "P-001 was detected at the north perimeter fence at 01:05 and then at the east perimeter fence at 01:18."
+   }
+  ],
+  "summary": "An unknown individual in a black cap was observed at two different sides of the perimeter fence during quiet hours.",
+  "dropped": [
+   [
+    "Unknown person observed probing multiple sides of the perimeter, 01:18.",
+    "duplicate of A-001"
+   ]
+  ],
+  "published": []
+ },
+ {
+  "mission_id": "P01",
+  "trigger": "patrol_end",
+  "ts": "2026-12-10T01:41:50",
+  "prompt_chars": 4820,
+  "ok": true,
+  "model": "gemini-3.6-flash",
+  "latency_ms": 16520,
+  "in_tokens": 1638,
+  "out_tokens": 335,
+  "cached": false,
+  "raw": [
+   {
+    "kind": "perimeter_probing",
+    "severity": "WARNING",
+    "zone": null,
+    "message": "Unknown person in black cap probing perimeter fences across multiple zones, 01:05.",
+    "evidence_frame_ids": [
+     "day3-00063",
+     "day3-00220",
+     "day3-V02-021",
+     "day3-00414",
+     "day3-V03-006"
+    ],
+    "entity_ids": [
+     "P-001"
+    ],
+    "confidence": 0.95,
+    "recommendation": "Illuminate perimeter floodlights and dispatch security response to inspect the perimeter fence line.",
+    "reasoning": "The unknown person in a black cap (P-001) was detected tampering sequentially at the north fence (01:05), east fence (01:18), and south fence (01:34)."
+   }
+  ],
+  "summary": "Mission P01 completed at 01:41. An unknown person in a black cap probed multiple sections of the perimeter fence between 01:05 and 01:35, while a second unknown person was briefly seen at the east fence at 01:18. A red fox was also observed moving through the backyard.",
+  "dropped": [
+   [
+    "Unknown person in black cap probing perimeter fences across multiple zones, 01:05.",
+    "duplicate of A-001"
+   ]
+  ],
+  "published": []
+ },
+ {
+  "mission_id": null,
+  "trigger": "Unknown person (P-003) on foot at the gate right after white tesla model 3 (V-001) drove in, 08:41",
+  "ts": "2026-12-10T08:41:10",
+  "prompt_chars": 2585,
+  "ok": true,
+  "model": "gemini-3.6-flash",
+  "latency_ms": 5145,
+  "in_tokens": 744,
+  "out_tokens": 151,
+  "cached": false,
+  "raw": [
+   {
+    "kind": "tailgating",
+    "severity": "WARNING",
+    "zone": "main_gate",
+    "message": "Unknown person followed resident vehicle through main gate, 08:41.",
+    "evidence_frame_ids": [
+     "day3-00578"
+    ],
+    "entity_ids": [
+     "P-003",
+     "V-001"
+    ],
+    "confidence": 0.95,
+    "recommendation": "Check gate security footage and verify the identity of the individual.",
+    "reasoning": "Unknown person P-003 entered through the main gate on foot immediately following resident vehicle V-001 at 08:41."
+   }
+  ],
+  "summary": "An unknown person tailgated a resident vehicle through the main gate at 08:41.",
+  "dropped": [],
+  "published": [
+   "L-001"
+  ]
+ },
+ {
+  "mission_id": "P02",
+  "trigger": "patrol_end",
+  "ts": "2026-12-10T08:57:50",
+  "prompt_chars": 6494,
+  "ok": true,
+  "model": "gemini-3.6-flash",
+  "latency_ms": 25067,
+  "in_tokens": 2339,
+  "out_tokens": 588,
+  "cached": false,
+  "raw": [
+   {
+    "kind": "perimeter_probing",
+    "severity": "WARNING",
+    "zone": null,
+    "message": "Unknown person in black cap probed multiple perimeter fence sections, 01:05.",
+    "evidence_frame_ids": [
+     "day3-00063",
+     "day3-00220",
+     "day3-V02-021",
+     "day3-00414",
+     "day3-V03-006"
+    ],
+    "entity_ids": [
+     "P-001"
+    ],
+    "confidence": 0.95,
+    "recommendation": "Inspect north, east, and south perimeter fences for signs of physical breach or damage.",
+    "reasoning": "Person in black cap was observed tampering with north, east, and south perimeter fence lines between 01:05 and 01:35."
+   },
+   {
+    "kind": "suspicious_person",
+    "severity": "WARNING",
+    "zone": null,
+    "message": "Unknown person in green parka scouted driveway and backyard, 08:41.",
+    "evidence_frame_ids": [
+     "day3-00578",
+     "day3-00626",
+     "day3-00683",
+     "day3-00684",
+     "day3-00740",
+     "day3-00745"
+    ],
+    "entity_ids": [
+     "P-003"
+    ],
+    "confidence": 0.9,
+    "recommendation": "Review security recordings and conduct a physical inspection of the backyard and driveway.",
+    "reasoning": "P-003 entered through the main gate at 08:41, navigated through the driveway into the backyard area, and exited at 08:55."
+   }
+  ],
+  "summary": "During mission P02 from 08:35 to 08:57, a resident White Tesla Model 3 entered through the main gate at 08:41 and parked in the driveway. An unknown person in a green parka entered through the main gate at 08:41, moved through the driveway to the backyard, and exited via the main gate at 08:55. An unknown white car also entered through the main gate at 08:41.",
+  "dropped": [
+   [
+    "Unknown person in green parka scouted driveway and backyard, 08:41.",
+    "duplicate of L-001"
+   ]
+  ],
+  "published": [
+   "L-002"
+  ]
+ },
+ {
+  "mission_id": "P03",
+  "trigger": "patrol_end",
+  "ts": "2026-12-10T09:39:50",
+  "prompt_chars": 6518,
+  "ok": true,
+  "model": "gemini-3.6-flash",
+  "latency_ms": 21450,
+  "in_tokens": 2287,
+  "out_tokens": 78,
+  "cached": false,
+  "raw": [],
+  "summary": "Mission P03 completed at 09:39. A handyman's blue Ford F150 entered through the main gate at 09:28 and parked near the garage at 09:36. The resident White Tesla Model 3 remained parked in the driveway throughout the mission with no unauthorized activity detected.",
+  "dropped": [],
+  "published": []
+ },
+ {
+  "mission_id": "P04",
+  "trigger": "patrol_end",
+  "ts": "2026-12-10T11:19:50",
+  "prompt_chars": 7431,
+  "ok": true,
+  "model": "gemini-3.6-flash",
+  "latency_ms": 10623,
+  "in_tokens": 2693,
+  "out_tokens": 79,
+  "cached": false,
+  "raw": [],
+  "summary": "During mission P04 from 11:05 to 11:19, an expected pool maintenance worker in a blue outfit worked at the pool area. The resident White Tesla Model 3 and the handyman's blue Ford F150 remained safely parked in the driveway and garage area respectively, with no unauthorized activity observed.",
+  "dropped": [],
+  "published": []
+ },
+ {
+  "mission_id": "P05",
+  "trigger": "patrol_end",
+  "ts": "2026-12-10T14:29:50",
+  "prompt_chars": 8541,
+  "ok": true,
+  "model": "gemini-3.6-flash",
+  "latency_ms": 9088,
+  "in_tokens": 3165,
+  "out_tokens": 108,
+  "cached": false,
+  "raw": [],
+  "summary": "Mission P05 was completed at 14:29. A person in a yellow vest delivered a brown package to the front porch at 14:20 and departed via the main gate at 14:22. A white van was parked on the street from 14:18 to 14:23, while the resident White Tesla Model 3 and handyman's blue Ford F150 remained safely parked in the driveway and garage.",
+  "dropped": [],
+  "published": []
+ },
+ {
+  "mission_id": "P06",
+  "trigger": "patrol_end",
+  "ts": "2026-12-10T14:59:50",
+  "prompt_chars": 9099,
+  "ok": true,
+  "model": "gemini-3.6-flash",
+  "latency_ms": 6559,
+  "in_tokens": 3377,
+  "out_tokens": 83,
+  "cached": false,
+  "raw": [],
+  "summary": "Mission P06 was completed at 14:59. At 14:50, resident Anita picked up the brown package from the front porch. The resident White Tesla Model 3 and handyman's blue Ford F150 remained safely parked in the driveway and garage area with no security incidents detected.",
+  "dropped": [],
+  "published": []
+ },
+ {
+  "mission_id": "P07",
+  "trigger": "patrol_end",
+  "ts": "2026-12-10T17:49:50",
+  "prompt_chars": 10127,
+  "ok": true,
+  "model": "gemini-3.6-flash",
+  "latency_ms": 6629,
+  "in_tokens": 3797,
+  "out_tokens": 100,
+  "cached": false,
+  "raw": [],
+  "summary": "Mission P07 was completed at 17:49. Resident Rahul was observed working in the backyard between 17:37 and 17:45, while an unknown grey car passed by on the street at 17:39. The resident White Tesla Model 3 and handyman's blue Ford F150 remained safely parked in their designated areas throughout the mission.",
+  "dropped": [],
+  "published": []
+ },
+ {
+  "mission_id": "P08",
+  "trigger": "patrol_end",
+  "ts": "2026-12-10T23:15:50",
+  "prompt_chars": 10119,
+  "ok": false,
+  "error": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g"
+ },
+ {
+  "mission_id": null,
+  "trigger": "Unknown person in white cap (P-008) is back after 27 min away, and already had an alert today, 23:38",
+  "ts": "2026-12-10T23:38:40",
+  "prompt_chars": 3282,
+  "ok": true,
+  "model": "gemini-3.6-flash",
+  "latency_ms": 5731,
+  "in_tokens": 1016,
+  "out_tokens": 179,
+  "cached": false,
+  "raw": [
+   {
+    "kind": "return_after_warning",
+    "severity": "CRITICAL",
+    "zone": "main_gate",
+    "message": "Unknown person in white cap returned to main gate after prior alert, 23:38.",
+    "evidence_frame_ids": [
+     "day3-01909"
+    ],
+    "entity_ids": [
+     "P-008"
+    ],
+    "confidence": 0.95,
+    "recommendation": "Dispatch security personnel or local law enforcement to inspect the main gate immediately.",
+    "reasoning": "Person P-008 was previously flagged at 23:03 at the main gate and has returned at 23:38 to tamper with the entry point."
+   }
+  ],
+  "summary": "Unknown person in white cap (P-008) has returned to the main gate after being flagged in a prior alert tonight. This constitutes a return after warning and poses an immediate security risk.",
+  "dropped": [
+   [
+    "Unknown person in white cap returned to main gate after prior alert, 23:38.",
+    "duplicate of A-006"
+   ]
+  ],
+  "published": []
+ },
+ {
+  "mission_id": "P09",
+  "trigger": "patrol_end",
+  "ts": "2026-12-10T23:51:50",
+  "prompt_chars": 10365,
+  "ok": false,
+  "error": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g"
+ }
+]

@@ -96,7 +96,9 @@ class Gemini:
     def _call(self, job, chain, contents, config, payload_for_cache, pace=True):
         """Try each model in the chain. Returns (response_text, model, meta)."""
         models = CHAINS[chain] if isinstance(chain, str) else chain
-        for model in models:
+        # Repeat-run experiments (variance) need fresh answers: skip the cache for these jobs, and don't store.
+        skip = job in os.getenv("LLM_SKIP_CACHE", "").split(",")
+        for model in [] if skip else models:
             hit = self._cache_get(model, payload_for_cache)
             if hit is not None:
                 self._log(job=job, model=model, cached=True, ok=True, latency_ms=0)
@@ -118,7 +120,8 @@ class Gemini:
                             "in_tokens": getattr(usage, "prompt_token_count", None),
                             "out_tokens": getattr(usage, "candidates_token_count", None)}
                     self._log(job=job, model=model, ok=True, **meta)
-                    self._cache_put(model, payload_for_cache, text)
+                    if not skip:
+                        self._cache_put(model, payload_for_cache, text)
                     return text, model, meta
                 except errors.APIError as e:
                     last_err = e

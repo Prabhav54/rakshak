@@ -183,7 +183,7 @@
     "label": "car",
     "kind": "vehicle",
     "color": "white",
-    "make": "Tesla",
+    "make": null,
     "model": null,
     "clothing": null,
     "plate": null,
@@ -270,7 +270,7 @@
     "label": "car",
     "kind": "vehicle",
     "color": "white",
-    "make": "Tesla",
+    "make": null,
     "model": null,
     "clothing": null,
     "plate": null,
@@ -299,7 +299,7 @@
     "label": "car",
     "kind": "vehicle",
     "color": "white",
-    "make": "Tesla",
+    "make": null,
     "model": null,
     "clothing": null,
     "plate": null,
@@ -499,7 +499,7 @@
     "color": null,
     "make": null,
     "model": null,
-    "clothing": "black",
+    "clothing": "black clothes",
     "plate": null,
     "action": "standing",
     "state": null,
@@ -528,7 +528,7 @@
     "color": null,
     "make": null,
     "model": null,
-    "clothing": "black",
+    "clothing": "black clothes",
     "plate": null,
     "action": "climbing",
     "state": null,
@@ -557,7 +557,7 @@
     "color": null,
     "make": null,
     "model": null,
-    "clothing": "black",
+    "clothing": "black clothes",
     "plate": null,
     "action": "standing",
     "state": null,
@@ -586,7 +586,7 @@
     "color": null,
     "make": null,
     "model": null,
-    "clothing": "black",
+    "clothing": "black clothes",
     "plate": null,
     "action": "climbing",
     "state": null,
@@ -615,7 +615,7 @@
     "color": null,
     "make": null,
     "model": null,
-    "clothing": "black",
+    "clothing": "black clothes",
     "plate": null,
     "action": "standing",
     "state": null,
@@ -644,7 +644,7 @@
     "color": null,
     "make": null,
     "model": null,
-    "clothing": "black",
+    "clothing": "black clothes",
     "plate": null,
     "action": "climbing",
     "state": null,
@@ -673,7 +673,7 @@
     "color": null,
     "make": null,
     "model": null,
-    "clothing": "black",
+    "clothing": "black clothes",
     "plate": null,
     "action": "standing",
     "state": null,
@@ -702,7 +702,7 @@
     "color": null,
     "make": null,
     "model": null,
-    "clothing": "black",
+    "clothing": "black clothes",
     "plate": null,
     "action": "climbing",
     "state": null,
@@ -731,7 +731,7 @@
     "color": null,
     "make": null,
     "model": null,
-    "clothing": "black",
+    "clothing": "black clothes",
     "plate": null,
     "action": "standing",
     "state": null,
@@ -760,7 +760,7 @@
     "color": null,
     "make": null,
     "model": null,
-    "clothing": "black",
+    "clothing": "black clothes",
     "plate": null,
     "action": "climbing",
     "state": null,
@@ -789,7 +789,7 @@
     "color": null,
     "make": null,
     "model": null,
-    "clothing": "black",
+    "clothing": "black clothes",
     "plate": null,
     "action": "standing",
     "state": null,
@@ -818,7 +818,7 @@
     "color": null,
     "make": null,
     "model": null,
-    "clothing": "black",
+    "clothing": "black clothes",
     "plate": null,
     "action": "standing",
     "state": null,
@@ -847,7 +847,7 @@
     "color": null,
     "make": null,
     "model": null,
-    "clothing": "black",
+    "clothing": "black clothes",
     "plate": null,
     "action": "standing",
     "state": null,
@@ -876,7 +876,7 @@
     "color": null,
     "make": null,
     "model": null,
-    "clothing": "black",
+    "clothing": "black clothes",
     "plate": null,
     "action": "standing",
     "state": null,
@@ -905,7 +905,7 @@
     "color": null,
     "make": null,
     "model": null,
-    "clothing": "black",
+    "clothing": "black clothes",
     "plate": null,
     "action": "standing",
     "state": null,
@@ -934,7 +934,7 @@
     "color": null,
     "make": null,
     "model": null,
-    "clothing": "black",
+    "clothing": "black clothes",
     "plate": null,
     "action": "climbing",
     "state": null,
@@ -963,7 +963,7 @@
     "color": null,
     "make": null,
     "model": null,
-    "clothing": "black",
+    "clothing": "black clothes",
     "plate": null,
     "action": "climbing",
     "state": null,
@@ -992,7 +992,7 @@
     "color": null,
     "make": null,
     "model": null,
-    "clothing": "black",
+    "clothing": "black clothes",
     "plate": null,
     "action": "standing",
     "state": null,
@@ -1021,7 +1021,7 @@
     "color": null,
     "make": null,
     "model": null,
-    "clothing": "black",
+    "clothing": "black clothes",
     "plate": null,
     "action": "standing",
     "state": null,
@@ -1050,7 +1050,7 @@
     "color": null,
     "make": null,
     "model": null,
-    "clothing": "black",
+    "clothing": "black clothes",
     "plate": null,
     "action": "climbing",
     "state": null,
@@ -1079,7 +1079,7 @@
     "color": null,
     "make": null,
     "model": null,
-    "clothing": "black",
+    "clothing": "black clothes",
     "plate": null,
     "action": "climbing",
     "state": null,
@@ -1108,7 +1108,7 @@
     "color": null,
     "make": null,
     "model": null,
-    "clothing": "black",
+    "clothing": "black clothes",
     "plate": null,
     "action": "climbing",
     "state": null,
@@ -1137,7 +1137,7 @@
     "color": null,
     "make": null,
     "model": null,
-    "clothing": "black",
+    "clothing": "black clothes",
     "plate": null,
     "action": "climbing",
     "state": null,
@@ -1166,7 +1166,7 @@
     "color": null,
     "make": null,
     "model": null,
-    "clothing": "black",
+    "clothing": "black clothes",
     "plate": null,
     "action": "standing",
     "state": null,
@@ -1195,7 +1195,7 @@
     "color": null,
     "make": null,
     "model": null,
-    "clothing": "black",
+    "clothing": "black clothes",
     "plate": null,
     "action": "standing",
     "state": null,
@@ -1224,7 +1224,7 @@
     "color": null,
     "make": null,
     "model": null,
-    "clothing": "black",
+    "clothing": "black clothes",
     "plate": null,
     "action": "climbing",
     "state": null,
@@ -1253,7 +1253,7 @@
     "color": null,
     "make": null,
     "model": null,
-    "clothing": "black",
+    "clothing": "black clothes",
     "plate": null,
     "action": "standing",
     "state": null,
@@ -1282,7 +1282,7 @@
     "color": null,
     "make": null,
     "model": null,
-    "clothing": "black",
+    "clothing": "black clothes",
     "plate": null,
     "action": "standing",
     "state": null,
@@ -1311,7 +1311,7 @@
     "color": null,
     "make": null,
     "model": null,
-    "clothing": "black",
+    "clothing": "black clothes",
     "plate": null,
     "action": "standing",
     "state": null,
@@ -1340,7 +1340,7 @@
     "color": null,
     "make": null,
     "model": null,
-    "clothing": "black",
+    "clothing": "black clothes",
     "plate": null,
     "action": "standing",
     "state": null,
@@ -1369,7 +1369,7 @@
     "color": null,
     "make": null,
     "model": null,
-    "clothing": "black",
+    "clothing": "black clothes",
     "plate": null,
     "action": "standing",
     "state": null,
@@ -1398,7 +1398,7 @@
     "color": null,
     "make": null,
     "model": null,
-    "clothing": "black",
+    "clothing": "black clothes",
     "plate": null,
     "action": "climbing",
     "state": null,
@@ -1427,7 +1427,7 @@
     "color": null,
     "make": null,
     "model": null,
-    "clothing": "black",
+    "clothing": "black clothes",
     "plate": null,
     "action": "climbing",
     "state": null,
@@ -1456,7 +1456,7 @@
     "color": null,
     "make": null,
     "model": null,
-    "clothing": "black",
+    "clothing": "black clothes",
     "plate": null,
     "action": "climbing",
     "state": null,
@@ -1485,7 +1485,7 @@
     "color": null,
     "make": null,
     "model": null,
-    "clothing": "black",
+    "clothing": "black clothes",
     "plate": null,
     "action": "climbing",
     "state": null,
@@ -1514,7 +1514,7 @@
     "color": null,
     "make": null,
     "model": null,
-    "clothing": "black",
+    "clothing": "black clothes",
     "plate": null,
     "action": "climbing",
     "state": null,
@@ -1543,7 +1543,7 @@
     "color": null,
     "make": null,
     "model": null,
-    "clothing": "black",
+    "clothing": "black clothes",
     "plate": null,
     "action": "climbing",
     "state": null,
@@ -1572,7 +1572,7 @@
     "color": null,
     "make": null,
     "model": null,
-    "clothing": "black",
+    "clothing": "black clothes",
     "plate": null,
     "action": "standing",
     "state": null,
@@ -1601,7 +1601,7 @@
     "color": null,
     "make": null,
     "model": null,
-    "clothing": "black",
+    "clothing": "black clothes",
     "plate": null,
     "action": "climbing",
     "state": null,
@@ -1630,7 +1630,7 @@
     "color": null,
     "make": null,
     "model": null,
-    "clothing": "black",
+    "clothing": "black clothes",
     "plate": null,
     "action": "climbing",
     "state": null,
@@ -1659,7 +1659,7 @@
     "color": null,
     "make": null,
     "model": null,
-    "clothing": "black",
+    "clothing": "black clothes",
     "plate": null,
     "action": "standing",
     "state": null,
@@ -1688,7 +1688,7 @@
     "color": null,
     "make": null,
     "model": null,
-    "clothing": "black",
+    "clothing": "black clothes",
     "plate": null,
     "action": "standing",
     "state": null,
@@ -1717,7 +1717,7 @@
     "color": null,
     "make": null,
     "model": null,
-    "clothing": "black",
+    "clothing": "black clothes",
     "plate": null,
     "action": "standing",
     "state": null,
@@ -1746,7 +1746,7 @@
     "color": null,
     "make": null,
     "model": null,
-    "clothing": "black",
+    "clothing": "black clothes",
     "plate": null,
     "action": "standing",
     "state": null,
@@ -1775,7 +1775,7 @@
     "color": null,
     "make": null,
     "model": null,
-    "clothing": "black",
+    "clothing": "black clothes",
     "plate": null,
     "action": "standing",
     "state": null,
@@ -1804,7 +1804,7 @@
     "color": null,
     "make": null,
     "model": null,
-    "clothing": "black",
+    "clothing": "black clothes",
     "plate": null,
     "action": "climbing",
     "state": null,
@@ -1833,7 +1833,7 @@
     "color": null,
     "make": null,
     "model": null,
-    "clothing": "black",
+    "clothing": "black clothes",
     "plate": null,
     "action": "climbing",
     "state": null,
@@ -1862,7 +1862,7 @@
     "color": null,
     "make": null,
     "model": null,
-    "clothing": "black",
+    "clothing": "black clothes",
     "plate": null,
     "action": "standing",
     "state": null,
@@ -2255,7 +2255,7 @@
     "label": "car",
     "kind": "vehicle",
     "color": "white",
-    "make": "Tesla",
+    "make": null,
     "model": null,
     "clothing": null,
     "plate": null,
@@ -2284,7 +2284,7 @@
     "label": "car",
     "kind": "vehicle",
     "color": "white",
-    "make": "Tesla",
+    "make": null,
     "model": null,
     "clothing": null,
     "plate": null,
@@ -2395,27 +2395,12 @@
   "mission_id": "P01",
   "zone": "garage",
   "source": "scripted",
-  "objects": [
-   {
-    "label": "garage door",
-    "kind": "object",
-    "color": null,
-    "make": null,
-    "model": null,
-    "clothing": null,
-    "plate": null,
-    "action": "unknown",
-    "state": "closed",
-    "confidence": 0.8
-   }
-  ],
+  "objects": [],
   "lighting": "night",
   "visibility": "good",
   "raw_description": "IR night view: Garage door closed, area clear.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": [
-   "O-003"
-  ]
+  "entity_ids": []
  },
  {
   "frame_id": "day2-00103",
@@ -2438,27 +2423,12 @@
   "mission_id": "P01",
   "zone": "garage",
   "source": "scripted",
-  "objects": [
-   {
-    "label": "garage door",
-    "kind": "object",
-    "color": null,
-    "make": null,
-    "model": null,
-    "clothing": null,
-    "plate": null,
-    "action": "unknown",
-    "state": "closed",
-    "confidence": 0.8
-   }
-  ],
+  "objects": [],
   "lighting": "night",
   "visibility": "good",
   "raw_description": "IR night view: Garage door closed, area clear.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": [
-   "O-003"
-  ]
+  "entity_ids": []
  },
  {
   "frame_id": "day2-00105",
@@ -2604,7 +2574,7 @@
     "plate": null,
     "action": "crouching",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -2633,7 +2603,7 @@
     "plate": null,
     "action": "moving",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -2662,7 +2632,7 @@
     "plate": null,
     "action": "crouching",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -2691,7 +2661,7 @@
     "plate": null,
     "action": "moving",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -2720,7 +2690,7 @@
     "plate": null,
     "action": "moving",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -2749,7 +2719,7 @@
     "plate": null,
     "action": "crouching",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -3054,7 +3024,7 @@
     "label": "car",
     "kind": "vehicle",
     "color": "white",
-    "make": "Tesla",
+    "make": null,
     "model": null,
     "clothing": null,
     "plate": null,
@@ -3083,7 +3053,7 @@
     "label": "car",
     "kind": "vehicle",
     "color": "white",
-    "make": "Tesla",
+    "make": null,
     "model": null,
     "clothing": null,
     "plate": null,
@@ -3112,7 +3082,7 @@
     "label": "car",
     "kind": "vehicle",
     "color": "white",
-    "make": "Tesla",
+    "make": null,
     "model": null,
     "clothing": null,
     "plate": null,
@@ -3178,27 +3148,12 @@
   "mission_id": "P02",
   "zone": "dock",
   "source": "scripted",
-  "objects": [
-   {
-    "label": "dock lid",
-    "kind": "object",
-    "color": null,
-    "make": null,
-    "model": null,
-    "clothing": null,
-    "plate": null,
-    "action": "unknown",
-    "state": "open",
-    "confidence": 0.8
-   }
-  ],
+  "objects": [],
   "lighting": "day",
   "visibility": "good",
   "raw_description": "Dock lid open, pad clear.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": [
-   "O-001"
-  ]
+  "entity_ids": []
  },
  {
   "frame_id": "day2-00145",
@@ -3207,27 +3162,12 @@
   "mission_id": "P02",
   "zone": "dock",
   "source": "scripted",
-  "objects": [
-   {
-    "label": "dock lid",
-    "kind": "object",
-    "color": null,
-    "make": null,
-    "model": null,
-    "clothing": null,
-    "plate": null,
-    "action": "unknown",
-    "state": "open",
-    "confidence": 0.8
-   }
-  ],
+  "objects": [],
   "lighting": "day",
   "visibility": "good",
   "raw_description": "Dock lid open, pad clear.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": [
-   "O-001"
-  ]
+  "entity_ids": []
  },
  {
   "frame_id": "day2-00146",
@@ -3247,7 +3187,7 @@
     "plate": null,
     "action": "unknown",
     "state": "closed",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "day",
@@ -3290,7 +3230,7 @@
     "plate": null,
     "action": "unknown",
     "state": "closed",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "day",
@@ -3361,7 +3301,7 @@
     "plate": "MH12 RK 4471",
     "action": "parked",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "day",
@@ -3390,7 +3330,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "day",
@@ -3419,7 +3359,7 @@
     "plate": "MH12 RK 4471",
     "action": "parked",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "day",
@@ -3448,7 +3388,7 @@
     "plate": "MH12 RK 4471",
     "action": "parked",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "day",
@@ -3477,7 +3417,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    },
    {
     "label": "person",
@@ -3487,9 +3427,9 @@
     "model": null,
     "clothing": "red jacket",
     "plate": null,
-    "action": "moving",
+    "action": "passing",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "day",
@@ -3519,7 +3459,7 @@
     "plate": "MH12 RK 4471",
     "action": "parked",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    },
    {
     "label": "person",
@@ -3529,9 +3469,9 @@
     "model": null,
     "clothing": "red jacket",
     "plate": null,
-    "action": "moving",
+    "action": "passing",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "day",
@@ -3550,27 +3490,12 @@
   "mission_id": "P02",
   "zone": "garage",
   "source": "scripted",
-  "objects": [
-   {
-    "label": "garage door",
-    "kind": "object",
-    "color": null,
-    "make": null,
-    "model": null,
-    "clothing": null,
-    "plate": null,
-    "action": "unknown",
-    "state": "closed",
-    "confidence": 0.8
-   }
-  ],
+  "objects": [],
   "lighting": "day",
   "visibility": "good",
   "raw_description": "Garage door closed, area clear.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": [
-   "O-003"
-  ]
+  "entity_ids": []
  },
  {
   "frame_id": "day2-00159",
@@ -3954,7 +3879,7 @@
     "plate": null,
     "action": "unknown",
     "state": "closed",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "day",
@@ -3983,7 +3908,7 @@
     "plate": null,
     "action": "unknown",
     "state": "closed",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "day",
@@ -4012,7 +3937,7 @@
     "plate": null,
     "action": "unknown",
     "state": "closed",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "day",
@@ -4324,27 +4249,12 @@
   "mission_id": "P02",
   "zone": "garage",
   "source": "scripted",
-  "objects": [
-   {
-    "label": "garage door",
-    "kind": "object",
-    "color": null,
-    "make": null,
-    "model": null,
-    "clothing": null,
-    "plate": null,
-    "action": "unknown",
-    "state": "closed",
-    "confidence": 0.8
-   }
-  ],
+  "objects": [],
   "lighting": "day",
   "visibility": "good",
   "raw_description": "Garage door closed, area clear.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": [
-   "O-003"
-  ]
+  "entity_ids": []
  },
  {
   "frame_id": "day2-00198",
@@ -4880,7 +4790,7 @@
     "label": "car",
     "kind": "vehicle",
     "color": "white",
-    "make": "Tesla",
+    "make": null,
     "model": null,
     "clothing": null,
     "plate": null,
@@ -5385,7 +5295,7 @@
     "kind": "vehicle",
     "color": "white",
     "make": "Tesla",
-    "model": null,
+    "model": "sedan",
     "clothing": null,
     "plate": null,
     "action": "leaving",
@@ -5468,7 +5378,7 @@
     "label": "car",
     "kind": "vehicle",
     "color": "white",
-    "make": "Tesla",
+    "make": null,
     "model": null,
     "clothing": null,
     "plate": null,
@@ -5510,7 +5420,7 @@
     "label": "car",
     "kind": "vehicle",
     "color": "white",
-    "make": "Tesla",
+    "make": null,
     "model": null,
     "clothing": null,
     "plate": null,
@@ -5552,7 +5462,7 @@
     "label": "car",
     "kind": "vehicle",
     "color": "white",
-    "make": "Tesla",
+    "make": null,
     "model": null,
     "clothing": null,
     "plate": null,
@@ -5595,7 +5505,7 @@
     "kind": "vehicle",
     "color": "white",
     "make": "Tesla",
-    "model": null,
+    "model": "sedan",
     "clothing": null,
     "plate": null,
     "action": "leaving",
@@ -5715,27 +5625,12 @@
   "mission_id": "P02",
   "zone": "garage",
   "source": "scripted",
-  "objects": [
-   {
-    "label": "garage door",
-    "kind": "object",
-    "color": null,
-    "make": null,
-    "model": null,
-    "clothing": null,
-    "plate": null,
-    "action": "unknown",
-    "state": "closed",
-    "confidence": 0.8
-   }
-  ],
+  "objects": [],
   "lighting": "day",
   "visibility": "good",
   "raw_description": "Garage door closed, area clear.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": [
-   "O-003"
-  ]
+  "entity_ids": []
  },
  {
   "frame_id": "day2-00276",
@@ -6119,7 +6014,7 @@
     "plate": null,
     "action": "unknown",
     "state": "closed",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "day",
@@ -6148,7 +6043,7 @@
     "plate": null,
     "action": "unknown",
     "state": "closed",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "day",
@@ -6278,27 +6173,12 @@
   "mission_id": "P02",
   "zone": "garage",
   "source": "scripted",
-  "objects": [
-   {
-    "label": "garage door",
-    "kind": "object",
-    "color": null,
-    "make": null,
-    "model": null,
-    "clothing": null,
-    "plate": null,
-    "action": "unknown",
-    "state": "closed",
-    "confidence": 0.8
-   }
-  ],
+  "objects": [],
   "lighting": "day",
   "visibility": "good",
   "raw_description": "Garage door closed, area clear.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": [
-   "O-003"
-  ]
+  "entity_ids": []
  },
  {
   "frame_id": "day2-00313",
@@ -6419,27 +6299,12 @@
   "mission_id": "P02",
   "zone": "dock",
   "source": "scripted",
-  "objects": [
-   {
-    "label": "dock lid",
-    "kind": "object",
-    "color": null,
-    "make": null,
-    "model": null,
-    "clothing": null,
-    "plate": null,
-    "action": "unknown",
-    "state": "open",
-    "confidence": 0.8
-   }
-  ],
+  "objects": [],
   "lighting": "day",
   "visibility": "good",
   "raw_description": "Dock lid open, pad clear.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": [
-   "O-001"
-  ]
+  "entity_ids": []
  },
  {
   "frame_id": "day2-00322",
@@ -6448,27 +6313,12 @@
   "mission_id": "P02",
   "zone": "dock",
   "source": "scripted",
-  "objects": [
-   {
-    "label": "dock lid",
-    "kind": "object",
-    "color": null,
-    "make": null,
-    "model": null,
-    "clothing": null,
-    "plate": null,
-    "action": "unknown",
-    "state": "open",
-    "confidence": 0.8
-   }
-  ],
+  "objects": [],
   "lighting": "day",
   "visibility": "good",
   "raw_description": "Dock lid open, pad clear.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": [
-   "O-001"
-  ]
+  "entity_ids": []
  },
  {
   "frame_id": "day2-00323",
@@ -6516,7 +6366,7 @@
     "plate": null,
     "action": "unknown",
     "state": "closed",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "day",
@@ -6545,7 +6395,7 @@
     "plate": null,
     "action": "unknown",
     "state": "closed",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "day",
@@ -6675,27 +6525,12 @@
   "mission_id": "P03",
   "zone": "garage",
   "source": "scripted",
-  "objects": [
-   {
-    "label": "garage door",
-    "kind": "object",
-    "color": null,
-    "make": null,
-    "model": null,
-    "clothing": null,
-    "plate": null,
-    "action": "unknown",
-    "state": "closed",
-    "confidence": 0.8
-   }
-  ],
+  "objects": [],
   "lighting": "day",
   "visibility": "good",
   "raw_description": "Garage door closed, area clear.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": [
-   "O-003"
-  ]
+  "entity_ids": []
  },
  {
   "frame_id": "day2-00336",
@@ -7863,7 +7698,7 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
@@ -7905,7 +7740,7 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
@@ -8040,27 +7875,12 @@
   "mission_id": "P03",
   "zone": "garage",
   "source": "scripted",
-  "objects": [
-   {
-    "label": "garage door",
-    "kind": "object",
-    "color": null,
-    "make": null,
-    "model": null,
-    "clothing": null,
-    "plate": null,
-    "action": "unknown",
-    "state": "closed",
-    "confidence": 0.8
-   }
-  ],
+  "objects": [],
   "lighting": "day",
   "visibility": "good",
   "raw_description": "Garage door closed, area clear.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": [
-   "O-003"
-  ]
+  "entity_ids": []
  },
  {
   "frame_id": "day2-00414",
@@ -8546,7 +8366,7 @@
     "plate": null,
     "action": "unknown",
     "state": "closed",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "day",
@@ -8575,7 +8395,7 @@
     "plate": null,
     "action": "unknown",
     "state": "closed",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "day",
@@ -8809,27 +8629,12 @@
   "mission_id": "P03",
   "zone": "garage",
   "source": "scripted",
-  "objects": [
-   {
-    "label": "garage door",
-    "kind": "object",
-    "color": null,
-    "make": null,
-    "model": null,
-    "clothing": null,
-    "plate": null,
-    "action": "unknown",
-    "state": "closed",
-    "confidence": 0.8
-   }
-  ],
+  "objects": [],
   "lighting": "day",
   "visibility": "good",
   "raw_description": "Garage door closed, area clear.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": [
-   "O-003"
-  ]
+  "entity_ids": []
  },
  {
   "frame_id": "day2-00455",
@@ -9213,7 +9018,7 @@
     "plate": null,
     "action": "unknown",
     "state": "closed",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "day",
@@ -9242,7 +9047,7 @@
     "plate": null,
     "action": "unknown",
     "state": "closed",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "day",
@@ -9271,7 +9076,7 @@
     "plate": null,
     "action": "unknown",
     "state": "closed",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "day",
@@ -9404,7 +9209,7 @@
   "source": "scripted",
   "objects": [
    {
-    "label": "pickup truck",
+    "label": "truck",
     "kind": "vehicle",
     "color": "blue",
     "make": null,
@@ -9465,7 +9270,7 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
@@ -9491,7 +9296,7 @@
   "source": "scripted",
   "objects": [
    {
-    "label": "pickup truck",
+    "label": "truck",
     "kind": "vehicle",
     "color": "blue",
     "make": null,
@@ -9523,7 +9328,7 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
@@ -9670,7 +9475,7 @@
     "plate": null,
     "action": "unknown",
     "state": "closed",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "day",
@@ -9713,7 +9518,7 @@
     "plate": null,
     "action": "unknown",
     "state": "closed",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "day",
@@ -9875,7 +9680,7 @@
   "source": "scripted",
   "objects": [
    {
-    "label": "pickup truck",
+    "label": "truck",
     "kind": "vehicle",
     "color": "blue",
     "make": null,
@@ -9933,7 +9738,7 @@
   "source": "scripted",
   "objects": [
    {
-    "label": "pickup truck",
+    "label": "truck",
     "kind": "vehicle",
     "color": "blue",
     "make": null,
@@ -9962,7 +9767,7 @@
   "source": "scripted",
   "objects": [
    {
-    "label": "pickup truck",
+    "label": "truck",
     "kind": "vehicle",
     "color": "blue",
     "make": null,
@@ -10336,7 +10141,7 @@
     "plate": null,
     "action": "unknown",
     "state": "closed",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "day",
@@ -10365,7 +10170,7 @@
     "plate": null,
     "action": "unknown",
     "state": "closed",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "day",
@@ -10394,7 +10199,7 @@
     "plate": null,
     "action": "unknown",
     "state": "closed",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "day",
@@ -10501,7 +10306,7 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
@@ -10527,7 +10332,7 @@
   "source": "scripted",
   "objects": [
    {
-    "label": "pickup truck",
+    "label": "truck",
     "kind": "vehicle",
     "color": "blue",
     "make": null,
@@ -10588,7 +10393,7 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
@@ -10614,7 +10419,7 @@
   "source": "scripted",
   "objects": [
    {
-    "label": "pickup truck",
+    "label": "truck",
     "kind": "vehicle",
     "color": "blue",
     "make": null,
@@ -10702,7 +10507,7 @@
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
    "P-003",
-   "O-004"
+   "O-003"
   ]
  },
  {
@@ -10744,7 +10549,7 @@
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
    "P-003",
-   "O-004"
+   "O-003"
   ]
  },
  {
@@ -10786,7 +10591,7 @@
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
    "P-003",
-   "O-004"
+   "O-003"
   ]
  },
  {
@@ -10828,7 +10633,7 @@
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
    "P-003",
-   "O-004"
+   "O-003"
   ]
  },
  {
@@ -10870,7 +10675,7 @@
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
    "P-003",
-   "O-004"
+   "O-003"
   ]
  },
  {
@@ -10912,7 +10717,7 @@
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
    "P-003",
-   "O-004"
+   "O-003"
   ]
  },
  {
@@ -11241,7 +11046,7 @@
     "plate": null,
     "action": "unknown",
     "state": "closed",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "day",
@@ -11417,7 +11222,7 @@
   "source": "scripted",
   "objects": [
    {
-    "label": "pickup truck",
+    "label": "truck",
     "kind": "vehicle",
     "color": "blue",
     "make": null,
@@ -11449,7 +11254,7 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
@@ -11478,7 +11283,7 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
@@ -11550,7 +11355,7 @@
   "raw_description": "Parcel on the porch.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-004"
+   "O-003"
   ]
  },
  {
@@ -11579,7 +11384,7 @@
   "raw_description": "A brown cardboard box sitting by the front door.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-004"
+   "O-003"
   ]
  },
  {
@@ -11608,7 +11413,7 @@
   "raw_description": "A brown cardboard box sitting by the front door.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-004"
+   "O-003"
   ]
  },
  {
@@ -11637,7 +11442,7 @@
   "raw_description": "A brown cardboard box sitting by the front door.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-004"
+   "O-003"
   ]
  },
  {
@@ -11666,7 +11471,7 @@
   "raw_description": "A brown cardboard box sitting by the front door.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-004"
+   "O-003"
   ]
  },
  {
@@ -11695,7 +11500,7 @@
   "raw_description": "A brown cardboard box sitting by the front door.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-004"
+   "O-003"
   ]
  },
  {
@@ -12024,7 +11829,7 @@
     "plate": null,
     "action": "unknown",
     "state": "closed",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "day",
@@ -12053,7 +11858,7 @@
     "plate": null,
     "action": "unknown",
     "state": "closed",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "day",
@@ -12157,7 +11962,7 @@
   "source": "scripted",
   "objects": [
    {
-    "label": "pickup truck",
+    "label": "truck",
     "kind": "vehicle",
     "color": "blue",
     "make": null,
@@ -12189,7 +11994,7 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
@@ -12247,7 +12052,7 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
@@ -12276,7 +12081,7 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
@@ -12302,7 +12107,7 @@
   "source": "scripted",
   "objects": [
    {
-    "label": "pickup truck",
+    "label": "truck",
     "kind": "vehicle",
     "color": "blue",
     "make": null,
@@ -12348,7 +12153,7 @@
   "raw_description": "A brown cardboard box sitting by the front door.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-004"
+   "O-003"
   ]
  },
  {
@@ -12377,7 +12182,7 @@
   "raw_description": "Parcel on the porch.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-004"
+   "O-003"
   ]
  },
  {
@@ -12406,7 +12211,7 @@
   "raw_description": "Parcel on the porch.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-004"
+   "O-003"
   ]
  },
  {
@@ -12435,7 +12240,7 @@
   "raw_description": "A brown cardboard box sitting by the front door.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-004"
+   "O-003"
   ]
  },
  {
@@ -12464,7 +12269,7 @@
   "raw_description": "A brown cardboard box sitting by the front door.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-004"
+   "O-003"
   ]
  },
  {
@@ -12493,7 +12298,7 @@
   "raw_description": "A brown cardboard box sitting by the front door.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-004"
+   "O-003"
   ]
  },
  {
@@ -12615,27 +12420,12 @@
   "mission_id": "P04",
   "zone": "dock",
   "source": "scripted",
-  "objects": [
-   {
-    "label": "dock lid",
-    "kind": "object",
-    "color": null,
-    "make": null,
-    "model": null,
-    "clothing": null,
-    "plate": null,
-    "action": "unknown",
-    "state": "open",
-    "confidence": 0.8
-   }
-  ],
+  "objects": [],
   "lighting": "day",
   "visibility": "good",
   "raw_description": "Dock lid open, pad clear.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": [
-   "O-001"
-  ]
+  "entity_ids": []
  },
  {
   "frame_id": "day2-00657",
@@ -12672,27 +12462,12 @@
   "mission_id": "P05",
   "zone": "dock",
   "source": "scripted",
-  "objects": [
-   {
-    "label": "dock lid",
-    "kind": "object",
-    "color": null,
-    "make": null,
-    "model": null,
-    "clothing": null,
-    "plate": null,
-    "action": "unknown",
-    "state": "open",
-    "confidence": 0.8
-   }
-  ],
+  "objects": [],
   "lighting": "day",
   "visibility": "good",
   "raw_description": "Dock lid open, pad clear.",
   "perceived_by": "gemini-3.1-flash-lite",
-  "entity_ids": [
-   "O-001"
-  ]
+  "entity_ids": []
  },
  {
   "frame_id": "day2-00660",
@@ -12712,7 +12487,7 @@
     "plate": null,
     "action": "unknown",
     "state": "closed",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "day",
@@ -12741,7 +12516,7 @@
     "plate": null,
     "action": "unknown",
     "state": "closed",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "day",
@@ -12770,7 +12545,7 @@
     "plate": null,
     "action": "unknown",
     "state": "closed",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "day",
@@ -12906,7 +12681,7 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
@@ -12932,7 +12707,7 @@
   "source": "scripted",
   "objects": [
    {
-    "label": "pickup truck",
+    "label": "truck",
     "kind": "vehicle",
     "color": "blue",
     "make": null,
@@ -12993,7 +12768,7 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
@@ -13065,7 +12840,7 @@
   "raw_description": "Parcel on the porch.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-004"
+   "O-003"
   ]
  },
  {
@@ -13094,7 +12869,7 @@
   "raw_description": "A brown cardboard box sitting by the front door.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-004"
+   "O-003"
   ]
  },
  {
@@ -13123,7 +12898,7 @@
   "raw_description": "A brown cardboard box sitting by the front door.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-004"
+   "O-003"
   ]
  },
  {
@@ -13152,7 +12927,7 @@
   "raw_description": "Parcel on the porch.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-004"
+   "O-003"
   ]
  },
  {
@@ -13181,7 +12956,7 @@
   "raw_description": "Parcel on the porch.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-004"
+   "O-003"
   ]
  },
  {
@@ -13210,7 +12985,7 @@
   "raw_description": "Parcel on the porch.",
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
-   "O-004"
+   "O-003"
   ]
  },
  {
@@ -13525,7 +13300,7 @@
     "plate": null,
     "action": "unknown",
     "state": "closed",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "day",
@@ -13554,7 +13329,7 @@
     "plate": null,
     "action": "unknown",
     "state": "closed",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "day",
@@ -13672,7 +13447,7 @@
   "source": "scripted",
   "objects": [
    {
-    "label": "pickup truck",
+    "label": "truck",
     "kind": "vehicle",
     "color": "blue",
     "make": null,
@@ -13820,7 +13595,7 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
@@ -13876,7 +13651,7 @@
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
    "P-002",
-   "O-004"
+   "O-003"
   ]
  },
  {
@@ -13976,7 +13751,7 @@
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
    "P-002",
-   "O-005"
+   "O-003"
   ]
  },
  {
@@ -14018,7 +13793,7 @@
   "perceived_by": "gemini-3.1-flash-lite",
   "entity_ids": [
    "P-002",
-   "O-005"
+   "O-003"
   ]
  },
  {
@@ -14362,7 +14137,7 @@
     "plate": null,
     "action": "unknown",
     "state": "closed",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "day",
@@ -14523,7 +14298,7 @@
   "source": "scripted",
   "objects": [
    {
-    "label": "pickup truck",
+    "label": "truck",
     "kind": "vehicle",
     "color": "blue",
     "make": null,
@@ -14555,7 +14330,7 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
@@ -14581,7 +14356,7 @@
   "source": "scripted",
   "objects": [
    {
-    "label": "pickup truck",
+    "label": "truck",
     "kind": "vehicle",
     "color": "blue",
     "make": null,
@@ -14610,7 +14385,7 @@
   "source": "scripted",
   "objects": [
    {
-    "label": "pickup truck",
+    "label": "truck",
     "kind": "vehicle",
     "color": "blue",
     "make": null,
@@ -15041,7 +14816,7 @@
     "plate": null,
     "action": "unknown",
     "state": "closed",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "day",
@@ -15177,7 +14952,7 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
@@ -15206,7 +14981,7 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
@@ -15235,7 +15010,7 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
@@ -15261,7 +15036,7 @@
   "source": "scripted",
   "objects": [
    {
-    "label": "pickup truck",
+    "label": "truck",
     "kind": "vehicle",
     "color": "blue",
     "make": null,
@@ -15290,7 +15065,7 @@
   "source": "scripted",
   "objects": [
    {
-    "label": "pickup truck",
+    "label": "truck",
     "kind": "vehicle",
     "color": "blue",
     "make": null,
@@ -15678,7 +15453,7 @@
     "plate": null,
     "action": "unknown",
     "state": "closed",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "day",
@@ -15825,7 +15600,7 @@
   "source": "scripted",
   "objects": [
    {
-    "label": "pickup truck",
+    "label": "truck",
     "kind": "vehicle",
     "color": "blue",
     "make": null,
@@ -15857,7 +15632,7 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
@@ -16133,7 +15908,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -16156,13 +15931,13 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -16185,13 +15960,13 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -16211,7 +15986,7 @@
   "source": "scripted",
   "objects": [
    {
-    "label": "pickup truck",
+    "label": "truck",
     "kind": "vehicle",
     "color": "blue",
     "make": null,
@@ -16220,7 +15995,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -16249,7 +16024,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -16278,7 +16053,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -16433,7 +16208,7 @@
     "plate": null,
     "action": "moving",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -16462,7 +16237,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -16491,7 +16266,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -16520,7 +16295,7 @@
     "plate": null,
     "action": "moving",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -16549,7 +16324,7 @@
     "plate": null,
     "action": "moving",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -16578,7 +16353,7 @@
     "plate": null,
     "action": "moving",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -16925,13 +16700,13 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -16960,7 +16735,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -16980,7 +16755,7 @@
   "source": "scripted",
   "objects": [
    {
-    "label": "pickup truck",
+    "label": "truck",
     "kind": "vehicle",
     "color": "blue",
     "make": null,
@@ -16989,7 +16764,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -17018,7 +16793,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -17041,13 +16816,13 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -17076,7 +16851,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -17231,7 +17006,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -17260,7 +17035,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -17289,7 +17064,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -17318,7 +17093,7 @@
     "plate": null,
     "action": "moving",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -17347,7 +17122,7 @@
     "plate": null,
     "action": "moving",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -17376,7 +17151,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -17630,7 +17405,7 @@
     "plate": null,
     "action": "passing",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -17659,7 +17434,7 @@
     "plate": null,
     "action": "passing",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -17688,7 +17463,7 @@
     "plate": null,
     "action": "passing",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -17717,7 +17492,7 @@
     "plate": null,
     "action": "passing",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -17746,7 +17521,7 @@
     "plate": null,
     "action": "passing",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -17775,7 +17550,7 @@
     "plate": null,
     "action": "passing",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -17837,7 +17612,7 @@
   "source": "scripted",
   "objects": [
    {
-    "label": "pickup truck",
+    "label": "truck",
     "kind": "vehicle",
     "color": "blue",
     "make": null,
@@ -17846,7 +17621,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -17869,13 +17644,13 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -17898,13 +17673,13 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -17933,7 +17708,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -17956,13 +17731,13 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -17985,13 +17760,13 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -18146,7 +17921,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -18175,7 +17950,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -18204,7 +17979,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -18233,7 +18008,7 @@
     "plate": null,
     "action": "moving",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -18262,7 +18037,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -18291,7 +18066,7 @@
     "plate": null,
     "action": "standing",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -18623,13 +18398,13 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -18649,7 +18424,7 @@
   "source": "scripted",
   "objects": [
    {
-    "label": "pickup truck",
+    "label": "truck",
     "kind": "vehicle",
     "color": "blue",
     "make": null,
@@ -18658,7 +18433,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -18678,7 +18453,7 @@
   "source": "scripted",
   "objects": [
    {
-    "label": "pickup truck",
+    "label": "truck",
     "kind": "vehicle",
     "color": "blue",
     "make": null,
@@ -18687,7 +18462,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -18716,7 +18491,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -18736,7 +18511,7 @@
   "source": "scripted",
   "objects": [
    {
-    "label": "pickup truck",
+    "label": "truck",
     "kind": "vehicle",
     "color": "blue",
     "make": null,
@@ -18745,7 +18520,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -18768,13 +18543,13 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -19353,7 +19128,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -19382,7 +19157,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -19411,7 +19186,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -19440,7 +19215,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -19469,7 +19244,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -19498,7 +19273,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -19605,13 +19380,13 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -19631,7 +19406,7 @@
   "source": "scripted",
   "objects": [
    {
-    "label": "pickup truck",
+    "label": "truck",
     "kind": "vehicle",
     "color": "blue",
     "make": null,
@@ -19640,7 +19415,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -19669,7 +19444,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -19689,7 +19464,7 @@
   "source": "scripted",
   "objects": [
    {
-    "label": "pickup truck",
+    "label": "truck",
     "kind": "vehicle",
     "color": "blue",
     "make": null,
@@ -19698,7 +19473,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -19721,13 +19496,13 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -19756,7 +19531,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -20121,7 +19896,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -20150,7 +19925,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -20179,7 +19954,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -20208,7 +19983,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -20237,7 +20012,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -20266,7 +20041,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -20373,13 +20148,13 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -20408,7 +20183,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -20428,7 +20203,7 @@
   "source": "scripted",
   "objects": [
    {
-    "label": "pickup truck",
+    "label": "truck",
     "kind": "vehicle",
     "color": "blue",
     "make": null,
@@ -20437,7 +20212,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -20457,7 +20232,7 @@
   "source": "scripted",
   "objects": [
    {
-    "label": "pickup truck",
+    "label": "truck",
     "kind": "vehicle",
     "color": "blue",
     "make": null,
@@ -20466,7 +20241,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -20486,7 +20261,7 @@
   "source": "scripted",
   "objects": [
    {
-    "label": "pickup truck",
+    "label": "truck",
     "kind": "vehicle",
     "color": "blue",
     "make": null,
@@ -20495,7 +20270,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -20515,7 +20290,7 @@
   "source": "scripted",
   "objects": [
    {
-    "label": "pickup truck",
+    "label": "truck",
     "kind": "vehicle",
     "color": "blue",
     "make": null,
@@ -20524,7 +20299,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -20889,7 +20664,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -20918,7 +20693,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -20947,7 +20722,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -20976,7 +20751,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -21005,7 +20780,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -21034,7 +20809,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -21147,7 +20922,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -21167,7 +20942,7 @@
   "source": "scripted",
   "objects": [
    {
-    "label": "pickup truck",
+    "label": "truck",
     "kind": "vehicle",
     "color": "blue",
     "make": null,
@@ -21176,7 +20951,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -21199,13 +20974,13 @@
     "label": "pickup truck",
     "kind": "vehicle",
     "color": "blue",
-    "make": null,
+    "make": "Ford",
     "model": "F150",
     "clothing": null,
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -21234,7 +21009,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -21254,7 +21029,7 @@
   "source": "scripted",
   "objects": [
    {
-    "label": "pickup truck",
+    "label": "truck",
     "kind": "vehicle",
     "color": "blue",
     "make": null,
@@ -21263,7 +21038,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -21292,7 +21067,7 @@
     "plate": null,
     "action": "parked",
     "state": null,
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -21657,7 +21432,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -21686,7 +21461,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -21715,7 +21490,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -21744,7 +21519,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -21773,7 +21548,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",
@@ -21802,7 +21577,7 @@
     "plate": null,
     "action": "unknown",
     "state": "open",
-    "confidence": 0.8
+    "confidence": 1.0
    }
   ],
   "lighting": "night",

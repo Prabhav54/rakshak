@@ -106,3 +106,16 @@ Built with Claude Code as the coding assistant; Gemini is the only model the pro
   24 h strips, how-it-works diagram and scale panel, Ctrl+K palette, Try it page, charts on Evaluation.
 - Bug found while smoke-testing: image analysis returned 500 on Vercel because it imported a module that
   needs Pillow, which the API does not install. Moved the schemas; fixed in 01c09cd.
+
+## 10. Held-out day, re-ID fix and reruns (10 Dec, evening)
+- day3 was run once, cold, before any change: 5 of 7, precision 83%. I wrote down the misses before fixing
+  anything (E10). One cause explained most of it: clothing wording split people into several entities.
+- Re-ID v2 (D16) was checked rules-only on all days first, then made the default.
+- The Flash quota on the first key ran out during the reruns (429), and 3.8-flash was also overloaded (503).
+  The user created a key in a new Google Cloud project; day2 was rerun on 3.6-flash (8 of 8 calls ok).
+  A day3 rerun on 3.8 got only 2 of 12 calls through, so it was thrown away and the committed cold run restored;
+  a second rerun on 3.6-flash (10 of 12 ok) was written to an experiments folder instead of over the day.
+- The eval's Flash-Lite variant for day3 first scored from an empty cache (0 of 12 calls), which would have
+  shown a wrong number. The eval now records how many of those calls succeeded, and I warmed it with a live run.
+- Agent bug: answers were all fallbacks for a while. The tool results were sent with role "tool", which
+  gemini-3.5-flash-lite rejects (400) and the chain fell to it while 3.1 was overloaded. Changed to "user".

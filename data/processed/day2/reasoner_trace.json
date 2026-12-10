@@ -1,21 +1,23 @@
 [
  {
   "mission_id": "P01",
+  "trigger": "patrol_end",
   "ts": "2026-12-09T02:11:50",
-  "prompt_chars": 3851,
+  "prompt_chars": 4371,
   "ok": true,
-  "model": "gemini-3.1-flash-lite",
-  "latency_ms": 4535,
-  "in_tokens": 1317,
-  "out_tokens": 301,
+  "model": "gemini-3.6-flash",
+  "latency_ms": 9480,
+  "in_tokens": 1414,
+  "out_tokens": 351,
   "cached": false,
   "raw": [
    {
     "kind": "suspicious_person",
     "severity": "CRITICAL",
     "zone": "backyard",
-    "message": "Unknown person crouching and moving in the backyard, 02:09.",
+    "message": "Unknown person in black clothes crouching in backyard, 02:09.",
     "evidence_frame_ids": [
+     "day2-00026",
      "day2-00114",
      "day2-00115",
      "day2-00116",
@@ -26,14 +28,14 @@
      "P-001"
     ],
     "confidence": 0.95,
-    "recommendation": "Notify local law enforcement immediately as the intruder has bypassed the perimeter fence and is now on the property grounds.",
-    "reasoning": "After climbing the perimeter fence at 02:02, the unknown individual was observed crouching and moving through the backyard at 02:09, indicating a clear intent to trespass."
+    "recommendation": "Dispatch local law enforcement or security personnel to inspect the backyard immediately.",
+    "reasoning": "After climbing the west perimeter fence at 02:02, the unknown person in black clothes progressed into the backyard at 02:09 while crouching and moving suspiciously."
    }
   ],
-  "summary": "During this mission, the drone monitored the property while an unknown person was detected climbing the west perimeter fence and moving through the backyard. The resident vehicle remained parked in the driveway throughout the patrol, and the garage door status was checked.",
+  "summary": "During mission P01 between 02:00 and 02:11, the resident White Tesla Model 3 remained parked in the driveway. An unknown person in black clothes climbed the west perimeter fence between 02:02 and 02:05 and was subsequently detected crouching and moving in the backyard at 02:09. The dock lid was also observed at the dock area at 02:00.",
   "dropped": [
    [
-    "Unknown person crouching and moving in the backyard, 02:09.",
+    "Unknown person in black clothes crouching in backyard, 02:09.",
     "duplicate of A-001"
    ]
   ],
@@ -41,113 +43,114 @@
  },
  {
   "mission_id": "P02",
+  "trigger": "patrol_end",
   "ts": "2026-12-09T08:04:50",
-  "prompt_chars": 4689,
+  "prompt_chars": 5228,
   "ok": true,
-  "model": "gemini-3.1-flash-lite",
-  "latency_ms": 820,
-  "in_tokens": 1664,
-  "out_tokens": 80,
+  "model": "gemini-3.6-flash",
+  "latency_ms": 3521,
+  "in_tokens": 1777,
+  "out_tokens": 102,
   "cached": false,
   "raw": [],
-  "summary": "During mission P02, the drone monitored the property as resident Anita departed in the white Tesla Model 3. The main gate was opened at 07:56 to allow the vehicle to exit and was subsequently closed at 08:03. No other significant activity was observed during this patrol.",
+  "summary": "During mission P02 from 07:50 to 08:04, resident Anita was observed walking in the driveway area around 07:51. The resident White Tesla Model 3 departed through the main gate at 07:57. The main gate opened at 07:56 for the vehicle's departure and closed automatically at 08:03.",
   "dropped": [],
   "published": []
  },
  {
   "mission_id": "P03",
+  "trigger": "patrol_end",
   "ts": "2026-12-09T09:39:50",
-  "prompt_chars": 5151,
+  "prompt_chars": 5591,
   "ok": true,
-  "model": "gemini-3.1-flash-lite",
-  "latency_ms": 1077,
-  "in_tokens": 1800,
-  "out_tokens": 89,
+  "model": "gemini-3.6-flash",
+  "latency_ms": 7950,
+  "in_tokens": 1881,
+  "out_tokens": 91,
   "cached": false,
   "raw": [],
-  "summary": "During mission P03, the drone monitored the property as the main gate was opened at 09:28 and closed at 09:35. A blue Ford F-150 entered the property at 09:31 and parked by the garage at 09:38. No other significant activity was observed.",
+  "summary": "During mission P03 between 09:28 and 09:39, the main gate opened at 09:28 to admit a Blue Ford F-150 pickup truck. The vehicle entered the property at 09:31 and parked near the garage at 09:38, while the main gate closed at 09:35.",
+  "dropped": [],
+  "published": []
+ },
+ {
+  "mission_id": null,
+  "trigger": "Unknown person in yellow vest (P-003) at the front porch while a parcel is there, 13:04",
+  "ts": "2026-12-09T13:04:40",
+  "prompt_chars": 2374,
+  "ok": true,
+  "model": "gemini-3.6-flash",
+  "latency_ms": 4675,
+  "in_tokens": 653,
+  "out_tokens": 65,
+  "cached": false,
+  "raw": [],
+  "summary": "A delivery person in a yellow vest (P-003) dropped off a package (O-003) at the front porch at 13:04. As this is a standard courier delivery, no alert is required.",
   "dropped": [],
   "published": []
  },
  {
   "mission_id": "P04",
+  "trigger": "patrol_end",
   "ts": "2026-12-09T13:12:55",
-  "prompt_chars": 5975,
+  "prompt_chars": 6375,
   "ok": true,
-  "model": "gemini-3.1-flash-lite",
-  "latency_ms": 960,
-  "in_tokens": 2180,
-  "out_tokens": 90,
+  "model": "gemini-3.6-flash",
+  "latency_ms": 7384,
+  "in_tokens": 2253,
+  "out_tokens": 92,
   "cached": false,
   "raw": [],
-  "summary": "During mission P04, the drone monitored the property while a delivery person in a yellow vest dropped off a package at the front porch at 13:04. The handyman's blue Ford F-150 remained parked by the garage throughout the mission. The drone returned to the dock at 13:12 due to low battery.",
+  "summary": "During mission P04 between 13:00 and 13:12, the Blue Ford F-150 pickup truck remained parked near the garage. A person in a yellow vest arrived at the front porch at 13:04 and delivered a brown package. The brown package remained unattended on the front porch through the end of the mission at 13:11.",
   "dropped": [],
   "published": []
  },
  {
   "mission_id": "P05",
+  "trigger": "patrol_end",
   "ts": "2026-12-09T13:54:50",
-  "prompt_chars": 6779,
+  "prompt_chars": 6855,
   "ok": true,
-  "model": "gemini-3.1-flash-lite",
-  "latency_ms": 844,
-  "in_tokens": 2530,
-  "out_tokens": 76,
+  "model": "gemini-3.6-flash",
+  "latency_ms": 6859,
+  "in_tokens": 2454,
+  "out_tokens": 74,
   "cached": false,
   "raw": [],
-  "summary": "During mission P05, the drone monitored the property while the resident, Anita, retrieved a package from the front porch at 13:44. The handyman's blue Ford F-150 remained parked by the garage throughout the mission. No other significant activity was observed.",
+  "summary": "During mission P05, the Blue Ford F-150 pickup truck remained parked near the garage. At 13:44, resident Anita picked up the brown package from the front porch and carried it away. No suspicious activity or security violations occurred during the patrol.",
   "dropped": [],
   "published": []
  },
  {
   "mission_id": "P06",
+  "trigger": "patrol_end",
   "ts": "2026-12-09T19:44:50",
-  "prompt_chars": 7411,
+  "prompt_chars": 7769,
   "ok": true,
-  "model": "gemini-3.1-flash-lite",
-  "latency_ms": 1085,
-  "in_tokens": 2787,
-  "out_tokens": 76,
+  "model": "gemini-3.6-flash",
+  "latency_ms": 5884,
+  "in_tokens": 2848,
+  "out_tokens": 97,
   "cached": false,
   "raw": [],
-  "summary": "During mission P06, the drone monitored the property while a red fox was observed moving through the backyard. The handyman's blue Ford F-150 remained parked by the garage, and a grey car was seen passing on the street. No other significant activity occurred during this patrol.",
+  "summary": "During mission P06 between 19:30 and 19:44, the Blue Ford F-150 pickup truck remained parked near the garage. A red fox was observed in the backyard from 19:32 to 19:39, and a grey car passed along the street at 19:37. No security violations or suspicious activities were observed during the patrol.",
   "dropped": [],
   "published": []
  },
  {
   "mission_id": "P07",
+  "trigger": "patrol_end",
   "ts": "2026-12-09T23:11:50",
-  "prompt_chars": 7672,
+  "prompt_chars": 8051,
   "ok": true,
-  "model": "gemini-3.1-flash-lite",
-  "latency_ms": 1460,
-  "in_tokens": 2829,
-  "out_tokens": 239,
+  "model": "gemini-3.6-flash",
+  "latency_ms": 4536,
+  "in_tokens": 2918,
+  "out_tokens": 79,
   "cached": false,
-  "raw": [
-   {
-    "kind": "other",
-    "severity": "WARNING",
-    "zone": "main_gate",
-    "message": "Main gate left open after hours, 23:00.",
-    "evidence_frame_ids": [
-     "day2-01018"
-    ],
-    "entity_ids": [
-     "O-002"
-    ],
-    "confidence": 1.0,
-    "recommendation": "Contact the resident to verify if the gate was intentionally left open or if there is a mechanical failure.",
-    "reasoning": "The main gate was detected in an open state at 23:00, which violates the house rule requiring the gate to be closed after 22:00."
-   }
-  ],
-  "summary": "During mission P07, the drone observed that the main gate was left open at 23:00. The handyman's blue Ford F-150 remained parked by the garage throughout the patrol.",
-  "dropped": [
-   [
-    "Main gate left open after hours, 23:00.",
-    "duplicate of A-003"
-   ]
-  ],
+  "raw": [],
+  "summary": "During mission P07 between 23:00 and 23:11, the Blue Ford F-150 pickup truck remained parked near the garage. The main gate was detected open at 23:00. No unauthorized persons or suspicious activity were observed during the patrol.",
+  "dropped": [],
   "published": []
  }
 ]

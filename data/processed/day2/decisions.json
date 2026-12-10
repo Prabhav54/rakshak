@@ -2,7 +2,7 @@
  {
   "ts": "2026-12-09T19:32:10",
   "rule_id": "R11",
-  "event_id": "E-0060",
+  "event_id": "E-0049",
   "entity_id": "A-001",
   "zone": "backyard",
   "decision": "suppressed",

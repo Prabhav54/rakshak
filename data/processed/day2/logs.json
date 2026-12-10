@@ -2,35 +2,35 @@
  {
   "ts": "2026-12-09T02:00:40",
   "sec": 7240,
-  "text": "White Tesla spotted at driveway, 02:00.",
+  "text": "White Tesla Model 3 spotted on driveway, 02:00.",
   "entity_id": "V-001",
   "frame_id": "day2-00009"
  },
  {
   "ts": "2026-12-09T02:02:00",
   "sec": 7320,
-  "text": "Person in black spotted at west fence, 02:02.",
+  "text": "Person in black clothes spotted at west fence, 02:02.",
   "entity_id": "P-001",
   "frame_id": "day2-00025"
  },
  {
   "ts": "2026-12-09T02:09:25",
   "sec": 7765,
-  "text": "Person in black spotted at backyard, 02:09.",
+  "text": "Person in black clothes spotted in backyard, 02:09.",
   "entity_id": "P-001",
   "frame_id": "day2-00114"
  },
  {
   "ts": "2026-12-09T07:50:40",
   "sec": 28240,
-  "text": "White Tesla Model 3 spotted at driveway, 07:50.",
+  "text": "White Tesla Model 3 spotted on driveway, 07:50.",
   "entity_id": "V-001",
   "frame_id": "day2-00152"
  },
  {
   "ts": "2026-12-09T07:51:00",
   "sec": 28260,
-  "text": "Anita (resident) spotted at driveway, 07:51.",
+  "text": "Anita (resident) spotted on driveway, 07:51.",
   "entity_id": "P-002",
   "frame_id": "day2-00156"
  },
@@ -45,13 +45,6 @@
   "ts": "2026-12-09T07:57:00",
   "sec": 28620,
   "text": "White Tesla Model 3 left through the main gate, 07:57.",
-  "entity_id": "V-001",
-  "frame_id": "day2-00228"
- },
- {
-  "ts": "2026-12-09T07:57:00",
-  "sec": 28620,
-  "text": "White Tesla Model 3 spotted at main gate, 07:57.",
   "entity_id": "V-001",
   "frame_id": "day2-00228"
  },
@@ -77,13 +70,6 @@
   "frame_id": "day2-00400"
  },
  {
-  "ts": "2026-12-09T09:31:25",
-  "sec": 34285,
-  "text": "Blue Ford F-150 spotted at main gate, 09:31.",
-  "entity_id": "V-002",
-  "frame_id": "day2-00400"
- },
- {
   "ts": "2026-12-09T09:35:00",
   "sec": 34500,
   "text": "Gate closed, 09:35.",
@@ -93,7 +79,7 @@
  {
   "ts": "2026-12-09T09:35:25",
   "sec": 34525,
-  "text": "Blue Ford F-150 spotted at driveway, 09:35.",
+  "text": "Blue Ford F-150 spotted on driveway, 09:35.",
   "entity_id": "V-002",
   "frame_id": "day2-00448"
  },
@@ -114,15 +100,15 @@
  {
   "ts": "2026-12-09T13:04:40",
   "sec": 47080,
-  "text": "Person in yellow vest spotted at front porch, 13:04.",
+  "text": "Person in yellow vest spotted on front porch, 13:04.",
   "entity_id": "P-003",
   "frame_id": "day2-00558"
  },
  {
   "ts": "2026-12-09T13:04:40",
   "sec": 47080,
-  "text": "Package left at front porch, 13:04.",
-  "entity_id": "O-004",
+  "text": "Brown package left on front porch, 13:04.",
+  "entity_id": "O-003",
   "frame_id": "day2-00558"
  },
  {
@@ -135,30 +121,16 @@
  {
   "ts": "2026-12-09T13:44:55",
   "sec": 49495,
-  "text": "Anita (resident) spotted at front porch, 13:44.",
+  "text": "Anita (resident) spotted on front porch, 13:44.",
   "entity_id": "P-002",
   "frame_id": "day2-00717"
  },
  {
-  "ts": "2026-12-09T13:45:05",
-  "sec": 49505,
-  "text": "Brown package no longer at front porch, 13:45.",
-  "entity_id": "O-004",
-  "frame_id": "day2-00719"
- },
- {
-  "ts": "2026-12-09T13:45:10",
-  "sec": 49510,
-  "text": "Package left at front porch, 13:45.",
-  "entity_id": "O-005",
-  "frame_id": "day2-00720"
- },
- {
-  "ts": "2026-12-09T13:48:25",
-  "sec": 49705,
-  "text": "Package no longer at front porch, 13:48.",
-  "entity_id": "O-005",
-  "frame_id": "day2-00759"
+  "ts": "2026-12-09T13:44:55",
+  "sec": 49495,
+  "text": "Brown package carried by anita (resident) on front porch, 13:44.",
+  "entity_id": "O-003",
+  "frame_id": "day2-00717"
  },
  {
   "ts": "2026-12-09T19:30:55",
@@ -170,14 +142,14 @@
  {
   "ts": "2026-12-09T19:32:10",
   "sec": 70330,
-  "text": "Fox spotted at backyard, 19:32.",
+  "text": "Red fox spotted in backyard, 19:32.",
   "entity_id": "A-001",
   "frame_id": "day2-00863"
  },
  {
   "ts": "2026-12-09T19:37:25",
   "sec": 70645,
-  "text": "Grey car spotted at street, 19:37.",
+  "text": "Grey car spotted on street, 19:37.",
   "entity_id": "V-003",
   "frame_id": "day2-00926"
  },

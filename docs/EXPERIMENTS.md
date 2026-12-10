@@ -7,25 +7,33 @@ simulator, before the agent ran, and were not changed after seeing results.
 ## E1. What each brain adds (ablation)
 
 Scored against `data/scenarios/day*.truth.json`. A hit is the right alert kind within the expected window
-(−60 s / +120 s).
+(−60 s / +120 s). Numbers from `eval_report.json`, 2026-12-10 evening (reasoner v3, perception v2, re-ID v2).
 
 | Day 1 (11 expected alerts) | Found | Missed | False + | Precision | Recall | F1 |
 |---|---|---|---|---|---|---|
-| Rules + strong-Flash reasoner (shipped) | 10 | 1 | 1 | 0.91 | 0.91 | 0.91 |
-| Rules + Flash-Lite reasoner | 9 | 2 | 0 | 1.00 | 0.82 | 0.90 |
+| Rules + strong-Flash reasoner (shipped) | 11 | 0 | 0 | 1.00 | 1.00 | 1.00 |
+| Rules + Flash-Lite reasoner | 11 | 0 | 0 | 1.00 | 1.00 | 1.00 |
 | Rules only (LLM perception) | 9 | 2 | 0 | 1.00 | 0.82 | 0.90 |
 | No LLM at all (regex perception) | 9 | 2 | 0 | 1.00 | 0.82 | 0.90 |
+
+| Day 3, held out (7 expected alerts) | Found | Missed | False + | Duplicates | Precision | Recall | F1 |
+|---|---|---|---|---|---|---|---|
+| Rules + strong-Flash reasoner (shipped, first cold run) | 5 | 2 | 1 | 9 | 0.83 | 0.71 | 0.77 |
+| Rules + Flash-Lite reasoner (re-ID v2) | 5 | 2 | 0 | 4 | 1.00 | 0.71 | 0.83 |
+| Rules only (LLM perception, re-ID v2) | 4 | 3 | 0 | 4 | 1.00 | 0.57 | 0.73 |
+| No LLM at all (regex perception) | 3 | 4 | 1 | 3 | 0.75 | 0.43 | 0.55 |
 
 Day 2 (3 expected alerts): every variant finds all 3 with no false positives.
 
 What it shows:
-- Rules catch every single-moment alert with any perception, including the regex fallback. They cannot see
-  the two patterns that unfold over time: a parcel delivered and later taken by a stranger, and a car
-  passing slowly again and again.
-- The strong reasoner catches the package theft. It also flags the grey car, but **earlier than the truth
-  window**: after the second slow pass (15:06, 15:23), not the third (15:48). The strict scorer counts
-  that as one miss plus one false positive. I kept the strict score rather than widening the window after
-  the fact. Whether two slow passes should already count as casing is a policy question for the owner.
+- Rules catch every single-moment alert with LLM perception. They cannot see the patterns that unfold over
+  time: on day 1 the parcel delivered and later taken by a stranger, and the car passing slowly again and
+  again; on day 3 the tailgater.
+- The regex fallback holds up on the clean phrasing of days 1 and 2 but loses the day 3 fence intrusion,
+  because day 3 was written with messy wording on purpose.
+- With reasoner v3 the reasoner finds both day-1 patterns inside the truth window (under v2 the casing alert
+  came one pass early and scored as a miss plus a false positive).
+- Neither reasoner finds the day-3 perimeter probing or the return after a warning (see E10).
 - Severity agreement on day 1 is 0.7. All three differences are cases where the system rated an alert
   higher than my truth file did: GPS loss and geofence breach are CRITICAL in the reviewed rules
   (WARNING in the truth file), and the reasoner rated the package theft CRITICAL.
@@ -40,7 +48,10 @@ Same day, same memory, same prompt; only the model changes.
 | gemini-3.6-flash (fallback when 3.8 was overloaded or out of quota) | 19.9 s (n=15) | same |
 | gemini-3.1-flash-lite | 1.2 s (n=12) | none |
 
-Flash-Lite answers 17–67× faster and returns valid JSON, but it found neither pattern. The
+Flash-Lite answers 17–67× faster and returns valid JSON, but under reasoner prompt v2 it found neither
+pattern. **Update (reasoner v3):** with the v3 prompt (patterns spelled out as checks, E11), Flash-Lite finds
+both day-1 patterns and scores the same as the strong model on days 1 and 2, and better on day 3 (E1). So the
+prompt mattered more than the model size here. The run-to-run spread is in E12. The
 reasoner runs once per patrol, offline, so its latency doesn't matter and the stronger model is worth it.
 For live chat the opposite holds, so the agent uses Flash-Lite.
 
@@ -216,8 +227,21 @@ Flag REID_V2=1, off in the shipped runs. Rules only (no reasoner calls), so only
 
 - No change on day1 and day2; day3 entities nearly right, the pool-tech false alert goes away.
 - Rahul's first frame says only "Man w/ glasses watering plants"; nothing ties it to him, so it still alerts.
-- Not shipped yet: the full day3 run with the reasoner needs 13 more Flash calls and today's quota is spent.
-  Because v2 was designed after seeing day3, its day3 numbers are no longer a held-out result.
+- Shipped as the default after this table (REID_V2=1).
+
+### Day3 rerun with re-ID v2 (after the fix, so not held out)
+Reasoner pinned to `gemini-3.6-flash` (3.8 was overloaded: 503, then out of daily quota). 10 of 12 calls
+succeeded; 2 failed with 429. Output in `data/processed/experiments/day3_reid2/`.
+
+| | Found | False + | Duplicates | Precision | Recall | F1 |
+|---|---|---|---|---|---|---|
+| First cold run (re-ID v1) | 5/7 | 1 | 9 | 83% | 71% | 0.77 |
+| Rerun, re-ID v2 | 5/7 | 1 | 4 | 83% | 71% | 0.77 |
+
+- Duplicates fall from 9 to 4 and the pool technician no longer alerts. The same two alerts are still missed:
+  the fence probing is still reported hours late, and the returner at 23:37 is still a new person, because
+  "the same person came back after a warning" needs the reasoner to connect two visits that re-ID keeps apart.
+- The site keeps the cold run as the day3 result; both rows are on the Evaluation page.
 
 ## E11. When to call the reasoner: on events vs only at patrol end (B2, day1, 2026-12-10)
 Same day, same model pinned (gemini-3.6-flash), reasoner v3, perception v2. "Event-triggered" (shipped) also
@@ -237,7 +261,7 @@ passer, tailgate, a return); "patrol end" calls it once per patrol.
   reasoner v2 and perception v1). Day1 is in-distribution; see E10 for the held-out day.
 
 ## Quota note (2026-12-10)
-Day2 was re-run on gemini-3.5-flash and got 429 on 5 of 8 reasoner calls; a retry on gemini-3.8-flash got
-429 from the first call although only 13 of its 20 daily requests were used. The site therefore keeps the last
-complete day2 run (reasoner on Flash-Lite, 7 of 7 calls ok, 3 of 3 alerts). Re-running day2 on reasoner v3
-and the 3-run variance check (B5) wait for the next quota day.
+The first key's Flash quota ran out mid-afternoon, which broke the first day2 rerun (5 of 8 calls 429). With a
+key from a new Google Cloud project, day2 was rerun on `gemini-3.6-flash` with reasoner v3: 8 of 8 calls ok,
+3 of 3 alerts, no false positives. Day1 was rerun too: all 14 reasoner prompts were identical, so all came from
+the cache and the result did not change. The live API on Vercel still uses the first key.

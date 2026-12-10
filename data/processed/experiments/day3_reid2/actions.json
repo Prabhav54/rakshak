@@ -1,0 +1,77 @@
+[
+ {
+  "ts": "2026-12-10T01:05:10",
+  "type": "verify",
+  "alert_id": "A-001",
+  "mission_id": "V01",
+  "zone": "perimeter_fence_north",
+  "frames": 60,
+  "text": "Verification hover over the north fence from 01:05 for 300s (V01)"
+ },
+ {
+  "ts": "2026-12-10T01:18:10",
+  "type": "verify",
+  "alert_id": "A-002",
+  "mission_id": "V02",
+  "zone": "perimeter_fence_east",
+  "frames": 60,
+  "text": "Verification hover over the east fence from 01:18 for 300s (V02)"
+ },
+ {
+  "ts": "2026-12-10T01:34:25",
+  "type": "verify",
+  "alert_id": "A-003",
+  "mission_id": "V03",
+  "zone": "perimeter_fence_south",
+  "frames": 60,
+  "text": "Verification hover over the south fence from 01:34 for 300s (V03)"
+ },
+ {
+  "ts": "2026-12-10T08:49:55",
+  "type": "verify",
+  "alert_id": "A-004",
+  "mission_id": "V04",
+  "zone": "backyard",
+  "frames": 24,
+  "text": "Verification hover over the backyard from 08:50 for 120s (V04)"
+ },
+ {
+  "ts": "2026-12-10T17:37:25",
+  "type": "verify",
+  "alert_id": "A-005",
+  "mission_id": "V05",
+  "zone": "backyard",
+  "frames": 24,
+  "text": "Verification hover over the backyard from 17:37 for 120s (V05)"
+ },
+ {
+  "ts": "2026-12-10T23:03:40",
+  "type": "verify",
+  "alert_id": "A-006",
+  "mission_id": "V06",
+  "zone": "main_gate",
+  "frames": 48,
+  "text": "Verification hover over the main gate from 23:03 for 240s (V06)"
+ },
+ {
+  "ts": "2026-12-10T23:06:40",
+  "type": "notify",
+  "alert_id": "A-006",
+  "text": "Notified owner and on-call guard: Person loitering at main gate, 23:06."
+ },
+ {
+  "ts": "2026-12-10T23:38:40",
+  "type": "verify",
+  "alert_id": "A-007",
+  "mission_id": "V07",
+  "zone": "main_gate",
+  "frames": 48,
+  "text": "Verification hover over the main gate from 23:38 for 240s (V07)"
+ },
+ {
+  "ts": "2026-12-10T23:41:40",
+  "type": "notify",
+  "alert_id": "A-007",
+  "text": "Notified owner and on-call guard: Person loitering at main gate, 23:41."
+ }
+]

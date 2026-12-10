@@ -7,7 +7,7 @@ the real-video clip is CC BY 3.0 (see `data/videos/SOURCES.md`).
 
 - **Live dashboard:** https://rakshak-lemon.vercel.app
 - **API:** https://rakshak-api-lilac.vercel.app/api/health (FastAPI on Vercel; `/docs` lists every route)
-- Report: `docs/REPORT.md` · Experiments: `docs/EXPERIMENTS.md` · Decisions: `docs/DECISIONS.md` ·
+- Report: `docs/report/RAKSHAK_report.pdf` · Experiments: `docs/EXPERIMENTS.md` · Decisions: `docs/DECISIONS.md` ·
   Process log: `docs/PROCESS_LOG.md`
 
 ## How it works
@@ -22,7 +22,7 @@ telemetry + frames → perception → observations → entity memory → events 
 - **Brain 2:** a Gemini reasoner that reads the compact memory once per patrol and can only *add* alerts,
   with real frame IDs as evidence.
 - **Frame index:** SQLite with FTS5 and Gemini embeddings. Ask it things like "show all truck events".
-- **Analyst agent:** a plain function-calling loop over 9 tools; citations are checked against the index.
+- **Analyst agent:** a plain function-calling loop over 10 tools; citations are checked against the index.
 
 ## Run it locally
 

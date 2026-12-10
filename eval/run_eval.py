@@ -227,6 +227,18 @@ def score_video(name: str = "video_bay") -> dict | None:
             "entity_names": [e["name"] for e in entities], "truth_note": truth["written"]}
 
 
+def cold_variant(day: str, truth: dict) -> dict:
+    """Day3's first run, before anything was changed after seeing it: the held-out number (E10)."""
+    cold = PROCESSED / "experiments" / f"{day}_cold" / "alerts.json"
+    if not cold.exists():
+        return {}
+    out = {"first cold run (held out, re-ID v1)": score_alerts(json.loads(cold.read_text()), truth["expected_alerts"])}
+    rerun = PROCESSED / "experiments" / f"{day}_reid2" / "alerts.json"
+    if rerun.exists():
+        out["rerun after fix (re-ID v2, 3.6-flash)"] = score_alerts(json.loads(rerun.read_text()), truth["expected_alerts"])
+    return out
+
+
 def run_pytest() -> dict:
     xml = PROCESSED / "pytest.xml"
     t0 = time.time()
@@ -273,7 +285,7 @@ def main():
                 "rules + Flash-Lite reasoner": score_alerts(lite["alerts"], truth["expected_alerts"]),
                 "rules only (LLM perception)": score_alerts(rules_only["alerts"], truth["expected_alerts"]),
                 "no LLM at all (regex perception)": score_alerts(no_llm["alerts"], truth["expected_alerts"]),
-            },
+            } | cold_variant(day, truth),
             "perception": {
                 "LLM (" + ", ".join(k for k in full["meta"]["perceived_by"] if k != "regex") + ")":
                     perception_accuracy(full["observations"], truth["frames"], texts),

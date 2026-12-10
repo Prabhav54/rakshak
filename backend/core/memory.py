@@ -54,9 +54,9 @@ def norm(s: str | None) -> str | None:
 CLOTHING_COLORS = {"red", "blue", "navy", "grey", "gray", "black", "white", "yellow", "green", "brown", "dark", "orange"}
 
 
-# Re-ID v2 (experiment, off unless REID_V2=1): the held-out day3 showed one person split into several
+# Re-ID v2 (garment groups + typo tolerance): the held-out day3 showed one person split into several
 # entities by wording alone ("black cap" / "black hat", "blue outfit" / "blue uniform", "navy swetr").
-REID_V2 = os.getenv("REID_V2") == "1"
+REID_V2 = os.getenv("REID_V2", "1") == "1"  # on since 2026-12-10 (E10); REID_V2=0 for the old matcher
 GARMENT_GROUPS = [{"cap", "hat", "beanie", "baseball"}, {"parka", "jacket", "coat", "windbreaker", "anorak"},
                   {"outfit", "uniform", "overalls", "coveralls", "workwear"}, {"hoodie", "sweatshirt", "sweater", "jumper"},
                   {"vest", "hivis", "tabard"}]

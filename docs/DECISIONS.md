@@ -107,3 +107,17 @@ Short ADR-style notes. Each one: what we chose, what else we looked at, and why.
 - A "live" inject needs memory as it stood at a chosen time. Vercel functions keep no state between calls.
 - Chose: each request replays the stored observations up to that time (rules only, ~0.1 s), then runs the
   visitor's frames on top. Nothing is written; visitors cannot affect each other or the stored day.
+
+## D16. Re-ID v2: garment groups and typo tolerance, shipped after the held-out day
+- day3's messy wording ("black cap" / "black hat", "green parka" / "green jacket", "navy swetr") split 7 people
+  into 14 entities, which caused duplicate alerts and a false alert on the expected pool technician.
+- Chose: small hand-written garment groups (caps, jackets, uniforms, hoodies, vests) and a 0.8 string-similarity
+  match for typos. Considered: embedding similarity on clothing text (harder to explain, and a new model call
+  for every comparison).
+- Checked on all three days before turning it on: no change on day1 and day2, day3 persons 14 → 8 and
+  duplicates 9 → 4. Because it was designed after seeing day3, the day3 cold run stays the headline number.
+
+## D17. Experiments that skip the LLM cache
+- The cache key is model + prompt, so rerunning the same prompt replays the same answer. That hides run-to-run
+  variation. `LLM_SKIP_CACHE=reasoner,...` turns the cache off for the named jobs only; the variance
+  experiment (E12) uses it so its three runs are three real calls.

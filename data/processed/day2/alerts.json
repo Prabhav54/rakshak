@@ -11,14 +11,50 @@
   "zone": "perimeter_fence_west",
   "message": "Intruder at west fence, 02:02.",
   "evidence_frame_ids": [
-   "day2-00025"
+   "day2-00025",
+   "day2-V01-001"
   ],
   "entity_ids": [
    "P-001"
   ],
   "confidence": 1.0,
-  "recommendation": "Track the person, notify the owner and the on-call guard; call police if entry is attempted.",
-  "status": "open"
+  "recommendation": "Person confirmed on site after the verification flight and loitering: call the police and send the on-call guard; keep the drone on the person.",
+  "status": "open",
+  "model": null,
+  "prompt_version": null,
+  "reasoning": "",
+  "trigger": null,
+  "thread": [
+   {
+    "ts": "2026-12-09T02:02:00",
+    "sec": 7320,
+    "step": "raised",
+    "kind": "intrusion",
+    "severity": "CRITICAL",
+    "text": "Intruder at west fence, 02:02.",
+    "by": "R03"
+   },
+   {
+    "ts": "2026-12-09T02:02:10",
+    "sec": 7330,
+    "step": "verified",
+    "kind": "intrusion",
+    "severity": "CRITICAL",
+    "by": "V01",
+    "text": "Verification flight V01 confirms the person is still there, 02:02.",
+    "frame_id": "day2-V01-001"
+   },
+   {
+    "ts": "2026-12-09T02:02:10",
+    "sec": 7330,
+    "step": "recommend",
+    "kind": "intrusion",
+    "severity": "CRITICAL",
+    "by": "escalation policy",
+    "text": "Person confirmed on site after the verification flight and loitering: call the police and send the on-call guard; keep the drone on the person."
+   }
+  ],
+  "linked_to": null
  },
  {
   "alert_id": "A-002",
@@ -37,7 +73,23 @@
   "entity_ids": [],
   "confidence": 1.0,
   "recommendation": "Let the automatic return finish; the next patrol starts after charging.",
-  "status": "open"
+  "status": "open",
+  "model": null,
+  "prompt_version": null,
+  "reasoning": "",
+  "trigger": null,
+  "thread": [
+   {
+    "ts": "2026-12-09T13:12:40",
+    "sec": 47560,
+    "step": "raised",
+    "kind": "low_battery",
+    "severity": "WARNING",
+    "text": "Battery at 24.9%, drone returning to dock, 13:12.",
+    "by": "R06"
+   }
+  ],
+  "linked_to": null
  },
  {
   "alert_id": "A-003",
@@ -58,6 +110,22 @@
   ],
   "confidence": 1.0,
   "recommendation": "Close the gate remotely if it is motorised, or ask a resident to close it.",
-  "status": "open"
+  "status": "open",
+  "model": null,
+  "prompt_version": null,
+  "reasoning": "",
+  "trigger": null,
+  "thread": [
+   {
+    "ts": "2026-12-09T23:00:10",
+    "sec": 82810,
+    "step": "raised",
+    "kind": "gate_open_after_hours",
+    "severity": "WARNING",
+    "text": "Main gate open after hours, 23:00.",
+    "by": "R04"
+   }
+  ],
+  "linked_to": null
  }
 ]

@@ -1,0 +1,211 @@
+[
+ {
+  "mission_id": null,
+  "trigger": "Unknown person in black cap (P-001) seen at 2 sides of the perimeter (perimeter_fence_east, perimeter_fence_north), 01:18",
+  "ts": "2026-12-10T01:18:15",
+  "prompt_chars": 2570,
+  "ok": false,
+  "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+ },
+ {
+  "mission_id": null,
+  "trigger": "Unknown person in black hat (P-002) seen at 2 sides of the perimeter (perimeter_fence_east, perimeter_fence_north), 01:18",
+  "ts": "2026-12-10T01:18:30",
+  "prompt_chars": 2574,
+  "ok": true,
+  "model": "gemini-3.8-flash",
+  "latency_ms": 150402,
+  "in_tokens": 731,
+  "out_tokens": 250,
+  "cached": false,
+  "raw": [
+   {
+    "kind": "perimeter_probing",
+    "severity": "WARNING",
+    "zone": "perimeter_fence_east",
+    "message": "Unknown person seen at multiple sides of perimeter fence, 01:18.",
+    "evidence_frame_ids": [
+     "day3-V01-003",
+     "day3-V02-003"
+    ],
+    "entity_ids": [
+     "P-002"
+    ],
+    "confidence": 0.95,
+    "recommendation": "Activate perimeter floodlights and check live camera feeds across all perimeter fences.",
+    "reasoning": "Person in black hat (P-002) was detected at perimeter_fence_north at 01:05 and perimeter_fence_east at 01:18, confirming activity across multiple sides of the property perimeter."
+   }
+  ],
+  "summary": "An unknown individual has been observed tampering at multiple perimeter boundaries during quiet hours, indicating active probing of the property.",
+  "dropped": [
+   [
+    "Unknown person seen at multiple sides of perimeter fence, 01:18.",
+    "duplicate of A-002"
+   ]
+  ],
+  "published": []
+ },
+ {
+  "mission_id": "P01",
+  "trigger": "patrol_end",
+  "ts": "2026-12-10T01:41:50",
+  "prompt_chars": 5620,
+  "ok": false,
+  "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+ },
+ {
+  "mission_id": null,
+  "trigger": "Unknown person (P-004) on foot at the gate right after white tesla model 3 (V-001) drove in, 08:41",
+  "ts": "2026-12-10T08:41:10",
+  "prompt_chars": 2777,
+  "ok": true,
+  "model": "gemini-3.8-flash",
+  "latency_ms": 45563,
+  "in_tokens": 822,
+  "out_tokens": 241,
+  "cached": false,
+  "raw": [
+   {
+    "kind": "tailgating",
+    "severity": "WARNING",
+    "zone": "main_gate",
+    "message": "Tailgating at main gate by unknown person following resident vehicle, 08:41.",
+    "evidence_frame_ids": [
+     "day3-00578"
+    ],
+    "entity_ids": [
+     "P-004",
+     "V-001"
+    ],
+    "confidence": 0.92,
+    "recommendation": "Review the gate camera feed immediately and contact the resident to verify if the individual is an invited guest.",
+    "reasoning": "Unknown person P-004 entered the main gate on foot immediately behind resident vehicle V-001 at 08:41 as shown in frame day3-00578."
+   }
+  ],
+  "summary": "An unknown individual on foot followed a resident vehicle through the main gate, representing an unauthorized tailgating entry.",
+  "dropped": [],
+  "published": [
+   "L-001"
+  ]
+ },
+ {
+  "mission_id": "P02",
+  "trigger": "patrol_end",
+  "ts": "2026-12-10T08:57:50",
+  "prompt_chars": 7563,
+  "ok": true,
+  "model": "gemini-3.8-flash",
+  "latency_ms": 254896,
+  "in_tokens": 2806,
+  "out_tokens": 416,
+  "cached": false,
+  "raw": [
+   {
+    "kind": "perimeter_probing",
+    "severity": "WARNING",
+    "zone": null,
+    "message": "Perimeter fence probed at north, east, and south sides by unknown persons, 01:35.",
+    "evidence_frame_ids": [
+     "day3-00063",
+     "day3-V01-003",
+     "day3-00220",
+     "day3-V02-003",
+     "day3-00414",
+     "day3-V03-012"
+    ],
+    "entity_ids": [
+     "P-001",
+     "P-002"
+    ],
+    "confidence": 0.95,
+    "recommendation": "Dispatch security patrol to inspect the perimeter fence line for damage and check physical barriers.",
+    "reasoning": "Unknown persons P-001 and P-002 were recorded tampering with the north fence at 01:05, east fence at 01:18, and south fence at 01:34-01:35, demonstrating coordinated probing across multiple sides of the property perimeter."
+   }
+  ],
+  "summary": "During mission P02 (08:35-08:57), the resident car (White Tesla Model 3) entered through the main gate at 08:41, followed closely on foot by an unknown person in a green parka. The unknown person proceeded along the driveway at 08:45 into the backyard by 08:49 before exiting through the main gate at 08:55. The resident vehicle remained safely parked in the driveway throughout the rest of the patrol.",
+  "dropped": [],
+  "published": [
+   "L-002"
+  ]
+ },
+ {
+  "mission_id": "P03",
+  "trigger": "patrol_end",
+  "ts": "2026-12-10T09:39:50",
+  "prompt_chars": 7463,
+  "ok": false,
+  "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+ },
+ {
+  "mission_id": "P04",
+  "trigger": "patrol_end",
+  "ts": "2026-12-10T11:19:50",
+  "prompt_chars": 8782,
+  "ok": true,
+  "model": "gemini-3.8-flash",
+  "latency_ms": 197272,
+  "in_tokens": 3340,
+  "out_tokens": 77,
+  "cached": false,
+  "raw": [],
+  "summary": "During mission P04 (11:05-11:19), pool maintenance personnel were observed working at the pool during their scheduled window. The resident's White Tesla remained parked in the driveway and the handyman's Blue Ford F150 remained parked at the garage, with no unauthorized or suspicious activity observed.",
+  "dropped": [],
+  "published": []
+ },
+ {
+  "mission_id": "P05",
+  "trigger": "patrol_end",
+  "ts": "2026-12-10T14:29:50",
+  "prompt_chars": 9700,
+  "ok": false,
+  "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+ },
+ {
+  "mission_id": "P06",
+  "trigger": "patrol_end",
+  "ts": "2026-12-10T14:59:50",
+  "prompt_chars": 10143,
+  "ok": false,
+  "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+ },
+ {
+  "mission_id": "P07",
+  "trigger": "patrol_end",
+  "ts": "2026-12-10T17:49:50",
+  "prompt_chars": 11511,
+  "ok": true,
+  "model": "gemini-3.8-flash",
+  "latency_ms": 88989,
+  "in_tokens": 4520,
+  "out_tokens": 122,
+  "cached": false,
+  "raw": [],
+  "summary": "During mission P07 (17:35-17:49), resident Rahul and an individual in a navy sweater were observed working together in the backyard between 17:37 and 17:45. The resident's White Tesla remained parked in the driveway and the handyman's Blue Ford F150 stayed parked by the garage. A grey car drove past on the street at 17:39 without stopping, and the main gate remained closed throughout the patrol.",
+  "dropped": [],
+  "published": []
+ },
+ {
+  "mission_id": "P08",
+  "trigger": "patrol_end",
+  "ts": "2026-12-10T23:15:50",
+  "prompt_chars": 11389,
+  "ok": false,
+  "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+ },
+ {
+  "mission_id": null,
+  "trigger": "Unknown person in white cap (P-013) is back after 27 min away, and already had an alert today, 23:38",
+  "ts": "2026-12-10T23:38:50",
+  "prompt_chars": 3809,
+  "ok": false,
+  "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+ },
+ {
+  "mission_id": "P09",
+  "trigger": "patrol_end",
+  "ts": "2026-12-10T23:51:50",
+  "prompt_chars": 12058,
+  "ok": false,
+  "error": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g"
+ }
+]

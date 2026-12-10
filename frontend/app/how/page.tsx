@@ -152,7 +152,7 @@ export default function HowPage() {
             ["Real video frames and summary", "Flash-Lite VLM (6 images per call), Flash summary", "offline"],
             ["Rule drafting (AI-generated component)", "gemini-3.6-flash", "once, reviewed by hand"],
             ["Agent Q&A and rule compiler", "gemini-3.1-flash-lite, then 3.5-flash-lite", "live, rate-limited and cached"],
-            ["Meaning search", "gemini-embedding-001 (768-d)", "352 texts embedded once; 1 call per search"],
+            ["Meaning search", "gemini-embedding-001 (768-d)", "349 texts embedded once; 1 call per search"],
             ["Real-video detection, tracking, cascade", "DETR and CLIP via Hugging Face Transformers (run locally)", "offline, no API quota"],
           ].map((r) => (
             <tr key={r[0]} className="border-b border-line/60">
