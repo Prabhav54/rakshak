@@ -1,0 +1,48 @@
+{
+ "day1": {
+  "v1": {
+   "fixture state reports": 111,
+   "spurious objects": 12,
+   "object found": 1.0,
+   "clothing": 1.0,
+   "color": 0.982,
+   "make": 0.816,
+   "truth_objects": 524
+  },
+  "v2": {
+   "fixture state reports": 91,
+   "spurious objects": 12,
+   "object found": 1.0,
+   "clothing": 1.0,
+   "color": 0.982,
+   "make": 0.827,
+   "truth_objects": 538
+  },
+  "v2_models": [
+   "gemini-3.1-flash-lite"
+  ]
+ },
+ "day2": {
+  "v1": {
+   "fixture state reports": 63,
+   "spurious objects": 8,
+   "object found": 1.0,
+   "color": 1.0,
+   "make": 0.703,
+   "clothing": 1.0,
+   "truth_objects": 269
+  },
+  "v2": {
+   "fixture state reports": 51,
+   "spurious objects": 8,
+   "object found": 1.0,
+   "color": 1.0,
+   "make": 0.872,
+   "clothing": 1.0,
+   "truth_objects": 289
+  },
+  "v2_models": [
+   "gemini-3.1-flash-lite"
+  ]
+ }
+}

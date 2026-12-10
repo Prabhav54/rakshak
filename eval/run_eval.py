@@ -73,13 +73,29 @@ def score_alerts(alerts: list[dict], truth: list[dict]) -> dict:
             "duplicate_alerts": [{"id": a["alert_id"], "at": a["ts"][11:16], "message": a["message"]} for a in dups]}
 
 
-def perception_accuracy(observations: list[dict], truth_frames: dict) -> dict:
-    """Per truth object: did perception find something of the same kind, and get colour/make/clothing right?"""
+FIXTURES = {"gate", "garage door", "dock lid", "pool cover"}  # pool cover added when v2 began reporting "cover off"
+
+
+def stated(attr: str, value: str, text: str, obj: dict) -> bool:
+    """Is this attribute actually in the frame's text? The truth file carries an actor's attributes on
+    every frame, but "a blue pickup truck" does not say Ford, and the prompt says never guess."""
+    text = text.lower().replace("-", "")
+    if value.lower() in text:
+        return True
+    return attr == "make" and bool(obj.get("model")) and obj["model"].lower().replace("-", "") in text
+
+
+def perception_accuracy(observations: list[dict], truth_frames: dict, texts: dict | None = None) -> dict:
+    """Per truth object: did perception find something of the same kind, and get colour/make/clothing right?
+    With texts (frame id -> description), attributes are only scored where the text states them, and a
+    gate / garage door / dock lid reported with a state the truth leaves out counts as a fixture report,
+    not a spurious object (v2 of this metric; v1 numbers are kept in the report for comparison)."""
     stats = defaultdict(lambda: [0, 0])
     for o in observations:
         t = truth_frames.get(o["frame_id"])
         if not t or o["visibility"] == "poor":
             continue
+        text = (texts or {}).get(o["frame_id"], "")
         preds = list(o["objects"])
         for obj in t["objects"]:
             match = next((p for p in preds if p["kind"] == obj["kind"]), None)
@@ -89,13 +105,16 @@ def perception_accuracy(observations: list[dict], truth_frames: dict) -> dict:
             preds.remove(match)
             stats["object found"][0] += 1
             for attr in ("color", "make", "clothing"):
-                if obj.get(attr):
+                if obj.get(attr) and (texts is None or stated(attr, obj[attr], text, obj)):
                     stats[attr][1] += 1
                     got = (match.get(attr) or "").lower()
                     stats[attr][0] += int(bool(got) and (obj[attr].lower() in got or got in obj[attr].lower()))
+        if texts is not None:
+            fixture = [p for p in preds if p["label"] in FIXTURES and p.get("state")]
+            stats["fixture state reports"][0] += len(fixture)
+            preds = [p for p in preds if p not in fixture]
         stats["spurious objects"][0] += len(preds)
-    return {k: (round(v[0] / v[1], 3) if v[1] else v[0]) for k, v in stats.items()} | \
-           {"truth_objects": stats["object found"][1]}
+    return {k: (round(v[0] / v[1], 3) if v[1] else v[0]) for k, v in stats.items()} |            {"truth_objects": stats["object found"][1]}
 
 
 def regex_observations(frames: list[dict]) -> list[dict]:
@@ -231,7 +250,9 @@ def run_pytest() -> dict:
 
 def main():
     report = {"generated_at": time.strftime("%Y-%m-%d %H:%M"), "days": {}}
-    for day in ("day1", "day2"):
+    for day in ("day1", "day2", "day3"):
+        if not (PROCESSED / day / "alerts.json").exists():
+            continue
         truth = json.loads((SCEN / f"{day}.truth.json").read_text())
         full = {k: json.loads((PROCESSED / day / f"{k}.json").read_text())
                 for k in ("alerts", "entities", "observations", "frames", "meta")}
@@ -242,6 +263,7 @@ def main():
         # Same day, reasoner on Flash-Lite instead of the strongest Flash: does the reasoner need it?
         lite = DayRun(day, reasoner_chain="fast", verbose=False, write=False).run()
         frames = [json.loads(l) for l in open(SCEN / f"{day}.jsonl")]
+        texts = {f["frame_id"]: f["description"] for f in frames}
         report["days"][day] = {
             "truth_alerts": len(truth["expected_alerts"]),
             "variants": {
@@ -252,9 +274,11 @@ def main():
             },
             "perception": {
                 "LLM (" + ", ".join(k for k in full["meta"]["perceived_by"] if k != "regex") + ")":
-                    perception_accuracy(full["observations"], truth["frames"]),
-                "regex fallback": perception_accuracy(regex_observations(frames), truth["frames"]),
+                    perception_accuracy(full["observations"], truth["frames"], texts),
+                "regex fallback": perception_accuracy(regex_observations(frames), truth["frames"], texts),
             },
+            # The first metric scored attributes the text never stated and counted mentioned fixtures as spurious.
+            "perception_old_metric": perception_accuracy(full["observations"], truth["frames"]),
             "entity_facts": entity_facts(full, truth),
             "must_not_alert": truth["must_not_alert"],
             "pipeline_ms_per_frame_without_llm": round(ms_per_frame, 3),

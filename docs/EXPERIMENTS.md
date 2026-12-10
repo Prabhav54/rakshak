@@ -155,3 +155,30 @@ morning, so the fallback model did this run; recorded in meta.json). All numbers
 | With measured motion + driver check | 1.0 | 1.0 | 9 (one parked white car still splits off the row) |
 
   Two alerts is a check, not a statistic, and the fixes were made after seeing this clip's mistakes.
+
+## E9. Perception: fixing the metric first, then prompt v1 vs v2 (2026-12-10)
+
+Day1 showed 123 "spurious" objects and make right only 62% of the time (the regex fallback beat the LLM on
+make). Looking at the errors, most were the scorer, not the model:
+- 111 of the 123 were fixtures the text does mention ("Main gate shut", "Garage door closed", "Dock lid
+  open"); the truth file only lists fixtures while they are open. Now counted as "fixture state reports".
+- Most make misses were frames saying "a blue pickup truck" with no make; the prompt says never guess, and
+  the truth carried Ford on every frame. Attributes are now scored only where the frame text states them.
+- The 12 remaining spurious objects are the box in a courier's hands, which the truth leaves out (truth gap).
+
+What was left is one real error: given "F150" without "Ford", Flash-Lite filled model but not make.
+Perception v2 adds one rule (a named model states its make). Same descriptions, same model
+(gemini-3.1-flash-lite), corrected metric; day3 not used (held out).
+
+| Day | Prompt | Make (stated) | Colour | Clothing | Spurious | Fixture reports |
+|---|---|---|---|---|---|---|
+| day1 | v1 | 81.6% | 98.2% | 100% | 12 | 111 |
+| day1 | v2 | 82.7% | 98.2% | 100% | 12 | 91 |
+| day2 | v1 | 70.3% | 100% | 100% | 8 | 63 |
+| day2 | v2 | 87.2% | 100% | 100% | 8 | 51 |
+
+- v2 also lists "pool cover" from "Pool area empty, cover off"; it is a stated fixture like the dock lid, so
+  "pool cover" was added to the fixture list (before that, v2 showed 22 spurious on day1).
+- Small gain on day1, clear gain on day2; v2 is now the default. The regex fallback still scores 100% on
+  make because its keyword table maps F150 to Ford deterministically.
+- Old-metric numbers stay in eval_report.json ("perception_old_metric") for comparison.

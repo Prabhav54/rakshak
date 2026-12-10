@@ -47,7 +47,7 @@ def lighting(sec: int) -> str:
 
 class DayRun:
     def __init__(self, name: str, use_llm=True, use_reasoner=True, reasoner_chain="strong",
-                 perception_prompt="v1", reasoner_prompt="v3", frames_override=None, verbose=True, write=True,
+                 perception_prompt="v2", reasoner_prompt="v3", frames_override=None, verbose=True, write=True,
                  event_triggers=True):
         self.name = name
         self.day = scenarios.load(name)
