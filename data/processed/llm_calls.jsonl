@@ -1033,3 +1033,29 @@
 {"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T12:45:10"}
 {"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T12:45:10"}
 {"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T12:45:10"}
+{"job": "vlm_image", "model": "gemini-3.1-flash-lite", "ok": true, "cached": false, "latency_ms": 318633, "in_tokens": 1368, "out_tokens": 382, "at": "2026-12-10T12:51:55"}
+{"job": "vlm_image", "model": "gemini-3.1-flash-lite", "ok": true, "cached": false, "latency_ms": 5894, "in_tokens": 1368, "out_tokens": 478, "at": "2026-12-10T12:52:01"}
+{"job": "vlm_image", "model": "gemini-3.1-flash-lite", "ok": true, "cached": false, "latency_ms": 4118, "in_tokens": 1368, "out_tokens": 327, "at": "2026-12-10T12:52:05"}
+{"job": "vlm_image", "model": "gemini-3.1-flash-lite", "ok": true, "cached": false, "latency_ms": 6931, "in_tokens": 1368, "out_tokens": 222, "at": "2026-12-10T12:52:13"}
+{"job": "vlm_image", "model": "gemini-3.1-flash-lite", "ok": true, "cached": false, "latency_ms": 2638, "in_tokens": 1368, "out_tokens": 359, "at": "2026-12-10T12:52:15"}
+{"job": "vlm_image", "model": "gemini-3.1-flash-lite", "ok": true, "cached": false, "latency_ms": 4796, "in_tokens": 1368, "out_tokens": 179, "at": "2026-12-10T12:52:22"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "ok": true, "cached": false, "latency_ms": 3716, "in_tokens": 535, "out_tokens": 77, "at": "2026-12-10T12:53:31"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T12:54:08"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T12:54:08"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T12:54:08"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T12:54:08"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T12:54:08"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T12:54:08"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T12:54:08"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T12:54:08"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T12:54:08"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T12:54:08"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T12:54:08"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T12:54:08"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T12:54:08"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T12:54:08"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T12:54:09"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T12:54:09"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T12:54:09"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T12:54:09"}
+{"job": "perception", "model": "gemini-3.1-flash-lite", "cached": true, "ok": true, "latency_ms": 0, "at": "2026-12-10T12:54:09"}

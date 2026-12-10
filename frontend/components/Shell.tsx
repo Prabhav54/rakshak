@@ -17,6 +17,7 @@ const NAV = [
   ["/rules", "Rules"],
   ["/evaluation", "Evaluation"],
   ["/video", "Real video"],
+  ["/try", "Try it"],
   ["/how", "How it works"],
 ];
 

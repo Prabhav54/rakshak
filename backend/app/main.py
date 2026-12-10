@@ -186,6 +186,57 @@ def backtest(body: BacktestBody):
     return backtest_fn(body.rule, body.scenarios)
 
 
+class InjectFrame(BaseModel):
+    description: str
+    zone: str
+
+
+class InjectBody(BaseModel):
+    scenario: str = "day1"
+    time: str = "23:30"
+    frames: list[InjectFrame]
+
+
+@app.post("/api/inject")
+def inject_frames(body: InjectBody, request: Request):
+    """Replays the stored day up to `time`, then runs the typed frames on top (see backend/agent/inject.py)."""
+    from backend.agent.inject import inject
+    if not 1 <= len(body.frames) <= 6 or any(len(f.description) > 240 for f in body.frames):
+        raise HTTPException(400, "Send 1 to 6 frames, each under 240 characters.")
+    if body.scenario not in ("day1", "day2", "day3") or not (PROCESSED / body.scenario / "observations.json").exists():
+        raise HTTPException(404, "unknown day")
+    guard_live(request)
+    spend()
+    return inject(body.scenario, body.time, [f.model_dump() for f in body.frames])
+
+
+class ImageBody(BaseModel):
+    image_b64: str
+    name: str = "upload"
+
+
+@app.post("/api/analyse-image")
+def analyse_image(body: ImageBody, request: Request):
+    """One still image through the vision prompt: caption, zone and objects, the same schema as video frames."""
+    import base64
+    from backend.video.process import VideoBatch, PROMPTS
+    from backend.llm.gemini import LLMUnavailable, get_llm
+    raw = base64.b64decode(body.image_b64.split(",")[-1])
+    if len(raw) > 2_000_000:
+        raise HTTPException(413, "Images up to 2 MB, please.")
+    guard_live(request)
+    spend()
+    prompt = (PROMPTS / "vlm_frame_v2.md").read_text().replace("{ids}", "img-1")
+    try:
+        batch, model, meta = get_llm().complete_json("vlm_image", prompt, VideoBatch, chain="fast", images=[raw])
+    except (LLMUnavailable, ValueError):
+        raise HTTPException(503, "The vision model is busy right now; try a sample image, those are cached.")
+    frame = batch.frames[0] if batch.frames else None
+    return {"model": model, "cached": bool(meta.get("cached")) if isinstance(meta, dict) else False,
+            "caption": frame.caption if frame else "", "zone": frame.zone if frame else "",
+            "objects": [o.model_dump(exclude_none=True) for o in (frame.objects if frame else [])]}
+
+
 @app.get("/api/eval")
 def eval_report():
     path = PROCESSED / "eval_report.json"
