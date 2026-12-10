@@ -1,0 +1,307 @@
+"""Builds RAKSHAK_report.docx from report.html, so the report can be edited in Word.
+
+Same look as the FlytBase assignment PDF: US Letter, Arial, black headings, light tables,
+the logo on the first page only and a small italic footer with a rule on every page.
+Usage: python docs/report/make_docx.py  (needs assets/architecture.png, cropped from the PDF)
+"""
+from html.parser import HTMLParser
+from pathlib import Path
+
+from docx import Document
+from docx.enum.table import WD_TABLE_ALIGNMENT
+from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_TAB_ALIGNMENT
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
+from docx.shared import Inches, Pt, RGBColor
+
+HERE = Path(__file__).parent
+BLACK, GREY, BROWN = RGBColor(0, 0, 0), RGBColor(0x44, 0x44, 0x44), RGBColor(0x69, 0x5D, 0x46)
+BORDER, HEAD_FILL, HL_FILL = "EAE9EA", "F3F0ED", "FAF8F6"
+TEXT_WIDTH = 7.25  # inches between the 0.625 in side margins
+
+
+# ---- a tiny DOM, enough for the tags report.html uses ----
+class Node:
+    def __init__(self, tag, attrs, parent=None):
+        self.tag, self.attrs, self.parent, self.children = tag, dict(attrs), parent, []
+
+    @property
+    def cls(self):
+        return self.attrs.get("class", "").split()
+
+
+class Tree(HTMLParser):
+    VOID = {"br", "meta", "path", "rect"}
+
+    def __init__(self):
+        super().__init__()
+        self.root = self.cur = Node("root", [])
+
+    def handle_starttag(self, tag, attrs):
+        node = Node(tag, attrs, self.cur)
+        self.cur.children.append(node)
+        if tag not in self.VOID:
+            self.cur = node
+
+    def handle_startendtag(self, tag, attrs):
+        self.cur.children.append(Node(tag, attrs, self.cur))
+
+    def handle_endtag(self, tag):
+        n = self.cur
+        while n.parent and n.tag != tag:
+            n = n.parent
+        if n.parent:
+            self.cur = n.parent
+
+    def handle_data(self, data):
+        self.cur.children.append(data)
+
+
+def find(node, tag):
+    for c in node.children:
+        if isinstance(c, Node):
+            if c.tag == tag:
+                return c
+            hit = find(c, tag)
+            if hit:
+                return hit
+
+
+# ---- docx helpers ----
+def shade(cell, fill):
+    pr = cell._tc.get_or_add_tcPr()
+    shd = OxmlElement("w:shd")
+    shd.set(qn("w:val"), "clear"); shd.set(qn("w:color"), "auto"); shd.set(qn("w:fill"), fill)
+    pr.append(shd)
+
+
+def borders(table, color=BORDER):
+    pr = table._tbl.tblPr
+    b = OxmlElement("w:tblBorders")
+    for side in ("top", "left", "bottom", "right", "insideH", "insideV"):
+        e = OxmlElement(f"w:{side}")
+        e.set(qn("w:val"), "single"); e.set(qn("w:sz"), "6"); e.set(qn("w:color"), color)
+        b.append(e)
+    pr.append(b)
+
+
+def cell_margins(table, pts=6):
+    pr = table._tbl.tblPr
+    m = OxmlElement("w:tblCellMar")
+    for side in ("top", "left", "bottom", "right"):
+        e = OxmlElement(f"w:{side}")
+        e.set(qn("w:w"), str(pts * 20)); e.set(qn("w:type"), "dxa")
+        m.append(e)
+    pr.append(m)
+
+
+def top_rule(paragraph):
+    pr = paragraph._p.get_or_add_pPr()
+    b = OxmlElement("w:pBdr")
+    top = OxmlElement("w:top")
+    top.set(qn("w:val"), "single"); top.set(qn("w:sz"), "6"); top.set(qn("w:color"), "888888"); top.set(qn("w:space"), "6")
+    b.append(top)
+    pr.append(b)
+
+
+def field(paragraph, code, font_size=9):
+    run = paragraph.add_run()
+    for kind, text in (("begin", None), (None, code), ("separate", None), (None, "1"), ("end", None)):
+        if kind:
+            e = OxmlElement("w:fldChar"); e.set(qn("w:fldCharType"), kind)
+        elif text == code:
+            e = OxmlElement("w:instrText"); e.set(qn("xml:space"), "preserve"); e.text = f" {code} "
+        else:
+            e = OxmlElement("w:t"); e.text = text
+        run._r.append(e)
+    run.font.size, run.font.italic, run.font.color.rgb = Pt(font_size), True, BROWN
+
+
+def runs(paragraph, node, bold=False, italic=False, mono=False, size=None, color=None):
+    """Writes the inline content of node (text, b, i, a, span.mono, br) into paragraph."""
+    for c in node.children:
+        if isinstance(c, str):
+            text = " ".join(c.split())
+            if c[:1].isspace() and text:
+                text = " " + text
+            if c[-1:].isspace() and text and not text.endswith(" "):
+                text += " "
+            if not text.strip() and not text:
+                continue
+            r = paragraph.add_run(text)
+            r.bold, r.italic = bold or None, italic or None
+            if mono:
+                r.font.name = "Consolas"; r.font.size = Pt(9.5)
+            if size:
+                r.font.size = Pt(size)
+            if color:
+                r.font.color.rgb = color
+        elif c.tag == "br":
+            paragraph.add_run().add_break()
+        else:
+            runs(paragraph, c, bold or c.tag in ("b", "th"), italic or c.tag == "i",
+                 mono or "mono" in c.cls, size, color)
+    # trim the leading space a newline in the HTML leaves behind
+    if paragraph.runs and paragraph.runs[0].text.startswith(" "):
+        paragraph.runs[0].text = paragraph.runs[0].text.lstrip()
+
+
+def para(container, node, style=None, **kw):
+    p = container.add_paragraph(style=style)
+    note = "note" in node.cls
+    runs(p, node, size=10 if note else None, color=GREY if note else None, **kw)
+    return p
+
+
+def table(doc, node):
+    rows = [r for r in node.children if isinstance(r, Node) and r.tag == "tr"]
+    cells = [[c for c in r.children if isinstance(c, Node) and c.tag in ("td", "th")] for r in rows]
+    ncol = max(len(r) for r in cells)
+    t = doc.add_table(rows=len(rows), cols=ncol)
+    t.alignment = WD_TABLE_ALIGNMENT.LEFT
+    borders(t); cell_margins(t)
+    full = "full" in node.cls
+    first = 1.6 if ncol == 2 else (2.6 if ncol >= 4 else 1.7)
+    widths = [first] + [((TEXT_WIDTH if full else 6.4) - first) / (ncol - 1)] * (ncol - 1)
+    if ncol == 3:
+        widths = [1.7, 2.3, 3.25]
+    for i, (row, src) in enumerate(zip(t.rows, rows)):
+        for j, (cell, c) in enumerate(zip(row.cells, cells[i])):
+            cell.width = Inches(widths[j])
+            p = cell.paragraphs[0]
+            p.paragraph_format.space_after = Pt(0)
+            if "n" in c.cls:
+                p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+            runs(p, c, bold=c.tag == "th" or "k" in c.cls or "hl" in src.cls)
+            if c.tag == "th":
+                shade(cell, HEAD_FILL)
+            elif "hl" in src.cls:
+                shade(cell, HL_FILL)
+    doc.add_paragraph().paragraph_format.space_after = Pt(2)
+
+
+def boxed(doc, node):
+    """A div.box or div.quote: a one-cell table with a light border."""
+    t = doc.add_table(rows=1, cols=1)
+    borders(t); cell_margins(t, 7)
+    cell = t.rows[0].cells[0]
+    cell.width = Inches(TEXT_WIDTH)
+    if "quote" in node.cls:
+        shade(cell, HL_FILL)
+        runs(cell.paragraphs[0], node)
+        cell.paragraphs[0].paragraph_format.space_after = Pt(0)
+    else:
+        cell.paragraphs[0].text = ""
+        first = True
+        for c in node.children:
+            if not isinstance(c, Node):
+                continue
+            p = cell.paragraphs[0] if first else cell.add_paragraph()
+            first = False
+            if c.tag == "h3":
+                runs(p, c, bold=True, size=12)
+            elif "mono" in c.cls:
+                p.paragraph_format.space_after = Pt(0)
+                text = " ".join("".join(x for x in c.children if isinstance(x, str)).split())
+                r = p.add_run(text.replace(" ", " ")); r.font.name = "Consolas"; r.font.size = Pt(9.5)
+            else:
+                note = "note" in c.cls
+                runs(p, c, size=10 if note else None, color=GREY if note else None)
+    doc.add_paragraph().paragraph_format.space_after = Pt(2)
+
+
+def setup(doc):
+    sec = doc.sections[0]
+    sec.page_width, sec.page_height = Inches(8.5), Inches(11)
+    sec.left_margin = sec.right_margin = Inches(0.625)
+    sec.top_margin, sec.bottom_margin = Inches(0.95), Inches(1.15)
+    sec.header_distance, sec.footer_distance = Inches(0.32), Inches(0.45)
+    sec.different_first_page_header_footer = True
+
+    styles = doc.styles
+    normal = styles["Normal"]
+    normal.font.name, normal.font.size, normal.font.color.rgb = "Arial", Pt(11), BLACK
+    normal.element.rPr.rFonts.set(qn("w:eastAsia"), "Arial")
+    normal.paragraph_format.space_after = Pt(8)
+    normal.paragraph_format.line_spacing = 1.15
+    for name, size, before, after in (("Title", 20, 0, 6), ("Heading 1", 18, 20, 8), ("Heading 2", 14, 14, 6)):
+        s = styles[name]
+        s.font.name, s.font.size, s.font.bold, s.font.color.rgb = "Arial", Pt(size), True, BLACK
+        rf = s.element.rPr.rFonts
+        for attr in ("w:asciiTheme", "w:hAnsiTheme", "w:eastAsiaTheme", "w:cstheme"):
+            if rf.get(qn(attr)) is not None:
+                del rf.attrib[qn(attr)]
+        rf.set(qn("w:ascii"), "Arial"); rf.set(qn("w:hAnsi"), "Arial")
+        pf = s.paragraph_format
+        pf.space_before, pf.space_after, pf.keep_with_next = Pt(before), Pt(after), True
+        if name == "Title":  # drop the template's bottom border and big spacing
+            pPr = s.element.get_or_add_pPr()
+            for b in pPr.findall(qn("w:pBdr")):
+                pPr.remove(b)
+            s.font.italic = False
+    for name in ("List Bullet", "List Number"):
+        styles[name].paragraph_format.space_after = Pt(3)
+
+    # logo on the first page only
+    hp = sec.first_page_header.paragraphs[0]
+    hp.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+    hp.add_run().add_picture(str(HERE / "assets" / "flytbase-logo.png"), width=Inches(1.71))
+    sec.header.paragraphs[0].text = ""
+
+    for footer in (sec.first_page_footer, sec.footer):
+        p = footer.paragraphs[0]
+        top_rule(p)
+        p.paragraph_format.space_after = Pt(0)
+        r = p.add_run("RAKSHAK, a drone security analyst agent. Prabhav Khare, December 2026.\t")
+        r.font.size, r.font.italic, r.font.color.rgb = Pt(9), True, BROWN
+        r = p.add_run("Page ")
+        r.font.size, r.font.italic, r.font.color.rgb = Pt(9), True, BROWN
+        field(p, "PAGE")
+        r = p.add_run(" of ")
+        r.font.size, r.font.italic, r.font.color.rgb = Pt(9), True, BROWN
+        field(p, "NUMPAGES")
+        tabs = p.paragraph_format.tab_stops
+        for pos in (3.25, 6.5):  # the Footer style's own centre and right stops
+            tabs.add_tab_stop(Inches(pos), WD_TAB_ALIGNMENT.CLEAR)
+        tabs.add_tab_stop(Inches(TEXT_WIDTH), WD_TAB_ALIGNMENT.RIGHT)
+        p2 = footer.add_paragraph()
+        r = p2.add_run("Prototype built for the FlytBase Agentic AI Engineer assignment. Not an official FlytBase product.")
+        r.font.size, r.font.italic, r.font.color.rgb = Pt(9), True, BROWN
+
+
+def build():
+    tree = Tree()
+    tree.feed((HERE / "report.html").read_text(encoding="utf-8"))
+    body = find(tree.root, "body")
+    doc = Document()
+    setup(doc)
+    for node in body.children:
+        if not isinstance(node, Node):
+            continue
+        if node.tag == "h1":
+            para(doc, node, style="Title")
+        elif node.tag == "h2":
+            para(doc, node, style="Heading 1")
+        elif node.tag == "h3":
+            para(doc, node, style="Heading 2")
+        elif node.tag == "p":
+            para(doc, node)
+        elif node.tag in ("ul", "ol"):
+            style = "List Bullet" if node.tag == "ul" else "List Number"
+            for li in node.children:
+                if isinstance(li, Node) and li.tag == "li":
+                    para(doc, li, style=style)
+            doc.paragraphs[-1].paragraph_format.space_after = Pt(8)
+        elif node.tag == "table":
+            table(doc, node)
+        elif "fig" in node.cls:
+            doc.add_picture(str(HERE / "assets" / "architecture.png"), width=Inches(TEXT_WIDTH))
+        elif "box" in node.cls or "quote" in node.cls:
+            boxed(doc, node)
+    out = HERE / "RAKSHAK_report.docx"
+    doc.save(out)
+    print(out.name)
+
+
+if __name__ == "__main__":
+    build()
