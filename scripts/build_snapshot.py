@@ -21,6 +21,28 @@ def write(path: Path, data):
     path.write_text(json.dumps(data, separators=(",", ":")))
 
 
+def scale_numbers() -> dict:
+    """Measured per-day numbers for the How-it-works scale panel; the page only multiplies them out."""
+    import math
+    out = {}
+    report = json.loads((PROCESSED / "eval_report.json").read_text()) if (PROCESSED / "eval_report.json").exists() else {}
+    for day in ("day1", "day2", "day3"):
+        if not (PROCESSED / day / "meta.json").exists():
+            continue
+        frames = [json.loads(l) for l in open(ROOT / "data" / "scenarios" / f"{day}.jsonl")]
+        distinct = len({f["description"] for f in frames})
+        trace = json.loads((PROCESSED / day / "reasoner_trace.json").read_text())
+        entities = json.loads((PROCESSED / day / "entities.json").read_text())
+        out[day] = {
+            "frames": len(frames), "distinct_descriptions": distinct,
+            "perception_calls": math.ceil(distinct / 25), "reasoner_calls": len(trace),
+            "reasoner_prompt_chars": [t.get("prompt_chars", 0) for t in trace],
+            "entities": len(entities),
+            "ms_per_frame_without_llm": report.get("days", {}).get(day, {}).get("pipeline_ms_per_frame_without_llm"),
+        }
+    return out
+
+
 def main():
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -48,6 +70,8 @@ def main():
                 write(OUT / "video.json", views.video(name))
             write(OUT / f"video_{name}.json", views.video(name))
             shutil.copytree(PROCESSED / "media" / name, OUT / "media" / name, dirs_exist_ok=True)
+
+    write(OUT / "scale.json", scale_numbers())
 
     size = sum(p.stat().st_size for p in OUT.rglob("*") if p.is_file())
     print(f"snapshot written to {OUT} ({size / 1e6:.1f} MB)")

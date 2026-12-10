@@ -13,6 +13,13 @@ export default function EntitiesPage() {
   const [kind, setKind] = useState("all");
   const [sel, setSel] = useState<string | null>(null);
 
+  // When each entity was seen, in seconds since midnight, for the 24 h strips.
+  const seenAt = useMemo(() => {
+    const m = new Map<string, number[]>();
+    for (const f of timeline || []) for (const id of f.e || []) if (id) m.set(id, [...(m.get(id) || []), f.s]);
+    return m;
+  }, [timeline]);
+
   const sightings = useMemo(() => {
     if (!timeline || !sel) return [];
     const frames = timeline.filter((f) => (f.e || []).includes(sel));
@@ -30,46 +37,51 @@ export default function EntitiesPage() {
   if (!entities) return <Loading />;
   const shown = entities.filter((e) => kind === "all" || e.kind === kind);
   const selected = entities.find((e) => e.entity_id === sel);
+  const statusOf = (e: Entity) =>
+    e.known_as ? "resident" : e.expected ? "expected" : e.kind === "animal" ? "wildlife" : e.kind === "person" || e.kind === "vehicle" ? "unknown" : e.kind;
 
   return (
     <div>
-      <PageTitle eyebrow={`Entity memory · ${entities.length} tracked`} title="Who and what it" accent="remembers" />
-      <p className="-mt-2 mb-5 max-w-3xl text-sm text-text-2">
-        Objects from every frame are matched to remembered entities by attributes (colour, make, model, clothing, plate) with a small
-        points system. That is how the same blue F150 keeps one ID across a morning visit and an evening return.
-      </p>
-      <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label="Filter by kind">
+      <PageTitle eyebrow={`${entities.length} tracked`} title="Entities" />
+      <p className="-mt-2 mb-4 text-sm text-text-2">One ID per real thing, matched across frames by colour, make, model, clothing and plate.</p>
+      <div className="mb-3 flex flex-wrap gap-1.5" role="group" aria-label="Filter by kind">
         {KINDS.map((k) => (
-          <button key={k} className={`btn ${kind === k ? "" : "btn-ghost"}`} onClick={() => setKind(k)} aria-pressed={kind === k}>
-            {k}
-          </button>
+          <button key={k} className={`btn ${kind === k ? "" : "btn-ghost"}`} onClick={() => setKind(k)} aria-pressed={kind === k}>{k}</button>
         ))}
       </div>
-      <div className="grid gap-5 lg:grid-cols-[1fr_1fr]">
-        <ul className="grid gap-3 sm:grid-cols-2">
-          {shown.map((e) => {
-            const status = e.known_as ? "resident" : e.expected ? "expected" : e.kind === "animal" ? "wildlife" : e.kind === "person" || e.kind === "vehicle" ? "unknown" : e.kind;
-            return (
-              <li key={e.entity_id}>
-                <button
-                  onClick={() => setSel(e.entity_id)}
-                  aria-pressed={sel === e.entity_id}
-                  className={`card w-full p-3 text-left hover:border-brand ${sel === e.entity_id ? "border-brand" : ""}`}
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="mono text-xs text-brand">{e.entity_id}</span>
-                    <span className={`mono text-[10px] tracking-wider uppercase ${status === "unknown" ? "text-warn" : status === "wildlife" ? "text-info" : status === "resident" || status === "expected" ? "text-ok" : "text-muted"}`}>{status}</span>
-                  </div>
-                  <div className="mt-1 font-medium">{e.name}</div>
-                  <div className="mono mt-2 text-[11px] text-muted">
-                    {e.first_seen.slice(11, 16)}–{e.last_seen.slice(11, 16)} · {e.sightings.length} frames
-                    {e.kind === "vehicle" && ` · ${e.entries.length === 0 ? "no entries" : e.entries.length === 1 ? "1 entry" : `${e.entries.length} entries`}`}
-                  </div>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-5 xl:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+        <div className="card overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead className="mono text-[10px] tracking-wider text-muted uppercase">
+              <tr className="border-b border-line">
+                <th className="px-3 py-2 text-left font-normal">ID</th>
+                <th className="px-3 py-2 text-left font-normal">Name</th>
+                <th className="px-3 py-2 text-left font-normal">Status</th>
+                <th className="px-3 py-2 text-left font-normal">00:00 · seen · 24:00</th>
+                <th className="px-3 py-2 text-right font-normal">Frames</th>
+                <th className="px-3 py-2 text-right font-normal">Entries</th>
+              </tr>
+            </thead>
+            <tbody>
+              {shown.map((e) => {
+                const st = statusOf(e);
+                return (
+                  <tr key={e.entity_id} onClick={() => setSel(e.entity_id)} aria-selected={sel === e.entity_id}
+                    className={`cursor-pointer border-b border-line last:border-0 hover:bg-surface-2 ${sel === e.entity_id ? "bg-surface-2" : ""}`}>
+                    <td className="mono px-3 py-2 text-xs text-brand">
+                      <button onClick={() => setSel(e.entity_id)} aria-label={`Show ${e.entity_id} ${e.name}`}>{e.entity_id}</button>
+                    </td>
+                    <td className="px-3 py-2">{e.name}</td>
+                    <td className={`mono px-3 py-2 text-[10px] tracking-wider uppercase ${st === "unknown" ? "text-warn" : st === "wildlife" ? "text-info" : st === "resident" || st === "expected" ? "text-ok" : "text-muted"}`}>{st}</td>
+                    <td className="px-3 py-2"><DayStrip secs={seenAt.get(e.entity_id) || []} /></td>
+                    <td className="mono px-3 py-2 text-right text-xs">{e.sightings.length}</td>
+                    <td className="mono px-3 py-2 text-right text-xs">{e.kind === "vehicle" || e.kind === "person" ? e.entries.length : ""}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
         <div className="lg:sticky lg:top-20 lg:self-start">
           {!selected ? (
             <div className="card p-6 text-sm text-muted">Pick an entity to see its full history.</div>
@@ -113,5 +125,15 @@ export default function EntitiesPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+function DayStrip({ secs }: { secs: number[] }) {
+  return (
+    <svg viewBox="0 0 240 10" className="h-2.5 w-40" aria-hidden>
+      <rect width="240" height="10" fill="#242424" />
+      {[60, 120, 180].map((x) => <line key={x} x1={x} x2={x} y1="0" y2="10" stroke="#3d3d3d" />)}
+      {secs.map((s, i) => <rect key={i} x={(s / 86400) * 240} width="1.5" height="10" fill="#d95b28" />)}
+    </svg>
   );
 }
