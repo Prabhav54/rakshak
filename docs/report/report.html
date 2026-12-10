@@ -296,7 +296,7 @@ street." (gemini-3.1-flash-lite)</div>
 
 <h2>9. Scaling</h2>
 <p>Measured on day 1: 1,846 frames had only 156 distinct descriptions, so a site needs about 22 model calls a day
-(7 perception, 14 reasoner, 1 digest). Rules and memory take 0.19 ms per frame without the model. The reasoner's
+(7 perception, 14 reasoner, 1 digest). Rules and memory take about 0.3 ms per frame without the model. The reasoner's
 prompt grows with activity, from 3.8 KB to 11.4 KB over 14 calls, not with hours of video. Each site is its own
 stream with its own memory, so the system splits cleanly by site. Going past one machine would mean
 Postgres with pgvector instead of SQLite, object storage for frames, and a queue in front of perception. For

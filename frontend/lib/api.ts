@@ -33,19 +33,24 @@ async function withTimeout(url: string, init?: RequestInit, ms = TIMEOUT_MS) {
   }
 }
 
+let retry: ReturnType<typeof setTimeout> | null = null;
+
+/** The status badge follows this health check only. While the API is unreachable it is re-checked
+ *  every 30 s, so a cold start or one slow request doesn't leave the page marked offline. */
 export async function checkHealth(): Promise<boolean> {
   if (!API) {
     setLive(false);
     return false;
   }
+  let ok = false;
   try {
-    const r = await withTimeout(`${API}/api/health`, undefined, 6000);
-    setLive(r.ok);
-    return r.ok;
-  } catch {
-    setLive(false);
-    return false;
-  }
+    const r = await withTimeout(`${API}/api/health`, undefined, 10000);
+    ok = r.ok;
+  } catch {}
+  setLive(ok);
+  if (retry) clearTimeout(retry);
+  retry = ok ? null : setTimeout(checkHealth, 30000);
+  return ok;
 }
 
 const memo = new Map<string, Promise<unknown>>();
@@ -55,16 +60,12 @@ export function getData<T>(apiPath: string, snapshotPath: string): Promise<T> {
   const key = apiPath + "|" + snapshotPath;
   if (!memo.has(key)) {
     const p = (async () => {
+      // Same data either way: the snapshot is built from the same files the API serves.
       if (API && apiLive !== false) {
         try {
           const r = await withTimeout(`${API}${apiPath}`);
-          if (r.ok) {
-            setLive(true);
-            return (await r.json()) as T;
-          }
-        } catch {
-          setLive(false);
-        }
+          if (r.ok) return (await r.json()) as T;
+        } catch {}
       }
       const r = await fetch(`/snapshot/${snapshotPath}`);
       if (!r.ok) throw new Error(`missing snapshot ${snapshotPath}`);
@@ -89,7 +90,7 @@ export async function live<T>(path: string, body?: unknown, ms = 90000): Promise
       ms,
     );
   } catch {
-    setLive(false);
+    checkHealth();
     throw new Error("The live API did not answer (it may be waking up). Cached answers below still work.");
   }
   setLive(true);

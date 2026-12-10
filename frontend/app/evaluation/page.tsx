@@ -48,6 +48,12 @@ interface Report {
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 const COUNTS = new Set(["truth_objects", "spurious objects", "fixture state reports"]);
+const PERCEPTION_LABELS: Record<string, string> = {
+  "fixture state reports": "fixtures",
+  "spurious objects": "extra",
+  "object found": "found",
+  truth_objects: "objects",
+};
 
 /** Plain "key: value" lines for the small experiment records. */
 function describe(v: unknown, indent = ""): string {
@@ -74,12 +80,16 @@ export default function EvaluationPage() {
         <div className="flex gap-1" role="group" aria-label="Day">
           {Object.keys(r.days).map((k) => (
             <button key={k} className={`btn ${day === k ? "" : "btn-ghost"}`} onClick={() => setDay(k)} aria-pressed={day === k}>
-              {k === "day3" ? "day3 · held out" : k}
+              {k.replace("day", "Day ")}
             </button>
           ))}
         </div>
       </PageTitle>
-      <p className="-mt-2 mb-6 text-sm text-text-2">Every number is computed by eval/run_eval.py against truth files written before the agent ran.</p>
+      <p className="-mt-2 mb-6 max-w-4xl text-sm text-text-2">
+        Every number is computed by eval/run_eval.py against answer keys written before the agent ran.
+        {day === "day3" && " Day 3 was kept out of development: its answer key was committed first and the agent ran on it once. Its first run is the result shown; the row \"rerun after re-ID fix\" was run after looking at it."}
+        {day !== "day3" && " Days 1 and 2 were used while building, so their scores are optimistic; Day 3 is the unseen test."}
+      </p>
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
         <Kpi label="Recall" value={pct(shipped.recall)} />
@@ -138,18 +148,26 @@ export default function EvaluationPage() {
       <section className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <div>
           <div className="eyebrow">Expected alerts (shipped agent)</div>
-          <ul className="mt-3 space-y-1.5">
-            {shipped.details.map((x) => (
-              <li key={x.kind} className="flex flex-wrap items-center gap-2 text-sm">
-                <span className={`mono w-14 text-xs ${x.found ? "text-ok" : "text-critical"}`}>{x.found ? "✓ FOUND" : "✗ MISSED"}</span>
-                <span className="mono w-44 text-xs text-text">{x.kind}</span>
-                <span className="mono text-xs text-muted">
-                  window {x.expected_window} · via {x.via}
-                  {x.found && ` · raised ${x.at} by ${x.source}`}
-                </span>
-              </li>
-            ))}
-          </ul>
+          <table className="mono mt-3 w-full text-xs">
+            <thead className="text-left text-[10px] tracking-wider text-muted uppercase">
+              <tr className="border-b border-line">
+                <th className="py-1.5">Result</th>
+                <th>Alert</th>
+                <th>Expected</th>
+                <th>Raised</th>
+              </tr>
+            </thead>
+            <tbody>
+              {shipped.details.map((x) => (
+                <tr key={x.kind} className="border-b border-line/50">
+                  <td className={`py-1.5 ${x.found ? "text-ok" : "text-critical"}`}>{x.found ? "✓ found" : "✗ missed"}</td>
+                  <td className="text-text">{x.kind.replaceAll("_", " ")}</td>
+                  <td className="text-muted">{x.expected_window} · {x.via}</td>
+                  <td className="text-text-2">{x.found ? `${x.at} by ${x.source}` : "-"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
           {shipped.false_positives.length > 0 && (
             <>
               <div className="eyebrow mt-6">False positives</div>
@@ -196,33 +214,61 @@ export default function EvaluationPage() {
           </div>
           <div>
             <div className="eyebrow">Perception accuracy vs ground truth</div>
-            <table className="mono mt-3 w-full text-xs">
-              <thead className="text-left text-muted">
-                <tr>
-                  <th className="py-1">Parser</th>
-                  {Object.keys(Object.values(d.perception)[0]).map((k) => (
-                    <th key={k}>{k}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {Object.entries(d.perception).map(([name, v]) => (
-                  <tr key={name} className="border-t border-line/60">
-                    <td className="py-1.5 font-sans text-sm">{name}</td>
-                    {Object.entries(v).map(([k, x]) => (
-                      <td key={k}>{COUNTS.has(k) ? x : pct(x)}</td>
+            <div className="mt-3 overflow-x-auto">
+              <table className="mono w-full min-w-[420px] text-xs">
+                <thead className="text-left text-[10px] tracking-wider text-muted uppercase">
+                  <tr className="border-b border-line">
+                    <th className="py-1.5 pr-2">Parser</th>
+                    {Object.keys(Object.values(d.perception)[0]).map((k) => (
+                      <th key={k} className="px-1.5 text-right">{PERCEPTION_LABELS[k] || k}</th>
                     ))}
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {Object.entries(d.perception).map(([name, v]) => (
+                    <tr key={name} className="border-b border-line/50">
+                      <td className="py-1.5 pr-2 font-sans text-sm">{name.startsWith("LLM") ? "Gemini Flash-Lite" : name}</td>
+                      {Object.entries(v).map(([k, x]) => (
+                        <td key={k} className="px-1.5 text-right">{COUNTS.has(k) ? x : pct(x)}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mono mt-1.5 text-[10px] text-muted">Attributes are scored only where the frame text states them. Fixture reports are gates and doors the text mentions.</p>
           </div>
         </div>
       </section>
 
-      <section className="mt-10">
-        <div className="eyebrow">Model calls, latency and cost (from the call log)</div>
-        <div className="mt-3 overflow-x-auto">
+      {r.video_bay && (
+        <section className="mt-10">
+          <div className="eyebrow">Real clip vs hand-written truth · warehouse loading bay</div>
+          <div className="mt-3 grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+            <ul className="space-y-1.5 text-sm">
+              {r.video_bay.alerts.map((a) => (
+                <li key={a.kind} className="flex flex-wrap gap-2">
+                  <span className={`mono w-14 text-xs ${a.found ? "text-ok" : "text-critical"}`}>{a.found ? "✓ FOUND" : "✗ MISSED"}</span>
+                  <span className="mono w-48 text-xs">{a.kind}</span>
+                  <span className="mono text-xs text-muted">window {a.window_s[0]}-{a.window_s[1]}s{a.found && ` · raised at ${a.at_s}s`}</span>
+                </li>
+              ))}
+              {r.video_bay.false_positives.map((f, i) => <li key={i} className="text-sm text-warn">False positive: {f.message}</li>)}
+            </ul>
+            <div className="mono space-y-1 text-xs text-text-2">
+              <p>precision {r.video_bay.precision !== null ? pct(r.video_bay.precision) : "-"} · recall {r.video_bay.recall !== null ? pct(r.video_bay.recall) : "-"} · {r.video_bay.alerts.length} expected alerts (a check, not a statistic)</p>
+              <p>entities: expected {r.video_bay.entities_expected}, found {r.video_bay.entities_found}</p>
+              <p className="text-muted">{r.video_bay.entity_names.join(" · ")}</p>
+              <p className="text-muted">{r.video_bay.truth_note}</p>
+            </div>
+          </div>
+        </section>
+      )}
+
+      <details className="fold mt-10">
+        <summary><span className="eyebrow">Model calls, latency and tokens</span><span className="text-xs text-muted">from the call log, every attempt counted</span></summary>
+        <div className="fold-body">
+        <div className="overflow-x-auto">
           <table className="mono w-full min-w-[720px] text-xs">
             <thead className="text-left text-muted uppercase">
               <tr className="border-b border-line">
@@ -230,7 +276,7 @@ export default function EvaluationPage() {
                 <th>Models</th>
                 <th>Calls</th>
                 <th>Cache hits</th>
-                <th>Errors</th>
+                <th title="Attempts that returned 503 (overloaded) or 429 (quota) and moved to the next model">Failed attempts</th>
                 <th>Median latency</th>
                 <th>Max</th>
                 <th>Tokens in/out</th>
@@ -272,40 +318,17 @@ export default function EvaluationPage() {
           </>
         )}
         <p className="mono mt-2 text-[11px] text-muted">
-          Without LLM calls the pipeline costs {d.pipeline_ms_per_frame_without_llm} ms per frame on a laptop CPU. Errors are mostly 503
-          (model overloaded) on the free tier; the adapter falls back to the next model in the chain.
+          Without LLM calls the pipeline costs {d.pipeline_ms_per_frame_without_llm} ms per frame on a laptop CPU. Failed attempts are 503
+          (model overloaded) or 429 (free-tier quota); each one moved to the next model in the chain. The agent count also includes a
+          period when its tool results were sent in a format one model rejected (fixed).
         </p>
-      </section>
-
-      {r.video_bay && (
-        <section className="mt-10">
-          <div className="eyebrow">Real clip vs hand-written truth · warehouse loading bay</div>
-          <div className="mt-3 grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-            <ul className="space-y-1.5 text-sm">
-              {r.video_bay.alerts.map((a) => (
-                <li key={a.kind} className="flex flex-wrap gap-2">
-                  <span className={`mono w-14 text-xs ${a.found ? "text-ok" : "text-critical"}`}>{a.found ? "✓ FOUND" : "✗ MISSED"}</span>
-                  <span className="mono w-48 text-xs">{a.kind}</span>
-                  <span className="mono text-xs text-muted">window {a.window_s[0]}-{a.window_s[1]}s{a.found && ` · raised at ${a.at_s}s`}</span>
-                </li>
-              ))}
-              {r.video_bay.false_positives.map((f, i) => <li key={i} className="text-sm text-warn">False positive: {f.message}</li>)}
-            </ul>
-            <div className="mono space-y-1 text-xs text-text-2">
-              <p>precision {r.video_bay.precision !== null ? pct(r.video_bay.precision) : "-"} · recall {r.video_bay.recall !== null ? pct(r.video_bay.recall) : "-"} · {r.video_bay.alerts.length} expected alerts (a check, not a statistic)</p>
-              <p>entities: expected {r.video_bay.entities_expected}, found {r.video_bay.entities_found}</p>
-              <p className="text-muted">{r.video_bay.entity_names.join(" · ")}</p>
-              <p className="text-muted">{r.video_bay.truth_note}</p>
-            </div>
-          </div>
-        </section>
-      )}
+        </div>
+      </details>
 
       {r.experiments && Object.keys(r.experiments).length > 0 && (
-        <section className="mt-10">
-          <div className="eyebrow">Experiments and fixes, measured</div>
-
-          <div className="mt-3 grid gap-3 md:grid-cols-2">
+        <details className="fold mt-4">
+          <summary><span className="eyebrow">Experiments and fixes, measured</span><span className="text-xs text-muted">{Object.keys(r.experiments).length} records</span></summary>
+          <div className="fold-body grid gap-3 md:grid-cols-2">
             {Object.entries(r.experiments).map(([name, v]) => (
               <div key={name} className="card p-4">
                 <div className="text-sm font-medium">{name}</div>
@@ -315,12 +338,12 @@ export default function EvaluationPage() {
               </div>
             ))}
           </div>
-        </section>
+        </details>
       )}
 
-      <section className="mt-10">
-        <div className="eyebrow">Test suite · {r.pytest.summary_line}</div>
-        <ul className="mono mt-3 grid grid-cols-[minmax(0,1fr)] gap-x-6 gap-y-1 text-xs md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+      <details className="fold mt-4">
+        <summary><span className="eyebrow">Test suite</span><span className={`mono text-xs ${r.pytest.failed ? "text-critical" : "text-ok"}`}>{r.pytest.summary_line}</span></summary>
+        <ul className="fold-body mono grid grid-cols-[minmax(0,1fr)] gap-x-6 gap-y-1 text-xs md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           {r.pytest.tests.map((t) => (
             <li key={t.file + t.name} className="flex min-w-0 gap-2" title={t.message || `${t.file} ${t.name}`}>
               <span className={t.status === "passed" ? "text-ok" : t.status === "skipped" ? "text-warn" : "text-critical"}>
@@ -331,7 +354,7 @@ export default function EvaluationPage() {
             </li>
           ))}
         </ul>
-      </section>
+      </details>
     </div>
   );
 }

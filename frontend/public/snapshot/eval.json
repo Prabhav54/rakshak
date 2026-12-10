@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10 16:50",
+ "generated_at": "2026-12-10 17:38",
  "days": {
   "day1": {
    "truth_alerts": 11,
@@ -690,7 +690,7 @@
     "Plastic bag on the lawn",
     "Passing street traffic"
    ],
-   "pipeline_ms_per_frame_without_llm": 0.325,
+   "pipeline_ms_per_frame_without_llm": 0.551,
    "frames": 1846
   },
   "day2": {
@@ -956,7 +956,7 @@
     "Single grey sedan pass (not casing)",
     "Blue F150 single entry"
    ],
-   "pipeline_ms_per_frame_without_llm": 0.217,
+   "pipeline_ms_per_frame_without_llm": 0.497,
    "frames": 1158
   },
   "day3": {
@@ -1507,167 +1507,7 @@
       }
      ]
     },
-    "first cold run (held out, re-ID v1)": {
-     "tp": 5,
-     "fn": 2,
-     "fp": 1,
-     "duplicates": 9,
-     "precision": 0.833,
-     "recall": 0.714,
-     "f1": 0.769,
-     "severity_agreement": 0.8,
-     "mean_time_to_alert_s": 67.0,
-     "details": [
-      {
-       "kind": "intrusion",
-       "expected_window": "01:04-01:12",
-       "via": "rule",
-       "expected_severity": "CRITICAL",
-       "found": true,
-       "alert_id": "A-001",
-       "at": "01:05",
-       "severity": "CRITICAL",
-       "source": "rule",
-       "delay_s": 70,
-       "message": "Intruder at north fence, 01:05."
-      },
-      {
-       "kind": "perimeter_probing",
-       "expected_window": "01:18-01:45",
-       "via": "llm",
-       "expected_severity": "CRITICAL",
-       "found": false,
-       "alert_id": null,
-       "at": null,
-       "severity": null,
-       "source": null,
-       "delay_s": null,
-       "message": null
-      },
-      {
-       "kind": "tailgating",
-       "expected_window": "08:41-09:00",
-       "via": "llm",
-       "expected_severity": "WARNING",
-       "found": true,
-       "alert_id": "L-001",
-       "at": "08:41",
-       "severity": "WARNING",
-       "source": "llm",
-       "delay_s": 10,
-       "message": "Tailgating at main gate by unknown person following resident vehicle, 08:41."
-      },
-      {
-       "kind": "unknown_person_private_area",
-       "expected_window": "08:47-08:55",
-       "via": "rule",
-       "expected_severity": "WARNING",
-       "found": true,
-       "alert_id": "A-006",
-       "at": "08:49",
-       "severity": "WARNING",
-       "source": "rule",
-       "delay_s": 175,
-       "message": "Unknown person at backyard, 08:49."
-      },
-      {
-       "kind": "after_hours_person",
-       "expected_window": "23:03-23:06",
-       "via": "rule",
-       "expected_severity": "WARNING",
-       "found": true,
-       "alert_id": "A-010",
-       "at": "23:03",
-       "severity": "CRITICAL",
-       "source": "rule",
-       "delay_s": 40,
-       "message": "Person loitering at main gate, 23:06."
-      },
-      {
-       "kind": "loitering",
-       "expected_window": "23:06-23:13",
-       "via": "rule",
-       "expected_severity": "CRITICAL",
-       "found": true,
-       "alert_id": "A-010",
-       "at": "23:06",
-       "severity": "CRITICAL",
-       "source": "rule",
-       "delay_s": 40,
-       "message": "Person loitering at main gate, 23:06."
-      },
-      {
-       "kind": "return_after_warning",
-       "expected_window": "23:37-23:52",
-       "via": "llm",
-       "expected_severity": "CRITICAL",
-       "found": false,
-       "alert_id": null,
-       "at": null,
-       "severity": null,
-       "source": null,
-       "delay_s": null,
-       "message": null
-      }
-     ],
-     "false_positives": [
-      {
-       "id": "L-002",
-       "at": "08:57",
-       "kind": "perimeter_probing",
-       "message": "Perimeter fence probed at north, east, and south sides by unknown persons, 01:35.",
-       "source": "llm"
-      }
-     ],
-     "duplicate_alerts": [
-      {
-       "id": "A-002",
-       "at": "01:05",
-       "message": "Intruder at north fence, 01:05."
-      },
-      {
-       "id": "A-003",
-       "at": "01:18",
-       "message": "Intruder at east fence, 01:18."
-      },
-      {
-       "id": "A-004",
-       "at": "01:34",
-       "message": "Intruder at south fence, 01:34."
-      },
-      {
-       "id": "A-005",
-       "at": "01:35",
-       "message": "Intruder at south fence, 01:35."
-      },
-      {
-       "id": "A-007",
-       "at": "08:50",
-       "message": "Unknown person at backyard, 08:50."
-      },
-      {
-       "id": "A-008",
-       "at": "11:07",
-       "message": "Unknown person at pool, 11:07."
-      },
-      {
-       "id": "A-009",
-       "at": "17:37",
-       "message": "Unknown person at backyard, 17:37."
-      },
-      {
-       "id": "A-011",
-       "at": "23:38",
-       "message": "Person loitering at main gate, 23:41."
-      },
-      {
-       "id": "A-012",
-       "at": "23:38",
-       "message": "Person loitering at main gate, 23:41."
-      }
-     ]
-    },
-    "rerun after fix (re-ID v2, 3.6-flash)": {
+    "rerun after re-ID fix (3.6-flash)": {
      "tp": 5,
      "fn": 2,
      "fp": 1,
@@ -1849,7 +1689,7 @@
     "Grey sedan passing twice, three hours apart (not casing)",
     "Rahul in the backyard"
    ],
-   "pipeline_ms_per_frame_without_llm": 0.264,
+   "pipeline_ms_per_frame_without_llm": 0.637,
    "frames": 2067
   }
  },
@@ -1868,7 +1708,7 @@
   },
   "perception": {
    "calls": 36,
-   "cache_hits": 897,
+   "cache_hits": 983,
    "errors": 11,
    "models": [
     "gemini-3.1-flash-lite",
@@ -1880,9 +1720,9 @@
    "output_tokens": 41658
   },
   "reasoner": {
-   "calls": 132,
-   "cache_hits": 265,
-   "errors": 230,
+   "calls": 160,
+   "cache_hits": 308,
+   "errors": 282,
    "models": [
     "gemini-3.1-flash-lite",
     "gemini-3.5-flash",
@@ -1890,15 +1730,15 @@
     "gemini-3.6-flash",
     "gemini-3.8-flash"
    ],
-   "median_latency_ms": 4535,
+   "median_latency_ms": 1903,
    "max_latency_ms": 291076,
-   "input_tokens": 358330,
-   "output_tokens": 18046
+   "input_tokens": 440614,
+   "output_tokens": 22367
   },
   "digest": {
-   "calls": 13,
-   "cache_hits": 19,
-   "errors": 62,
+   "calls": 14,
+   "cache_hits": 21,
+   "errors": 80,
    "models": [
     "gemini-3.1-flash-lite",
     "gemini-3.5-flash",
@@ -1907,8 +1747,8 @@
    ],
    "median_latency_ms": 20517,
    "max_latency_ms": 123136,
-   "input_tokens": 19066,
-   "output_tokens": 3460
+   "input_tokens": 20346,
+   "output_tokens": 3657
   },
   "vlm_v2": {
    "calls": 19,
@@ -2021,9 +1861,9 @@
    "output_tokens": 1947
   },
   "reasoner_focus": {
-   "calls": 36,
-   "cache_hits": 46,
-   "errors": 58,
+   "calls": 44,
+   "cache_hits": 59,
+   "errors": 77,
    "models": [
     "gemini-3.1-flash-lite",
     "gemini-3.5-flash",
@@ -2033,12 +1873,12 @@
    ],
    "median_latency_ms": 1787,
    "max_latency_ms": 268920,
-   "input_tokens": 27310,
-   "output_tokens": 5610
+   "input_tokens": 33770,
+   "output_tokens": 7462
   },
   "conflict": {
    "calls": 2,
-   "cache_hits": 12,
+   "cache_hits": 14,
    "errors": 0,
    "models": [
     "gemini-3.1-flash-lite",
@@ -2090,7 +1930,7 @@
   {
    "job": "digest",
    "model": "gemini-3.5-flash",
-   "calls": 1,
+   "calls": 2,
    "median_ms": 19873
   },
   {
@@ -2126,8 +1966,8 @@
   {
    "job": "reasoner",
    "model": "gemini-3.1-flash-lite",
-   "calls": 19,
-   "median_ms": 1560
+   "calls": 23,
+   "median_ms": 3815
   },
   {
    "job": "reasoner",
@@ -2138,8 +1978,8 @@
   {
    "job": "reasoner",
    "model": "gemini-3.5-flash-lite",
-   "calls": 54,
-   "median_ms": 1286
+   "calls": 78,
+   "median_ms": 1327
   },
   {
    "job": "reasoner",
@@ -2156,7 +1996,7 @@
   {
    "job": "reasoner_focus",
    "model": "gemini-3.1-flash-lite",
-   "calls": 3,
+   "calls": 4,
    "median_ms": 24229
   },
   {
@@ -2168,8 +2008,8 @@
   {
    "job": "reasoner_focus",
    "model": "gemini-3.5-flash-lite",
-   "calls": 21,
-   "median_ms": 1350
+   "calls": 28,
+   "median_ms": 1452
   },
   {
    "job": "reasoner_focus",
@@ -2328,217 +2168,217 @@
   "passed": 78,
   "failed": 0,
   "skipped": 0,
-  "duration_s": 4.6,
-  "summary_line": "78 passed in 2.95s",
+  "duration_s": 8.2,
+  "summary_line": "78 passed in 5.96s",
   "tests": [
    {
     "file": "test_memory_and_agent",
     "name": "test_carried_parcel_stays_one_entity",
     "status": "passed",
-    "time_s": 0.843,
+    "time_s": 0.809,
     "message": ""
    },
    {
     "file": "test_memory_and_agent",
     "name": "test_removed_as_soon_as_a_stranger_carries_it",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_memory_and_agent",
     "name": "test_one_name_per_entity_in_the_log",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_memory_and_agent",
     "name": "test_no_spotted_line_next_to_an_entry",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_memory_and_agent",
     "name": "test_log_prepositions",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_memory_and_agent",
     "name": "test_objects_question_covers_everything",
     "status": "passed",
-    "time_s": 0.001,
+    "time_s": 0.002,
     "message": ""
    },
    {
     "file": "test_memory_and_agent",
     "name": "test_day_answer_may_cite_the_video_clip",
     "status": "passed",
-    "time_s": 0.001,
+    "time_s": 0.006,
     "message": ""
    },
    {
     "file": "test_memory_and_agent",
     "name": "test_casing_waits_for_the_third_pass",
     "status": "passed",
-    "time_s": 0.372,
+    "time_s": 0.799,
     "message": ""
    },
    {
     "file": "test_memory_and_agent",
     "name": "test_loitering_escalates_one_alert",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_memory_and_agent",
     "name": "test_wind_abort_is_linked_to_the_smoke_emergency",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_memory_and_agent",
     "name": "test_eval_counts_an_escalated_alert_for_both_kinds",
     "status": "passed",
-    "time_s": 0.007,
+    "time_s": 0.012,
     "message": ""
    },
    {
     "file": "test_robustness",
     "name": "test_out_of_order_frames_give_same_alerts",
     "status": "passed",
-    "time_s": 0.822,
+    "time_s": 1.892,
     "message": ""
    },
    {
     "file": "test_robustness",
     "name": "test_missing_gps_does_not_crash",
     "status": "passed",
-    "time_s": 0.109,
+    "time_s": 0.381,
     "message": ""
    },
    {
     "file": "test_robustness",
     "name": "test_typos_and_paraphrases_in_fallback_parser",
     "status": "passed",
-    "time_s": 0.001,
+    "time_s": 0.002,
     "message": ""
    },
    {
     "file": "test_robustness",
     "name": "test_burst_of_500_frames_is_fast",
     "status": "passed",
-    "time_s": 0.164,
+    "time_s": 0.532,
     "message": ""
    },
    {
     "file": "test_scenarios",
     "name": "test_truck_logged_correctly",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.002,
     "message": ""
    },
    {
     "file": "test_scenarios",
     "name": "test_alert_raised_at_midnight",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_scenarios",
     "name": "test_verification_flight_confirms_loiterer",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_scenarios",
     "name": "test_f150_entered_twice",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_scenarios",
     "name": "test_resident_tesla_logged_not_alerted",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_scenarios",
     "name": "test_animal_does_not_alert",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_scenarios",
     "name": "test_expected_visitor_not_alerted",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_scenarios",
     "name": "test_low_battery_triggers_rth",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_scenarios",
     "name": "test_smoke_raises_emergency",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_scenarios",
     "name": "test_low_visibility_requests_rescan",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_scenarios",
     "name": "test_flight_safety_alerts",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_scenarios",
     "name": "test_package_theft_detected_by_reasoner",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_scenarios",
     "name": "test_casing_detected_by_reasoner",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_scenarios",
     "name": "test_resident_package_pickup_is_not_theft",
     "status": "passed",
-    "time_s": 0.268,
+    "time_s": 0.692,
     "message": ""
    },
    {
     "file": "test_scenarios",
     "name": "test_day2_intrusion_and_gate",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
@@ -2552,56 +2392,56 @@
     "file": "test_units",
     "name": "test_zone_lookup_points",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_camera_footprint_lands_in_target_zone[main_gate]",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.002,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_camera_footprint_lands_in_target_zone[street]",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.002,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_camera_footprint_lands_in_target_zone[driveway]",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_camera_footprint_lands_in_target_zone[garage]",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_camera_footprint_lands_in_target_zone[front_porch]",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_camera_footprint_lands_in_target_zone[front_lawn]",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_camera_footprint_lands_in_target_zone[dock]",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.002,
     "message": ""
    },
    {
@@ -2615,266 +2455,266 @@
     "file": "test_units",
     "name": "test_camera_footprint_lands_in_target_zone[backyard]",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_camera_footprint_lands_in_target_zone[perimeter_fence_north]",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.002,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_camera_footprint_lands_in_target_zone[perimeter_fence_south]",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.002,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_camera_footprint_lands_in_target_zone[perimeter_fence_west]",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.002,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_camera_footprint_lands_in_target_zone[perimeter_fence_east]",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.002,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_no_gps_means_unknown_zone",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_flight_flags",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_time_window_wraps_midnight",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_regex_parses_paraphrased_f150",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_regex_person_walking_to_car_is_a_person",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_regex_flags_poor_visibility",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_reid_matches_f150_with_fewer_details",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_reid_rejects_different_colour",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_grey_jacket_is_not_the_resident_in_red_jacket",
     "status": "passed",
-    "time_s": 0.003,
+    "time_s": 0.007,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_allowlist_by_plate_and_by_looks",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_expected_visitor_only_inside_time_window",
     "status": "passed",
-    "time_s": 0.002,
+    "time_s": 0.01,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_person_at_gate_after_hours_then_loitering",
     "status": "passed",
-    "time_s": 0.017,
+    "time_s": 0.057,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_cooldown_stops_repeat_alerts",
     "status": "passed",
-    "time_s": 0.013,
+    "time_s": 0.037,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_resident_at_night_is_suppressed_not_alerted",
     "status": "passed",
-    "time_s": 0.011,
+    "time_s": 0.024,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_animal_is_suppressed",
     "status": "passed",
-    "time_s": 0.011,
+    "time_s": 0.02,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_intrusion_in_restricted_zone",
     "status": "passed",
-    "time_s": 0.018,
+    "time_s": 0.028,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_gate_open_only_after_hours",
     "status": "passed",
-    "time_s": 0.023,
+    "time_s": 0.054,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_smoke_is_emergency",
     "status": "passed",
-    "time_s": 0.01,
+    "time_s": 0.035,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_flight_rules_are_edge_triggered",
     "status": "passed",
-    "time_s": 0.009,
+    "time_s": 0.023,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_first_sighting_moving_through_gate_counts_as_entry",
     "status": "passed",
-    "time_s": 0.01,
+    "time_s": 0.02,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_scenery_is_not_tracked",
     "status": "passed",
-    "time_s": 0.001,
+    "time_s": 0.002,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_made_up_citations_are_removed",
     "status": "passed",
-    "time_s": 0.001,
+    "time_s": 0.002,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_street_passes_merge_back_to_back_laps",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_video_track",
     "name": "test_iou_basics",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_video_track",
     "name": "test_camera_shift_finds_a_pan",
     "status": "passed",
-    "time_s": 0.016,
+    "time_s": 0.092,
     "message": ""
    },
    {
     "file": "test_video_track",
     "name": "test_link_follows_a_box_when_the_camera_pans",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.002,
     "message": ""
    },
    {
     "file": "test_video_track",
     "name": "test_link_never_joins_a_person_to_a_car",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.003,
     "message": ""
    },
    {
     "file": "test_video_track",
     "name": "test_track_cascade_sends_on_appear_and_on_the_gap",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.003,
     "message": ""
    },
    {
     "file": "test_video_track",
     "name": "test_bay_logs_follow_the_brief_format",
     "status": "passed",
-    "time_s": 0.001,
+    "time_s": 0.006,
     "message": ""
    },
    {
     "file": "test_video_track",
     "name": "test_bay_alerts_are_the_two_safety_findings",
     "status": "passed",
-    "time_s": 0.001,
+    "time_s": 0.007,
     "message": ""
    },
    {
     "file": "test_video_track",
     "name": "test_bay_has_one_truck_one_forklift",
     "status": "passed",
-    "time_s": 0.001,
+    "time_s": 0.002,
     "message": ""
    },
    {
     "file": "test_video_track",
     "name": "test_inside_share_marks_a_driver",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.002,
     "message": ""
    },
    {
     "file": "test_video_track",
     "name": "test_ground_speed_ignores_camera_pan",
     "status": "passed",
-    "time_s": 0.009,
+    "time_s": 0.034,
     "message": ""
    }
   ]

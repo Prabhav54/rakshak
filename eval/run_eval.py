@@ -232,10 +232,13 @@ def cold_variant(day: str, truth: dict) -> dict:
     cold = PROCESSED / "experiments" / f"{day}_cold" / "alerts.json"
     if not cold.exists():
         return {}
-    out = {"first cold run (held out, re-ID v1)": score_alerts(json.loads(cold.read_text()), truth["expected_alerts"])}
+    out = {}
+    # While the shipped day is still the cold run, a separate row would only repeat it.
+    if cold.read_text() != (PROCESSED / day / "alerts.json").read_text():
+        out["first cold run (re-ID v1)"] = score_alerts(json.loads(cold.read_text()), truth["expected_alerts"])
     rerun = PROCESSED / "experiments" / f"{day}_reid2" / "alerts.json"
     if rerun.exists():
-        out["rerun after fix (re-ID v2, 3.6-flash)"] = score_alerts(json.loads(rerun.read_text()), truth["expected_alerts"])
+        out["rerun after re-ID fix (3.6-flash)"] = score_alerts(json.loads(rerun.read_text()), truth["expected_alerts"])
     return out
 
 

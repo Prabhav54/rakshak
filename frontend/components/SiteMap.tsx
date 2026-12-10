@@ -119,7 +119,7 @@ export default function SiteMap({
         .map((z) => {
           const c = centroid(site, z.id)!;
           return (
-            <text key={z.id} x={c[0]} y={H - c[1] + (z.id === "main_gate" ? 0.8 : 0)} fontSize="2.2" fill="#8a8a8a" textAnchor="middle" className="mono" style={{ textTransform: "uppercase", letterSpacing: "0.1em" }}>
+            <text key={z.id} x={c[0]} y={H - c[1] + (z.id === "main_gate" ? 0.8 : z.id === "dock" ? 5 : 0)} fontSize="2.2" fill="#8a8a8a" textAnchor="middle" className="mono" style={{ textTransform: "uppercase", letterSpacing: "0.1em" }}>
               {z.name}
             </text>
           );
@@ -139,9 +139,10 @@ export default function SiteMap({
       {pins?.map((p) => {
         const c = centroid(site, p.zone);
         if (!c) return null;
+        // Pins in one zone stack upwards above the zone name, so labels never overlap it or each other.
         const k = (pinOffsets[p.zone] = (pinOffsets[p.zone] ?? -1) + 1);
-        const x = c[0] - 4 + k * 5;
-        const y = H - c[1] - 3.2;
+        const x = c[0] - 4;
+        const y = H - c[1] - 3.4 - k * 3;
         const color = p.tone === "alert" ? "#ef4444" : p.tone === "known" ? "#10b981" : p.tone === "animal" ? "#1193d4" : "#f2c202";
         return (
           <g key={p.id} opacity={p.stale ? 0.45 : 1}>

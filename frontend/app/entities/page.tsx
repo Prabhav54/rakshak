@@ -35,7 +35,10 @@ export default function EntitiesPage() {
   }, [timeline, sel]);
 
   if (!entities) return <Loading />;
-  const shown = entities.filter((e) => kind === "all" || e.kind === kind);
+  // People and vehicles first; gates, doors and other fixtures last. Stable within a kind (first seen first).
+  const ORDER = ["person", "vehicle", "animal", "hazard", "object"];
+  const rank = (k: string) => (ORDER.indexOf(k) + 1 || ORDER.length + 1);
+  const shown = entities.filter((e) => kind === "all" || e.kind === kind).sort((a, b) => rank(a.kind) - rank(b.kind));
   const selected = entities.find((e) => e.entity_id === sel);
   const statusOf = (e: Entity) =>
     e.known_as ? "resident" : e.expected ? "expected" : e.kind === "animal" ? "wildlife" : e.kind === "person" || e.kind === "vehicle" ? "unknown" : e.kind;

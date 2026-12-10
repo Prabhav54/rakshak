@@ -135,8 +135,15 @@ function MissionControl() {
     setPlaying(true);
   };
   const focused = alerts.find((a) => a.alert_id === focus);
-  const feed = [...pastAlerts].reverse().slice(0, 5);
-  if (focused && !feed.includes(focused)) feed.unshift(focused);
+  // Alerts with the same message and time (two tracked entities hit the same rule) show once, with a count.
+  const grouped: { a: Alert; n: number }[] = [];
+  for (const a of [...pastAlerts].reverse()) {
+    const g = grouped.find((x) => x.a.message === a.message);
+    if (g) g.n++;
+    else grouped.push({ a, n: 1 });
+  }
+  const feed = grouped.slice(0, 5);
+  if (focused && !feed.some((x) => x.a.alert_id === focused.alert_id)) feed.unshift({ a: focused, n: 1 });
 
   const seekSec = (target: number) => {
     let i = frames.findIndex((x) => x.s >= target);
@@ -149,13 +156,13 @@ function MissionControl() {
 
   return (
     <div className="space-y-3">
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
           <h1 className="text-2xl font-medium tracking-tight">Mission control</h1>
-          <p className="truncate text-sm text-text-2" title={summaries?.day.one_sentence}>
-            {scenario === "day1" ? "8 Dec" : scenario === "day2" ? "9 Dec" : scenario === "day3" ? "10 Dec" : scenario} · Maple Residence
-            {summaries?.day.one_sentence ? ` · ${summaries.day.one_sentence}` : ""}
+          <p className="mono mt-0.5 text-[11px] tracking-wider text-muted uppercase">
+            {scenario === "day1" ? "8 Dec" : scenario === "day2" ? "9 Dec" : scenario === "day3" ? "10 Dec" : scenario} · Maple Residence (simulated)
           </p>
+          {summaries?.day.one_sentence && <p className="mt-1 max-w-4xl text-sm text-text-2">{summaries.day.one_sentence}</p>}
         </div>
         <select className="input w-64 shrink-0" value="" aria-label="Jump to an incident"
           onChange={(e) => e.target.value && jump(e.target.value)}>
@@ -220,11 +227,14 @@ function MissionControl() {
             </div>
             <ul className="mt-2 max-h-32 space-y-1.5 overflow-y-auto scroll-thin">
               {feed.length === 0 && <li className="text-sm text-muted">Nothing yet.</li>}
-              {feed.map((a) => (
+              {feed.map(({ a, n }) => (
                 <li key={a.alert_id}>
                   <Link href={`/alerts#${a.alert_id}`} className={`flex flex-wrap items-center gap-2 rounded text-sm hover:text-brand ${a.alert_id === focus ? "-mx-2 bg-brand-tint px-2 py-1 ring-1 ring-brand" : ""}`}>
                     <SeverityBadge s={a.severity} />
-                    <span className="flex-1">{a.message}</span>
+                    <span className="flex-1">
+                      {a.message}
+                      {n > 1 && <span className="mono ml-2 text-[11px] text-muted" title={`${n} alerts with this message: the rule fired for ${n} tracked entities`}>×{n}</span>}
+                    </span>
                     {a.source === "llm" && <SourceBadge source="llm" />}
                     {a.sec > sec && <span className="mono text-[10px] text-muted">raised {hhmm(a.sec)}</span>}
                   </Link>

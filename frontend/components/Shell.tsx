@@ -7,28 +7,36 @@ import { useStore } from "@/lib/store";
 import CommandPalette from "./CommandPalette";
 import FrameDrawer from "./FrameDrawer";
 
-const NAV = [
-  ["/", "Mission control"],
-  ["/alerts", "Alerts"],
-  ["/log", "Activity log"],
-  ["/frames", "Frame index"],
-  ["/entities", "Memory"],
-  ["/agent", "Ask the agent"],
-  ["/rules", "Rules"],
-  ["/evaluation", "Evaluation"],
-  ["/video", "Real video"],
-  ["/try", "Try it"],
-  ["/how", "How it works"],
+const NAV_GROUPS: [string, string[][]][] = [
+  ["Monitor", [
+    ["/", "Mission control"],
+    ["/alerts", "Alerts"],
+    ["/log", "Activity log"],
+    ["/video", "Real video"],
+  ]],
+  ["Investigate", [
+    ["/agent", "Ask the agent"],
+    ["/frames", "Frame index"],
+    ["/entities", "Memory"],
+    ["/try", "Try it live"],
+  ]],
+  ["System", [
+    ["/rules", "Rules"],
+    ["/evaluation", "Evaluation"],
+    ["/how", "How it works"],
+  ]],
 ];
+const NAV = NAV_GROUPS.flatMap(([, items]) => items);
 
-const LABELS: Record<string, string> = { day1: "Day 1 · 8 Dec", day2: "Day 2 · 9 Dec", day3: "Day 3 · held out", video_oakpark: "Oak Park clip", video_bay: "Warehouse clip" };
+const LABELS: Record<string, string> = { day1: "Day 1 · 8 Dec", day2: "Day 2 · 9 Dec", day3: "Day 3 · 10 Dec", video_oakpark: "Oak Park clip", video_bay: "Warehouse clip" };
 
 export default function Shell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
   const { scenario, setScenario, scenarios, live } = useStore();
   const [navOpen, setNavOpen] = useState(false);
-  const current = scenarios.find((s) => s.id === scenario);
   const days = scenarios.filter((s) => s.id.startsWith("day"));
+  // The day switch only changes pages that show a simulated day.
+  const dayPage = !["/video", "/how", "/evaluation"].some((p) => path.startsWith(p));
 
   return (
     <div className="flex min-h-screen">
@@ -43,28 +51,31 @@ export default function Shell({ children }: { children: React.ReactNode }) {
           <div className="mono text-xl font-semibold tracking-[0.2em]">RAKSHAK</div>
           <div className="mono mt-1 text-[10px] tracking-[0.14em] text-muted">DRONE SECURITY ANALYST</div>
         </Link>
-        <ul className="flex-1 space-y-0.5 overflow-y-auto p-3">
-          {NAV.map(([href, label]) => {
-            const active = href === "/" ? path === "/" : path.startsWith(href);
-            return (
-              <li key={href}>
-                <Link
-                  href={href}
-                  onClick={() => setNavOpen(false)}
-                  aria-current={active ? "page" : undefined}
-                  className={`block rounded-sm border-l-2 px-3 py-2 text-sm ${active ? "border-brand bg-brand-tint text-text" : "border-transparent text-text-2 hover:bg-surface"}`}
-                >
-                  {label}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-        <div className="border-t border-line p-4 text-[11px] text-muted">
-          Built by Prabhav Khare
-          <br />
-          FlytBase Agentic AI assignment
+        <div className="flex-1 space-y-4 overflow-y-auto p-3">
+          {NAV_GROUPS.map(([group, items]) => (
+            <div key={group}>
+              <div className="mono px-3 pb-1 text-[10px] tracking-[0.14em] text-muted-2 uppercase">{group}</div>
+              <ul className="space-y-0.5">
+                {items.map(([href, label]) => {
+                  const active = href === "/" ? path === "/" : path.startsWith(href);
+                  return (
+                    <li key={href}>
+                      <Link
+                        href={href}
+                        onClick={() => setNavOpen(false)}
+                        aria-current={active ? "page" : undefined}
+                        className={`block rounded-sm border-l-2 px-3 py-1.5 text-sm ${active ? "border-brand bg-brand-tint text-text" : "border-transparent text-text-2 hover:bg-surface"}`}
+                      >
+                        {label}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
         </div>
+        <div className="shrink-0 border-t border-line px-5 py-3 text-[11px] text-muted">Built by Prabhav Khare</div>
       </nav>
 
       <div className="flex min-w-0 flex-1 flex-col">
@@ -73,7 +84,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
             <button className="btn btn-ghost lg:hidden" onClick={() => setNavOpen((v) => !v)} aria-expanded={navOpen}>
               Menu
             </button>
-            <div className="flex items-center gap-1 rounded-sm border border-line p-0.5" role="group" aria-label="Scenario">
+            {dayPage && <div className="flex items-center gap-1 rounded-sm border border-line p-0.5" role="group" aria-label="Day">
               {(days.length ? days : [{ id: "day1" }, { id: "day2" }]).map((s) => (
                 <button
                   key={s.id}
@@ -84,17 +95,14 @@ export default function Shell({ children }: { children: React.ReactNode }) {
                   {LABELS[s.id] || s.id}
                 </button>
               ))}
-            </div>
-            <p className="hidden min-w-0 flex-1 truncate text-sm text-text-2 md:block" title={current?.one_sentence}>
-              {current?.one_sentence}
-            </p>
+            </div>}
             <kbd className="mono ml-auto hidden rounded-sm border border-line px-1.5 py-0.5 text-[10px] text-muted md:inline" title="Command palette">Ctrl K</kbd>
             <div
               className="mono flex items-center gap-2 text-[11px] tracking-wider text-muted"
-              title={live ? "Live API connected: agent and rule compiler call Gemini" : "Offline snapshot: precomputed data, cached agent answers"}
+              title={live ? "API connected: the agent, rule compiler and Try it call Gemini live" : "API not reachable right now: pages show the same precomputed results; the agent offers cached answers. Re-checking every 30 s."}
             >
               <span className={`inline-block h-2 w-2 rounded-full ${live ? "bg-ok" : live === false ? "bg-warn" : "bg-muted-2"}`} aria-hidden />
-              {live ? "LIVE API" : live === false ? "OFFLINE SNAPSHOT" : "CONNECTING"}
+              {live ? "LIVE" : live === false ? "CACHED DATA" : "CONNECTING"}
             </div>
           </div>
         </header>
