@@ -284,3 +284,30 @@ the reasoner only. Output: `data/processed/experiments/variance.json`.
 - Day3 moves by one alert: run 1 missed the tailgating alert and raised one false alert, with one reasoner call
   failed. The script did not save which alert was false, so I do not say more about it.
 - Three runs is a small sample. It shows the size of the spread (about one alert on the hard day), not a rate.
+
+## E13. v4: memory changes the decision (2026-12-10 evening)
+Changes (D18): RETURN_AFTER_ALERT + rule R12, TAMPERING + rule R13, high-risk items attached to the person,
+colour synonyms in re-ID, incident folding shared by the pipeline and the Try page. The reasoner's "return"
+trigger was removed. Reasoner for all runs below: gemini-3.5-flash-lite (Flash models out of daily quota).
+
+| Run | Found | False alerts | Duplicates | Precision | Recall | Reasoner calls ok |
+|---|---|---|---|---|---|---|
+| day1 shipped, v4 | 11/11 | 0 | 0 | 1.0 | 1.0 | 13/14 |
+| day2 shipped, v4 | 3/3 | 0 | 0 | 1.0 | 1.0 | 8/8 (all cached from E1's Flash-Lite run; day2 has no latch or return frames) |
+| day3 first cold run (held out, before v4) | 5/7 | 1 | 9 | 0.833 | 0.714 | 5/13 |
+| day3 re-ID v2 rerun (3.6-flash) | 5/7 | 1 | 4 | 0.833 | 0.714 | 10/12 |
+| day3 after v4 fixes | 6/7 | 0 | 2 | 1.0 | 0.857 | 11/11 |
+| day3 rules only, v4 code | 5/7 | 0 | 2 | 1.0 | 0.714 | no reasoner |
+
+- The return at 23:38 is now caught by R12 without a model call, and joins the 23:03 incident (CRITICAL).
+- The intruder seen at the south fence at 01:34 now joins the 01:05 intrusion as a return instead of a second
+  intrusion alert, which is most of the drop in duplicates.
+- Still missed: perimeter probing (the reasoner did not raise it in time).
+- day1: the latch frames at 00:02 raise "Attempted entry", which becomes the headline of incident A-001; the
+  loitering step (00:03) is on its thread and still scores.
+- Try page, day1 at 02:14, live Flash-Lite perception: "a person in a dark hoodie standing at the main gate"
+  re-identifies P-001 and gives CRITICAL "Person in dark hoodie back at the main gate, 2 h 10 min after the
+  police-recommended incident", joined to A-001; "trying the gate latch" gives CRITICAL "Attempted entry at main
+  gate"; "black hoodie with a crowbar climbing over the fence" matches P-001 and gives "Intruder with a crowbar at
+  north fence" with "possible forced entry" in the recommendation.
+- day3 was not unseen when v4 was built. Its first cold run stays the held-out result.

@@ -119,3 +119,21 @@ Built with Claude Code as the coding assistant; Gemini is the only model the pro
   shown a wrong number. The eval now records how many of those calls succeeded, and I warmed it with a live run.
 - Agent bug: answers were all fallbacks for a while. The tool results were sent with role "tool", which
   gemini-3.5-flash-lite rejects (400) and the chain fell to it while 3.1 was overloaded. Changed to "user".
+
+## 11. v4: memory changes the decision (10 Dec, evening)
+- Asked: a returning suspect got a generic warning on the Try page, latch-trying raised nothing, a carried crowbar
+  did not reach the alert, and "black hoodie" did not match "dark hoodie". Fix all four, show the recommendation on
+  Try cards, rerun the days, keep day3's first run as the held-out number.
+- Built (D18, E13): two events and two rules (R12 return, R13 attempted entry), carried items on the person,
+  colour synonyms, and `backend/core/incidents.py` so the pipeline and the Try page fold alerts the same way.
+  The Try page links the stored day's alerts to replayed entities through their evidence frames, because entity
+  numbering can differ between code versions.
+- Flash-Lite left the crowbar out of its object list on one run, so the frame text is also checked for
+  high-risk items when a person is in the frame.
+- First version of the return message named its own incident ("A-001 ... after incident A-001"); reworded.
+- All Flash models were out of daily quota (429) and 3.1-flash-lite returned 503, so the user chose to rerun on
+  3.5-flash-lite. The digest was hard-wired to the Flash chain; it now follows the run's reasoner chain.
+- Also: Alerts page "Do" label is now "Recommended", incidents show "started HH:MM"; Evaluation title; day 3
+  tab says "unseen" again with a tooltip; agent answers no longer leave "-001]" after ids like day1-V02-001
+  (the frontend id pattern did not allow a hyphen); How it works lists the shipped reasoner model and adds a
+  real-video projection to the scale panel.

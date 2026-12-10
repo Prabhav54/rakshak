@@ -57,10 +57,12 @@ and later taken by a stranger. It can add alerts, but it cannot remove or downgr
   <tr><td>Day 1 (simulated, 1,846 frames)</td><td class="n">11</td><td class="n">11</td><td class="n">0</td><td class="n">100%</td><td class="n">100%</td></tr>
   <tr><td>Day 2 (simulated, 1,158 frames)</td><td class="n">3</td><td class="n">3</td><td class="n">0</td><td class="n">100%</td><td class="n">100%</td></tr>
   <tr class="hl"><td><b>Day 3, held out</b> (2,067 frames, run once before any change)</td><td class="n">7</td><td class="n">5</td><td class="n">1</td><td class="n">83%</td><td class="n">71%</td></tr>
+  <tr><td>Day 3 again, after the v4 fixes (no longer unseen)</td><td class="n">7</td><td class="n">6</td><td class="n">0</td><td class="n">100%</td><td class="n">86%</td></tr>
   <tr><td>Real clip: warehouse loading bay (73 frames)</td><td class="n">2</td><td class="n">2</td><td class="n">0</td><td class="n">100%</td><td class="n">100%</td></tr>
 </table>
 <p class="note">I built the system against days 1 and 2, so their scores are optimistic. Day 3 is the fairer
-test: I wrote its answer key first, committed it, and ran the agent on it once. 78 automated tests pass.</p>
+test: I wrote its answer key first, committed it, and ran the agent on it once. The "after the v4 fixes" row was
+run later, with changes made after looking at day 3, so it is not a held-out number. 80 automated tests pass.</p>
 
 <h2>2. Feature spec</h2>
 <p>The user is a property owner or a guard team with one drone in a dock. Nobody has time to watch hours of
@@ -125,8 +127,8 @@ technician and the handyman's truck.</p>
   <li>Events are changes in memory: first seen, entered, left, stayed too long, picked something up.
   Rules and the reasoner work on events, not raw frames, so the reasoner's prompt grows with the activity
   on the property, not with the hours of video.</li>
-  <li>Brain 1 is a set of 11 rules (<span class="mono">data/rules.yaml</span>) covering people, vehicles and drone safety
-  (battery, wind, GPS loss, geofence), plus one rule that keeps wildlife from raising security alerts. Gemini drafted them; I reviewed and changed them by hand (section 6).</li>
+  <li>Brain 1 is a set of 13 rules (<span class="mono">data/rules.yaml</span>) covering people, vehicles and drone safety
+  (battery, wind, GPS loss, geofence), plus one rule that keeps wildlife from raising security alerts. Gemini drafted the first 11; I reviewed and changed them by hand (section 6) and added two more in v4 (section 8.2).</li>
   <li>Brain 2, the reasoner, runs at the end of each patrol and when an event needs a look (a parcel moved,
   a repeat passer). Its alerts need frame evidence and confidence ≥ 0.5, and are dropped if a rule already
   covered the same entity.</li>
@@ -151,7 +153,8 @@ technician and the handyman's truck.</p>
 <h2>5. Tool choices</h2>
 <table>
   <tr><th>Job</th><th>Choice</th><th>Why</th></tr>
-  <tr><td>Reasoner, digest, rule drafting</td><td>Gemini 3.8 / 3.6 Flash</td><td>Few calls (about one per patrol), so the best free model is affordable.</td></tr>
+  <tr><td>Reasoner and digest</td><td>Gemini 3.5 Flash-Lite in the shipped days (3.8 / 3.6 Flash in earlier runs)</td><td>With reasoner prompt v3 it scored the same as Flash on days 1 and 2 (8.1), and it has 500 free calls a day instead of 20. The final reruns used it because the Flash quota was gone.</td></tr>
+  <tr><td>Rule drafting</td><td>Gemini 3.6 Flash</td><td>Ran once; the strongest free model was worth it there.</td></tr>
   <tr><td>Perception, agent chat, rule compiler</td><td>Gemini 3.1 Flash-Lite</td><td>Many small calls and a live chat that must be fast: 1.2 s median, against 20 to 80 s for Flash.</td></tr>
   <tr><td>Boxes and tracking on video</td><td>DETR (Hugging Face), run locally</td><td>Measures where things are and how fast they move; no API quota.</td></tr>
   <tr><td>Deciding which frames need the vision model</td><td>Pixel change + DETR counts + CLIP distance</td><td>Skips frames where nothing changed: 54% of vision calls saved on the street clip.</td></tr>
@@ -190,7 +193,7 @@ Some examples:</p>
 
 <h2>7. Testing</h2>
 <ul>
-  <li>78 unit and scenario tests (pytest), for example: the F150 is logged with two entries; an alert fires
+  <li>80 unit and scenario tests (pytest), for example: the F150 is logged with two entries; an alert fires
   for a person at the gate after midnight; the resident's Tesla does not alert; a thief in a grey jacket is not
   merged with a resident in a red one; a deer at night is not a person.</li>
   <li>Each day is scored against its answer key. An alert counts as found if it has the right kind within its time window
@@ -208,9 +211,9 @@ Some examples:</p>
 <h3>8.1 What each part adds (ablation)</h3>
 <table>
   <tr><th>Variant</th><th class="n">Day 1 found (of 11)</th><th class="n">Day 3 found (of 7)</th><th class="n">Day 3 precision</th></tr>
-  <tr class="hl"><td>Rules + Flash reasoner (shipped; day 3 = first cold run)</td><td class="n">11</td><td class="n">5</td><td class="n">83%</td></tr>
-  <tr><td>Rules + Flash-Lite reasoner</td><td class="n">11</td><td class="n">5</td><td class="n">100%</td></tr>
-  <tr><td>Rules only (LLM perception)</td><td class="n">9</td><td class="n">4</td><td class="n">100%</td></tr>
+  <tr class="hl"><td>Shipped (day 3 = first cold run, Flash reasoner, before v4)</td><td class="n">11</td><td class="n">5</td><td class="n">83%</td></tr>
+  <tr><td>Rules + Flash-Lite reasoner</td><td class="n">11</td><td class="n">6</td><td class="n">100%</td></tr>
+  <tr><td>Rules only (LLM perception)</td><td class="n">9</td><td class="n">5</td><td class="n">100%</td></tr>
   <tr><td>No LLM at all (regex perception)</td><td class="n">9</td><td class="n">3</td><td class="n">75%</td></tr>
 </table>
 <ul>
@@ -219,6 +222,8 @@ Some examples:</p>
   <li>The regex fallback is fine on clean text but loses the fence intrusion on day 3's messy text.</li>
   <li>With the improved reasoner prompt (v3), the small Flash-Lite model scores as well as the big one. The prompt
   mattered more than the model size.</li>
+  <li>Apart from the shipped row, the day 3 columns use the current code, which includes the v4 rules. That is why
+  rules alone now find 5 of 7 there instead of 4.</li>
 </ul>
 
 <h3>8.2 The held-out day, and what I learned from it</h3>
@@ -233,11 +238,20 @@ changing anything:</p>
 <p>One cause explained most of it: the messy wording split 7 people into 14 entities ("black cap" and "black
 hat" did not match). I added garment groups and typo tolerance (re-ID v2), checked that days 1 and 2 did not
 change, and turned it on. On day 3 it brings people from 14 to 8 and duplicates from 9 to 4, and the pool
-technician no longer alerts. The two misses remain: connecting a person's second visit to an earlier warning is
-still open work. Because this fix was made after seeing day 3, I keep the cold run as the headline.</p>
-<p>When asked in chat "did the person at the gate at 23:03 come back later?", the agent does answer yes
-(23:11, then 23:38 to 23:41) with frame citations. So the memory has the facts, but the alerting step does not
-connect them yet.</p>
+technician no longer alerts. Both misses were still there after this fix. Because this fix was made after seeing day 3, I keep the cold run as the headline.</p>
+<p>The agent could already answer "did the person at the gate at 23:03 come back later?" with yes and frame
+citations, so the memory had the facts. The alerting did not use them. Testing the live Try page showed the same gap
+on day 1: the hooded person from the 00:03 incident, where police had been advised, came back at 02:14 and got a
+plain "Unknown person at main gate" warning. The same tests showed three more gaps. "Trying the gate latch" was read
+correctly as tampering but raised nothing. A crowbar became a separate object and never reached the alert. "Black
+hoodie" did not match "dark hoodie".</p>
+<p>v4 fixes these with rules, not more model calls. An unknown person who already had a warning today and comes back
+after 10 minutes or more joins that incident, at its severity or higher, with a message such as "Person in dark hoodie
+back at the main gate, 2 h 10 min after the police-recommended incident". Hands on a gate, door or lock raise a
+CRITICAL "Attempted entry" alert. A crowbar, bolt cutters or a ladder is attached to the person and named in the
+alert, and "possible forced entry" is added to the recommendation. Colour words are normalised before re-ID (dark
+is black, dark blue is navy). On day 3 the v4 run finds 6 of 7 with no false alerts and 2 duplicates instead of 9.
+Perimeter probing is still missed.</p>
 
 <h3>8.3 When to call the reasoner</h3>
 <table>
@@ -280,9 +294,10 @@ street." (gemini-3.1-flash-lite)</div>
     <div class="mono">Delivery person in yellow vest dropping off a parcel. → person (yellow vest, dropping_off) + package</div>
     <div class="mono" style="margin-top:6px">LOG  Person in grey jacket spotted on front porch, 15:21.</div>
     <div class="mono">ALERT CRITICAL Package taken from front porch by unknown person, 15:21.</div>
-    <div class="mono">ALERT CRITICAL Person loitering at main gate, 00:03.</div>
-    <p class="note" style="margin-top:6px">Recommendation on the loitering alert: "Person confirmed on site after the verification
-    flight and loitering: call the police and send the on-call guard; keep the drone on the person."</p>
+    <div class="mono">ALERT CRITICAL Attempted entry at main gate, 00:02.</div>
+    <div class="mono">&nbsp;&nbsp;on its thread: Person loitering at main gate, 00:03.</div>
+    <p class="note" style="margin-top:6px">Recommendation on that incident: "The verification flight confirmed the person is
+    still on site and the incident is CRITICAL: call the police and send the on-call guard; keep the drone on the person."</p>
   </div>
   <div class="box">
     <h3>Follow-up questions</h3>
@@ -302,11 +317,14 @@ stream with its own memory, so the system splits cleanly by site. Going past one
 Postgres with pgvector instead of SQLite, object storage for frames, and a queue in front of perception. For
 real video the bigger cost is the vision model, which is why the cascade only sends frames where something
 changed.</p>
+<p>The 22 calls are optimistic for real video, because real frames do not repeat the way 156 scripted texts do. Using
+the warehouse clip instead: day 1's 9,230 airborne seconds at 1 frame per second is 9,230 frames. The cascade sent 29
+of 73 clip frames (40%) to the vision model, at 6 images per call, which gives about 610 vision calls per site per day,
+plus the reasoner. The clip was filmed at 4 fps, where neighbouring frames are close copies, so at 1 fps the real
+number is probably higher. This is the cost that grows with sites, and it is what the cascade is for.</p>
 
 <h2>10. Limits and next steps</h2>
 <ul>
-  <li>Give the reasoner a short list of "people already warned today"
-  so a second visit is checked against it. This would address the main day-3 miss.</li>
   <li>The probing pattern was found hours late. A cheap check after each
   fence event would catch it while it is happening.</li>
   <li>Test on more real footage with answer keys. Two clips are only a sanity check.</li>

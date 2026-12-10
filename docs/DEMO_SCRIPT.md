@@ -1,7 +1,7 @@
 # RAKSHAK demo script (about 4 minutes 30 seconds; the brief allows 5)
 
 Record https://rakshak-lemon.vercel.app at 1440 px wide, browser zoom 100%. Open /api/health once first so
-the header dot says LIVE API. Read numbers off the Evaluation page while recording; don't memorise them.
+the header badge says LIVE. Read numbers off the Evaluation page while recording; don't memorise them.
 
 ## 0:00 Problem (20 s) - Mission control
 "A dock-based drone flies patrols over a property. Each flight produces frames and telemetry. RAKSHAK turns
@@ -34,17 +34,22 @@ that into a log, alerts with a recommendation, and a memory you can question."
   we measure that the person is inside the forklift's box."
 
 ## 3:20 Try it (30 s) - Try it
-- Click "Hoodie returns at night": "Memory is rebuilt up to 23:30 and my frames run through it live. It
-  remembers this person from midnight, and the after-hours rule fires."
+- On Day 1, click "Hoodie returns at night · 02:14": "Memory is rebuilt up to 02:14 and my two frames run
+  through it live. It recognises the person from the midnight incident, where police were already advised, so
+  this is not a fresh 'unknown person': it joins incident A-001 as CRITICAL. The second frame, trying the gate
+  latch, raises Attempted entry."
+- Optional: "Crowbar at the fence · 02:14": the crowbar is named in the alert and adds "possible forced entry".
 - Click a sample image, then "Inject as a frame".
 
-## 3:50 Does it work (30 s) - Evaluation
+## 3:50 Evaluation (30 s) - Evaluation
 - Day1 and day2 score high, but say they are in-distribution.
-- Click "day3 · held out": "Truth committed before the first run; one cold run." Read precision and recall.
-  "Its main failure: memory split one person into several when the wording changed. Experiment E10 measures
-  a fix."
+- Click "Day 3": "Unseen while building; truth committed before the first run; one cold run." Read precision
+  and recall from the shipped row. "Its failures: memory split one person into several when the wording changed,
+  and a returning suspect was treated as new. The rows below are later reruns with the fixes, so they are not
+  held-out numbers: after v4 it finds 6 of 7 with no false alerts."
 - Event-triggered vs patrol-end (E11): the theft alert came about 8 minutes sooner for about 40% more calls.
 
 ## 4:20 Scale and close (10 s) - How it works
-- Move the sites slider: "The per-site numbers are measured; the slider only multiplies them."
+- Move the sites slider: "The per-site numbers are measured; the slider only multiplies them. The second row
+  uses the real clip: real video does not repeat, so vision calls are the cost that grows, and the cascade cuts it."
 - "Built by Prabhav Khare."

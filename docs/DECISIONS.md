@@ -121,3 +121,23 @@ Short ADR-style notes. Each one: what we chose, what else we looked at, and why.
 - The cache key is model + prompt, so rerunning the same prompt replays the same answer. That hides run-to-run
   variation. `LLM_SKIP_CACHE=reasoner,...` turns the cache off for the named jobs only; the variance
   experiment (E12) uses it so its three runs are three real calls.
+
+## D18. v4: memory changes the decision (return, tampering, carried items, colour words)
+- Found on the live Try page: the hooded person from the 00:03 police-recommended incident came back at 02:14 and
+  got a fresh, generic WARNING. Their latch-trying was perceived (action: tampering) and then ignored. A carried
+  crowbar was its own entity and never reached the alert. "Black hoodie" did not match "dark hoodie".
+- Chose plain rules over more LLM calls: a RETURN_AFTER_ALERT event (unknown person, earlier WARNING-or-worse
+  security alert, back after 10+ min away) and rule R12, which joins the earlier incident's thread at no lower
+  severity; a TAMPERING event and CRITICAL rule R13 "Attempted entry"; high-risk items (crowbar, bolt cutters,
+  ladder, weapon, jerry can, balaclava) attached to the person and named in the alert; colour synonyms in re-ID
+  (dark = black, dark blue = navy, grey = gray, light = white).
+- Folding moved into `backend/core/incidents.py` so the day pipeline and the Try page behave the same. For 30 min
+  after a return, other security alerts on that person join the same incident instead of opening new ones.
+- The reasoner's "return" trigger is removed: R12 now catches it without a model call. Considered keeping both
+  (the LLM would only repeat the rule's alert).
+- Side effect on day1: the latch frames at 00:02 now make "Attempted entry" the incident headline; the brief's
+  "Person loitering at main gate, 00:03." is a step on the same thread.
+- day3 was not unseen when v4 was built, so its first cold run stays the held-out number; the v4 run is a
+  separate row ("after v4 fixes").
+- The day1/day2 rerun and the day3 v4 run used gemini-3.5-flash-lite as the reasoner: all Flash models were out of
+  daily quota (E1 had already shown Flash-Lite matching Flash on these days).
