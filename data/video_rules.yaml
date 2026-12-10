@@ -40,6 +40,18 @@ rules:
     action: {type: notify}
     cooldown_min: 10
 
+  - id: VR5
+    kind: traffic_during_loading
+    category: safety
+    severity: WARNING
+    when:
+      event: [TRAFFIC_DURING_LOADING]
+    message: "Traffic passing the forklift while it loads at the kerb, {time_s}."
+    recommendation: "Cone off the kerb lane or post a banksman until the loading is done."
+    action: {type: notify}
+    cooldown_min: 30
+    cooldown_by: rule
+
   - id: VR4
     kind: person_in_traffic_lane
     category: safety

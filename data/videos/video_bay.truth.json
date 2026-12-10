@@ -1,0 +1,27 @@
+{
+ "clip": "video_bay",
+ "written": "2026-12-10, by watching the clip at 1 frame per second (timestamped contact sheet). Written after the first pipeline run, which is how its two mistakes (a driver taken for a bystander, a passing car called parked) were found. Times are seconds from the start of the clip.",
+ "entities": [
+  {"what": "flatbed truck", "kind": "vehicle", "count": 1, "note": "parked at the kerb by the loading bay for the whole clip"},
+  {"what": "forklift", "kind": "vehicle", "count": 1, "note": "comes out of the warehouse about 5 s with the crate"},
+  {"what": "crate", "kind": "object", "count": 1, "note": "green, carried out and set on the truck bed"},
+  {"what": "forklift driver", "kind": "person", "count": 1, "note": "on the forklift; not a pedestrian"},
+  {"what": "worker in the doorway", "kind": "person", "count": 1, "note": "inside the warehouse door, 0-4 s"},
+  {"what": "parked cars along the far kerb", "kind": "vehicle", "count_min": 4, "note": "white cars in a row; the drone pans so the exact number in shot changes"},
+  {"what": "cars driving past in the lane by the truck", "kind": "vehicle", "count": 2, "note": "a white/silver car about 9-16 s and a grey car about 13-18 s"}
+ ],
+ "events": [
+  {"what": "forklift brings the crate out of the warehouse", "window_s": [5, 9]},
+  {"what": "crate set down on the truck bed", "window_s": [11, 15]},
+  {"what": "a car drives past while the forklift works", "window_s": [9, 16]}
+ ],
+ "expected_alerts": [
+  {"kind": "forklift_at_kerb", "window_s": [5, 12]},
+  {"kind": "traffic_during_loading", "window_s": [9, 16]}
+ ],
+ "must_not_alert": [
+  "person_near_machine for the forklift driver (he is on the machine)",
+  "anything about the parked cars",
+  "person_in_traffic_lane (no one walks in the road)"
+ ]
+}

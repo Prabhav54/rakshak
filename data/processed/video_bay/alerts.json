@@ -28,23 +28,23 @@
  },
  {
   "alert_id": "A-002",
-  "ts": "2026-12-08T10:15:14",
-  "sec": 36914,
-  "kind": "person_near_machine",
+  "ts": "2026-12-08T10:15:11",
+  "sec": 36911,
+  "kind": "traffic_during_loading",
   "severity": "WARNING",
   "category": "safety",
   "source": "rule",
-  "rule_id": "VR3",
-  "zone": "loading_bay",
-  "message": "Person close to a working forklift at the loading bay, 10:15:14.",
+  "rule_id": "VR5",
+  "zone": "street",
+  "message": "Traffic passing the forklift while it loads at the kerb, 10:15:11.",
   "evidence_frame_ids": [
-   "video_bay-0060"
+   "video_bay-0046"
   ],
   "entity_ids": [
-   "P-001"
+   "V-004"
   ],
   "confidence": 1.0,
-  "recommendation": "Tell the forklift driver to stop until the person is clear; remind the crew of the exclusion zone.",
+  "recommendation": "Cone off the kerb lane or post a banksman until the loading is done.",
   "status": "open",
   "model": null,
   "prompt_version": null,

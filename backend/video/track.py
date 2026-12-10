@@ -10,6 +10,7 @@ matching broke the clip into 57 fragments. Two fixes: estimate the camera's shif
 match by centre distance when the boxes changed size (the drone also descends). Tracks shorter than
 MIN_FRAMES are noise and dropped. A track survives up to MAX_MISSES frames without a match.
 """
+from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -173,3 +174,39 @@ def draw_marks(path: Path, tracks: list[Track], index: int, out: Path) -> Path:
     out.parent.mkdir(parents=True, exist_ok=True)
     img.save(out, "JPEG", quality=85)
     return out
+
+
+MOVING_PX = 6.0  # px per frame at 640 px wide and 4 fps; parked things measured <= 4.3, passing cars 9.7 and 11
+
+
+def ground_speed(t: Track, shifts) -> float:
+    """Median movement of the box centre per frame after removing the camera's own movement. The VLM
+    called a car driving past "parked"; this number does not depend on its opinion."""
+    fr = sorted(t.boxes)
+    steps = []
+    for a, b in zip(fr, fr[1:]):
+        (ax1, ay1, ax2, ay2), (bx1, by1, bx2, by2) = t.boxes[a], t.boxes[b]
+        cam_x = sum(shifts[j][0] for j in range(a + 1, b + 1))
+        cam_y = sum(shifts[j][1] for j in range(a + 1, b + 1))
+        dx, dy = (bx1 + bx2 - ax1 - ax2) / 2 - cam_x, (by1 + by2 - ay1 - ay2) / 2 - cam_y
+        steps.append(np.hypot(dx, dy) / (b - a))
+    return float(np.median(steps)) if steps else 0.0
+
+
+def inside_share(person: Track, vehicles: list[Track], min_cover: float = 0.8) -> tuple[float, Track | None]:
+    """Share of the person's frames in which their box lies (80%+) inside a vehicle's box: a driver."""
+    best, hits = None, Counter()
+    for i, (x1, y1, x2, y2) in person.boxes.items():
+        area = max(1.0, (x2 - x1) * (y2 - y1))
+        for v in vehicles:
+            if i in v.boxes:
+                vx1, vy1, vx2, vy2 = v.boxes[i]
+                inter = max(0, min(x2, vx2) - max(x1, vx1)) * max(0, min(y2, vy2) - max(y1, vy1))
+                if inter / area >= min_cover:
+                    hits[v.track_id] += 1
+                    break
+    if not hits:
+        return 0.0, None
+    vid, n = hits.most_common(1)[0]
+    return n / len(person.boxes), next(v for v in vehicles if v.track_id == vid)
+

@@ -17,9 +17,10 @@
   "worker": 1,
   "flatbed truck": 1,
   "row of parked cars": 1,
-  "car": 1,
+  "car": 3,
   "forklift": 1,
-  "crate": 1
+  "crate": 1,
+  "forklift driver": 1
  },
  "use_llm": true,
  "use_reasoner": false,
@@ -63,6 +64,13 @@
     "said": "rooftop unit"
    }
   ],
+  "moving_tracks": {
+   "T21": 11.0,
+   "T25": 9.7
+  },
+  "drivers": {
+   "T26": "T16"
+  },
   "tracks_merged_by_vlm": {
    "T8": "T7",
    "T9": "T5",
@@ -70,8 +78,7 @@
    "T12": "T9",
    "T16": "T15",
    "T19": "T16",
-   "T23": "T6",
-   "T26": "T4"
+   "T23": "T6"
   },
   "cascade": {
    "frames": 73,

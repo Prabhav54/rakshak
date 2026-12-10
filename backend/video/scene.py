@@ -28,7 +28,7 @@ from backend.core.rules import RuleEngine, load_rules
 from backend.core.schemas import Entity, Event, LogLine, Observation, ObjectObs
 from backend.llm.gemini import LLMUnavailable, get_llm
 from backend.video.process import Clip, cascade, describe, jpeg_bytes, summarise
-from backend.video.track import MIN_FRAMES, Detector, camera_shift, draw_marks, gray, link
+from backend.video.track import MOVING_PX, Detector, camera_shift, draw_marks, gray, ground_speed, inside_share, link
 
 ROOT = Path(__file__).resolve().parents[2]
 PROMPTS = ROOT / "prompts"
@@ -165,6 +165,34 @@ def run(video: Path, name: str, site: str, source_note: str, compare_v2: bool = 
                 print("  v2 batch failed:", str(e)[:150])
 
     # ---- tracks -> entities ----------------------------------------------------------------------
+    # Two things are measured from the boxes instead of taken from the VLM (both were wrong on the first
+    # run, found by checking the clip by hand): a car whose box moves on the ground after removing the
+    # camera's motion is driving, even if the VLM said "parked"; and a person whose box sits inside a
+    # vehicle's box is its driver, not a pedestrian standing next to it.
+    speed = {t.track_id: ground_speed(t, shifts) for t in tracks}
+    vehicles = [t for t in tracks if t.kind == "vehicle"]
+    driver_of = {}
+    for t in tracks:
+        if t.kind == "person":
+            share, v = inside_share(t, vehicles)
+            if v is not None and share >= 0.5:
+                driver_of[t.track_id] = v.track_id
+    vehicle_word = Counter()
+    for r in readings.values():
+        for tr in r.tracks:
+            if tr.track_id in driver_of.values() and tr.real:
+                vehicle_word[(tr.track_id, tr.label.lower())] += 1
+    for i, r in readings.items():
+        fixed = []
+        for tr in r.tracks:
+            if speed.get(tr.track_id, 0) >= MOVING_PX and tr.kind == "vehicle" and tr.action in ("parked", "stopping", "standing", "unknown"):
+                tr = tr.model_copy(update={"action": "driving past"})
+            if tr.track_id in driver_of:
+                words = [w for (vid, w), _ in vehicle_word.most_common() if vid == driver_of[tr.track_id]]
+                tr = tr.model_copy(update={"label": f"{words[0] if words else 'vehicle'} driver", "action": "working",
+                                           "same_as": None})
+            fixed.append(tr)
+        r.tracks = fixed
     per_track: dict[str, list[tuple[int, TrackReading]]] = {}
     for i, r in readings.items():
         for tr in r.tracks:
@@ -244,6 +272,8 @@ def run(video: Path, name: str, site: str, source_note: str, compare_v2: bool = 
                      last_seen=iso("2026-12-08", START_SEC + frames_seen[-1] // FPS),
                      sightings=[ids[i] for i in frames_seen], zones_visited=list(dict.fromkeys(zones)),
                      notes=f"tracks {', '.join(t.track_id for t in members)}")
+        if all(t.track_id in driver_of for t in members):
+            ent.known_as = label  # a role seen in the boxes ("forklift driver"), not an allowlist match
         mem.entities[eid] = ent
         for t in members:
             entity_of[t.track_id] = eid
@@ -338,7 +368,8 @@ def run(video: Path, name: str, site: str, source_note: str, compare_v2: bool = 
         fk_tracks = {t.track_id for t in tracks if entity_of.get(t.track_id) == fk.entity_id}
         for i in sorted(readings):
             fk_r = [tr for tr in readings[i].tracks if tr.track_id in fk_tracks and tr.action in ("loading", "carrying", "moving")]
-            people = [tr for tr in readings[i].tracks if tr.real and tr.kind == "person" and tr.track_id in entity_of]
+            people = [tr for tr in readings[i].tracks if tr.real and tr.kind == "person" and tr.track_id in entity_of
+                      and tr.track_id not in driver_of]
             if not fk_r or not people:
                 continue
             fb = next(t.boxes[i] for t in tracks if t.track_id == fk_r[0].track_id)
@@ -353,6 +384,18 @@ def run(video: Path, name: str, site: str, source_note: str, compare_v2: bool = 
             else:
                 continue
             break
+
+    # Traffic passing in the lane while the forklift works at the kerb.
+    work = [e.sec for e in events if e.type in ("FORKLIFT_AT_KERB", "LOAD_COMPLETE")]
+    if work:
+        lo, hi = min(work), max(work) + 3
+        for eid, d in info.items():
+            moving_frames = [i for i, tr in d["readings"] if tr.action == "driving past" and tr.zone == "street"
+                             and lo <= START_SEC + i // FPS <= hi]
+            if moving_frames and forklift:
+                emit(moving_frames[0], "TRAFFIC_DURING_LOADING", forklift[0].entity_id, "street", passing=eid)
+                log(moving_frames[0], f"{mem.display_name(mem.entities[eid])} driving past the forklift work", eid)
+                break
 
     engine = RuleEngine(load_rules(RULES), mem)
     alerts = []
@@ -415,7 +458,8 @@ def run(video: Path, name: str, site: str, source_note: str, compare_v2: bool = 
                "agreement_with_detr": presence_agreement(
                    lambda i: {tr.kind for tr in readings[i].tracks if tr.real} if i in readings else None),
                "note": "v3 sees DETR's numbered boxes, so its agreement with DETR is partly by construction"},
-        "tracks": len(tracks), "tracks_rejected_by_vlm": rejected, "tracks_merged_by_vlm": alias,
+        "tracks": len(tracks), "tracks_rejected_by_vlm": rejected,
+        "moving_tracks": {k: round(v, 1) for k, v in speed.items() if v >= MOVING_PX}, "drivers": driver_of, "tracks_merged_by_vlm": alias,
         "cascade": {"frames": n, "old_sent": sum(d["send"] for d in old), "track_sent": len(send),
                     "old_saved_pct": round(100 * (1 - sum(d["send"] for d in old) / n), 1),
                     "track_saved_pct": round(100 * (1 - len(send) / n), 1)},

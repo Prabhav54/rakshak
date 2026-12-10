@@ -1379,7 +1379,7 @@
     "label": "car",
     "color": "white",
     "clothing": null,
-    "action": "parked",
+    "action": "driving past",
     "zone": "street",
     "position": "top right",
     "same_as": null
@@ -1434,7 +1434,7 @@
     "label": "car",
     "color": "white",
     "clothing": null,
-    "action": "parked",
+    "action": "driving past",
     "zone": "street",
     "position": "top right",
     "same_as": null
@@ -1513,7 +1513,7 @@
     "label": "car",
     "color": "white",
     "clothing": null,
-    "action": "parked",
+    "action": "driving past",
     "zone": "street",
     "position": "top right",
     "same_as": null
@@ -1592,7 +1592,7 @@
     "label": "car",
     "color": "white",
     "clothing": null,
-    "action": "parked",
+    "action": "driving past",
     "zone": "street",
     "position": "top right",
     "same_as": null
@@ -1647,7 +1647,7 @@
     "label": "car",
     "color": "white",
     "clothing": null,
-    "action": "parked",
+    "action": "driving past",
     "zone": "street",
     "position": "top right",
     "same_as": null
@@ -1714,7 +1714,7 @@
     "label": "car",
     "color": "silver",
     "clothing": null,
-    "action": "parked",
+    "action": "driving past",
     "zone": "street",
     "position": "bottom right",
     "same_as": null
@@ -1738,7 +1738,7 @@
     "label": "car",
     "color": "grey",
     "clothing": null,
-    "action": "parked",
+    "action": "driving past",
     "zone": "street",
     "position": "top right",
     "same_as": null
@@ -1747,7 +1747,7 @@
     "track_id": "T26",
     "real": true,
     "kind": "person",
-    "label": "worker",
+    "label": "forklift driver",
     "color": null,
     "clothing": "blue shirt",
     "action": "working",
@@ -1805,7 +1805,7 @@
     "label": "car",
     "color": "silver",
     "clothing": null,
-    "action": "parked",
+    "action": "driving past",
     "zone": "street",
     "position": "bottom right",
     "same_as": null
@@ -1829,7 +1829,7 @@
     "label": "car",
     "color": "grey",
     "clothing": null,
-    "action": "parked",
+    "action": "driving past",
     "zone": "street",
     "position": "top right",
     "same_as": null
@@ -1838,7 +1838,7 @@
     "track_id": "T26",
     "real": true,
     "kind": "person",
-    "label": "worker",
+    "label": "forklift driver",
     "color": null,
     "clothing": "blue shirt",
     "action": "working",
@@ -1896,7 +1896,7 @@
     "label": "car",
     "color": "silver",
     "clothing": null,
-    "action": "parked",
+    "action": "driving past",
     "zone": "street",
     "position": "bottom right",
     "same_as": null
@@ -1908,7 +1908,7 @@
     "label": "car",
     "color": "grey",
     "clothing": null,
-    "action": "parked",
+    "action": "driving past",
     "zone": "street",
     "position": "top right",
     "same_as": null
@@ -1963,7 +1963,7 @@
     "label": "car",
     "color": "grey",
     "clothing": null,
-    "action": "parked",
+    "action": "driving past",
     "zone": "street",
     "position": "top right",
     "same_as": null
@@ -2018,7 +2018,7 @@
     "label": "car",
     "color": "grey",
     "clothing": null,
-    "action": "parked",
+    "action": "driving past",
     "zone": "street",
     "position": "top right",
     "same_as": null

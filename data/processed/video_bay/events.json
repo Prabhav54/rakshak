@@ -16,21 +16,6 @@
  },
  {
   "event_id": "E-0002",
-  "ts": "2026-12-08T10:15:14",
-  "sec": 36914,
-  "type": "ZONE_SIGHTING",
-  "entity_id": "P-001",
-  "zone": "loading_bay",
-  "frame_ids": [
-   "video_bay-0060"
-  ],
-  "details": {
-   "action": "working",
-   "label": "worker"
-  }
- },
- {
-  "event_id": "E-0003",
   "ts": "2026-12-08T10:15:00",
   "sec": 36900,
   "type": "FIRST_SEEN",
@@ -45,7 +30,7 @@
   }
  },
  {
-  "event_id": "E-0004",
+  "event_id": "E-0003",
   "ts": "2026-12-08T10:15:00",
   "sec": 36900,
   "type": "FIRST_SEEN",
@@ -60,7 +45,7 @@
   }
  },
  {
-  "event_id": "E-0005",
+  "event_id": "E-0004",
   "ts": "2026-12-08T10:15:10",
   "sec": 36910,
   "type": "DWELL",
@@ -75,7 +60,7 @@
   }
  },
  {
-  "event_id": "E-0006",
+  "event_id": "E-0005",
   "ts": "2026-12-08T10:15:07",
   "sec": 36907,
   "type": "FIRST_SEEN",
@@ -90,7 +75,7 @@
   }
  },
  {
-  "event_id": "E-0007",
+  "event_id": "E-0006",
   "ts": "2026-12-08T10:15:07",
   "sec": 36907,
   "type": "FIRST_SEEN",
@@ -105,7 +90,7 @@
   }
  },
  {
-  "event_id": "E-0008",
+  "event_id": "E-0007",
   "ts": "2026-12-08T10:15:10",
   "sec": 36910,
   "type": "ZONE_SIGHTING",
@@ -120,7 +105,50 @@
   }
  },
  {
+  "event_id": "E-0008",
+  "ts": "2026-12-08T10:15:09",
+  "sec": 36909,
+  "type": "FIRST_SEEN",
+  "entity_id": "V-005",
+  "zone": "street",
+  "frame_ids": [
+   "video_bay-0039"
+  ],
+  "details": {
+   "label": "car",
+   "kind": "vehicle"
+  }
+ },
+ {
   "event_id": "E-0009",
+  "ts": "2026-12-08T10:15:09",
+  "sec": 36909,
+  "type": "ENTER",
+  "entity_id": "V-005",
+  "zone": "street",
+  "frame_ids": [
+   "video_bay-0039"
+  ],
+  "details": {
+   "note": "came into view"
+  }
+ },
+ {
+  "event_id": "E-0010",
+  "ts": "2026-12-08T10:15:16",
+  "sec": 36916,
+  "type": "EXIT",
+  "entity_id": "V-005",
+  "zone": "street",
+  "frame_ids": [
+   "video_bay-0065"
+  ],
+  "details": {
+   "note": "left view"
+  }
+ },
+ {
+  "event_id": "E-0011",
   "ts": "2026-12-08T10:15:12",
   "sec": 36912,
   "type": "FIRST_SEEN",
@@ -135,7 +163,51 @@
   }
  },
  {
-  "event_id": "E-0010",
+  "event_id": "E-0012",
+  "ts": "2026-12-08T10:15:13",
+  "sec": 36913,
+  "type": "FIRST_SEEN",
+  "entity_id": "V-006",
+  "zone": "street",
+  "frame_ids": [
+   "video_bay-0054"
+  ],
+  "details": {
+   "label": "car",
+   "kind": "vehicle"
+  }
+ },
+ {
+  "event_id": "E-0013",
+  "ts": "2026-12-08T10:15:13",
+  "sec": 36913,
+  "type": "ENTER",
+  "entity_id": "V-006",
+  "zone": "street",
+  "frame_ids": [
+   "video_bay-0054"
+  ],
+  "details": {
+   "note": "came into view"
+  }
+ },
+ {
+  "event_id": "E-0014",
+  "ts": "2026-12-08T10:15:14",
+  "sec": 36914,
+  "type": "FIRST_SEEN",
+  "entity_id": "P-002",
+  "zone": "loading_bay",
+  "frame_ids": [
+   "video_bay-0060"
+  ],
+  "details": {
+   "label": "forklift driver",
+   "kind": "person"
+  }
+ },
+ {
+  "event_id": "E-0015",
   "ts": "2026-12-08T10:15:10",
   "sec": 36910,
   "type": "FORKLIFT_AT_KERB",
@@ -149,7 +221,7 @@
   }
  },
  {
-  "event_id": "E-0011",
+  "event_id": "E-0016",
   "ts": "2026-12-08T10:15:14",
   "sec": 36914,
   "type": "LOAD_COMPLETE",
@@ -163,18 +235,17 @@
   }
  },
  {
-  "event_id": "E-0012",
-  "ts": "2026-12-08T10:15:14",
-  "sec": 36914,
-  "type": "PERSON_NEAR_MACHINE",
-  "entity_id": "P-001",
-  "zone": "loading_bay",
+  "event_id": "E-0017",
+  "ts": "2026-12-08T10:15:11",
+  "sec": 36911,
+  "type": "TRAFFIC_DURING_LOADING",
+  "entity_id": "V-004",
+  "zone": "street",
   "frame_ids": [
-   "video_bay-0060"
+   "video_bay-0046"
   ],
   "details": {
-   "machine": "V-004",
-   "gap_px": 12
+   "passing": "V-005"
   }
  }
 ]

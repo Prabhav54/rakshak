@@ -179,6 +179,35 @@ def experiments() -> dict:
     return out
 
 
+def score_video(name: str = "video_bay") -> dict | None:
+    """The real clip against its hand-written truth (data/videos/<name>.truth.json): alerts by kind
+    within a window in seconds, and the entity count. Small (2 alerts), so it is a check, not a statistic."""
+    truth_path = ROOT / "data" / "videos" / f"{name}.truth.json"
+    if not truth_path.exists() or not (PROCESSED / name / "alerts.json").exists():
+        return None
+    truth = json.loads(truth_path.read_text())
+    alerts = json.loads((PROCESSED / name / "alerts.json").read_text())
+    start = json.loads((PROCESSED / name / "frames.json").read_text())[0]["sec"]
+    found, used = [], set()
+    for t in truth["expected_alerts"]:
+        lo, hi = t["window_s"]
+        hit = next((a for a in alerts if a["kind"] == t["kind"] and lo - 1 <= a["sec"] - start <= hi + 1
+                    and a["alert_id"] not in used), None)
+        if hit:
+            used.add(hit["alert_id"])
+        found.append({"kind": t["kind"], "window_s": t["window_s"], "found": bool(hit),
+                      "at_s": hit["sec"] - start if hit else None})
+    extra = [{"kind": a["kind"], "message": a["message"]} for a in alerts if a["alert_id"] not in used]
+    tp = sum(f["found"] for f in found)
+    entities = json.loads((PROCESSED / name / "entities.json").read_text())
+    expected = sum(e.get("count", 1) for e in truth["entities"]) - sum(1 for e in truth["entities"] if "count_min" in e) + 1
+    return {"alerts": found, "false_positives": extra,
+            "precision": round(tp / (tp + len(extra)), 3) if alerts else None,
+            "recall": round(tp / len(found), 3) if found else None,
+            "entities_expected": expected, "entities_found": len(entities),
+            "entity_names": [e["name"] for e in entities], "truth_note": truth["written"]}
+
+
 def run_pytest() -> dict:
     xml = PROCESSED / "pytest.xml"
     t0 = time.time()
@@ -237,6 +266,7 @@ def main():
     video = PROCESSED / "video_oakpark" / "meta.json"
     if video.exists():
         report["video"] = json.loads(video.read_text())
+    report["video_bay"] = score_video("video_bay")
     report["experiments"] = experiments()
     report["pytest"] = run_pytest()
     print("pytest:", report["pytest"]["summary_line"])

@@ -140,6 +140,18 @@ morning, so the fallback model did this run; recorded in meta.json). All numbers
   bound, not a guess.
 - Zone hysteresis: one-off "roof" answers had moved a person and a car onto the roof. A new zone now counts
   only after two readings in a row; the stray lines are gone and a real roof visit would still show.
-- Alerts (rules in `data/video_rules.yaml`): forklift working at the kerb beside a live road (10:15:10) and a
-  person close to the working forklift (10:15:14). A "traffic passes during loading" rule never fired,
-  because no car drives past in this clip, so it was dropped rather than forced.
+- Checking against a hand-written truth file (`data/videos/video_bay.truth.json`, from the clip at 1 fps,
+  written after the first run) found two mistakes in that run:
+  1. "Person close to a working forklift" was the forklift's own driver: his box sat entirely inside the
+     forklift's. Fix: a person box 80%+ inside a vehicle box in most frames is that vehicle's driver.
+  2. Two cars do drive past (about 9-16 s and 13-18 s); the VLM called every car "parked", so the
+     "traffic during loading" rule never fired and I had wrongly dropped it. Fix: measure each track's
+     movement after removing the camera's (median px per frame): parked things 0.6-4.3, the two passing
+     cars 9.7 and 11.0; 6 or more counts as moving, whatever the VLM says.
+
+| Clip vs truth (2 expected alerts) | Precision | Recall | Entities (8 expected) |
+|---|---|---|---|
+| First run (VLM attributes only) | 0.5 | 0.5 | 6 (driver merged into the doorway worker, passing cars inside the parked row) |
+| With measured motion + driver check | 1.0 | 1.0 | 9 (one parked white car still splits off the row) |
+
+  Two alerts is a check, not a statistic, and the fixes were made after seeing this clip's mistakes.

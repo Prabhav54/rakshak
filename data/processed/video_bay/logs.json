@@ -2,7 +2,7 @@
  {
   "ts": "2026-12-08T10:15:00",
   "sec": 36900,
-  "text": "Person in blue shirt spotted at warehouse, 10:15:00.",
+  "text": "Person spotted at warehouse, 10:15:00.",
   "entity_id": "P-001",
   "frame_id": "video_bay-0001"
  },
@@ -16,7 +16,7 @@
  {
   "ts": "2026-12-08T10:15:00",
   "sec": 36900,
-  "text": "Row of parked cars (up to 5 in view) spotted at street, 10:15:00.",
+  "text": "Row of parked cars (up to 4 in view) spotted at street, 10:15:00.",
   "entity_id": "V-002",
   "frame_id": "video_bay-0001"
  },
@@ -35,6 +35,13 @@
   "frame_id": "video_bay-0031"
  },
  {
+  "ts": "2026-12-08T10:15:09",
+  "sec": 36909,
+  "text": "White car came into view on street, 10:15:09.",
+  "entity_id": "V-005",
+  "frame_id": "video_bay-0039"
+ },
+ {
   "ts": "2026-12-08T10:15:10",
   "sec": 36910,
   "text": "Yellow forklift moved to loading bay, 10:15:10.",
@@ -49,11 +56,25 @@
   "frame_id": "video_bay-0042"
  },
  {
+  "ts": "2026-12-08T10:15:11",
+  "sec": 36911,
+  "text": "White car driving past the forklift work, 10:15:11.",
+  "entity_id": "V-005",
+  "frame_id": "video_bay-0046"
+ },
+ {
   "ts": "2026-12-08T10:15:12",
   "sec": 36912,
   "text": "Green crate spotted at loading bay, 10:15:12.",
   "entity_id": "O-001",
   "frame_id": "video_bay-0049"
+ },
+ {
+  "ts": "2026-12-08T10:15:13",
+  "sec": 36913,
+  "text": "Grey car came into view on street, 10:15:13.",
+  "entity_id": "V-006",
+  "frame_id": "video_bay-0054"
  },
  {
   "ts": "2026-12-08T10:15:14",
@@ -65,15 +86,15 @@
  {
   "ts": "2026-12-08T10:15:14",
   "sec": 36914,
-  "text": "Person in blue shirt moved to loading bay, 10:15:14.",
-  "entity_id": "P-001",
+  "text": "Forklift driver spotted at loading bay, 10:15:14.",
+  "entity_id": "P-002",
   "frame_id": "video_bay-0060"
  },
  {
-  "ts": "2026-12-08T10:15:14",
-  "sec": 36914,
-  "text": "Person in blue shirt working close to the forklift, 10:15:14.",
-  "entity_id": "P-001",
-  "frame_id": "video_bay-0060"
+  "ts": "2026-12-08T10:15:16",
+  "sec": 36916,
+  "text": "White car left view along street, 10:15:16.",
+  "entity_id": "V-005",
+  "frame_id": "video_bay-0065"
  }
 ]

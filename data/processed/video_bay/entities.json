@@ -3,11 +3,9 @@
   "entity_id": "P-001",
   "kind": "person",
   "label": "worker",
-  "signature": {
-   "clothing": "blue shirt"
-  },
+  "signature": {},
   "first_seen": "2026-12-08T10:15:00",
-  "last_seen": "2026-12-08T10:15:15",
+  "last_seen": "2026-12-08T10:15:04",
   "sightings": [
    "video_bay-0001",
    "video_bay-0002",
@@ -26,15 +24,10 @@
    "video_bay-0015",
    "video_bay-0016",
    "video_bay-0017",
-   "video_bay-0018",
-   "video_bay-0060",
-   "video_bay-0061",
-   "video_bay-0062",
-   "video_bay-0064"
+   "video_bay-0018"
   ],
   "zones_visited": [
-   "warehouse_interior",
-   "loading_bay"
+   "warehouse_interior"
   ],
   "known": false,
   "known_as": null,
@@ -43,8 +36,8 @@
   "exits": [],
   "on_site": false,
   "carried_by": null,
-  "notes": "tracks T4, T26",
-  "name": "Person in blue shirt"
+  "notes": "tracks T4",
+  "name": "Person"
  },
  {
   "entity_id": "V-001",
@@ -136,8 +129,8 @@
   "kind": "vehicle",
   "label": "row of parked cars",
   "signature": {
-   "most_in_view": 5,
-   "tracks": 13
+   "most_in_view": 4,
+   "tracks": 11
   },
   "first_seen": "2026-12-08T10:15:00",
   "last_seen": "2026-12-08T10:15:18",
@@ -226,7 +219,7 @@
   "exits": [],
   "on_site": false,
   "carried_by": null,
-  "notes": "tracks T2, T11, T3, T5, T9, T12, T14, T17, T18, T20, T21, T22, T25",
+  "notes": "tracks T2, T11, T3, T5, T9, T12, T14, T17, T18, T20, T22",
   "name": "Row of parked cars"
  },
  {
@@ -345,6 +338,57 @@
   "name": "Yellow forklift"
  },
  {
+  "entity_id": "V-005",
+  "kind": "vehicle",
+  "label": "car",
+  "signature": {
+   "color": "white"
+  },
+  "first_seen": "2026-12-08T10:15:09",
+  "last_seen": "2026-12-08T10:15:16",
+  "sightings": [
+   "video_bay-0039",
+   "video_bay-0040",
+   "video_bay-0041",
+   "video_bay-0042",
+   "video_bay-0043",
+   "video_bay-0044",
+   "video_bay-0045",
+   "video_bay-0046",
+   "video_bay-0047",
+   "video_bay-0048",
+   "video_bay-0049",
+   "video_bay-0050",
+   "video_bay-0051",
+   "video_bay-0052",
+   "video_bay-0053",
+   "video_bay-0054",
+   "video_bay-0055",
+   "video_bay-0056",
+   "video_bay-0057",
+   "video_bay-0058",
+   "video_bay-0059",
+   "video_bay-0060",
+   "video_bay-0061",
+   "video_bay-0062",
+   "video_bay-0063",
+   "video_bay-0064",
+   "video_bay-0065"
+  ],
+  "zones_visited": [
+   "street"
+  ],
+  "known": false,
+  "known_as": null,
+  "expected": null,
+  "entries": [],
+  "exits": [],
+  "on_site": false,
+  "carried_by": null,
+  "notes": "tracks T21",
+  "name": "White car"
+ },
+ {
   "entity_id": "O-001",
   "kind": "object",
   "label": "crate",
@@ -371,5 +415,77 @@
   "carried_by": null,
   "notes": "tracks T24",
   "name": "Green crate"
+ },
+ {
+  "entity_id": "V-006",
+  "kind": "vehicle",
+  "label": "car",
+  "signature": {
+   "color": "grey"
+  },
+  "first_seen": "2026-12-08T10:15:13",
+  "last_seen": "2026-12-08T10:15:18",
+  "sightings": [
+   "video_bay-0054",
+   "video_bay-0055",
+   "video_bay-0056",
+   "video_bay-0057",
+   "video_bay-0058",
+   "video_bay-0059",
+   "video_bay-0060",
+   "video_bay-0061",
+   "video_bay-0062",
+   "video_bay-0063",
+   "video_bay-0064",
+   "video_bay-0065",
+   "video_bay-0066",
+   "video_bay-0067",
+   "video_bay-0068",
+   "video_bay-0069",
+   "video_bay-0070",
+   "video_bay-0071",
+   "video_bay-0072",
+   "video_bay-0073"
+  ],
+  "zones_visited": [
+   "street"
+  ],
+  "known": false,
+  "known_as": null,
+  "expected": null,
+  "entries": [],
+  "exits": [],
+  "on_site": false,
+  "carried_by": null,
+  "notes": "tracks T25",
+  "name": "Grey car"
+ },
+ {
+  "entity_id": "P-002",
+  "kind": "person",
+  "label": "forklift driver",
+  "signature": {
+   "clothing": "blue shirt"
+  },
+  "first_seen": "2026-12-08T10:15:14",
+  "last_seen": "2026-12-08T10:15:15",
+  "sightings": [
+   "video_bay-0060",
+   "video_bay-0061",
+   "video_bay-0062",
+   "video_bay-0064"
+  ],
+  "zones_visited": [
+   "loading_bay"
+  ],
+  "known": false,
+  "known_as": "forklift driver",
+  "expected": null,
+  "entries": [],
+  "exits": [],
+  "on_site": false,
+  "carried_by": null,
+  "notes": "tracks T26",
+  "name": "Forklift driver"
  }
 ]
