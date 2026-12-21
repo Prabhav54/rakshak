@@ -420,7 +420,10 @@ def build(source="report.html", out_name="RAKSHAK_report.docx", logo=True, body_
 
 if __name__ == "__main__":
     import sys
-    if "final" in sys.argv[1:]:  # python make_docx.py final
+    if "campus" in sys.argv[1:]:  # python make_docx.py campus
+        build("report_campus.html", "RAKSHAK_report.docx", logo=False, body_pt=10.5,
+              footer_text="RAKSHAK · Prabhav Khare", margin=0.65)
+    elif "final" in sys.argv[1:]:  # python make_docx.py final
         build("report_final.html", "RAKSHAK_report_final.docx", logo=False, body_pt=10.5,
               footer_text="RAKSHAK · Prabhav Khare", margin=0.65)
     elif "v3" in sys.argv[1:]:  # python make_docx.py v3

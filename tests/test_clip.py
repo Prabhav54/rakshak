@@ -108,3 +108,10 @@ def test_climber_at_night_gets_one_alert_not_two():
     out = assemble(reading([obj(action="climbing", area="fence")], [obj(area="sidewalk")]), [0.0, 2.0], "23:30")
     assert kinds(out) == {("forced_entry", "CRITICAL")}
     assert out["logs"][0]["text"].startswith("Person climbing at fence")
+
+
+def test_tampering_that_turns_out_to_be_a_camera_is_one_alert():
+    r = reading([obj(action="tampering", area="sidewalk")], [obj(action="tampering", area="sidewalk")])
+    r.frames[1].caption = "The person tapes over the camera."
+    out = assemble(r, [0.0, 3.0], "23:30")
+    assert kinds(out) == {("vandalism", "CRITICAL")} and out["alerts"][0]["frame"] == 0

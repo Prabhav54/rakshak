@@ -136,6 +136,13 @@ def rule_alerts(reading: ClipReading, times: list[float], start: int) -> list[di
             elif o.action == "fighting":
                 fire("fight", None, fr.index, f"Fight {where}")
 
+    # The same person may be "tampering with a box" in early frames and "covering the camera" later:
+    # one incident, under the more specific name, from the first frame.
+    for (t, ref) in [k for k in found if k[0] == "vandalism"]:
+        early = found.pop(("forced_entry", ref), None)
+        if early:
+            found[(t, ref)]["frames"] = sorted(set(early["frames"]) | set(found[(t, ref)]["frames"]))
+
     # Night rules need a property: a pedestrian on a public street at night is normal.
     night = in_window(start, *(load_site()["quiet_hours"][k] for k in ("from", "to")))
     if night and reading.setting != "public_street":
