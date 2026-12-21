@@ -5,6 +5,8 @@ The loop is deliberately plain:
     -> repeat until it answers in text, or MAX_STEPS is reached.
 Every step goes into a trace that the UI shows. Frame ids cited in the answer are checked against
 the index; anything not in the index is removed and flagged, so the agent can't invent evidence.
+For "should I worry?" questions, alert_guard reads the open alerts for the asked time window first and
+makes sure the answer leads with them, so the agent can never reassure the owner past an open alert.
 """
 import json
 import re
@@ -13,7 +15,8 @@ from pathlib import Path
 
 from google.genai import types
 
-from backend.agent.tools import REQUIRED, TOOLS
+from backend.agent.tools import REQUIRED, TOOLS, _load
+from backend.core.clock import to_sec
 from backend.index import query as index
 from backend.llm.gemini import CHAINS, LLMUnavailable, get_llm
 
@@ -21,6 +24,13 @@ ROOT = Path(__file__).resolve().parents[2]
 SYSTEM = (ROOT / "prompts" / "agent_v3.md").read_text()
 CACHE_PATH = ROOT / "data" / "processed" / "agent_cache.json"
 MAX_STEPS = 6
+SERIOUS = ("EMERGENCY", "CRITICAL", "WARNING")
+CONCERN_RE = re.compile(r"\b(worr(y|ied|ying)|concern(ed)?|(should i|i should|i need to) know|safe|all clear|"
+                        r"anything (unusual|wrong|important|bad)|everything (ok|okay|fine|alright|normal))\b", re.I)
+REASSURE_RE = re.compile(r"[^.\n]*\b(no (cause|reason|need) (for|to) (worry|concern|be concerned)|nothing to worry|"
+                         r"not (to )?worry|all clear|everything (is|was|looks) (fine|normal|ok|okay)|"
+                         r"no (serious |major |real )?(threats?|issues|incidents|concerns))\b[^.\n]*[.!]?", re.I)
+TIME_RE = re.compile(r"\b([01]?\d|2[0-3]):([0-5]\d)\b")
 FRAME_RE = re.compile(r"\b(?:day\d|video_\w+?)-[0-9A-Za-z:_-]*\d")  # broad on purpose: anything id-like gets checked
 
 
@@ -67,6 +77,52 @@ def check_citations(scenario: str, text: str) -> tuple[str, list[dict], list[str
     return text, cited, bad
 
 
+def asked_window(question: str) -> tuple[int, int]:
+    """The time window a question asks about: two times, 'after/since X', 'before/until X', else the whole day."""
+    secs = [to_sec(f"{h}:{m}") for h, m in TIME_RE.findall(question)]
+    q = question.lower()
+    if len(secs) >= 2:
+        return min(secs[:2]), max(secs[:2]) + 60
+    if secs and re.search(r"\b(before|until|till)\b", q):
+        return 0, secs[0]
+    if secs and re.search(r"\b(after|since|from)\b", q):
+        return secs[0], 86400
+    return 0, 86400
+
+
+def open_alerts(scenario: str, question: str) -> list[dict]:
+    a, b = asked_window(question)
+    return [x for x in _load(scenario, "alerts")
+            if x["status"] == "open" and x["severity"] in SERIOUS and a <= x["sec"] < b]
+
+
+def alert_guard(scenario: str, question: str, text: str) -> tuple[str, list[dict], bool]:
+    """If the owner asks whether to worry and serious alerts are open, the answer must lead with them.
+    A reassuring sentence is removed and the open alerts are put first. Returns (text, alerts, changed)."""
+    if not CONCERN_RE.search(question):
+        return text, [], False
+    alerts = open_alerts(scenario, question)
+    if not alerts:
+        return text, [], False
+    if any(x["alert_id"] in text for x in alerts) and not REASSURE_RE.search(text):
+        return text, alerts, False
+    rest = REASSURE_RE.sub("", text).strip()
+    n = len(alerts)
+    head = (f"Yes, you should check this: {n} serious alert{'s are' if n > 1 else ' is'} still open.\n" +
+            "\n".join(f"- {x['alert_id']} {x['severity']}: {x['message']}" for x in alerts))
+    return head + ("\n\n" + rest if rest else ""), alerts, True
+
+
+def guarded(scenario: str, question: str, out: dict) -> dict:
+    text, alerts, changed = alert_guard(scenario, question, out.get("answer", ""))
+    if alerts:
+        out["trace"] = out.get("trace", []) + [{"step": 0, "type": "guard", "tool": "alert_guard",
+                                                "note": f"{len(alerts)} open serious alerts; answer "
+                                                        f"{'rewritten to lead with them' if changed else 'already led with them'}"}]
+    out["answer"] = text
+    return out
+
+
 def answer(scenario: str, question: str, history: list[dict] | None = None) -> dict:
     """Answer with one model from start to finish. If it fails mid-way, start over on the next one:
     a conversation that already holds one model's function calls can't be continued by another."""
@@ -74,22 +130,34 @@ def answer(scenario: str, question: str, history: list[dict] | None = None) -> d
     notes = []
     for model in CHAINS["fast"]:
         try:
-            out = run_loop(scenario, question, history, model)
+            out = run_loop(scenario, question, history, model, hint=alert_hint(scenario, question))
         except LLMUnavailable:
             notes.append({"step": 0, "type": "retry", "note": f"{model} unavailable, trying the next model"})
             continue
         out["trace"] = notes + out["trace"]
         out["latency_ms"] = int((time.time() - t_start) * 1000)
-        return out
-    return fallback(scenario, question, "The AI model is unavailable right now (free-tier quota). "
-                                        "Here is what the index returns for your question:")
+        return guarded(scenario, question, out)
+    return guarded(scenario, question, fallback(scenario, question, "The AI model is unavailable right now (free-tier quota). "
+                                        "Here is what the index returns for your question:"))
 
 
-def run_loop(scenario: str, question: str, history: list[dict] | None, model: str) -> dict:
+def alert_hint(scenario: str, question: str) -> str:
+    """Open serious alerts, read before the model answers a 'should I worry' question."""
+    if not CONCERN_RE.search(question):
+        return ""
+    alerts = open_alerts(scenario, question)
+    if not alerts:
+        return ""
+    return (" [open alerts in this window: " + "; ".join(f"{x['alert_id']} {x['severity']} {x['message']}"
+                                                         for x in alerts) +
+            ". Lead with these. Do not say there is nothing to worry about.]")
+
+
+def run_loop(scenario: str, question: str, history: list[dict] | None, model: str, hint: str = "") -> dict:
     llm = get_llm()
     contents = [types.Content(role=h["role"], parts=[types.Part.from_text(text=h["text"])]) for h in history or []]
     contents.append(types.Content(role="user", parts=[types.Part.from_text(
-        text=f"[scenario: {scenario}] {question}")]))
+        text=f"[scenario: {scenario}] {question}{hint}")]))
     trace, tokens = [], {"in": 0, "out": 0}
     text = None
     for step in range(1, MAX_STEPS + 1):

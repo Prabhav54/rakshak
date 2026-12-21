@@ -34,22 +34,6 @@ export function centroid(site: Site, zoneId: string): [number, number] | null {
   return [p.reduce((a, q) => a + q[0], 0) / p.length, p.reduce((a, q) => a + q[1], 0) / p.length];
 }
 
-function cone(drone: { x: number; y: number }, cam: number[]) {
-  const dx = cam[0] - drone.x;
-  const dy = cam[1] - drone.y;
-  const len = Math.hypot(dx, dy) || 1;
-  const half = 5; // half-width of the footprint, in metres
-  const px = (-dy / len) * half;
-  const py = (dx / len) * half;
-  return [
-    [drone.x, drone.y],
-    [cam[0] + px, cam[1] + py],
-    [cam[0] - px, cam[1] - py],
-  ]
-    .map(([x, y]) => `${x},${H - y}`)
-    .join(" ");
-}
-
 export interface Pin {
   id: string;
   zone: string;
@@ -65,6 +49,7 @@ export default function SiteMap({
   pins,
   alertZones = [],
   onZoneClick,
+  glideMs = 400,
 }: {
   activeZone?: string;
   drone?: { x: number; y: number; h: number } | null;
@@ -72,10 +57,10 @@ export default function SiteMap({
   pins?: Pin[];
   alertZones?: string[];
   onZoneClick?: (z: string) => void;
+  glideMs?: number; // how long the drone takes to move to its next position
 }) {
   const site = useSite();
   if (!site) return <div className="aspect-[4/3] w-full animate-pulse rounded bg-surface-2" />;
-  const camera = drone ? [drone.x + 17.3 * Math.sin((drone.h * Math.PI) / 180), drone.y + 17.3 * Math.cos((drone.h * Math.PI) / 180)] : null;
   const pinOffsets: Record<string, number> = {};
 
   return (
@@ -155,15 +140,44 @@ export default function SiteMap({
         );
       })}
 
-      {drone && camera && (
-        <g>
-          {/* Camera footprint: a cone from the drone to where the gimbal is looking. */}
-          <polygon points={cone(drone, camera)} fill="rgba(217,91,40,0.14)" stroke="#d95b28" strokeOpacity="0.5" strokeWidth="0.25" />
-          <g transform={`translate(${drone.x} ${H - drone.y}) rotate(${drone.h})`}>
-            <polygon points="0,-2.6 1.8,1.8 0,0.9 -1.8,1.8" fill="#d95b28" stroke="#fff" strokeWidth="0.25" />
-          </g>
-        </g>
-      )}
+      {drone && <Drone x={drone.x} y={H - drone.y} h={drone.h} glideMs={glideMs} docked={Math.hypot(drone.x - site.dock.x, drone.y - site.dock.y) < 1.5} />}
     </svg>
+  );
+}
+
+const ROTORS = [[-2.4, -2.4], [2.4, -2.4], [-2.4, 2.4], [2.4, 2.4]];
+const REACH = 17.3; // metres from the drone to the centre of what the camera sees
+
+// A quadcopter seen from above. Position and heading glide between telemetry points; the rotors spin,
+// the camera cone sweeps a little, and on the dock the drone sits still with the cone off.
+function Drone({ x, y, h, docked, glideMs }: { x: number; y: number; h: number; docked: boolean; glideMs: number }) {
+  // Keep the angle continuous, so 359 -> 1 turns 2 degrees and not all the way back.
+  const [turn, setTurn] = useState(h);
+  const delta = ((((h - turn) % 360) + 540) % 360) - 180;
+  if (Math.abs(delta) > 0.01) setTurn(turn + delta);
+  const glide = { transition: `transform ${glideMs}ms linear` };
+  return (
+    <g style={{ transform: `translate(${x}px, ${y}px)`, ...glide }} className="drone" data-docked={docked}>
+      <g style={{ transform: `rotate(${turn}deg)`, ...glide }}>
+        {!docked && (
+          <g className="drone-cone">
+            <polygon points={`0,0 -5,${-REACH} 5,${-REACH}`} fill="rgba(217,91,40,0.16)" stroke="#d95b28" strokeOpacity="0.55" strokeWidth="0.25" />
+            <line x1="-5" x2="5" y1={-REACH} y2={-REACH} stroke="#d95b28" strokeWidth="0.5" className="drone-scan" />
+          </g>
+        )}
+        <g className="drone-body">
+          <path d="M-2.4,-2.4L2.4,2.4M2.4,-2.4L-2.4,2.4" stroke="#d8d8d8" strokeWidth="0.55" strokeLinecap="round" />
+          {ROTORS.map(([rx, ry]) => (
+            <g key={`${rx},${ry}`} transform={`translate(${rx} ${ry})`}>
+              <circle r="1.45" fill="rgba(255,255,255,0.08)" stroke="#8a8a8a" strokeWidth="0.15" />
+              <line x1="-1.35" x2="1.35" y1="0" y2="0" stroke="#fff" strokeWidth="0.28" strokeLinecap="round" className={docked ? "" : "rotor"} />
+            </g>
+          ))}
+          <rect x="-1.3" y="-1.5" width="2.6" height="3" rx="0.9" fill="#d95b28" stroke="#fff" strokeWidth="0.25" />
+          <circle cy="-1.5" r="0.55" fill="#111" stroke="#fff" strokeWidth="0.18" />
+          <circle cy="0.6" r="0.35" fill={docked ? "#10b981" : "#ef4444"} className="drone-led" />
+        </g>
+      </g>
+    </g>
   );
 }

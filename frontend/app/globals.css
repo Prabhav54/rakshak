@@ -203,3 +203,19 @@ body {
 .fold > .fold-body {
   padding: 0 1rem 1rem;
 }
+
+/* The drone on the site map. */
+.rotor { animation: rotor 0.18s linear infinite; }
+.drone-body { animation: hover-bob 2.4s ease-in-out infinite; }
+.drone[data-docked="true"] .drone-body { animation: none; }
+.drone-cone { animation: sweep 3.2s ease-in-out infinite; }
+.drone-scan { animation: scan 1.6s linear infinite; }
+.drone-led { animation: blink 1s steps(2, start) infinite; }
+@keyframes rotor { to { transform: rotate(360deg); } }
+@keyframes hover-bob { 50% { transform: scale(1.08); } }
+@keyframes sweep { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+@keyframes scan { from { transform: translateY(14px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes blink { to { visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) {
+  .rotor, .drone-body, .drone-cone, .drone-scan, .drone-led { animation: none; }
+}

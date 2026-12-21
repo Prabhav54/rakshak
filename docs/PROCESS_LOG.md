@@ -137,3 +137,13 @@ Built with Claude Code as the coding assistant; Gemini is the only model the pro
   tab says "unseen" again with a tooltip; agent answers no longer leave "-001]" after ids like day1-V02-001
   (the frontend id pattern did not allow a hyphen); How it works lists the shipped reasoner model and adds a
   real-video projection to the scale panel.
+
+## Agent safety guard (2026-12-10, late)
+- Asked: make sure the agent can never say "no cause for worry" while a serious alert is open (found on the live
+  site; a later live answer was correct, but only by chance, since no code had changed).
+- Built: `alert_guard` in `backend/agent/agent.py`. For "should I worry / anything I should know" questions it reads
+  the open EMERGENCY, CRITICAL and WARNING alerts in the asked time window, passes them to the model before it
+  answers, and afterwards removes reassuring sentences and puts the open alerts first if the answer skipped them.
+  Also applied to cached answers in `/api/ask`. One prompt line added to `prompts/agent_v3.md`.
+- Tests: `tests/test_agent_safety.py` (6 tests, no API key needed). Suite: 86 passed, 3 skipped.
+  `eval_report.json` pytest section refreshed; nothing else in it was rerun.

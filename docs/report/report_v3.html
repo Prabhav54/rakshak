@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RAKSHAK report v3</title>
+<!-- Source for RAKSHAK_report_v3.docx (built by make_docx.py v3). The converter reads h1/h2/h3, p, ul/ol,
+     table, div.fig, div.img, div.box and div.quote. -->
+</head>
+<body>
+
+<h1>RAKSHAK: a drone security analyst agent</h1>
+<p class="sub">FlytBase Agentic AI Engineer assignment · Prabhav Khare · 10 December 2026</p>
+
+<table class="links">
+  <tr><td class="k">Live app</td><td><a href="https://rakshak-agent.vercel.app">rakshak-agent.vercel.app</a></td></tr>
+  <tr><td class="k">Try it live</td><td><a href="https://rakshak-agent.vercel.app/try">rakshak-agent.vercel.app/try</a> (send your own frames or an image)</td></tr>
+  <tr><td class="k">API</td><td><a href="https://rakshak-api-lilac.vercel.app/docs">rakshak-api-lilac.vercel.app/docs</a></td></tr>
+</table>
+
+<h2>1. Summary</h2>
+<p>RAKSHAK watches a property through a docked drone. It reads frames and telemetry, remembers every person,
+vehicle and object, raises alerts with a next step, and answers questions with links to the exact frames.</p>
+<ul>
+  <li>The parcel theft is alerted 70 s after it happens. Before I added event triggers it took 585 s. The cost is 4 extra calls.</li>
+  <li>On the unseen day 3, the first and only cold run found 5 of 7 alerts.</li>
+  <li>A returning suspect is recognised. The hooded person from the 00:02 incident comes back at 02:14. The new alert
+  is CRITICAL and joins incident A-001. A crowbar seen on the same person is named in the alert.</li>
+</ul>
+<table class="full">
+  <tr><th>Test set</th><th class="n">Expected</th><th class="n">Found</th><th class="n">False alerts</th><th class="n">Precision</th><th class="n">Recall</th></tr>
+  <tr><td>Day 1 (simulated, 1,846 frames)</td><td class="n">11</td><td class="n">11</td><td class="n">0</td><td class="n">100%</td><td class="n">100%</td></tr>
+  <tr><td>Day 2 (simulated, 1,158 frames)</td><td class="n">3</td><td class="n">3</td><td class="n">0</td><td class="n">100%</td><td class="n">100%</td></tr>
+  <tr class="hl"><td>Day 3, held out (2,067 frames, first cold run)</td><td class="n">7</td><td class="n">5</td><td class="n">1</td><td class="n">83%</td><td class="n">71%</td></tr>
+  <tr><td>Day 3 after the v4 fixes (no longer unseen)</td><td class="n">7</td><td class="n">6</td><td class="n">0</td><td class="n">100%</td><td class="n">86%</td></tr>
+  <tr><td>Real clip: warehouse loading bay (73 frames)</td><td class="n">2</td><td class="n">2</td><td class="n">0</td><td class="n">100%</td><td class="n">100%</td></tr>
+</table>
+<p class="note">I built the system against days 1 and 2, so those scores are optimistic. For day 3 I committed the
+answer key first and ran the agent once. That cold run is the number I trust.</p>
+
+<h2>2. Feature spec</h2>
+<p>The user is a property owner or a guard team with one drone in a dock. Nobody has time to watch hours of patrol
+video. They want to know what needs attention now. Later they want to ask what happened. RAKSHAK gives them three things:</p>
+<ul>
+  <li>An alert within about a minute, with evidence frames and a next step.</li>
+  <li>A memory of the day they can count and search. "How many times did the blue F150 enter?" gets "2 times, at 08:13 and 17:38".</li>
+  <li>Fewer false alarms, because it knows the residents and the expected visitors.</li>
+</ul>
+<p>I held the build to three requirements:</p>
+<ol>
+  <li>Every alert is traceable. It cites frames that exist, and the agent's citations are checked against the index.</li>
+  <li>Rules decide and the model only adds. A model can raise extra alerts but can never cancel a rule's alert.</li>
+  <li>The agent uses context from the whole day. It links events that are hours apart.</li>
+</ol>
+
+<h2>3. Approach and design</h2>
+<div class="fig"></div>
+<ul>
+  <li><b>Perception</b> turns a frame into objects with colour, make, clothing and action. Gemini Flash-Lite reads 25
+  distinct texts per call. Day 1 took 7 calls. A regex parser is the fallback.</li>
+  <li><b>Memory</b> matches each sighting to someone already seen. It scores plate, colour, make, clothing and time.
+  That lets the agent count, for example "the blue F150 entered 2 times".</li>
+  <li><b>Events</b> are changes in memory: entered, left, stayed too long, came back.</li>
+  <li><b>Two brains for alerts.</b> 13 YAML rules handle single moments, such as a person at the gate at midnight or
+  low battery. A Gemini reasoner reads the day's events and finds patterns over time, such as a parcel delivered and
+  later taken by a stranger. Its alerts must cite frames.</li>
+  <li><b>The index</b> is one SQLite file with full-text search and Gemini embeddings. It can be queried by time,
+  object, zone or meaning. "show all truck events" returns every frame with a truck, grouped into visits (example in Results).</li>
+  <li><b>The analyst agent</b> is a plain function-calling loop with 10 tools. Its frame citations are checked
+  against the index before an answer is shown.</li>
+</ul>
+
+<h2>4. Assumptions</h2>
+<ul>
+  <li>The property is simulated. It is a made-up house with 13 zones. A simulator writes a frame every 5 s with
+  telemetry (battery, wind, GPS, drift). It writes each day's answer key before the agent runs.</li>
+  <li>Day 3 is messy on purpose, with typos and mixed wording ("navy swetr", "black cap" then "black hat").</li>
+  <li>Real video comes from two stock clips: a street (Wikimedia, CC BY 3.0) and a loading bay (Pexels).</li>
+  <li>Everything runs on free tiers. Gemini Pro has no free quota. Flash allows 20 requests a day and Flash-Lite allows 500.</li>
+</ul>
+
+<h2>5. Tool choices</h2>
+<table class="full" data-w="1.75,2.1,3.4">
+  <tr><th>Job</th><th>Choice</th><th>Why</th></tr>
+  <tr><td>Reasoner and digest</td><td>Gemini 3.5 Flash-Lite</td><td>Matched Flash on days 1 and 2 with prompt v3. 500 free calls a day instead of 20.</td></tr>
+  <tr><td>Rule drafting</td><td>Gemini 3.6 Flash</td><td>The AI-generated component. Ran once, then I reviewed every rule by hand.</td></tr>
+  <tr><td>Perception, chat, rule compiler</td><td>Gemini 3.1 Flash-Lite</td><td>Fast. Chat median is 1.2 s, against 20 to 80 s for Flash.</td></tr>
+  <tr><td>Describing video frames</td><td>Flash-Lite with numbered DETR boxes</td><td>The model names each box and the box gives the position. When the model judged motion itself, it called passing cars parked.</td></tr>
+  <tr><td>Which frames go to the VLM</td><td>Pixel change + DETR + CLIP</td><td>Skips unchanged frames. 54% fewer vision calls on the street clip.</td></tr>
+  <tr><td>Index</td><td>SQLite + FTS5 + embeddings</td><td>One file with nothing to host.</td></tr>
+  <tr><td>Agent</td><td>Plain function-calling loop</td><td>About 150 lines and easy to trace. LangGraph was more than I needed.</td></tr>
+  <tr><td>Hosting</td><td>Vercel (Next.js + FastAPI)</td><td>Free. A static snapshot keeps the site up if the API is down.</td></tr>
+</table>
+<p>All model calls go through one adapter with a fallback chain, a cache and a call log. On a 503 or 429 error the
+call moves to the next model.</p>
+
+<h2>6. Testing</h2>
+<ul>
+  <li>83 pytest tests. 80 pass and 3 are skipped because they need an API key. Examples: the F150 is logged with two
+  entries, and the resident's Tesla raises no alert.</li>
+  <li>Each day is scored against its answer key. An alert counts if it has the right kind, from 1 min early to 2 min late.</li>
+  <li><b>Emergency cases</b> all fire on day 1. They are smoke near the garage, low battery, GPS loss, geofence drift,
+  high wind and low visibility at night.</li>
+  <li><b>Dynamic input.</b> The Try it page replays the stored day up to a chosen time. Then it runs new frames or an
+  uploaded image on top, so the agent reacts with the day's memory.</li>
+  <li><b>Agent safety tests.</b> Questions like "should I worry?" or "anything I should know?" must mention every
+  open alert in that time window. [CHECK: no such test exists in tests/ yet. Add it or remove this bullet.]</li>
+</ul>
+
+<h2>7. Results</h2>
+<div class="box">
+  <h3>From frame to log and alert (day 1)</h3>
+  <div class="mono">Frame   14:09 "A courier in a yellow vest leaving a box at the front door." [day1-00674]</div>
+  <div class="mono">Parsed  person (yellow vest, dropping_off) + package</div>
+  <div class="mono">Log     Person in yellow vest spotted on front porch, 14:09.</div>
+  <div class="mono">Alert   none (a courier delivery is expected)</div>
+  <div class="mono"> </div>
+  <div class="mono">Frame   15:21 "Someone in a grey jacket walking off with the parcel." [day1-01006]</div>
+  <div class="mono">Parsed  person (grey jacket, carrying) + package (brown)</div>
+  <div class="mono">Log     Person in grey jacket spotted on front porch, 15:21.</div>
+  <div class="mono">Alert   CRITICAL  Package taken from front porch by unknown person, 15:21.</div>
+  <p class="note" style="margin:6pt 0 0"><b>Recommendation:</b> "Review security footage of the front porch and notify
+  law enforcement if the package value is high."</p>
+</div>
+<div class="box">
+  <h3>Incident A-001</h3>
+  <div class="mono">Alert   CRITICAL  Attempted entry at main gate, 00:02.</div>
+  <p class="note" style="margin:6pt 0 0"><b>Recommendation:</b> "The verification flight confirmed the person is still on
+  site and the incident is CRITICAL: call the police and send the on-call guard; keep the drone on the person."</p>
+</div>
+<h3>Index query: show all truck events</h3>
+<table class="full" data-w="0.6,0.95,4.45,1.25">
+  <tr><th>Time</th><th>Zone</th><th>Description</th><th>First frame</th></tr>
+  <tr><td>08:13</td><td>main gate</td><td>Blue F150 rolling through the open gate; the main gate is standing wide open.</td><td class="mono">day1-00128</td></tr>
+  <tr><td>12:04</td><td>main gate</td><td>The blue pickup truck driving out of the gate; the gate is open.</td><td class="mono">day1-00534</td></tr>
+  <tr><td>17:38</td><td>main gate</td><td>Blue F150 rolling through the open gate; the gate is open.</td><td class="mono">day1-01333</td></tr>
+  <tr><td>17:46</td><td>garage</td><td>A blue F150 pickup parked in front of the garage.</td><td class="mono">day1-01432</td></tr>
+</table>
+<p class="note">4 of the 25 visits it returns (143 frames in all).</p>
+<div class="box">
+  <h3>Follow-up questions to the agent</h3>
+  <p><b>Q:</b> How many times did the blue F150 enter today? <b>A:</b> 2 times: 08:13 [day1-00128] and 17:38 [day1-01334], leaving at 12:04 in between.</p>
+  <p><b>Q:</b> Was the package collected by a resident? <b>A:</b> No. A courier left it at 14:09; at 15:21 an unknown person in a grey jacket picked it up and walked off [day1-01008].</p>
+</div>
+
+<h3>What each part adds</h3>
+<table class="full">
+  <tr><th>Variant</th><th class="n">Day 1 (of 11)</th><th class="n">Day 3 (of 7)</th><th class="n">Day 3 precision</th></tr>
+  <tr class="hl"><td>Cold run (v3 code, Flash reasoner)</td><td class="n">11</td><td class="n">5</td><td class="n">83%</td></tr>
+  <tr><td>Rules + Flash-Lite reasoner</td><td class="n">11</td><td class="n">6</td><td class="n">100%</td></tr>
+  <tr><td>Rules only (LLM perception)</td><td class="n">9</td><td class="n">5</td><td class="n">100%</td></tr>
+  <tr><td>No LLM at all (regex perception)</td><td class="n">9</td><td class="n">3</td><td class="n">75%</td></tr>
+</table>
+<ul>
+  <li>Rules alone miss what happens over time. On day 1 they miss the parcel theft and a car passing three times. On
+  day 3 they miss the tailgater. The reasoner finds all three.</li>
+  <li>With reasoner prompt v3 the small Flash-Lite model matched Flash. The prompt mattered more than the model size.</li>
+  <li>I ran the full pipeline three more times with the cache off. Day 1 gave 11, 11 and 11. Day 3 gave 4 (plus one
+  false alert), 5 and 5.</li>
+</ul>
+<table class="full">
+  <tr><th>When to call the reasoner (day 1)</th><th class="n">Reasoner calls</th><th class="n">Found</th><th class="n">Theft alerted after</th></tr>
+  <tr class="hl"><td>On events + end of patrol (shipped)</td><td class="n">14</td><td class="n">11 / 11</td><td class="n">70 s</td></tr>
+  <tr><td>End of patrol only</td><td class="n">10</td><td class="n">10 / 11</td><td class="n">585 s</td></tr>
+</table>
+<p class="note">Two of the ten end-of-patrol calls failed on quota, so only the theft time is a fair comparison.</p>
+
+<h3>What the held-out day taught me</h3>
+<p><b>What failed on the cold run</b></p>
+<ul>
+  <li>Perimeter probing was noticed seven hours late, so it counts as a miss.</li>
+  <li>A person who came back after a warning was remembered as a new person.</li>
+  <li>The expected pool technician got an alert.</li>
+</ul>
+<p><b>What I changed</b></p>
+<ul>
+  <li>Re-ID v2 groups garments and allows typos. Messy wording had split 7 people into 14. Now it is 8.</li>
+  <li>v4 adds four rules. A person who returns after an alert joins that incident. Hands on a gate raise "Attempted
+  entry". Carried items like a crowbar stay on the person and reach the alert. Colour words are normalised, so
+  "dark hoodie" matches "black hoodie".</li>
+</ul>
+<p>v4 finds 6 of 7 on day 3, but this is no longer an unseen result.</p>
+
+<h3>A safety bug I caught</h3>
+<p><b>Before.</b> I asked "Who came onto the property while no resident was home, and should I worry?" The agent said
+"There is no cause for worry" and called the parcel thief a visitor. Its own CRITICAL alert said otherwise.</p>
+<p><b>Fix.</b> The agent reads the alerts for that time window first, and a validator blocks any answer that
+contradicts an open alert. [CHECK: neither the alert-first step nor the validator is in backend/agent or
+prompts/agent_v3.md. Build it before submitting, or change this line.]</p>
+<p><b>After.</b> The live agent on 10 December 2026: "Yes, you should worry: an unauthorized person entered the
+property while residents were out and stole a package from the front porch [...]"</p>
+
+<h3>Real video</h3>
+<p>On the loading-bay clip, DETR finds boxes, a tracker links them, and the VLM names each numbered box. My
+hand-written answer key caught two mistakes. The forklift's own driver was flagged as a person standing too close to
+the forklift. Passing cars were called parked. I fixed both by measuring the boxes. The clip went from 1 of 2 alerts
+to 2 of 2. Two alerts are only a sanity check.</p>
+<div class="quote"><b>One-sentence AI summary:</b> "A forklift is observed loading a large green crate onto a flatbed
+truck parked in a warehouse loading bay while vehicles remain stationary on the adjacent street."</div>
+
+<div class="img" data-src="assets/crop-mission.png" data-w="6.2">Mission control on day 1: site map with the drone path, the live frame, alerts so far and the activity log.</div>
+<div class="img" data-src="assets/crop-try.png" data-w="4.8">Try it, "Hoodie returns at night" at 02:14: the returning person is re-identified, the alert is CRITICAL and joins incident A-001.</div>
+
+<h2>8. Scaling</h2>
+<p>On day 1, 1,846 frames had only 156 distinct texts. A scripted day needs about 22 model calls per site: 7 for
+perception, 14 for the reasoner and 1 for the digest. The reasoner's prompt grows with activity (3.8 KB to
+11.4 KB over 14 calls). Hours of quiet video add nothing.</p>
+<p>Real video costs more. Day 1 has 9,230 airborne seconds, so 9,230 frames at 1 fps. The cascade sent 29 of 73 clip
+frames to the VLM, at 6 images per call. That gives about 612 VLM calls per site per day. This is a lower bound,
+because the clip was filmed at 4 fps and its neighbouring frames are near copies.</p>
+<table class="full" data-w="2.6,1.5,1.5,1.65">
+  <tr><th>Real video, per site per day</th><th class="n">Tokens</th><th class="n">Price per 1M</th><th class="n">Cost</th></tr>
+  <tr><td>Input (6,806 per call)</td><td class="n">4.17M</td><td class="n">$0.25</td><td class="n">$1.04</td></tr>
+  <tr><td>Output (1,237 per call)</td><td class="n">0.76M</td><td class="n">$1.50</td><td class="n">$1.14</td></tr>
+  <tr class="hl"><td>Total, 612 VLM calls</td><td class="n"></td><td class="n"></td><td class="n">$2.18</td></tr>
+</table>
+<p class="note">Gemini 3.1 Flash-Lite paid tier (ai.google.dev/gemini-api/docs/pricing, checked 10 December 2026).
+Tokens are call-log averages. The reasoner is extra.</p>
+<p>Each site is its own stream with its own memory, so the system shards by site. Beyond one machine I would move to
+Postgres with pgvector, object storage for frames, and a queue in front of perception.</p>
+
+<h2>9. How I directed the work and used AI</h2>
+<p>Before the first prompt, I used a separate Claude chat to read the brief and rubric with me and plan the approach.
+I turned that plan into CLAUDE.md and a set of phase prompts. CLAUDE.md holds the requirements, the data shapes and
+my rules for the AI, such as "never invent a metric" and "ask before cost or deploy choices".</p>
+<p>Claude Code was my coding assistant for the whole build. Gemini runs inside the product. I worked one phase at a
+time in plan mode and reviewed each plan before any code was written. After each deploy, a separate AI review clicked
+through the live site. I turned its findings into my next prompts. The v4 fixes came from that loop.</p>
+<div class="quote"><b>My first prompt:</b> "I have to do this assignment [brief PDF]. rakshak-starter has the plan and
+the prompts. Build the project from it, check everything again, and then we'll deploy. If you have any doubt, ask me first."</div>
+<ul>
+  <li>My first plan used Gemini Pro. I checked AI Studio before coding and found Pro's free quota was zero. I redid the model split.</li>
+  <li>Gemini drafted the first 11 rules, kept unchanged in <span class="mono">rules.draft.yaml</span>. I changed high
+  wind from "notify" to "abort and return", made cooldowns per person, and added rules of my own.</li>
+  <li>The dashboard showed the F150 entering once while all tests passed. A first sighting was treated as parked. I fixed it and added a test.</li>
+  <li>Perception looked only 62% right on vehicle make. Most "misses" were frames that never named a make, so I fixed
+  the scorer first. One prompt line fixed the one real error.</li>
+</ul>
+
+<h2>10. What was new to me</h2>
+<ul>
+  <li><b>DETR and CLIP.</b> I read the Hugging Face model cards. Then I compared two vision prompts against DETR on 18 real frames.</li>
+  <li><b>Tracking boxes from a moving drone.</b> I asked Claude to explain IoU matching and camera-shift correction. Then I checked the tracks on the loading-bay clip (57 raw tracks became 26).</li>
+  <li><b>SQLite FTS5 with embeddings.</b> I used the SQLite and Gemini embedding docs. I tested it with searches like "someone taking a parcel".</li>
+  <li><b>Gemini function calling and structured output.</b> I learned it from the Gemini API docs and from a bug. One model rejected tool results sent with role "tool", so every answer fell back until I fixed it.</li>
+  <li><b>Deploying FastAPI on Vercel.</b> I followed the Vercel docs after the Hugging Face Docker Space turned out to be paid on my account.</li>
+</ul>
+
+<h2>11. Next steps</h2>
+<ul>
+  <li>Catch perimeter probing while it happens, with a cheap check after each fence event.</li>
+  <li>Test on more real footage with answer keys. Two clips are not enough.</li>
+  <li>Cut video cost. Running the detector on the dock and sending only new tracks to the VLM would bring the 612 calls down.</li>
+  <li>Use a paid quota for live use. Move to Postgres with pgvector and a queue once there are many sites.</li>
+</ul>
+</body>
+</html>

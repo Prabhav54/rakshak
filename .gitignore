@@ -11,3 +11,5 @@ data/videos/raw/
 data/cache/next-dev.log
 *.log
 docs/report/report_body.pdf
+
+data/videos/test/

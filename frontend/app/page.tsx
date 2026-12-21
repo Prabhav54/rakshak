@@ -30,6 +30,14 @@ function MissionControl() {
   const [speed, setSpeed] = useState(8);
   const [toasts, setToasts] = useState<Alert[]>([]);
   const lastSec = useRef(-1);
+  const started = useRef(false);
+
+  useEffect(() => {
+    if (!frames || started.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    started.current = true;
+    setIdx(0);
+    setPlaying(true);
+  }, [frames]);
 
   useEffect(() => {
     if (!playing || !frames) return;
@@ -164,6 +172,7 @@ function MissionControl() {
           </p>
           {summaries?.day.one_sentence && <p className="mt-1 max-w-4xl text-sm text-text-2">{summaries.day.one_sentence}</p>}
         </div>
+        <Link href="/upload" className="btn shrink-0">Analyse your video</Link>
         <select className="input w-64 shrink-0" value="" aria-label="Jump to an incident"
           onChange={(e) => e.target.value && jump(e.target.value)}>
           <option value="">Jump to incident…</option>
@@ -191,6 +200,7 @@ function MissionControl() {
               drone={f && f.x !== null ? { x: f.x, y: f.y!, h: f.h } : null}
               path={path}
               pins={pins}
+              glideMs={playing ? Math.round(1000 / speed) : 400}
               alertZones={[...new Set(pastAlerts.filter((a) => a.sec > sec - 1800 && a.zone).map((a) => a.zone!))]}
             />
           </div>

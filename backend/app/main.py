@@ -6,6 +6,7 @@ day, and cached, so the public demo cannot burn the free quota.
 """
 import json
 import os
+import re
 import time
 from collections import defaultdict, deque
 from pathlib import Path
@@ -146,10 +147,10 @@ class AskBody(BaseModel):
 
 @app.post("/api/ask")
 def ask(body: AskBody, request: Request):
-    from backend.agent.agent import answer, cached_answer
+    from backend.agent.agent import answer, cached_answer, guarded
     hit = cached_answer(body.scenario, body.question) if not body.history else None
     if hit:
-        return hit | {"cached": True}
+        return guarded(body.scenario, body.question, hit | {"cached": True})
     guard_live(request)
     spend()
     return answer(body.scenario, body.question, body.history)
@@ -235,6 +236,62 @@ def analyse_image(body: ImageBody, request: Request):
     return {"model": model, "cached": bool(meta.get("cached")) if isinstance(meta, dict) else False,
             "caption": frame.caption if frame else "", "zone": frame.zone if frame else "",
             "objects": [o.model_dump(exclude_none=True) for o in (frame.objects if frame else [])]}
+
+
+class ClipFrameIn(BaseModel):
+    t: float
+    image_b64: str
+
+
+class ClipBody(BaseModel):
+    frames: list[ClipFrameIn]
+    duration: float
+    start_time: str = "23:30"
+    place: str = ""
+
+
+@app.post("/api/clip/analyse")
+def clip_analyse(body: ClipBody, request: Request):
+    """An uploaded video, as keyframes picked in the browser. Stateless: nothing is stored."""
+    import base64
+    import binascii
+    from backend.llm.gemini import LLMUnavailable
+    from backend.video import clip
+    if not 1 <= len(body.frames) <= clip.MAX_FRAMES:
+        raise HTTPException(400, f"Send 1 to {clip.MAX_FRAMES} keyframes.")
+    if not re.fullmatch(r"([01]\d|2[0-3]):[0-5]\d", body.start_time):
+        raise HTTPException(400, "start_time must be HH:MM.")
+    try:
+        frames = [(f.t, base64.b64decode(f.image_b64.split(",")[-1], validate=True)) for f in body.frames]
+    except binascii.Error:
+        raise HTTPException(400, "Keyframes must be base64 JPEG.")
+    if sum(len(b) for _, b in frames) > 3_200_000:
+        raise HTTPException(413, "Keyframes are too large in total.")
+    guard_live(request)
+    spend()
+    try:
+        return clip.analyse(sorted(frames), body.duration, body.start_time, body.place[:80])
+    except (LLMUnavailable, ValueError):
+        raise HTTPException(503, "Every vision model is busy right now. Wait a minute and press Analyse again.")
+
+
+class ClipAskBody(BaseModel):
+    analysis: dict
+    question: str
+
+
+@app.post("/api/clip/ask")
+def clip_ask(body: ClipAskBody, request: Request):
+    from backend.llm.gemini import LLMUnavailable
+    from backend.video import clip
+    if not 1 <= len(body.question) <= 300 or len(json.dumps(body.analysis)) > 80_000:
+        raise HTTPException(400, "Question or analysis is too long.")
+    guard_live(request)
+    spend()
+    try:
+        return clip.ask(body.analysis, body.question)
+    except (LLMUnavailable, ValueError):
+        raise HTTPException(503, "The model is busy right now. Ask again in a moment.")
 
 
 @app.get("/api/eval")

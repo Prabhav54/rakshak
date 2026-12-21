@@ -1,0 +1,691 @@
+{
+ "summary": "An aerial view shows a warehouse on fire with heavy smoke, a responding fire truck, and nearby stacked wrapped bales.",
+ "setting": "commercial",
+ "level": "EMERGENCY",
+ "alerts": [
+  {
+   "type": "fire_smoke",
+   "severity": "EMERGENCY",
+   "message": "Fire and smoke visible on the roof",
+   "frames": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "refs": [],
+   "source": "rule+model",
+   "reasoning": "Flames and thick black smoke are clearly visible destroying the warehouse structure throughout the entire clip.",
+   "recommendation": "Call the fire service, wake the residents, keep the drone streaming from a safe distance.",
+   "confidence": 1.0,
+   "id": "U-01",
+   "frame": 0,
+   "t": 0.0,
+   "time": "14:00:00"
+  }
+ ],
+ "entities": [
+  {
+   "ref": "H1",
+   "kind": "hazard",
+   "label": "fire and smoke",
+   "name": "Fire and smoke (large plume of dark smoke and flames coming from the warehouse roof)",
+   "first": 0,
+   "last": 15,
+   "areas": [
+    "roof"
+   ],
+   "actions": [
+    "moving"
+   ],
+   "seconds": 19.5
+  },
+  {
+   "ref": "V1",
+   "kind": "vehicle",
+   "label": "fire engine",
+   "name": "Fire engine (red fire truck with emergency lights on)",
+   "first": 0,
+   "last": 15,
+   "areas": [
+    "street"
+   ],
+   "actions": [
+    "parked"
+   ],
+   "seconds": 19.5
+  }
+ ],
+ "logs": [
+  {
+   "frame": 0,
+   "time": "14:00:00",
+   "ref": "H1",
+   "text": "Fire and smoke (large plume of dark smoke and flames coming from the warehouse roof) spotted at roof, 14:00."
+  },
+  {
+   "frame": 0,
+   "time": "14:00:00",
+   "ref": "V1",
+   "text": "Fire engine (red fire truck with emergency lights on) spotted at street, 14:00."
+  }
+ ],
+ "frames": [
+  {
+   "index": 0,
+   "t": 0.0,
+   "time": "14:00:00",
+   "caption": "An aerial view showing a warehouse building engulfed in thick smoke and fire, with a fire engine parked on the road.",
+   "visibility": "good",
+   "objects": [
+    {
+     "ref": "H1",
+     "kind": "hazard",
+     "label": "fire and smoke",
+     "details": "large plume of dark smoke and flames coming from the warehouse roof",
+     "action": "moving",
+     "area": "roof",
+     "box_2d": [
+      0,
+      332,
+      510,
+      1000
+     ]
+    },
+    {
+     "ref": "V1",
+     "kind": "vehicle",
+     "label": "fire engine",
+     "details": "red fire truck with emergency lights on",
+     "action": "parked",
+     "area": "street",
+     "box_2d": [
+      791,
+      350,
+      999,
+      601
+     ]
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "t": 1.5,
+   "time": "14:00:01",
+   "caption": "The warehouse fire continues to burn with dense black and white smoke billowing from the roof.",
+   "visibility": "good",
+   "objects": [
+    {
+     "ref": "H1",
+     "kind": "hazard",
+     "label": "fire and smoke",
+     "details": "large plume of dark smoke and flames",
+     "action": "moving",
+     "area": "roof",
+     "box_2d": [
+      0,
+      332,
+      510,
+      1000
+     ]
+    },
+    {
+     "ref": "V1",
+     "kind": "vehicle",
+     "label": "fire engine",
+     "details": "red fire truck",
+     "action": "parked",
+     "area": "street",
+     "box_2d": [
+      798,
+      350,
+      999,
+      601
+     ]
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "t": 2.5,
+   "time": "14:00:02",
+   "caption": "View of the warehouse fire remains largely unchanged with active flames and thick smoke.",
+   "visibility": "good",
+   "objects": [
+    {
+     "ref": "H1",
+     "kind": "hazard",
+     "label": "fire and smoke",
+     "details": "large plume of smoke and flames",
+     "action": "moving",
+     "area": "roof",
+     "box_2d": [
+      0,
+      332,
+      510,
+      1000
+     ]
+    },
+    {
+     "ref": "V1",
+     "kind": "vehicle",
+     "label": "fire engine",
+     "details": "red fire truck",
+     "action": "parked",
+     "area": "street",
+     "box_2d": [
+      799,
+      350,
+      1000,
+      601
+     ]
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "t": 4.0,
+   "time": "14:00:04",
+   "caption": "Active fire and smoke continue to engulf the warehouse roof.",
+   "visibility": "good",
+   "objects": [
+    {
+     "ref": "H1",
+     "kind": "hazard",
+     "label": "fire and smoke",
+     "details": "dense smoke and visible flames",
+     "action": "moving",
+     "area": "roof",
+     "box_2d": [
+      0,
+      332,
+      510,
+      1000
+     ]
+    },
+    {
+     "ref": "V1",
+     "kind": "vehicle",
+     "label": "fire engine",
+     "details": "red fire truck",
+     "action": "parked",
+     "area": "street",
+     "box_2d": [
+      798,
+      350,
+      1000,
+      601
+     ]
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "t": 5.0,
+   "time": "14:00:05",
+   "caption": "The warehouse fire is ongoing with heavy smoke production.",
+   "visibility": "good",
+   "objects": [
+    {
+     "ref": "H1",
+     "kind": "hazard",
+     "label": "fire and smoke",
+     "details": "large plume of dark smoke and fire",
+     "action": "moving",
+     "area": "roof",
+     "box_2d": [
+      0,
+      332,
+      510,
+      1000
+     ]
+    },
+    {
+     "ref": "V1",
+     "kind": "vehicle",
+     "label": "fire engine",
+     "details": "red fire truck",
+     "action": "parked",
+     "area": "street",
+     "box_2d": [
+      798,
+      350,
+      1000,
+      601
+     ]
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "t": 6.5,
+   "time": "14:00:06",
+   "caption": "Flames and billowing dark smoke continue to rise from the structure.",
+   "visibility": "good",
+   "objects": [
+    {
+     "ref": "H1",
+     "kind": "hazard",
+     "label": "fire and smoke",
+     "details": "active fire and thick smoke",
+     "action": "moving",
+     "area": "roof",
+     "box_2d": [
+      0,
+      332,
+      510,
+      1000
+     ]
+    },
+    {
+     "ref": "V1",
+     "kind": "vehicle",
+     "label": "fire engine",
+     "details": "red fire truck",
+     "action": "parked",
+     "area": "street",
+     "box_2d": [
+      794,
+      350,
+      1000,
+      601
+     ]
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "t": 8.0,
+   "time": "14:00:08",
+   "caption": "Warehouse fire shows continuous smoke and fire activity.",
+   "visibility": "good",
+   "objects": [
+    {
+     "ref": "H1",
+     "kind": "hazard",
+     "label": "fire and smoke",
+     "details": "heavy smoke and flames on warehouse roof",
+     "action": "moving",
+     "area": "roof",
+     "box_2d": [
+      0,
+      332,
+      510,
+      1000
+     ]
+    },
+    {
+     "ref": "V1",
+     "kind": "vehicle",
+     "label": "fire engine",
+     "details": "red fire truck",
+     "action": "parked",
+     "area": "street",
+     "box_2d": [
+      794,
+      350,
+      1000,
+      601
+     ]
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "t": 9.0,
+   "time": "14:00:09",
+   "caption": "The warehouse is still heavily engulfed in flames and dense black smoke.",
+   "visibility": "good",
+   "objects": [
+    {
+     "ref": "H1",
+     "kind": "hazard",
+     "label": "fire and smoke",
+     "details": "dense black smoke and fire",
+     "action": "moving",
+     "area": "roof",
+     "box_2d": [
+      0,
+      332,
+      510,
+      1000
+     ]
+    },
+    {
+     "ref": "V1",
+     "kind": "vehicle",
+     "label": "fire engine",
+     "details": "red fire truck",
+     "action": "parked",
+     "area": "street",
+     "box_2d": [
+      794,
+      350,
+      1000,
+      601
+     ]
+    }
+   ]
+  },
+  {
+   "index": 8,
+   "t": 10.5,
+   "time": "14:00:10",
+   "caption": "Fire and smoke continue to pour from the building structure.",
+   "visibility": "good",
+   "objects": [
+    {
+     "ref": "H1",
+     "kind": "hazard",
+     "label": "fire and smoke",
+     "details": "large fire with heavy smoke",
+     "action": "moving",
+     "area": "roof",
+     "box_2d": [
+      0,
+      332,
+      510,
+      1000
+     ]
+    },
+    {
+     "ref": "V1",
+     "kind": "vehicle",
+     "label": "fire engine",
+     "details": "red fire truck",
+     "action": "parked",
+     "area": "street",
+     "box_2d": [
+      794,
+      350,
+      1000,
+      601
+     ]
+    }
+   ]
+  },
+  {
+   "index": 9,
+   "t": 11.5,
+   "time": "14:00:11",
+   "caption": "Continued scenes of the warehouse fire with active emergency response vehicle.",
+   "visibility": "good",
+   "objects": [
+    {
+     "ref": "H1",
+     "kind": "hazard",
+     "label": "fire and smoke",
+     "details": "fire and heavy smoke",
+     "action": "moving",
+     "area": "roof",
+     "box_2d": [
+      0,
+      332,
+      510,
+      1000
+     ]
+    },
+    {
+     "ref": "V1",
+     "kind": "vehicle",
+     "label": "fire engine",
+     "details": "red fire truck",
+     "action": "parked",
+     "area": "street",
+     "box_2d": [
+      798,
+      350,
+      1000,
+      601
+     ]
+    }
+   ]
+  },
+  {
+   "index": 10,
+   "t": 13.0,
+   "time": "14:00:13",
+   "caption": "Warehouse remains engulfed in intense fire and billowing smoke.",
+   "visibility": "good",
+   "objects": [
+    {
+     "ref": "H1",
+     "kind": "hazard",
+     "label": "fire and smoke",
+     "details": "active fire and smoke",
+     "action": "moving",
+     "area": "roof",
+     "box_2d": [
+      0,
+      332,
+      510,
+      1000
+     ]
+    },
+    {
+     "ref": "V1",
+     "kind": "vehicle",
+     "label": "fire engine",
+     "details": "red fire truck",
+     "action": "parked",
+     "area": "street",
+     "box_2d": [
+      796,
+      350,
+      1000,
+      601
+     ]
+    }
+   ]
+  },
+  {
+   "index": 11,
+   "t": 14.5,
+   "time": "14:00:14",
+   "caption": "The structure fire shows no significant reduction in smoke or flames.",
+   "visibility": "good",
+   "objects": [
+    {
+     "ref": "H1",
+     "kind": "hazard",
+     "label": "fire and smoke",
+     "details": "large fire and smoke plume",
+     "action": "moving",
+     "area": "roof",
+     "box_2d": [
+      0,
+      332,
+      510,
+      1000
+     ]
+    },
+    {
+     "ref": "V1",
+     "kind": "vehicle",
+     "label": "fire engine",
+     "details": "red fire truck",
+     "action": "parked",
+     "area": "street",
+     "box_2d": [
+      792,
+      350,
+      1000,
+      601
+     ]
+    }
+   ]
+  },
+  {
+   "index": 12,
+   "t": 15.5,
+   "time": "14:00:15",
+   "caption": "Aerial view of the ongoing warehouse fire and responding fire truck.",
+   "visibility": "good",
+   "objects": [
+    {
+     "ref": "H1",
+     "kind": "hazard",
+     "label": "fire and smoke",
+     "details": "active warehouse fire with thick smoke",
+     "action": "moving",
+     "area": "roof",
+     "box_2d": [
+      0,
+      332,
+      510,
+      1000
+     ]
+    },
+    {
+     "ref": "V1",
+     "kind": "vehicle",
+     "label": "fire engine",
+     "details": "red fire truck",
+     "action": "parked",
+     "area": "street",
+     "box_2d": [
+      791,
+      350,
+      1000,
+      601
+     ]
+    }
+   ]
+  },
+  {
+   "index": 13,
+   "t": 17.0,
+   "time": "14:00:17",
+   "caption": "Warehouse fire remains active with heavy smoke output.",
+   "visibility": "good",
+   "objects": [
+    {
+     "ref": "H1",
+     "kind": "hazard",
+     "label": "fire and smoke",
+     "details": "fire and thick black smoke",
+     "action": "moving",
+     "area": "roof",
+     "box_2d": [
+      0,
+      332,
+      510,
+      1000
+     ]
+    },
+    {
+     "ref": "V1",
+     "kind": "vehicle",
+     "label": "fire engine",
+     "details": "red fire truck",
+     "action": "parked",
+     "area": "street",
+     "box_2d": [
+      784,
+      344,
+      1000,
+      601
+     ]
+    }
+   ]
+  },
+  {
+   "index": 14,
+   "t": 18.0,
+   "time": "14:00:18",
+   "caption": "Active structure fire continues to be handled by emergency services.",
+   "visibility": "good",
+   "objects": [
+    {
+     "ref": "H1",
+     "kind": "hazard",
+     "label": "fire and smoke",
+     "details": "intense fire and dense smoke",
+     "action": "moving",
+     "area": "roof",
+     "box_2d": [
+      0,
+      332,
+      510,
+      1000
+     ]
+    },
+    {
+     "ref": "V1",
+     "kind": "vehicle",
+     "label": "fire engine",
+     "details": "red fire truck",
+     "action": "parked",
+     "area": "street",
+     "box_2d": [
+      784,
+      344,
+      1000,
+      601
+     ]
+    }
+   ]
+  },
+  {
+   "index": 15,
+   "t": 19.5,
+   "time": "14:00:19",
+   "caption": "Final view showing ongoing warehouse fire and parked fire engine.",
+   "visibility": "good",
+   "objects": [
+    {
+     "ref": "H1",
+     "kind": "hazard",
+     "label": "fire and smoke",
+     "details": "warehouse fire with heavy smoke",
+     "action": "moving",
+     "area": "roof",
+     "box_2d": [
+      0,
+      332,
+      510,
+      1000
+     ]
+    },
+    {
+     "ref": "V1",
+     "kind": "vehicle",
+     "label": "fire engine",
+     "details": "red fire truck",
+     "action": "parked",
+     "area": "street",
+     "box_2d": [
+      789,
+      344,
+      1000,
+      601
+     ]
+    }
+   ]
+  }
+ ],
+ "dropped": [],
+ "frames_missed": 0,
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "latency_ms": 18265,
+  "cached": false,
+  "keyframes": 16,
+  "duration": 20.0,
+  "start_time": "14:00",
+  "in_tokens": 18468,
+  "out_tokens": 3850
+ }
+}

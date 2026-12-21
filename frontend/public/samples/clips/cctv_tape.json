@@ -1,0 +1,496 @@
+{
+ "summary": "A person wearing a mask and jacket approaches a security camera on a wooden pole and appears to tamper with it.",
+ "setting": "commercial",
+ "level": "CRITICAL",
+ "alerts": [
+  {
+   "type": "forced_entry",
+   "severity": "CRITICAL",
+   "message": "Person (blonde hair, black mask, black jacket) tampering with something on the sidewalk",
+   "frames": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "refs": [
+    "P1"
+   ],
+   "source": "rule+model",
+   "reasoning": "The individual is clearly seen reaching up and physically manipulating the camera, causing it to change its field of view.",
+   "recommendation": "Siren and spotlight, call the police, keep the drone on the person.",
+   "confidence": 1.0,
+   "id": "U-01",
+   "frame": 6,
+   "t": 4.0,
+   "time": "23:30:04"
+  }
+ ],
+ "entities": [
+  {
+   "ref": "O1",
+   "kind": "object",
+   "label": "camera",
+   "name": "Camera (white security camera)",
+   "first": 0,
+   "last": 15,
+   "areas": [
+    "other"
+   ],
+   "actions": [
+    "standing",
+    "moving"
+   ],
+   "seconds": 10.0
+  },
+  {
+   "ref": "O2",
+   "kind": "object",
+   "label": "bag",
+   "name": "Bag (black bag)",
+   "first": 2,
+   "last": 3,
+   "areas": [
+    "sidewalk"
+   ],
+   "actions": [
+    "standing"
+   ],
+   "seconds": 0.5
+  },
+  {
+   "ref": "P1",
+   "kind": "person",
+   "label": "person",
+   "name": "Person (blonde hair, black mask, black jacket, white shirt)",
+   "first": 4,
+   "last": 13,
+   "areas": [
+    "sidewalk"
+   ],
+   "actions": [
+    "walking",
+    "tampering"
+   ],
+   "seconds": 6.0
+  }
+ ],
+ "logs": [
+  {
+   "frame": 0,
+   "time": "23:30:00",
+   "ref": "O1",
+   "text": "Camera (white security camera) spotted at scene, 23:30."
+  },
+  {
+   "frame": 2,
+   "time": "23:30:01",
+   "ref": "O2",
+   "text": "Bag (black bag) spotted at sidewalk, 23:30."
+  },
+  {
+   "frame": 4,
+   "time": "23:30:02",
+   "ref": "P1",
+   "text": "Person (blonde hair, black mask, black jacket, white shirt) spotted at sidewalk, 23:30."
+  },
+  {
+   "frame": 6,
+   "time": "23:30:04",
+   "ref": "P1",
+   "text": "Person (blonde hair, black mask, black jacket, white shirt) tampering at sidewalk, 23:30."
+  },
+  {
+   "frame": 14,
+   "time": "23:30:09",
+   "ref": "O1",
+   "text": "Camera (white security camera) moving at scene, 23:30."
+  }
+ ],
+ "frames": [
+  {
+   "index": 0,
+   "t": 0.0,
+   "time": "23:30:00",
+   "caption": "A security camera is mounted on a wooden pole next to a white brick wall with a reserved parking sign.",
+   "visibility": "good",
+   "objects": [
+    {
+     "ref": "O1",
+     "kind": "object",
+     "label": "camera",
+     "details": "white security camera",
+     "action": "standing",
+     "area": "other",
+     "box_2d": [
+      268,
+      315,
+      335,
+      540
+     ]
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "t": 0.5,
+   "time": "23:30:00",
+   "caption": "The scene remains unchanged with the camera still mounted on the pole.",
+   "visibility": "good",
+   "objects": [
+    {
+     "ref": "O1",
+     "kind": "object",
+     "label": "camera",
+     "details": "white security camera",
+     "action": "standing",
+     "area": "other",
+     "box_2d": [
+      268,
+      315,
+      335,
+      540
+     ]
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "t": 1.5,
+   "time": "23:30:01",
+   "caption": "The camera view shifts to the right, showing a white brick wall and a black bag on the ground.",
+   "visibility": "good",
+   "objects": [
+    {
+     "ref": "O2",
+     "kind": "object",
+     "label": "bag",
+     "details": "black bag",
+     "action": "standing",
+     "area": "sidewalk",
+     "box_2d": [
+      573,
+      677,
+      623,
+      780
+     ]
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "t": 2.0,
+   "time": "23:30:02",
+   "caption": "The camera view remains on the wall and the black bag on the ground.",
+   "visibility": "good",
+   "objects": [
+    {
+     "ref": "O2",
+     "kind": "object",
+     "label": "bag",
+     "details": "black bag",
+     "action": "standing",
+     "area": "sidewalk",
+     "box_2d": [
+      632,
+      755,
+      717,
+      935
+     ]
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "t": 2.5,
+   "time": "23:30:02",
+   "caption": "A person with blonde hair and a black mask walks into the frame from the right.",
+   "visibility": "good",
+   "objects": [
+    {
+     "ref": "P1",
+     "kind": "person",
+     "label": "person",
+     "details": "blonde hair, black mask, black jacket, white shirt",
+     "action": "walking",
+     "area": "sidewalk",
+     "box_2d": [
+      239,
+      455,
+      913,
+      777
+     ]
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "t": 3.5,
+   "time": "23:30:03",
+   "caption": "The person turns and approaches the wooden pole where the camera is mounted.",
+   "visibility": "good",
+   "objects": [
+    {
+     "ref": "P1",
+     "kind": "person",
+     "label": "person",
+     "details": "blonde hair, black mask, black jacket",
+     "action": "walking",
+     "area": "sidewalk",
+     "box_2d": [
+      338,
+      202,
+      997,
+      795
+     ]
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "t": 4.0,
+   "time": "23:30:04",
+   "caption": "The person reaches towards the camera on the pole.",
+   "visibility": "good",
+   "objects": [
+    {
+     "ref": "P1",
+     "kind": "person",
+     "label": "person",
+     "details": "blonde hair, black mask, black jacket",
+     "action": "tampering",
+     "area": "sidewalk",
+     "box_2d": [
+      278,
+      338,
+      997,
+      900
+     ]
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "t": 4.5,
+   "time": "23:30:04",
+   "caption": "The person continues to reach towards the camera.",
+   "visibility": "good",
+   "objects": [
+    {
+     "ref": "P1",
+     "kind": "person",
+     "label": "person",
+     "details": "blonde hair, black mask, black jacket",
+     "action": "tampering",
+     "area": "sidewalk",
+     "box_2d": [
+      254,
+      398,
+      997,
+      957
+     ]
+    }
+   ]
+  },
+  {
+   "index": 8,
+   "t": 5.5,
+   "time": "23:30:05",
+   "caption": "The person is standing close to the pole, looking at the camera.",
+   "visibility": "good",
+   "objects": [
+    {
+     "ref": "P1",
+     "kind": "person",
+     "label": "person",
+     "details": "blonde hair, black mask, black jacket",
+     "action": "tampering",
+     "area": "sidewalk",
+     "box_2d": [
+      355,
+      440,
+      997,
+      997
+     ]
+    }
+   ]
+  },
+  {
+   "index": 9,
+   "t": 6.0,
+   "time": "23:30:06",
+   "caption": "The person is actively manipulating the camera.",
+   "visibility": "good",
+   "objects": [
+    {
+     "ref": "P1",
+     "kind": "person",
+     "label": "person",
+     "details": "blonde hair, black mask, black jacket",
+     "action": "tampering",
+     "area": "sidewalk",
+     "box_2d": [
+      318,
+      377,
+      997,
+      997
+     ]
+    }
+   ]
+  },
+  {
+   "index": 10,
+   "t": 6.5,
+   "time": "23:30:06",
+   "caption": "The person continues to tamper with the camera.",
+   "visibility": "good",
+   "objects": [
+    {
+     "ref": "P1",
+     "kind": "person",
+     "label": "person",
+     "details": "blonde hair, black mask, black jacket",
+     "action": "tampering",
+     "area": "sidewalk",
+     "box_2d": [
+      333,
+      415,
+      997,
+      997
+     ]
+    }
+   ]
+  },
+  {
+   "index": 11,
+   "t": 7.5,
+   "time": "23:30:07",
+   "caption": "The person has their hands directly on the camera.",
+   "visibility": "good",
+   "objects": [
+    {
+     "ref": "P1",
+     "kind": "person",
+     "label": "person",
+     "details": "blonde hair, black mask, black jacket",
+     "action": "tampering",
+     "area": "sidewalk",
+     "box_2d": [
+      226,
+      437,
+      997,
+      997
+     ]
+    }
+   ]
+  },
+  {
+   "index": 12,
+   "t": 8.0,
+   "time": "23:30:08",
+   "caption": "The person is still manipulating the camera.",
+   "visibility": "good",
+   "objects": [
+    {
+     "ref": "P1",
+     "kind": "person",
+     "label": "person",
+     "details": "blonde hair, black mask, black jacket",
+     "action": "tampering",
+     "area": "sidewalk",
+     "box_2d": [
+      248,
+      325,
+      997,
+      997
+     ]
+    }
+   ]
+  },
+  {
+   "index": 13,
+   "t": 8.5,
+   "time": "23:30:08",
+   "caption": "The person is finishing their interaction with the camera.",
+   "visibility": "good",
+   "objects": [
+    {
+     "ref": "P1",
+     "kind": "person",
+     "label": "person",
+     "details": "blonde hair, black mask, black jacket",
+     "action": "tampering",
+     "area": "sidewalk",
+     "box_2d": [
+      211,
+      182,
+      997,
+      945
+     ]
+    }
+   ]
+  },
+  {
+   "index": 14,
+   "t": 9.5,
+   "time": "23:30:09",
+   "caption": "The person has moved away, and the camera is now pointed in a different direction.",
+   "visibility": "good",
+   "objects": [
+    {
+     "ref": "O1",
+     "kind": "object",
+     "label": "camera",
+     "details": "white security camera",
+     "action": "moving",
+     "area": "other",
+     "box_2d": [
+      193,
+      652,
+      258,
+      835
+     ]
+    }
+   ]
+  },
+  {
+   "index": 15,
+   "t": 10.0,
+   "time": "23:30:10",
+   "caption": "The camera is now pointed away from the sidewalk area.",
+   "visibility": "good",
+   "objects": [
+    {
+     "ref": "O1",
+     "kind": "object",
+     "label": "camera",
+     "details": "white security camera",
+     "action": "standing",
+     "area": "other",
+     "box_2d": [
+      193,
+      652,
+      258,
+      835
+     ]
+    }
+   ]
+  }
+ ],
+ "dropped": [],
+ "frames_missed": 0,
+ "meta": {
+  "model": "gemini-3.1-flash-lite",
+  "latency_ms": 15486,
+  "cached": false,
+  "keyframes": 16,
+  "duration": 10.5,
+  "start_time": "23:30",
+  "in_tokens": 18464,
+  "out_tokens": 2436
+ }
+}

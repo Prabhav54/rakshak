@@ -34,8 +34,14 @@ CHAINS = {
     # offline reasoning and vision: strongest free models first (5 RPM / 20 RPD each)
     "strong": [PRO, "gemini-3.6-flash", "gemini-3.5-flash", FAST],
     # perception, live chat, rule compiler: Flash-Lite (15 RPM / 500 RPD each)
-    "fast": [FAST, LITE],
+    "fast": [FAST, LITE, "gemini-3.5-flash"],
+    # uploaded clips: someone is waiting, so only models that answered quickly when tested
+    "vision": [LITE, FAST, "gemini-3.5-flash"],
 }
+# A hung request must not use up the whole serverless budget: give up and try the next model.
+TIMEOUT_S = {"fast": 20, "vision": 28, "strong": 90}
+# Total time across all tries, under the 120 s limit of the serverless function.
+DEADLINE_S = {"fast": 60, "vision": 100}
 RPM = {PRO: 5, "gemini-3.6-flash": 5, "gemini-3.5-flash": 5, FAST: 15, LITE: 15, EMBED: 100}
 
 BAKED_CACHE = ROOT / "data" / "cache" / "llm_cache.sqlite"
@@ -106,9 +112,15 @@ class Gemini:
         if self.offline_only or self.client is None:
             raise LLMUnavailable("offline mode and no cached answer")
 
-        last_err = None
-        for model in models:
-            for attempt in range(2):
+        limit = TIMEOUT_S.get(chain, 45) if isinstance(chain, str) else 45
+        config = config.model_copy(update={"http_options": types.HttpOptions(timeout=limit * 1000)})
+        last_err, dead = None, set()
+        stop_at = time.time() + DEADLINE_S.get(chain, 600) if isinstance(chain, str) else float("inf")
+        # Two passes: an overloaded model (503) is skipped at once, not waited on, and retried at the end.
+        for attempt in range(2):
+            for model in models:
+                if model in dead or time.time() + 10 > stop_at:
+                    continue
                 if pace:
                     self._pace(model)
                 t0 = time.time()
@@ -127,16 +139,14 @@ class Gemini:
                     last_err = e
                     self._log(job=job, model=model, ok=False, cached=False, error=f"{e.code}",
                               latency_ms=int((time.time() - t0) * 1000))
-                    if e.code == 429 and "per day" in str(e).lower():
-                        break  # daily quota gone for this model, go to the next one
-                    if e.code in (429, 500, 503) and attempt == 0:
-                        time.sleep(8)
-                        continue
-                    break
-                except Exception as e:  # network trouble, bad response
+                    if e.code not in (429, 500, 503) or (e.code == 429 and "per day" in str(e).lower()):
+                        dead.add(model)  # retrying this one cannot help
+                except Exception as e:  # timeout, network trouble, bad response
                     last_err = e
+                    dead.add(model)
                     self._log(job=job, model=model, ok=False, cached=False, error=type(e).__name__)
-                    break
+            if attempt == 0 and len(dead) < len(models):
+                time.sleep(2)
         raise LLMUnavailable(str(last_err)[:200])
 
     def complete_json(self, job: str, prompt: str, schema, chain="fast", system: str | None = None,
@@ -149,6 +159,19 @@ class Gemini:
             response_json_schema=schema.model_json_schema())
         img_hash = hashlib.sha256(b"".join(images or [])).hexdigest()
         payload = json.dumps({"s": system, "p": prompt, "schema": schema.__name__, "img": img_hash})
+        text, model, meta = self._call(job, chain, [types.Content(role="user", parts=parts)], config, payload)
+        return schema.model_validate_json(text), model, meta
+
+    def complete_frames(self, job: str, prompt: str, schema, images: list[bytes], labels: list[str], chain="vision"):
+        """Like complete_json, but each image is preceded by its own label so the model can cite it."""
+        parts = []
+        for label, img in zip(labels, images):
+            parts += [types.Part.from_text(text=label), types.Part.from_bytes(data=img, mime_type="image/jpeg")]
+        parts.append(types.Part.from_text(text=prompt))
+        config = types.GenerateContentConfig(temperature=0.0, response_mime_type="application/json",
+                                             response_json_schema=schema.model_json_schema())
+        payload = json.dumps({"p": prompt, "l": labels, "schema": schema.__name__,
+                              "img": hashlib.sha256(b"".join(images)).hexdigest()})
         text, model, meta = self._call(job, chain, [types.Content(role="user", parts=parts)], config, payload)
         return schema.model_validate_json(text), model, meta
 
@@ -209,6 +232,7 @@ class Gemini:
             t0 = time.time()
             try:
                 self._pace(model)
+                config = config.model_copy(update={"http_options": types.HttpOptions(timeout=30_000)})
                 resp = self.client.models.generate_content(model=model, contents=contents, config=config)
                 usage = resp.usage_metadata
                 meta = {"model": model, "latency_ms": int((time.time() - t0) * 1000),

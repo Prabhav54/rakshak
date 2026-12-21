@@ -12,6 +12,7 @@ const NAV_GROUPS: [string, string[][]][] = [
     ["/", "Mission control"],
     ["/alerts", "Alerts"],
     ["/log", "Activity log"],
+    ["/upload", "Analyse your video"],
     ["/video", "Real video"],
   ]],
   ["Investigate", [
@@ -36,7 +37,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
   const [navOpen, setNavOpen] = useState(false);
   const days = scenarios.filter((s) => s.id.startsWith("day"));
   // The day switch only changes pages that show a simulated day.
-  const dayPage = !["/video", "/how", "/evaluation"].some((p) => path.startsWith(p));
+  const dayPage = !["/upload", "/video", "/how", "/evaluation"].some((p) => path.startsWith(p));
 
   return (
     <div className="flex min-h-screen">

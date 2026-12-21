@@ -1,0 +1,415 @@
+{
+ "summary": "A person walks their dog along a path by a lake at night.",
+ "setting": "other",
+ "level": "CLEAR",
+ "alerts": [],
+ "entities": [
+  {
+   "ref": "P1",
+   "kind": "person",
+   "label": "person",
+   "name": "Person (dark clothing)",
+   "first": 5,
+   "last": 15,
+   "areas": [
+    "sidewalk"
+   ],
+   "actions": [
+    "walking"
+   ],
+   "seconds": 9.5
+  },
+  {
+   "ref": "A1",
+   "kind": "animal",
+   "label": "dog",
+   "name": "Dog (dark fur)",
+   "first": 5,
+   "last": 8,
+   "areas": [
+    "sidewalk"
+   ],
+   "actions": [
+    "walking"
+   ],
+   "seconds": 2.5
+  }
+ ],
+ "logs": [
+  {
+   "frame": 5,
+   "time": "23:30:05",
+   "ref": "P1",
+   "text": "Person (dark clothing) spotted at sidewalk, 23:30."
+  },
+  {
+   "frame": 5,
+   "time": "23:30:05",
+   "ref": "A1",
+   "text": "Dog (dark fur) spotted at sidewalk, 23:30."
+  }
+ ],
+ "frames": [
+  {
+   "index": 0,
+   "t": 0.0,
+   "time": "23:30:00",
+   "caption": "The scene is a dark, quiet path by a lake at night.",
+   "visibility": "poor",
+   "objects": []
+  },
+  {
+   "index": 1,
+   "t": 1.0,
+   "time": "23:30:01",
+   "caption": "The scene remains unchanged.",
+   "visibility": "poor",
+   "objects": []
+  },
+  {
+   "index": 2,
+   "t": 2.0,
+   "time": "23:30:02",
+   "caption": "The scene remains unchanged.",
+   "visibility": "poor",
+   "objects": []
+  },
+  {
+   "index": 3,
+   "t": 3.0,
+   "time": "23:30:03",
+   "caption": "The scene remains unchanged.",
+   "visibility": "poor",
+   "objects": []
+  },
+  {
+   "index": 4,
+   "t": 4.0,
+   "time": "23:30:04",
+   "caption": "The scene remains unchanged.",
+   "visibility": "poor",
+   "objects": []
+  },
+  {
+   "index": 5,
+   "t": 5.0,
+   "time": "23:30:05",
+   "caption": "A person and a dog enter the frame from the right.",
+   "visibility": "poor",
+   "objects": [
+    {
+     "ref": "P1",
+     "kind": "person",
+     "label": "person",
+     "details": "dark clothing",
+     "action": "walking",
+     "area": "sidewalk",
+     "box_2d": [
+      482,
+      545,
+      997,
+      645
+     ]
+    },
+    {
+     "ref": "A1",
+     "kind": "animal",
+     "label": "dog",
+     "details": "dark fur",
+     "action": "walking",
+     "area": "sidewalk",
+     "box_2d": [
+      745,
+      463,
+      892,
+      565
+     ]
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "t": 6.0,
+   "time": "23:30:06",
+   "caption": "The person and dog continue walking along the path.",
+   "visibility": "poor",
+   "objects": [
+    {
+     "ref": "P1",
+     "kind": "person",
+     "label": "person",
+     "details": "dark clothing",
+     "action": "walking",
+     "area": "sidewalk",
+     "box_2d": [
+      478,
+      428,
+      945,
+      515
+     ]
+    },
+    {
+     "ref": "A1",
+     "kind": "animal",
+     "label": "dog",
+     "details": "dark fur",
+     "action": "walking",
+     "area": "sidewalk",
+     "box_2d": [
+      670,
+      378,
+      812,
+      442
+     ]
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "t": 7.0,
+   "time": "23:30:07",
+   "caption": "The person and dog continue walking along the path.",
+   "visibility": "poor",
+   "objects": [
+    {
+     "ref": "P1",
+     "kind": "person",
+     "label": "person",
+     "details": "dark clothing",
+     "action": "walking",
+     "area": "sidewalk",
+     "box_2d": [
+      480,
+      358,
+      845,
+      435
+     ]
+    },
+    {
+     "ref": "A1",
+     "kind": "animal",
+     "label": "dog",
+     "details": "dark fur",
+     "action": "walking",
+     "area": "sidewalk",
+     "box_2d": [
+      630,
+      325,
+      745,
+      368
+     ]
+    }
+   ]
+  },
+  {
+   "index": 8,
+   "t": 7.5,
+   "time": "23:30:07",
+   "caption": "The person and dog continue walking along the path.",
+   "visibility": "poor",
+   "objects": [
+    {
+     "ref": "P1",
+     "kind": "person",
+     "label": "person",
+     "details": "dark clothing",
+     "action": "walking",
+     "area": "sidewalk",
+     "box_2d": [
+      480,
+      332,
+      835,
+      400
+     ]
+    },
+    {
+     "ref": "A1",
+     "kind": "animal",
+     "label": "dog",
+     "details": "dark fur",
+     "action": "walking",
+     "area": "sidewalk",
+     "box_2d": [
+      615,
+      310,
+      725,
+      342
+     ]
+    }
+   ]
+  },
+  {
+   "index": 9,
+   "t": 8.5,
+   "time": "23:30:08",
+   "caption": "The person and dog continue walking along the path.",
+   "visibility": "poor",
+   "objects": [
+    {
+     "ref": "P1",
+     "kind": "person",
+     "label": "person",
+     "details": "dark clothing",
+     "action": "walking",
+     "area": "sidewalk",
+     "box_2d": [
+      470,
+      285,
+      770,
+      348
+     ]
+    }
+   ]
+  },
+  {
+   "index": 10,
+   "t": 9.5,
+   "time": "23:30:09",
+   "caption": "The person continues walking along the path.",
+   "visibility": "poor",
+   "objects": [
+    {
+     "ref": "P1",
+     "kind": "person",
+     "label": "person",
+     "details": "dark clothing",
+     "action": "walking",
+     "area": "sidewalk",
+     "box_2d": [
+      465,
+      262,
+      720,
+      315
+     ]
+    }
+   ]
+  },
+  {
+   "index": 11,
+   "t": 10.5,
+   "time": "23:30:10",
+   "caption": "The person continues walking along the path.",
+   "visibility": "poor",
+   "objects": [
+    {
+     "ref": "P1",
+     "kind": "person",
+     "label": "person",
+     "details": "dark clothing",
+     "action": "walking",
+     "area": "sidewalk",
+     "box_2d": [
+      468,
+      242,
+      695,
+      292
+     ]
+    }
+   ]
+  },
+  {
+   "index": 12,
+   "t": 11.5,
+   "time": "23:30:11",
+   "caption": "The person continues walking along the path.",
+   "visibility": "poor",
+   "objects": [
+    {
+     "ref": "P1",
+     "kind": "person",
+     "label": "person",
+     "details": "dark clothing",
+     "action": "walking",
+     "area": "sidewalk",
+     "box_2d": [
+      468,
+      228,
+      680,
+      272
+     ]
+    }
+   ]
+  },
+  {
+   "index": 13,
+   "t": 12.5,
+   "time": "23:30:12",
+   "caption": "The person continues walking along the path.",
+   "visibility": "poor",
+   "objects": [
+    {
+     "ref": "P1",
+     "kind": "person",
+     "label": "person",
+     "details": "dark clothing",
+     "action": "walking",
+     "area": "sidewalk",
+     "box_2d": [
+      465,
+      218,
+      650,
+      260
+     ]
+    }
+   ]
+  },
+  {
+   "index": 14,
+   "t": 13.5,
+   "time": "23:30:13",
+   "caption": "The person continues walking along the path.",
+   "visibility": "poor",
+   "objects": [
+    {
+     "ref": "P1",
+     "kind": "person",
+     "label": "person",
+     "details": "dark clothing",
+     "action": "walking",
+     "area": "sidewalk",
+     "box_2d": [
+      462,
+      212,
+      635,
+      255
+     ]
+    }
+   ]
+  },
+  {
+   "index": 15,
+   "t": 14.5,
+   "time": "23:30:14",
+   "caption": "The person continues walking along the path.",
+   "visibility": "poor",
+   "objects": [
+    {
+     "ref": "P1",
+     "kind": "person",
+     "label": "person",
+     "details": "dark clothing",
+     "action": "walking",
+     "area": "sidewalk",
+     "box_2d": [
+      460,
+      208,
+      625,
+      245
+     ]
+    }
+   ]
+  }
+ ],
+ "dropped": [],
+ "frames_missed": 0,
+ "meta": {
+  "model": "gemini-3.1-flash-lite",
+  "latency_ms": 14370,
+  "cached": false,
+  "keyframes": 16,
+  "duration": 15.0,
+  "start_time": "23:30",
+  "in_tokens": 18468,
+  "out_tokens": 2039
+ }
+}

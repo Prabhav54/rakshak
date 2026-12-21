@@ -1,0 +1,8 @@
+[
+ {"id": "fire_drone", "label": "Fire, seen from a drone", "time": "14:00", "credit": "Pexels 11584957"},
+ {"id": "cctv_tape", "label": "Someone covers a camera", "time": "23:30", "credit": "Pexels 6258198"},
+ {"id": "fence_climb", "label": "Climbing a fence", "time": "23:30", "credit": "Pexels 6002535"},
+ {"id": "car_door", "label": "Trying a car door", "time": "23:30", "credit": "Pexels 8104041"},
+ {"id": "night_walk", "label": "Dog walk at night (should stay quiet)", "time": "23:30", "credit": "Pexels 9897055"},
+ {"id": "warehouse", "label": "Warehouse loading (daytime work)", "time": "14:00", "credit": "Pexels, Michael Rocha Mendez"}
+]
