@@ -1,12 +1,12 @@
 {
- "summary": "A person climbs over a metal fence onto a restricted area.",
- "setting": "public_street",
+ "summary": "A person is seen climbing over a metal fence into a parking area.",
+ "setting": "commercial",
  "level": "CRITICAL",
  "alerts": [
   {
    "type": "forced_entry",
    "severity": "CRITICAL",
-   "message": "Man (wearing dark jacket and white shirt) climbing at the fence",
+   "message": "Person (wearing a dark jacket and light shirt) climbing at the fence",
    "frames": [
     0,
     1,
@@ -28,7 +28,7 @@
     "P1"
    ],
    "source": "rule+model",
-   "reasoning": "The video captures an individual actively climbing over a perimeter fence during quiet hours.",
+   "reasoning": "The individual is seen climbing over a secure fence to enter the parking area.",
    "recommendation": "Siren and spotlight, call the police, keep the drone on the person.",
    "confidence": 1.0,
    "id": "U-01",
@@ -41,8 +41,8 @@
   {
    "ref": "P1",
    "kind": "person",
-   "label": "man",
-   "name": "Man (wearing dark jacket and white shirt)",
+   "label": "person",
+   "name": "Person (wearing a dark jacket and light shirt)",
    "first": 0,
    "last": 14,
    "areas": [
@@ -60,13 +60,13 @@
    "frame": 0,
    "time": "23:30:00",
    "ref": "P1",
-   "text": "Man (wearing dark jacket and white shirt) spotted at fence, 23:30."
+   "text": "Person (wearing a dark jacket and light shirt) spotted at fence, 23:30."
   },
   {
    "frame": 1,
    "time": "23:30:01",
    "ref": "P1",
-   "text": "Man (wearing dark jacket and white shirt) climbing at fence, 23:30."
+   "text": "Person (wearing a dark jacket and light shirt) climbing at fence, 23:30."
   }
  ],
  "frames": [
@@ -74,21 +74,21 @@
    "index": 0,
    "t": 0.0,
    "time": "23:30:00",
-   "caption": "A person is standing behind a black metal fence near parked cars.",
+   "caption": "A person is standing behind a metal fence in a parking area.",
    "visibility": "good",
    "objects": [
     {
      "ref": "P1",
      "kind": "person",
-     "label": "man",
-     "details": "wearing dark jacket and white shirt",
+     "label": "person",
+     "details": "wearing a dark jacket and light shirt",
      "action": "standing",
      "area": "fence",
      "box_2d": [
-      542,
-      467,
-      668,
-      706
+      543,
+      465,
+      667,
+      707
      ]
     }
    ]
@@ -97,21 +97,21 @@
    "index": 1,
    "t": 1.0,
    "time": "23:30:01",
-   "caption": "The person starts climbing up the metal fence.",
+   "caption": "The person is climbing up the metal fence.",
    "visibility": "good",
    "objects": [
     {
      "ref": "P1",
      "kind": "person",
-     "label": "man",
-     "details": "wearing dark jacket and white shirt",
+     "label": "person",
+     "details": "wearing a dark jacket and light shirt",
      "action": "climbing",
      "area": "fence",
      "box_2d": [
-      334,
-      480,
-      663,
-      824
+      335,
+      479,
+      665,
+      817
      ]
     }
    ]
@@ -120,21 +120,21 @@
    "index": 2,
    "t": 1.5,
    "time": "23:30:01",
-   "caption": "The person continues climbing over the fence.",
+   "caption": "The person is climbing over the fence.",
    "visibility": "good",
    "objects": [
     {
      "ref": "P1",
      "kind": "person",
-     "label": "man",
-     "details": "wearing dark jacket and white shirt",
+     "label": "person",
+     "details": "wearing a dark jacket and light shirt",
      "action": "climbing",
      "area": "fence",
      "box_2d": [
-      194,
-      400,
-      664,
-      889
+      195,
+      435,
+      665,
+      885
      ]
     }
    ]
@@ -143,21 +143,21 @@
    "index": 3,
    "t": 2.5,
    "time": "23:30:02",
-   "caption": "The person is positioned on top of the fence rails.",
+   "caption": "The person is continuing to climb over the fence.",
    "visibility": "good",
    "objects": [
     {
      "ref": "P1",
      "kind": "person",
-     "label": "man",
-     "details": "wearing dark jacket and white shirt",
+     "label": "person",
+     "details": "wearing a dark jacket and light shirt",
      "action": "climbing",
      "area": "fence",
      "box_2d": [
       245,
-      442,
-      708,
-      718
+      455,
+      665,
+      715
      ]
     }
    ]
@@ -166,21 +166,21 @@
    "index": 4,
    "t": 3.5,
    "time": "23:30:03",
-   "caption": "The person shifts position while climbing the fence.",
+   "caption": "The person is moving their leg over the fence.",
    "visibility": "good",
    "objects": [
     {
      "ref": "P1",
      "kind": "person",
-     "label": "man",
-     "details": "wearing dark jacket and white shirt",
+     "label": "person",
+     "details": "wearing a dark jacket and light shirt",
      "action": "climbing",
      "area": "fence",
      "box_2d": [
-      252,
-      335,
-      755,
-      871
+      255,
+      315,
+      665,
+      865
      ]
     }
    ]
@@ -189,21 +189,21 @@
    "index": 5,
    "t": 4.0,
    "time": "23:30:04",
-   "caption": "The person continues moving along the fence structure.",
+   "caption": "The person is moving across the top of the fence.",
    "visibility": "good",
    "objects": [
     {
      "ref": "P1",
      "kind": "person",
-     "label": "man",
-     "details": "wearing dark jacket and white shirt",
+     "label": "person",
+     "details": "wearing a dark jacket and light shirt",
      "action": "climbing",
      "area": "fence",
      "box_2d": [
-      270,
-      421,
-      804,
-      1000
+      275,
+      425,
+      665,
+      985
      ]
     }
    ]
@@ -212,21 +212,21 @@
    "index": 6,
    "t": 5.0,
    "time": "23:30:05",
-   "caption": "The person moves along the top of the fence.",
+   "caption": "The person is moving along the top of the fence.",
    "visibility": "good",
    "objects": [
     {
      "ref": "P1",
      "kind": "person",
-     "label": "man",
-     "details": "wearing dark jacket and white shirt",
+     "label": "person",
+     "details": "wearing a dark jacket and light shirt",
      "action": "climbing",
      "area": "fence",
      "box_2d": [
-      287,
-      580,
-      831,
-      994
+      285,
+      585,
+      665,
+      935
      ]
     }
    ]
@@ -235,21 +235,21 @@
    "index": 7,
    "t": 6.0,
    "time": "23:30:06",
-   "caption": "The person is positioned near the right side of the fence.",
+   "caption": "The person is moving along the top of the fence.",
    "visibility": "good",
    "objects": [
     {
      "ref": "P1",
      "kind": "person",
-     "label": "man",
-     "details": "wearing dark jacket and white shirt",
+     "label": "person",
+     "details": "wearing a dark jacket and light shirt",
      "action": "climbing",
      "area": "fence",
      "box_2d": [
-      290,
-      622,
-      832,
-      978
+      285,
+      625,
+      665,
+      935
      ]
     }
    ]
@@ -258,21 +258,21 @@
    "index": 8,
    "t": 6.5,
    "time": "23:30:06",
-   "caption": "The person moves along the fence line.",
+   "caption": "The person is moving along the top of the fence.",
    "visibility": "good",
    "objects": [
     {
      "ref": "P1",
      "kind": "person",
-     "label": "man",
-     "details": "wearing dark jacket and white shirt",
+     "label": "person",
+     "details": "wearing a dark jacket and light shirt",
      "action": "climbing",
      "area": "fence",
      "box_2d": [
-      278,
-      309,
-      786,
-      971
+      275,
+      305,
+      665,
+      975
      ]
     }
    ]
@@ -281,21 +281,21 @@
    "index": 9,
    "t": 7.5,
    "time": "23:30:07",
-   "caption": "The person shifts position while staying on the fence.",
+   "caption": "The person is moving along the top of the fence.",
    "visibility": "good",
    "objects": [
     {
      "ref": "P1",
      "kind": "person",
-     "label": "man",
-     "details": "wearing dark jacket and white shirt",
+     "label": "person",
+     "details": "wearing a dark jacket and light shirt",
      "action": "climbing",
      "area": "fence",
      "box_2d": [
-      267,
-      369,
-      792,
-      1000
+      275,
+      375,
+      665,
+      995
      ]
     }
    ]
@@ -304,21 +304,21 @@
    "index": 10,
    "t": 8.5,
    "time": "23:30:08",
-   "caption": "The person is standing on the fence structure.",
+   "caption": "The person is moving along the top of the fence.",
    "visibility": "good",
    "objects": [
     {
      "ref": "P1",
      "kind": "person",
-     "label": "man",
-     "details": "wearing dark jacket and white shirt",
+     "label": "person",
+     "details": "wearing a dark jacket and light shirt",
      "action": "climbing",
      "area": "fence",
      "box_2d": [
-      243,
-      608,
-      887,
-      1000
+      245,
+      615,
+      665,
+      995
      ]
     }
    ]
@@ -327,21 +327,21 @@
    "index": 11,
    "t": 9.0,
    "time": "23:30:09",
-   "caption": "The person holds onto the fence rails.",
+   "caption": "The person is moving along the top of the fence.",
    "visibility": "good",
    "objects": [
     {
      "ref": "P1",
      "kind": "person",
-     "label": "man",
-     "details": "wearing dark jacket and white shirt",
+     "label": "person",
+     "details": "wearing a dark jacket and light shirt",
      "action": "climbing",
      "area": "fence",
      "box_2d": [
-      249,
-      520,
-      891,
-      922
+      255,
+      525,
+      665,
+      905
      ]
     }
    ]
@@ -350,21 +350,21 @@
    "index": 12,
    "t": 10.0,
    "time": "23:30:10",
-   "caption": "The person stands on the fence near parked vehicles.",
+   "caption": "The person is moving along the top of the fence.",
    "visibility": "good",
    "objects": [
     {
      "ref": "P1",
      "kind": "person",
-     "label": "man",
-     "details": "wearing dark jacket and white shirt",
+     "label": "person",
+     "details": "wearing a dark jacket and light shirt",
      "action": "climbing",
      "area": "fence",
      "box_2d": [
-      287,
-      199,
-      936,
-      1000
+      295,
+      205,
+      665,
+      995
      ]
     }
    ]
@@ -373,21 +373,21 @@
    "index": 13,
    "t": 11.0,
    "time": "23:30:11",
-   "caption": "The person moves along the fence towards the left.",
+   "caption": "The person is moving along the top of the fence.",
    "visibility": "good",
    "objects": [
     {
      "ref": "P1",
      "kind": "person",
-     "label": "man",
-     "details": "wearing dark jacket and white shirt",
+     "label": "person",
+     "details": "wearing a dark jacket and light shirt",
      "action": "climbing",
      "area": "fence",
      "box_2d": [
-      386,
+      395,
       0,
-      890,
-      483
+      665,
+      485
      ]
     }
    ]
@@ -396,21 +396,21 @@
    "index": 14,
    "t": 11.5,
    "time": "23:30:11",
-   "caption": "The person descends from the fence.",
+   "caption": "The person is moving along the top of the fence.",
    "visibility": "good",
    "objects": [
     {
      "ref": "P1",
      "kind": "person",
-     "label": "man",
-     "details": "wearing dark jacket and white shirt",
+     "label": "person",
+     "details": "wearing a dark jacket and light shirt",
      "action": "climbing",
      "area": "fence",
      "box_2d": [
-      447,
+      455,
       0,
-      770,
-      269
+      665,
+      255
      ]
     }
    ]
@@ -419,21 +419,397 @@
    "index": 15,
    "t": 12.5,
    "time": "23:30:12",
-   "caption": "The person has fully descended from the fence and is no longer visible in the frame.",
+   "caption": "The person has moved off the fence.",
    "visibility": "good",
    "objects": []
   }
  ],
  "dropped": [],
  "frames_missed": 0,
+ "state": {
+  "reading": {
+   "setting": "commercial",
+   "summary": "A person is seen climbing over a metal fence into a parking area.",
+   "frames": [
+    {
+     "index": 0,
+     "caption": "A person is standing behind a metal fence in a parking area.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "P1",
+       "kind": "person",
+       "label": "person",
+       "details": "wearing a dark jacket and light shirt",
+       "action": "standing",
+       "area": "fence",
+       "box_2d": [
+        543,
+        465,
+        667,
+        707
+       ]
+      }
+     ]
+    },
+    {
+     "index": 1,
+     "caption": "The person is climbing up the metal fence.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "P1",
+       "kind": "person",
+       "label": "person",
+       "details": "wearing a dark jacket and light shirt",
+       "action": "climbing",
+       "area": "fence",
+       "box_2d": [
+        335,
+        479,
+        665,
+        817
+       ]
+      }
+     ]
+    },
+    {
+     "index": 2,
+     "caption": "The person is climbing over the fence.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "P1",
+       "kind": "person",
+       "label": "person",
+       "details": "wearing a dark jacket and light shirt",
+       "action": "climbing",
+       "area": "fence",
+       "box_2d": [
+        195,
+        435,
+        665,
+        885
+       ]
+      }
+     ]
+    },
+    {
+     "index": 3,
+     "caption": "The person is continuing to climb over the fence.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "P1",
+       "kind": "person",
+       "label": "person",
+       "details": "wearing a dark jacket and light shirt",
+       "action": "climbing",
+       "area": "fence",
+       "box_2d": [
+        245,
+        455,
+        665,
+        715
+       ]
+      }
+     ]
+    },
+    {
+     "index": 4,
+     "caption": "The person is moving their leg over the fence.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "P1",
+       "kind": "person",
+       "label": "person",
+       "details": "wearing a dark jacket and light shirt",
+       "action": "climbing",
+       "area": "fence",
+       "box_2d": [
+        255,
+        315,
+        665,
+        865
+       ]
+      }
+     ]
+    },
+    {
+     "index": 5,
+     "caption": "The person is moving across the top of the fence.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "P1",
+       "kind": "person",
+       "label": "person",
+       "details": "wearing a dark jacket and light shirt",
+       "action": "climbing",
+       "area": "fence",
+       "box_2d": [
+        275,
+        425,
+        665,
+        985
+       ]
+      }
+     ]
+    },
+    {
+     "index": 6,
+     "caption": "The person is moving along the top of the fence.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "P1",
+       "kind": "person",
+       "label": "person",
+       "details": "wearing a dark jacket and light shirt",
+       "action": "climbing",
+       "area": "fence",
+       "box_2d": [
+        285,
+        585,
+        665,
+        935
+       ]
+      }
+     ]
+    },
+    {
+     "index": 7,
+     "caption": "The person is moving along the top of the fence.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "P1",
+       "kind": "person",
+       "label": "person",
+       "details": "wearing a dark jacket and light shirt",
+       "action": "climbing",
+       "area": "fence",
+       "box_2d": [
+        285,
+        625,
+        665,
+        935
+       ]
+      }
+     ]
+    },
+    {
+     "index": 8,
+     "caption": "The person is moving along the top of the fence.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "P1",
+       "kind": "person",
+       "label": "person",
+       "details": "wearing a dark jacket and light shirt",
+       "action": "climbing",
+       "area": "fence",
+       "box_2d": [
+        275,
+        305,
+        665,
+        975
+       ]
+      }
+     ]
+    },
+    {
+     "index": 9,
+     "caption": "The person is moving along the top of the fence.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "P1",
+       "kind": "person",
+       "label": "person",
+       "details": "wearing a dark jacket and light shirt",
+       "action": "climbing",
+       "area": "fence",
+       "box_2d": [
+        275,
+        375,
+        665,
+        995
+       ]
+      }
+     ]
+    },
+    {
+     "index": 10,
+     "caption": "The person is moving along the top of the fence.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "P1",
+       "kind": "person",
+       "label": "person",
+       "details": "wearing a dark jacket and light shirt",
+       "action": "climbing",
+       "area": "fence",
+       "box_2d": [
+        245,
+        615,
+        665,
+        995
+       ]
+      }
+     ]
+    },
+    {
+     "index": 11,
+     "caption": "The person is moving along the top of the fence.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "P1",
+       "kind": "person",
+       "label": "person",
+       "details": "wearing a dark jacket and light shirt",
+       "action": "climbing",
+       "area": "fence",
+       "box_2d": [
+        255,
+        525,
+        665,
+        905
+       ]
+      }
+     ]
+    },
+    {
+     "index": 12,
+     "caption": "The person is moving along the top of the fence.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "P1",
+       "kind": "person",
+       "label": "person",
+       "details": "wearing a dark jacket and light shirt",
+       "action": "climbing",
+       "area": "fence",
+       "box_2d": [
+        295,
+        205,
+        665,
+        995
+       ]
+      }
+     ]
+    },
+    {
+     "index": 13,
+     "caption": "The person is moving along the top of the fence.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "P1",
+       "kind": "person",
+       "label": "person",
+       "details": "wearing a dark jacket and light shirt",
+       "action": "climbing",
+       "area": "fence",
+       "box_2d": [
+        395,
+        0,
+        665,
+        485
+       ]
+      }
+     ]
+    },
+    {
+     "index": 14,
+     "caption": "The person is moving along the top of the fence.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "P1",
+       "kind": "person",
+       "label": "person",
+       "details": "wearing a dark jacket and light shirt",
+       "action": "climbing",
+       "area": "fence",
+       "box_2d": [
+        455,
+        0,
+        665,
+        255
+       ]
+      }
+     ]
+    },
+    {
+     "index": 15,
+     "caption": "The person has moved off the fence.",
+     "visibility": "good",
+     "objects": []
+    }
+   ],
+   "incidents": [
+    {
+     "type": "trespass",
+     "severity": "WARNING",
+     "message": "A person is climbing over the fence into the property.",
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+     ],
+     "confidence": 1.0,
+     "reasoning": "The individual is seen climbing over a secure fence to enter the parking area.",
+     "recommendation": "Review security footage to identify the individual and check for any unauthorized activity."
+    }
+   ]
+  },
+  "times": [
+   0.0,
+   1.0,
+   1.5,
+   2.5,
+   3.5,
+   4.0,
+   5.0,
+   6.0,
+   6.5,
+   7.5,
+   8.5,
+   9.0,
+   10.0,
+   11.0,
+   11.5,
+   12.5
+  ]
+ },
  "meta": {
-  "model": "gemini-3.5-flash-lite",
-  "latency_ms": 7871,
-  "cached": false,
+  "model": "gemini-3.1-flash-lite",
+  "latency_ms": 0,
+  "cached": true,
   "keyframes": 16,
+  "batch": 16,
   "duration": 13.0,
   "start_time": "23:30",
-  "in_tokens": 18467,
-  "out_tokens": 2310
+  "analysed_to": 12.5,
+  "in_tokens": null,
+  "out_tokens": null
  }
 }

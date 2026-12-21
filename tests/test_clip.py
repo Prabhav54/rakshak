@@ -67,3 +67,44 @@ def test_model_theft_joins_the_rule_alert_for_the_same_moment():
     out = assemble(reading([obj(action="tampering", area="street")], incidents=[inc(type="theft")]), [0.0], "14:00")
     assert [(a["type"], a["source"]) for a in out["alerts"]] == [("forced_entry", "rule+model")]
     assert out["alerts"][0]["message"] == "Person tampering with something on the street"
+
+
+def test_camera_tampering_is_vandalism():
+    r = reading([obj(action="tampering", area="sidewalk")])
+    r.frames[0].caption = "A masked person tapes over the security camera."
+    out = assemble(r, [0.0], "23:30")
+    assert ("vandalism", "CRITICAL") in kinds(out)
+
+
+def test_same_model_incident_from_two_batches_is_one_alert():
+    out = assemble(reading([obj()], [obj()], incidents=[inc(frames=[0]), inc(frames=[1])]), [0.0, 2.0], "14:00")
+    assert len(out["alerts"]) == 1 and out["alerts"][0]["frames"] == [0, 1]
+
+
+def test_streaming_batches_carry_memory(monkeypatch):
+    """Two batches: the second sees the first one's things and continues the frame numbering."""
+    from backend.video import clip
+    seen = {}
+
+    class Fake:
+        def complete_frames(self, job, prompt, schema, images, labels, chain):
+            seen.setdefault("prompts", []).append(prompt)
+            seen.setdefault("labels", []).append(labels)
+            i = int(labels[0].split()[1])
+            frames = [{"index": i + k, "caption": "c", "objects": [obj()]} for k in range(len(images))]
+            return ClipReading(summary=f"after {i}", frames=frames, incidents=[]), "fake", {}
+
+    monkeypatch.setattr(clip, "get_llm", lambda: Fake())
+    one = clip.analyse([(0.0, b"a"), (5.0, b"b")], 30, "00:00")
+    two = clip.analyse([(25.0, b"c")], 30, "00:00", prior=one["state"])
+    assert seen["labels"][1] == ["Frame 2 at 25.0s:"]
+    assert "P1 person" in seen["prompts"][1] and "start of the clip" in seen["prompts"][0]
+    assert len(two["frames"]) == 3 and two["summary"] == "after 2"
+    # the person stayed 25 s across the two batches: loitering needs memory of the first batch
+    assert ("loitering", "CRITICAL") in kinds(two)
+
+
+def test_climber_at_night_gets_one_alert_not_two():
+    out = assemble(reading([obj(action="climbing", area="fence")], [obj(area="sidewalk")]), [0.0, 2.0], "23:30")
+    assert kinds(out) == {("forced_entry", "CRITICAL")}
+    assert out["logs"][0]["text"].startswith("Person climbing at fence")

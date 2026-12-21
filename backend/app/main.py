@@ -248,6 +248,7 @@ class ClipBody(BaseModel):
     duration: float
     start_time: str = "23:30"
     place: str = ""
+    prior: dict | None = None  # the `state` from the previous batch of the same clip
 
 
 @app.post("/api/clip/analyse")
@@ -259,6 +260,10 @@ def clip_analyse(body: ClipBody, request: Request):
     from backend.video import clip
     if not 1 <= len(body.frames) <= clip.MAX_FRAMES:
         raise HTTPException(400, f"Send 1 to {clip.MAX_FRAMES} keyframes.")
+    if body.prior is not None:
+        times = body.prior.get("times")
+        if not isinstance(times, list) or len(times) + len(body.frames) > 40 or len(json.dumps(body.prior)) > 150_000:
+            raise HTTPException(400, "The earlier part of the clip is too long; analyse a shorter clip.")
     if not re.fullmatch(r"([01]\d|2[0-3]):[0-5]\d", body.start_time):
         raise HTTPException(400, "start_time must be HH:MM.")
     try:
@@ -270,7 +275,7 @@ def clip_analyse(body: ClipBody, request: Request):
     guard_live(request)
     spend()
     try:
-        return clip.analyse(sorted(frames), body.duration, body.start_time, body.place[:80])
+        return clip.analyse(sorted(frames), body.duration, body.start_time, body.place[:80], body.prior)
     except (LLMUnavailable, ValueError):
         raise HTTPException(503, "Every vision model is busy right now. Wait a minute and press Analyse again.")
 

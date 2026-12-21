@@ -74,6 +74,7 @@ PLAYBOOK = {
     "weapon": ("CRITICAL", "Do not approach. Call the police and keep the drone on the person from a distance."),
     "forced_entry": ("CRITICAL", "Siren and spotlight, call the police, keep the drone on the person."),
     "fight": ("CRITICAL", "Call the police, keep recording, do not send anyone in alone."),
+    "vandalism": ("CRITICAL", "Check the other cameras still see the area, notify the owner and the guard, keep the drone on the person."),
     "person_down": ("CRITICAL", "Call emergency medical help and send someone to check on them now."),
     "night_person": ("WARNING", "Hold the drone over them with the spotlight on; watch for loitering or entry attempts."),
     "loitering": ("CRITICAL", "Play the audio warning, notify the owner and the guard, keep the drone on the person."),
@@ -125,7 +126,9 @@ def rule_alerts(reading: ClipReading, times: list[float], start: int) -> list[di
                 fire("weapon", None, fr.index, f"Possible {item} visible {where}")
             if o.kind != "person":
                 continue
-            if o.action in ("tampering", "climbing"):
+            if o.action == "tampering" and "camera" in f"{what} {fr.caption}".lower():
+                fire("vandalism", o.ref, fr.index, f"{name} covering or damaging a camera {where}")
+            elif o.action in ("tampering", "climbing"):
                 verb = "climbing" if o.action == "climbing" else "tampering with something"
                 fire("forced_entry", o.ref, fr.index, f"{name} {verb} {where}")
             elif o.action == "lying_down":
@@ -149,7 +152,14 @@ def rule_alerts(reading: ClipReading, times: list[float], start: int) -> list[di
             else:
                 fire("night_person", None, frames[0], f"{label} {where} at night")
                 found[("night_person", None)]["refs"].append(ref)
+        # Someone who already has a more serious alert (climbing, a weapon...) is not also "a person at night".
         night = found.get(("night_person", None))
+        covered = {r for (t, r), a in found.items() if r and t not in ("night_person", "loitering")}
+        if night:
+            night["refs"] = [r for r in night["refs"] if r not in covered]
+            if not night["refs"]:
+                del found[("night_person", None)]
+                night = None
         if night and len(night["refs"]) > 1:
             night["message"] = f"{len(night['refs'])} people on the property at night"
     return list(found.values())
@@ -163,6 +173,7 @@ def merge(alerts: list[dict], incidents: list[ClipIncident], n_frames: int, read
     """Add the model's incidents. Returns (alerts, what was dropped and why)."""
     dropped = []
     related = {"trespass": {"night_person", "loitering", "forced_entry"}, "theft": set(), "vandalism": {"forced_entry"},
+               "forced_entry": {"vandalism"},
                "suspicious_behaviour": {"night_person", "loitering"}}
     for inc in incidents:
         frames = sorted({f for f in inc.frames if 0 <= f < n_frames})
@@ -181,9 +192,11 @@ def merge(alerts: list[dict], incidents: list[ClipIncident], n_frames: int, read
         hits = [a for a in alerts if a["source"] != "model" and (
                 (a["type"] in same and (not a["refs"] or set(a["frames"]) & set(frames)))
                 or (a["type"] in SECURITY and inc.type in SECURITY and set(a["frames"]) & set(frames)))]
+        # A later batch often reports the same incident again: extend the earlier one.
+        hits = hits or [a for a in alerts if a["source"] == "model" and a["type"] == inc.type]
         if hits:
             target = max(hits, key=lambda a: SEVERITY_RANK[a["severity"]])
-            target["source"] = "rule+model"
+            target["source"] = "model" if target["source"] == "model" else "rule+model"
             target["reasoning"] = inc.reasoning
             if SEVERITY_RANK[severity] > SEVERITY_RANK[target["severity"]]:
                 target["severity"] = severity
@@ -208,8 +221,9 @@ def entities_and_logs(reading: ClipReading, times: list[float], start: int) -> t
             if e is None:
                 e = ents[o.ref] = {"ref": o.ref, "kind": o.kind, "label": o.label, "name": name,
                                    "first": fr.index, "last": fr.index, "areas": [o.area], "actions": [o.action]}
+                doing = o.action.replace("_", " ") if o.action not in ("unknown", "standing", "parked") else "spotted"
                 logs.append({"frame": fr.index, "time": hhmmss(sec), "ref": o.ref,
-                             "text": f"{name} spotted at {where}, {hhmm(sec)}."})
+                             "text": f"{name} {doing} at {where}, {hhmm(sec)}."})
                 continue
             e["last"] = fr.index
             if o.area not in e["areas"]:
@@ -246,20 +260,51 @@ def assemble(reading: ClipReading, times: list[float], start_time: str) -> dict:
             "frames_missed": n - len(frames)}
 
 
-def analyse(frames: list[tuple[float, bytes]], duration: float, start_time: str, place: str = "") -> dict:
-    from google.genai import types
-    times = [round(t, 2) for t, _ in frames]
+def context_text(prior: ClipReading, times: list[float]) -> str:
+    """What the agent already knows from earlier batches of this clip, in a few lines."""
+    if not prior.frames:
+        return "This is the start of the clip."
+    seen: dict[str, str] = {}
+    for fr in prior.frames:
+        for o in fr.objects:
+            seen[o.ref] = f"{o.ref} {o.kind} {o.label} ({o.details or 'no details'}), last {o.action} at {o.area} " \
+                          f"in frame {fr.index}"
+    recent = "\n".join(f"- frame {f.index} ({times[f.index]:.1f}s): {f.caption}" for f in prior.frames[-4:])
+    raised = "\n".join(f"- {i.type} {i.severity}: {i.message} (frames {i.frames})" for i in prior.incidents) or "- none"
+    return (f"Earlier frames 0-{prior.frames[-1].index} of this clip were already analysed.\n"
+            f"Summary so far: {prior.summary}\nThings already tracked (reuse these refs when it is the same thing):\n"
+            + "\n".join(f"- {v}" for v in seen.values()) + f"\nLast captions:\n{recent}\n"
+            f"Incidents already raised (do not repeat them unless this batch adds evidence):\n{raised}")
+
+
+def analyse(frames: list[tuple[float, bytes]], duration: float, start_time: str, place: str = "",
+            prior: dict | None = None) -> dict:
+    """Analyse one batch of keyframes. `prior` is the `state` returned for the earlier batches of the same
+    clip (the server keeps nothing), so a clip can be streamed batch by batch while it plays."""
+    prior_reading = ClipReading.model_validate(prior["reading"]) if prior else ClipReading(summary="", frames=[], incidents=[])
+    prior_times = list(prior["times"]) if prior else []
+    base = len(prior_times)
+    times = prior_times + [round(t, 2) for t, _ in frames]
     start = to_sec(start_time)
     night = in_window(start, *(load_site()["quiet_hours"][k] for k in ("from", "to")))
     prompt = (PROMPT.read_text(encoding="utf-8").replace("{n}", str(len(frames))).replace("{clock}", start_time)
               .replace("{light}", "quiet hours, nobody is expected" if night else "normal daytime hours")
-              .replace("{place}", f"at: {json.dumps(place)}." if place else "at an unknown place."))
-    labels = [f"Frame {i} at {t:.1f}s:" for i, t in enumerate(times)]
-    reading, model, meta = get_llm().complete_frames(
+              .replace("{place}", f"at: {json.dumps(place)}." if place else "at an unknown place.")
+              .replace("{context}", context_text(prior_reading, times)))
+    labels = [f"Frame {base + i} at {t:.1f}s:" for i, t in enumerate(times[base:])]
+    batch, model, meta = get_llm().complete_frames(
         "clip", prompt, ClipReading, [b for _, b in frames], labels, chain="vision")
-    out = assemble(reading, times, start_time)
+    new_frames = [f for f in batch.frames if base <= f.index < len(times)]
+    reading = ClipReading(setting=batch.setting if base == 0 or batch.setting != "other" else prior_reading.setting,
+                          summary=batch.summary or prior_reading.summary,
+                          frames=prior_reading.frames + new_frames,
+                          incidents=prior_reading.incidents + batch.incidents)
+    state = {"reading": reading.model_dump(), "times": times}
+    out = assemble(reading.model_copy(deep=True), times, start_time)
+    out["state"] = state
     out["meta"] = {"model": model, "latency_ms": meta.get("latency_ms", 0), "cached": bool(meta.get("cached")),
-                   "keyframes": len(frames), "duration": round(duration, 1), "start_time": start_time,
+                   "keyframes": len(times), "batch": len(frames), "duration": round(duration, 1),
+                   "start_time": start_time, "analysed_to": times[-1] if times else 0,
                    "in_tokens": meta.get("in_tokens"), "out_tokens": meta.get("out_tokens")}
     return out
 

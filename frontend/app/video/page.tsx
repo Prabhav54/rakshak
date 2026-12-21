@@ -103,6 +103,21 @@ function Clip({ v, onSwitch }: { v: VideoData; onSwitch: (n: string) => void }) 
   }, [idx, v, frame.frame_id]);
 
   const described = v.frames.filter((f) => f.sent_to_vlm);
+  // When each alert was raised in the clip, so playback can reveal it like a live feed.
+  const alertAt = Object.fromEntries((v.alerts || []).map((a) => [a.alert_id,
+    Math.min(...a.evidence_frame_ids.map((id) => v.frames.find((f) => f.frame_id === id)?.t ?? Infinity))]));
+  const [toasts, setToasts] = useState<string[]>([]);
+  const lastT = useRef(0);
+  useEffect(() => {
+    const prev = lastT.current;
+    lastT.current = t;
+    if (t < prev || t - prev > 2) return; // a jump, not playback
+    const hit = Object.entries(alertAt).filter(([, at]) => at > prev && at <= t).map(([id]) => id);
+    if (hit.length) {
+      setToasts((x) => [...hit, ...x].slice(0, 3));
+      hit.forEach((id) => setTimeout(() => setToasts((x) => x.filter((y) => y !== id)), 6000));
+    }
+  }, [t, alertAt]);
   const ex = v.experiment;
 
   return (
@@ -160,14 +175,18 @@ function Clip({ v, onSwitch }: { v: VideoData; onSwitch: (n: string) => void }) 
         <aside className="space-y-4">
           {!!v.alerts?.length && (
             <section className="card p-4">
-              <div className="eyebrow">Alerts</div>
+              <div className="flex items-center justify-between">
+                <div className="eyebrow">Alerts</div>
+                <span className="mono text-[10px] text-muted">{v.alerts.filter((a) => alertAt[a.alert_id] <= t).length} of {v.alerts.length} raised so far</span>
+              </div>
               <ul className="mt-2 space-y-3">
                 {v.alerts.map((a) => (
-                  <li key={a.alert_id}>
+                  <li key={a.alert_id} className={alertAt[a.alert_id] <= t ? "" : "opacity-40"}>
                     <button className="text-left" onClick={() => seekFrame(a.evidence_frame_ids[0])}>
                       <SeverityBadge s={a.severity} /> <span className="text-sm">{a.message}</span>
                     </button>
                     <p className="mt-1 text-xs text-text-2">{a.recommendation}</p>
+                    {alertAt[a.alert_id] > t && <p className="mono mt-0.5 text-[10px] text-muted">raised at {alertAt[a.alert_id].toFixed(1)}s, press play</p>}
                   </li>
                 ))}
               </ul>
@@ -233,6 +252,18 @@ function Clip({ v, onSwitch }: { v: VideoData; onSwitch: (n: string) => void }) 
       )}
 
       <p className="mono mt-6 text-[11px] text-muted">Source: {v.source}</p>
+      <div className="fixed right-4 bottom-4 z-40 w-80 space-y-2" aria-live="assertive">
+        {toasts.map((id) => {
+          const a = v.alerts?.find((x) => x.alert_id === id);
+          return a ? (
+            <div key={id} className={`toast card border-l-4 p-3 shadow-xl ${a.severity === "WARNING" ? "border-l-warn" : "border-l-critical"}`}>
+              <SeverityBadge s={a.severity} />
+              <p className="mt-2 text-sm">{a.message}</p>
+              <p className="mt-1 text-xs text-muted">→ {a.recommendation}</p>
+            </div>
+          ) : null;
+        })}
+      </div>
     </div>
   );
 }

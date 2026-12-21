@@ -38,12 +38,15 @@ extra calls a day."**
 **"The agent is a plain tool-calling loop. Every frame it cites is checked against the index, and anything it
 made up is removed before you see the answer."**
 
-## 2:35 Try it live (35 s) · Try it
-- On Day 1, click "Hoodie returns at night · 02:14".
+## 2:35 Analyse your own video, live (35 s) · Analyse your video
+- Click the sample "Someone covers a camera · 23:30", then Analyse. Let the clip play.
 
-**"Here I add new frames on top of the day's memory. The hooded person from the midnight incident comes back.
-RAKSHAK recognises them, raises a CRITICAL alert and files it under the first incident instead of opening a new
-one."**
+**"Any video works here, including one you upload. It plays like the drone's live feed. My browser picks the
+keyframes where the picture changes and sends them in small batches. Each batch is analysed with what the agent
+already knows from the earlier ones, so the same person keeps the same ID. The alert pops up while the clip is
+still playing: a person covering the camera, CRITICAL, with what to do, and how many seconds after the event it
+was raised. Then I can ask 'should I worry?' about this video."**
+- Optional: run "Dog walk at night" to show that ordinary activity stays quiet.
 
 ## 3:10 Real video (30 s) · Real video, warehouse clip
 - Play the clip.

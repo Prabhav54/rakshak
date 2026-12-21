@@ -3,28 +3,34 @@
 import { useEffect, useRef, useState } from "react";
 import { PageTitle, SeverityBadge, SourceBadge } from "@/components/ui";
 import { live } from "@/lib/api";
-import { extractKeyframes, type Keyframe } from "@/lib/keyframes";
+import { openVideo, streamKeyframes, type Keyframe } from "@/lib/keyframes";
 import type { Severity } from "@/lib/types";
 
 interface Obj { ref: string; kind: string; label: string; details: string; action: string; area: string; box_2d: number[] }
 interface Frame { index: number; t: number; time: string; caption: string; visibility: string; objects: Obj[] }
 interface ClipAlert {
   id: string; type: string; severity: Severity; message: string; recommendation: string; reasoning: string;
-  source: "rule" | "model" | "rule+model"; frames: number[]; frame: number; t: number; time: string; confidence: number;
+  source: "rule" | "model" | "rule+model"; frames: number[]; refs?: string[]; raised_after?: number; frame: number; t: number; time: string; confidence: number;
 }
 interface Analysis {
   summary: string; setting: string; level: Severity | "CLEAR"; alerts: ClipAlert[];
   entities: { ref: string; kind: string; name: string; first: number; last: number; seconds: number; areas: string[] }[];
   logs: { frame: number; time: string; text: string }[];
   frames: Frame[]; dropped: string[]; frames_missed: number;
-  meta: { model: string; latency_ms: number; cached: boolean; keyframes: number; duration: number; start_time: string };
+  meta: { model: string; latency_ms: number; cached: boolean; keyframes: number; duration: number; start_time: string; analysed_to: number };
+  state?: unknown;
   saved?: boolean;
+  live?: boolean;
 }
 
 interface Sample { id: string; label: string; time: string; credit: string }
 const COLORS: Record<string, string> = { person: "#f2c202", vehicle: "#d95b28", animal: "#1193d4", object: "#a3a3a3", hazard: "#ef4444" };
 const QUESTIONS = ["Should I worry about anything?", "What objects were in the video?", "How many people appeared?"];
 const sleep = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
+const fmt = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
+// One incident keeps its key while later batches add evidence to it.
+const clock = () => performance.now();
+const alertKey = (a: ClipAlert) => `${a.type}:${a.refs?.[0] ?? ""}`;
 
 export default function UploadPage() {
   const [url, setUrl] = useState<string | null>(null);
@@ -41,6 +47,8 @@ export default function UploadPage() {
   const run = useRef(0); // a newer upload makes older replies stale
   const [samples, setSamples] = useState<Sample[]>([]);
   const [sample, setSample] = useState<Sample | null>(null);
+  const [toasts, setToasts] = useState<ClipAlert[]>([]);
+  const raised = useRef<Record<string, number>>({}); // alert key -> seconds between the event and the alert
 
   useEffect(() => {
     fetch("/samples/clips/samples.json").then((r) => r.json()).then(setSamples).catch(() => {});
@@ -58,6 +66,7 @@ export default function UploadPage() {
     setErr(null);
     setStatus(null);
     setNow(0);
+    setToasts([]);
   }
 
   function takeFile(f: File | undefined) {
@@ -69,52 +78,99 @@ export default function UploadPage() {
   async function analyse() {
     if (!url) return;
     const me = ++run.current;
+    const stale = () => me !== run.current;
     setErr(null);
     setRes(null);
+    setFrames([]);
+    setToasts([]);
+    raised.current = {};
+    let prior: unknown = null;
+    let latest: Analysis | null = null;
     try {
-      let kf = frames;
-      let duration = video.current?.duration || 0;
-      if (!kf.length) {
-        setStatus("Reading the video in your browser…");
-        const out = await extractKeyframes(url, (d, t) => me === run.current && setStatus(`Looking for changes: ${d} of ${t}`));
-        kf = out.frames;
-        duration = out.duration;
-        if (me !== run.current) return;
-        setFrames(kf);
+      setStatus("Opening the video…");
+      const { v, duration } = await openVideo(url);
+      if (stale()) return;
+      // Play the clip as if it were the drone's live feed, and analyse it while it plays.
+      const player = video.current;
+      if (player) {
+        player.currentTime = 0;
+        player.play().catch(() => {});
       }
-      const body = { start_time: start, place, duration: Number.isFinite(duration) ? duration : kf[kf.length - 1].t,
-        frames: kf.map((f) => ({ t: f.t, image_b64: f.image })) };
-      for (let attempt = 1; ; attempt++) {
-        setStatus(`Analysing ${kf.length} keyframes (usually 10 to 60 s)…`);
+      const started = clock();
+      const pending: Keyframe[] = [];
+      let reading = true;
+      const producer = (async () => {
         try {
-          const r = await live<Analysis>("/api/clip/analyse", body, 125000);
-          if (me !== run.current) return;
-          setRes(r);
-          break;
-        } catch (e) {
-          if (me !== run.current) return;
-          // The free model tier is often briefly overloaded; waiting a little usually works.
-          const busy = e instanceof Error && /busy|did not answer|budget|asked a lot/.test(e.message);
-          if (attempt >= 3 || !busy) {
-            // A sample has a result saved from an earlier run: show it, clearly marked, rather than nothing.
-            if (sample) {
-              const saved = await fetch(`/samples/clips/${sample.id}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-              if (saved && me === run.current) {
-                setRes({ ...saved, saved: true });
-                setStatus(null);
-                return;
-              }
-            }
-            throw e;
+          for await (const kf of streamKeyframes(v, duration, stale)) {
+            pending.push(kf);
+            setFrames((l) => [...l, kf]);
           }
-          setStatus(`The vision models are busy. Trying again (${attempt + 1} of 3)…`);
-          await sleep(12000);
+        } finally {
+          reading = false;
+        }
+      })();
+      let batches = 0;
+      while (reading || pending.length) {
+        if (stale()) return;
+        // The first batch is small so the first signal comes quickly; later ones take what has piled up.
+        const need = batches === 0 ? 2 : 3;
+        if (pending.length < need && reading) {
+          await sleep(120);
+          continue;
+        }
+        const batch = pending.splice(0, 6);
+        setStatus(`Live · analysing ${fmt(batch[0].t)}–${fmt(batch[batch.length - 1].t)} of ${fmt(duration)}`);
+        const body = { start_time: start, place, duration, prior, frames: batch.map((f) => ({ t: f.t, image_b64: f.image })) };
+        let r: Analysis | null = null;
+        for (let attempt = 1; !r; attempt++) {
+          try {
+            r = await live<Analysis>("/api/clip/analyse", body, 125000);
+          } catch (e) {
+            const busy = e instanceof Error && /busy|did not answer/.test(e.message);
+            if (attempt >= 3 || !busy || stale()) throw e;
+            setStatus(`The vision models are busy. Trying this part again (${attempt + 1} of 3)…`);
+            await sleep(8000);
+          }
+        }
+        if (stale()) return;
+        batches++;
+        prior = r.state;
+        latest = r;
+        const now = (clock() - started) / 1000;
+        const fresh: ClipAlert[] = [];
+        for (const a of r.alerts) {
+          const key = alertKey(a);
+          if (!(key in raised.current)) {
+            raised.current[key] = Math.max(0, now - a.t);
+            fresh.push(a);
+          }
+        }
+        if (fresh.length) {
+          setToasts((t) => [...fresh, ...t].slice(0, 3));
+          fresh.forEach((a) => setTimeout(() => setToasts((t) => t.filter((x) => alertKey(x) !== alertKey(a))), 7000));
+        }
+        const stamped = r.alerts.map((a) => ({ ...a, raised_after: raised.current[alertKey(a)] }));
+        latest = { ...r, alerts: stamped };
+        setRes({ ...latest, live: reading || pending.length > 0 });
+      }
+      await producer;
+      if (latest && !stale()) setRes({ ...latest, live: false });
+    } catch (e) {
+      if (stale()) return;
+      // A sample has a result saved from an earlier run: show it, clearly marked, rather than nothing.
+      if (!latest && sample) {
+        const saved = await fetch(`/samples/clips/${sample.id}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+        if (saved && !stale()) {
+          setRes({ ...saved, saved: true });
+          setStatus(null);
+          return;
         }
       }
-    } catch (e) {
-      if (me === run.current) setErr(e instanceof Error ? e.message : String(e));
+      const msg = e instanceof Error ? e.message : String(e);
+      setErr(latest ? `Stopped after ${fmt(latest.meta.analysed_to)}: ${msg} The part analysed so far is shown.` : msg);
+      if (latest) setRes({ ...latest, live: false });
     }
-    if (me === run.current) setStatus(null);
+    if (!stale()) setStatus(null);
   }
 
   function seek(index: number) {
@@ -133,8 +189,9 @@ export default function UploadPage() {
     <div>
       <PageTitle eyebrow="Live · any video, any scene" title="Analyse your video" />
       <p className="-mt-2 mb-5 max-w-3xl text-sm text-text-2">
-        Drop in a clip. Your browser picks the keyframes where something changed, the vision model reads them together, and fixed
-        rules plus the model raise alerts. The video itself never leaves your computer.
+        Drop in a clip. It plays like a live drone feed: your browser picks keyframes where the picture changes and sends them in
+        small batches, each analysed with what the agent already knows from earlier in the clip. Rules and the model raise
+        alerts as they find them. Only stills are sent; the video itself never leaves your computer.
       </p>
 
       <section className="card p-4">
@@ -203,9 +260,12 @@ export default function UploadPage() {
                 })}
               </div>
             </div>
+            {res && <p className="mono mt-2 text-[10px] text-muted">shaded = analysed so far · ticks = alerts (click to jump) · white line = playback</p>}
             {shown && <p className="mt-2 text-sm"><span className="mono mr-2 text-[11px] text-muted">{shown.time}</span>{shown.caption}</p>}
             {res && (
-              <div className="relative mt-2 h-6 rounded-sm border border-line bg-bg" aria-label="Alerts over the clip">
+              <div className="relative mt-2 h-6 overflow-hidden rounded-sm border border-line bg-bg" aria-label="Alerts over the clip">
+                <div className="absolute inset-y-0 left-0 bg-brand/15 transition-[width] duration-500" title="analysed so far"
+                  style={{ width: `${Math.min(100, (100 * (res.live ? res.meta.analysed_to : res.meta.duration)) / (res.meta.duration || 1))}%` }} />
                 {res.alerts.map((a) => (
                   <button key={a.id} title={`${a.time} ${a.message}`} aria-label={`Go to ${a.severity} alert: ${a.message}`} onClick={() => seek(a.frame)}
                     className="absolute top-0 h-full w-1.5 -translate-x-1/2"
@@ -231,15 +291,18 @@ export default function UploadPage() {
 
           <div className="space-y-4" aria-live="polite">
             {!res ? (
-              <div className="card p-6 text-sm text-muted">{status ? "Results appear here." : "Press Analyse to see alerts, a log, tracked things and a searchable frame index."}</div>
+              <div className="card p-6 text-sm text-muted">{status ? "The first alerts and captions appear here a few seconds after the clip starts playing." : "Press Analyse: the clip plays like a live drone feed and alerts pop up as each part is analysed."}</div>
             ) : (
               <>
                 <section className="card p-4">
                   <div className="flex items-center gap-2">
-                    {res.level === "CLEAR"
+                    {res.level === "CLEAR" && res.live
+                      ? <span className="mono rounded-sm border border-line px-1.5 py-0.5 text-[11px] text-muted">WATCHING · nothing yet</span>
+                      : res.level === "CLEAR"
                       ? <span className="mono rounded-sm border border-ok/50 bg-ok/10 px-1.5 py-0.5 text-[11px] text-ok">✓ ALL CLEAR</span>
                       : <SeverityBadge s={res.level} />}
                     <span className="eyebrow">{res.setting.replace("_", " ")}</span>
+                    {res.live && <span className="mono ml-auto flex items-center gap-1.5 text-[11px] text-critical"><span className="h-2 w-2 animate-pulse rounded-full bg-critical" />LIVE · {fmt(res.meta.analysed_to)} of {fmt(res.meta.duration)}</span>}
                   </div>
                   <p className="mt-2 leading-snug">{res.summary}</p>
                   {res.saved && <p className="mt-2 text-xs text-warn">The live model was busy, so this is the saved result from an earlier run of the same pipeline on this sample.</p>}
@@ -262,6 +325,9 @@ export default function UploadPage() {
                           <button onClick={() => seek(a.frame)} className="mono ml-auto text-[11px] text-muted hover:text-brand">{a.time} ▶</button>
                         </div>
                         <p className="mt-1.5 text-sm">{a.message}</p>
+                        {a.raised_after !== undefined && (
+                          <p className="mono mt-0.5 text-[10px] text-muted">raised {a.raised_after.toFixed(1)} s after it happened in the feed</p>
+                        )}
                         <p className="mt-1 text-sm text-text-2"><span className="mono mr-2 text-[10px] tracking-wider text-muted uppercase">Recommended</span>{a.recommendation}</p>
                         {a.reasoning && <p className="mt-1 text-xs text-muted">{a.reasoning}</p>}
                       </li>
@@ -273,7 +339,7 @@ export default function UploadPage() {
                     </details>
                   )}
                 </section>
-                <Ask key={res.meta.model + res.summary} res={res} seek={seek} />
+                <Ask key={name} res={res} seek={seek} />
               </>
             )}
           </div>
@@ -281,6 +347,17 @@ export default function UploadPage() {
       )}
 
       {res && <Details res={res} seek={seek} />}
+
+      <div className="fixed right-4 bottom-4 z-40 w-80 space-y-2" aria-live="assertive">
+        {toasts.map((a) => (
+          <button key={alertKey(a)} onClick={() => seek(a.frame)}
+            className={`toast card block w-full border-l-4 p-3 text-left shadow-xl ${a.severity === "WARNING" ? "border-l-warn" : a.severity === "INFO" ? "border-l-info" : "border-l-critical"}`}>
+            <div className="flex items-center gap-2"><SeverityBadge s={a.severity} /><span className="mono ml-auto text-[11px] text-muted">{a.time}</span></div>
+            <p className="mt-2 text-sm">{a.message}</p>
+            <p className="mt-1 text-xs text-muted">→ {a.recommendation}</p>
+          </button>
+        ))}
+      </div>
     </div>
   );
 }

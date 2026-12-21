@@ -1,6 +1,7 @@
 // Picks the keyframes of an uploaded video in the browser, so only stills leave the machine.
-// Half of the budget is spread evenly (nothing long goes unseen), the rest goes to the moments
-// where the picture changed most (something walked in, a flame, a door opening).
+// The clip is cut into equal segments and each segment gives its keyframe as soon as it has been
+// scanned: the frame where the picture changed most (something walked in, a flame, a door opening),
+// so nothing long goes unseen and frames can be analysed while the rest is still being read.
 
 export interface Keyframe {
   t: number;
@@ -8,7 +9,7 @@ export interface Keyframe {
 }
 
 export const MAX_KEYFRAMES = 16;
-const MAX_CANDIDATES = 90;
+const PER_SEGMENT = 3; // candidates looked at per segment
 
 function once(el: HTMLVideoElement, event: string, ms = 15000) {
   return new Promise<void>((ok, fail) => {
@@ -33,7 +34,7 @@ async function seek(v: HTMLVideoElement, t: number) {
   await seeked;
 }
 
-export async function extractKeyframes(url: string, onProgress: (done: number, total: number) => void): Promise<{ frames: Keyframe[]; duration: number }> {
+export async function openVideo(url: string) {
   const v = document.createElement("video");
   v.muted = true;
   v.playsInline = true;
@@ -45,46 +46,44 @@ export async function extractKeyframes(url: string, onProgress: (done: number, t
   if (!Number.isFinite(v.duration)) await seek(v, 1e7);
   const duration = Number.isFinite(v.duration) ? v.duration : v.currentTime;
   if (!duration || !v.videoWidth) throw new Error("No picture found in that file.");
+  return { v, duration };
+}
 
-  const count = Math.max(1, Math.min(MAX_CANDIDATES, Math.ceil(duration * 2)));
-  const times = Array.from({ length: count }, (_, i) => Math.min(duration - 0.05, (i + 0.5) * (duration / count)));
+/** Yields keyframes in time order, one per segment, as soon as each segment is read. */
+export async function* streamKeyframes(v: HTMLVideoElement, duration: number, stop: () => boolean): AsyncGenerator<Keyframe> {
+  const segments = Math.max(1, Math.min(MAX_KEYFRAMES, Math.ceil(duration / 0.75)));
   const small = document.createElement("canvas");
   small.width = 64;
   small.height = 36;
   const sctx = small.getContext("2d", { willReadFrequently: true })!;
-  const change: number[] = [];
-  let prev: Uint8ClampedArray | null = null;
-  for (let i = 0; i < times.length; i++) {
-    await seek(v, Math.max(0, times[i]));
-    sctx.drawImage(v, 0, 0, 64, 36);
-    const px = sctx.getImageData(0, 0, 64, 36).data;
-    let diff = 0;
-    if (prev) for (let k = 0; k < px.length; k += 4) diff += Math.abs(px[k] + px[k + 1] + px[k + 2] - prev[k] - prev[k + 1] - prev[k + 2]);
-    change.push(diff / (64 * 36 * 3 * 255));
-    prev = px;
-    onProgress(i + 1, times.length);
-  }
-
-  const pick = new Set<number>();
-  const even = Math.min(count, MAX_KEYFRAMES / 2);
-  for (let k = 0; k < even; k++) pick.add(Math.round((k * (count - 1)) / Math.max(1, even - 1)));
-  for (const i of times.map((_, i) => i).sort((a, b) => change[b] - change[a])) {
-    if (pick.size >= Math.min(count, MAX_KEYFRAMES)) break;
-    pick.add(i);
-  }
-
   const scale = Math.min(1, 640 / Math.max(v.videoWidth, v.videoHeight));
   const big = document.createElement("canvas");
   big.width = Math.round(v.videoWidth * scale);
   big.height = Math.round(v.videoHeight * scale);
   const bctx = big.getContext("2d")!;
-  const frames: Keyframe[] = [];
-  for (const i of [...pick].sort((a, b) => a - b)) {
-    await seek(v, Math.max(0, times[i]));
-    bctx.drawImage(v, 0, 0, big.width, big.height);
-    frames.push({ t: Number(times[i].toFixed(2)), image: big.toDataURL("image/jpeg", 0.65) });
+  let prev: Uint8ClampedArray | null = null;
+  try {
+    for (let s = 0; s < segments; s++) {
+      if (stop()) return;
+      const from = (s * duration) / segments;
+      const len = duration / segments;
+      let best = { t: Math.min(duration - 0.05, from + len / 2), change: -1 };
+      for (let k = 0; k < PER_SEGMENT; k++) {
+        const t = Math.min(duration - 0.05, from + ((k + 0.5) * len) / PER_SEGMENT);
+        await seek(v, Math.max(0, t));
+        sctx.drawImage(v, 0, 0, 64, 36);
+        const px = sctx.getImageData(0, 0, 64, 36).data;
+        let diff = 0;
+        if (prev) for (let i = 0; i < px.length; i += 4) diff += Math.abs(px[i] + px[i + 1] + px[i + 2] - prev[i] - prev[i + 1] - prev[i + 2]);
+        if (diff > best.change) best = { t, change: diff };
+        prev = px;
+      }
+      await seek(v, Math.max(0, best.t));
+      bctx.drawImage(v, 0, 0, big.width, big.height);
+      yield { t: Number(best.t.toFixed(2)), image: big.toDataURL("image/jpeg", 0.65) };
+    }
+  } finally {
+    v.removeAttribute("src");
+    v.load();
   }
-  v.removeAttribute("src");
-  v.load();
-  return { frames, duration };
 }

@@ -1,5 +1,5 @@
 {
- "summary": "An aerial view showing a flatbed truck parked outside a warehouse while a forklift loads goods onto it.",
+ "summary": "A forklift is loading a large green crate onto a flatbed truck parked in front of a commercial building.",
  "setting": "commercial",
  "level": "CLEAR",
  "alerts": [],
@@ -8,11 +8,11 @@
    "ref": "V1",
    "kind": "vehicle",
    "label": "flatbed truck",
-   "name": "Flatbed truck (white and grey flatbed truck)",
+   "name": "Flatbed truck (white cab, grey bed)",
    "first": 0,
    "last": 15,
    "areas": [
-    "street"
+    "driveway"
    ],
    "actions": [
     "parked"
@@ -20,59 +20,30 @@
    "seconds": 18.0
   },
   {
-   "ref": "V2",
-   "kind": "vehicle",
-   "label": "car",
-   "name": "Car (white sedan parked on street)",
-   "first": 0,
+   "ref": "P1",
+   "kind": "person",
+   "label": "worker",
+   "name": "Worker (blue shirt)",
+   "first": 1,
    "last": 3,
    "areas": [
-    "street"
+    "indoor"
    ],
    "actions": [
-    "parked"
-   ],
-   "seconds": 3.5
-  },
-  {
-   "ref": "V3",
-   "kind": "vehicle",
-   "label": "car",
-   "name": "Car (white sedan parked on street)",
-   "first": 0,
-   "last": 2,
-   "areas": [
-    "street"
-   ],
-   "actions": [
-    "parked"
+    "walking",
+    "standing"
    ],
    "seconds": 2.5
   },
   {
-   "ref": "V4",
+   "ref": "V2",
    "kind": "vehicle",
-   "label": "car",
-   "name": "Car (white sedan parked on street)",
-   "first": 0,
-   "last": 0,
-   "areas": [
-    "street"
-   ],
-   "actions": [
-    "parked"
-   ],
-   "seconds": 0.0
-  },
-  {
-   "ref": "O1",
-   "kind": "object",
-   "label": "cargo box",
-   "name": "Cargo box (green rectangular cargo box)",
+   "label": "forklift",
+   "name": "Forklift (yellow)",
    "first": 4,
    "last": 15,
    "areas": [
-    "loading_bay"
+    "indoor"
    ],
    "actions": [
     "moving"
@@ -80,19 +51,19 @@
    "seconds": 13.0
   },
   {
-   "ref": "V5",
-   "kind": "vehicle",
-   "label": "forklift",
-   "name": "Forklift (yellow forklift carrying cargo)",
-   "first": 6,
+   "ref": "O1",
+   "kind": "object",
+   "label": "crate",
+   "name": "Crate (green)",
+   "first": 5,
    "last": 15,
    "areas": [
-    "loading_bay"
+    "indoor"
    ],
    "actions": [
     "moving"
    ],
-   "seconds": 11.0
+   "seconds": 12.0
   }
  ],
  "logs": [
@@ -100,37 +71,25 @@
    "frame": 0,
    "time": "14:00:00",
    "ref": "V1",
-   "text": "Flatbed truck (white and grey flatbed truck) spotted at street, 14:00."
+   "text": "Flatbed truck (white cab, grey bed) spotted at driveway, 14:00."
   },
   {
-   "frame": 0,
-   "time": "14:00:00",
-   "ref": "V2",
-   "text": "Car (white sedan parked on street) spotted at street, 14:00."
-  },
-  {
-   "frame": 0,
-   "time": "14:00:00",
-   "ref": "V3",
-   "text": "Car (white sedan parked on street) spotted at street, 14:00."
-  },
-  {
-   "frame": 0,
-   "time": "14:00:00",
-   "ref": "V4",
-   "text": "Car (white sedan parked on street) spotted at street, 14:00."
+   "frame": 1,
+   "time": "14:00:01",
+   "ref": "P1",
+   "text": "Worker (blue shirt) walking at indoors, 14:00."
   },
   {
    "frame": 4,
    "time": "14:00:05",
-   "ref": "O1",
-   "text": "Cargo box (green rectangular cargo box) spotted at loading bay, 14:00."
+   "ref": "V2",
+   "text": "Forklift (yellow) moving at indoors, 14:00."
   },
   {
-   "frame": 6,
-   "time": "14:00:07",
-   "ref": "V5",
-   "text": "Forklift (yellow forklift carrying cargo) spotted at loading bay, 14:00."
+   "frame": 5,
+   "time": "14:00:06",
+   "ref": "O1",
+   "text": "Crate (green) moving at indoors, 14:00."
   }
  ],
  "frames": [
@@ -138,63 +97,21 @@
    "index": 0,
    "t": 0.0,
    "time": "14:00:00",
-   "caption": "A parked flatbed truck is positioned on the street outside an open warehouse garage, with cars parked further down.",
+   "caption": "A flatbed truck is parked in front of a commercial building with a forklift nearby.",
    "visibility": "good",
    "objects": [
     {
      "ref": "V1",
      "kind": "vehicle",
      "label": "flatbed truck",
-     "details": "white and grey flatbed truck",
+     "details": "white cab, grey bed",
      "action": "parked",
-     "area": "street",
+     "area": "driveway",
      "box_2d": [
-      189,
-      545,
-      552,
-      807
-     ]
-    },
-    {
-     "ref": "V2",
-     "kind": "vehicle",
-     "label": "car",
-     "details": "white sedan parked on street",
-     "action": "parked",
-     "area": "street",
-     "box_2d": [
-      138,
-      820,
-      273,
-      922
-     ]
-    },
-    {
-     "ref": "V3",
-     "kind": "vehicle",
-     "label": "car",
-     "details": "white sedan parked on street",
-     "action": "parked",
-     "area": "street",
-     "box_2d": [
-      80,
-      891,
-      185,
-      984
-     ]
-    },
-    {
-     "ref": "V4",
-     "kind": "vehicle",
-     "label": "car",
-     "details": "white sedan parked on street",
-     "action": "parked",
-     "area": "street",
-     "box_2d": [
-      15,
-      915,
-      95,
-      980
+      192,
+      548,
+      548,
+      808
      ]
     }
    ]
@@ -203,49 +120,35 @@
    "index": 1,
    "t": 1.0,
    "time": "14:00:01",
-   "caption": "The flatbed truck remains parked in the same position outside the warehouse.",
+   "caption": "A person in a blue shirt is walking near the forklift in the warehouse.",
    "visibility": "good",
    "objects": [
+    {
+     "ref": "P1",
+     "kind": "person",
+     "label": "worker",
+     "details": "blue shirt",
+     "action": "walking",
+     "area": "indoor",
+     "box_2d": [
+      106,
+      471,
+      216,
+      497
+     ]
+    },
     {
      "ref": "V1",
      "kind": "vehicle",
      "label": "flatbed truck",
-     "details": "white and grey flatbed truck",
+     "details": "white cab, grey bed",
      "action": "parked",
-     "area": "street",
+     "area": "driveway",
      "box_2d": [
-      189,
-      532,
-      549,
-      800
-     ]
-    },
-    {
-     "ref": "V2",
-     "kind": "vehicle",
-     "label": "car",
-     "details": "white sedan parked on street",
-     "action": "parked",
-     "area": "street",
-     "box_2d": [
-      133,
-      804,
-      273,
-      907
-     ]
-    },
-    {
-     "ref": "V3",
-     "kind": "vehicle",
-     "label": "car",
-     "details": "white sedan parked on street",
-     "action": "parked",
-     "area": "street",
-     "box_2d": [
-      80,
-      875,
-      180,
-      966
+      192,
+      548,
+      548,
+      808
      ]
     }
    ]
@@ -254,49 +157,35 @@
    "index": 2,
    "t": 2.5,
    "time": "14:00:02",
-   "caption": "No changes are observed as the truck and cars remain stationary.",
+   "caption": "The person in the blue shirt continues walking inside the warehouse.",
    "visibility": "good",
    "objects": [
+    {
+     "ref": "P1",
+     "kind": "person",
+     "label": "worker",
+     "details": "blue shirt",
+     "action": "walking",
+     "area": "indoor",
+     "box_2d": [
+      136,
+      438,
+      244,
+      464
+     ]
+    },
     {
      "ref": "V1",
      "kind": "vehicle",
      "label": "flatbed truck",
-     "details": "white and grey flatbed truck",
+     "details": "white cab, grey bed",
      "action": "parked",
-     "area": "street",
+     "area": "driveway",
      "box_2d": [
-      180,
-      461,
-      536,
-      712
-     ]
-    },
-    {
-     "ref": "V2",
-     "kind": "vehicle",
-     "label": "car",
-     "details": "white sedan parked on street",
-     "action": "parked",
-     "area": "street",
-     "box_2d": [
-      116,
-      716,
-      247,
-      814
-     ]
-    },
-    {
-     "ref": "V3",
-     "kind": "vehicle",
-     "label": "car",
-     "details": "white sedan parked on street",
-     "action": "parked",
-     "area": "street",
-     "box_2d": [
-      62,
-      781,
-      153,
-      865
+      183,
+      548,
+      533,
+      808
      ]
     }
    ]
@@ -305,35 +194,35 @@
    "index": 3,
    "t": 3.5,
    "time": "14:00:03",
-   "caption": "The scene is unchanged with the flatbed truck parked by the warehouse entrance.",
+   "caption": "The person in the blue shirt is now standing near the forklift.",
    "visibility": "good",
    "objects": [
+    {
+     "ref": "P1",
+     "kind": "person",
+     "label": "worker",
+     "details": "blue shirt",
+     "action": "standing",
+     "area": "indoor",
+     "box_2d": [
+      125,
+      442,
+      241,
+      464
+     ]
+    },
     {
      "ref": "V1",
      "kind": "vehicle",
      "label": "flatbed truck",
-     "details": "white and grey flatbed truck",
+     "details": "white cab, grey bed",
      "action": "parked",
-     "area": "street",
+     "area": "driveway",
      "box_2d": [
-      180,
-      462,
+      183,
+      548,
       533,
-      710
-     ]
-    },
-    {
-     "ref": "V2",
-     "kind": "vehicle",
-     "label": "car",
-     "details": "white sedan",
-     "action": "parked",
-     "area": "street",
-     "box_2d": [
-      116,
-      716,
-      247,
-      814
+      808
      ]
     }
    ]
@@ -342,35 +231,35 @@
    "index": 4,
    "t": 5.0,
    "time": "14:00:05",
-   "caption": "A green object appears inside the warehouse doorway in the background.",
+   "caption": "The forklift is now visible inside the warehouse.",
    "visibility": "good",
    "objects": [
+    {
+     "ref": "V2",
+     "kind": "vehicle",
+     "label": "forklift",
+     "details": "yellow",
+     "action": "moving",
+     "area": "indoor",
+     "box_2d": [
+      197,
+      366,
+      275,
+      403
+     ]
+    },
     {
      "ref": "V1",
      "kind": "vehicle",
      "label": "flatbed truck",
-     "details": "white and grey flatbed truck",
+     "details": "white cab, grey bed",
      "action": "parked",
-     "area": "street",
+     "area": "driveway",
      "box_2d": [
-      204,
-      461,
-      560,
-      711
-     ]
-    },
-    {
-     "ref": "O1",
-     "kind": "object",
-     "label": "cargo box",
-     "details": "green rectangular cargo box",
-     "action": "moving",
-     "area": "loading_bay",
-     "box_2d": [
-      202,
-      365,
-      278,
-      403
+      206,
+      548,
+      558,
+      808
      ]
     }
    ]
@@ -379,35 +268,49 @@
    "index": 5,
    "t": 6.0,
    "time": "14:00:06",
-   "caption": "The green cargo box moves further out of the warehouse interior.",
+   "caption": "The forklift is carrying a large green crate out of the warehouse.",
    "visibility": "good",
    "objects": [
     {
-     "ref": "V1",
+     "ref": "V2",
      "kind": "vehicle",
-     "label": "flatbed truck",
-     "details": "white and grey flatbed truck",
-     "action": "parked",
-     "area": "street",
+     "label": "forklift",
+     "details": "yellow",
+     "action": "moving",
+     "area": "indoor",
      "box_2d": [
-      204,
-      461,
-      569,
-      712
+      219,
+      366,
+      333,
+      469
      ]
     },
     {
      "ref": "O1",
      "kind": "object",
-     "label": "cargo box",
-     "details": "green rectangular cargo box",
+     "label": "crate",
+     "details": "green",
      "action": "moving",
-     "area": "loading_bay",
+     "area": "indoor",
      "box_2d": [
-      216,
-      365,
-      331,
+      219,
+      366,
+      333,
       469
+     ]
+    },
+    {
+     "ref": "V1",
+     "kind": "vehicle",
+     "label": "flatbed truck",
+     "details": "white cab, grey bed",
+     "action": "parked",
+     "area": "driveway",
+     "box_2d": [
+      206,
+      548,
+      558,
+      808
      ]
     }
    ]
@@ -416,49 +319,49 @@
    "index": 6,
    "t": 7.0,
    "time": "14:00:07",
-   "caption": "A forklift emerges from the warehouse carrying the green cargo box.",
+   "caption": "The forklift is moving the green crate towards the truck.",
    "visibility": "good",
    "objects": [
     {
-     "ref": "V1",
-     "kind": "vehicle",
-     "label": "flatbed truck",
-     "details": "white and grey flatbed truck",
-     "action": "parked",
-     "area": "street",
-     "box_2d": [
-      224,
-      458,
-      607,
-      716
-     ]
-    },
-    {
-     "ref": "V5",
+     "ref": "V2",
      "kind": "vehicle",
      "label": "forklift",
-     "details": "yellow forklift carrying cargo",
+     "details": "yellow",
      "action": "moving",
-     "area": "loading_bay",
+     "area": "indoor",
      "box_2d": [
-      189,
+      192,
       361,
       369,
-      508
+      511
      ]
     },
     {
      "ref": "O1",
      "kind": "object",
-     "label": "cargo box",
-     "details": "large green cargo box",
+     "label": "crate",
+     "details": "green",
      "action": "moving",
-     "area": "loading_bay",
+     "area": "indoor",
      "box_2d": [
-      238,
-      385,
+      239,
+      383,
       369,
-      510
+      511
+     ]
+    },
+    {
+     "ref": "V1",
+     "kind": "vehicle",
+     "label": "flatbed truck",
+     "details": "white cab, grey bed",
+     "action": "parked",
+     "area": "driveway",
+     "box_2d": [
+      228,
+      548,
+      608,
+      808
      ]
     }
    ]
@@ -467,49 +370,49 @@
    "index": 7,
    "t": 8.5,
    "time": "14:00:08",
-   "caption": "The forklift continues moving forward with the green cargo box lifted on its forks.",
+   "caption": "The forklift is positioning the green crate near the truck.",
    "visibility": "good",
    "objects": [
     {
-     "ref": "V1",
-     "kind": "vehicle",
-     "label": "flatbed truck",
-     "details": "white and grey flatbed truck",
-     "action": "parked",
-     "area": "street",
-     "box_2d": [
-      262,
-      451,
-      700,
-      730
-     ]
-    },
-    {
-     "ref": "V5",
+     "ref": "V2",
      "kind": "vehicle",
      "label": "forklift",
-     "details": "yellow forklift",
+     "details": "yellow",
      "action": "moving",
-     "area": "loading_bay",
+     "area": "indoor",
      "box_2d": [
-      256,
-      381,
-      476,
-      550
+      258,
+      383,
+      475,
+      553
      ]
     },
     {
      "ref": "O1",
      "kind": "object",
-     "label": "cargo box",
-     "details": "large green cargo box",
+     "label": "crate",
+     "details": "green",
      "action": "moving",
-     "area": "loading_bay",
+     "area": "indoor",
      "box_2d": [
-      296,
-      415,
+      297,
+      414,
       442,
-      554
+      553
+     ]
+    },
+    {
+     "ref": "V1",
+     "kind": "vehicle",
+     "label": "flatbed truck",
+     "details": "white cab, grey bed",
+     "action": "parked",
+     "area": "driveway",
+     "box_2d": [
+      267,
+      548,
+      697,
+      808
      ]
     }
    ]
@@ -518,49 +421,49 @@
    "index": 8,
    "t": 9.5,
    "time": "14:00:09",
-   "caption": "The forklift positions itself near the warehouse exit with the cargo box.",
+   "caption": "The forklift is moving the crate closer to the truck bed.",
    "visibility": "good",
    "objects": [
     {
-     "ref": "V1",
-     "kind": "vehicle",
-     "label": "flatbed truck",
-     "details": "white and grey flatbed truck",
-     "action": "parked",
-     "area": "street",
-     "box_2d": [
-      287,
-      447,
-      762,
-      742
-     ]
-    },
-    {
-     "ref": "V5",
+     "ref": "V2",
      "kind": "vehicle",
      "label": "forklift",
-     "details": "yellow forklift",
+     "details": "yellow",
      "action": "moving",
-     "area": "loading_bay",
+     "area": "indoor",
      "box_2d": [
-      302,
-      385,
-      547,
-      580
+      306,
+      386,
+      544,
+      583
      ]
     },
     {
      "ref": "O1",
      "kind": "object",
-     "label": "cargo box",
-     "details": "large green cargo box",
+     "label": "crate",
+     "details": "green",
      "action": "moving",
-     "area": "loading_bay",
+     "area": "indoor",
      "box_2d": [
-      336,
-      437,
-      516,
-      587
+      339,
+      436,
+      514,
+      583
+     ]
+    },
+    {
+     "ref": "V1",
+     "kind": "vehicle",
+     "label": "flatbed truck",
+     "details": "white cab, grey bed",
+     "action": "parked",
+     "area": "driveway",
+     "box_2d": [
+      297,
+      548,
+      764,
+      808
      ]
     }
    ]
@@ -569,49 +472,49 @@
    "index": 9,
    "t": 11.0,
    "time": "14:00:11",
-   "caption": "The forklift slowly advances towards the flatbed truck to load the cargo.",
+   "caption": "The forklift is lifting the crate towards the truck bed.",
    "visibility": "good",
    "objects": [
     {
-     "ref": "V1",
-     "kind": "vehicle",
-     "label": "flatbed truck",
-     "details": "white and grey flatbed truck",
-     "action": "parked",
-     "area": "street",
-     "box_2d": [
-      331,
-      442,
-      864,
-      755
-     ]
-    },
-    {
-     "ref": "V5",
+     "ref": "V2",
      "kind": "vehicle",
      "label": "forklift",
-     "details": "yellow forklift",
+     "details": "yellow",
      "action": "moving",
-     "area": "loading_bay",
+     "area": "indoor",
      "box_2d": [
-      380,
-      404,
-      642,
-      544
+      381,
+      406,
+      644,
+      636
      ]
     },
     {
      "ref": "O1",
      "kind": "object",
-     "label": "cargo box",
-     "details": "large green cargo box",
+     "label": "crate",
+     "details": "green",
      "action": "moving",
-     "area": "loading_bay",
+     "area": "indoor",
      "box_2d": [
-      413,
-      490,
-      638,
-      644
+      414,
+      489,
+      636,
+      636
+     ]
+    },
+    {
+     "ref": "V1",
+     "kind": "vehicle",
+     "label": "flatbed truck",
+     "details": "white cab, grey bed",
+     "action": "parked",
+     "area": "driveway",
+     "box_2d": [
+      333,
+      548,
+      864,
+      808
      ]
     }
    ]
@@ -620,49 +523,49 @@
    "index": 10,
    "t": 12.0,
    "time": "14:00:12",
-   "caption": "The forklift is maneuvering closer to the truck bed for loading.",
+   "caption": "The forklift is aligning the crate with the truck bed.",
    "visibility": "good",
    "objects": [
     {
-     "ref": "V1",
-     "kind": "vehicle",
-     "label": "flatbed truck",
-     "details": "white and grey flatbed truck",
-     "action": "parked",
-     "area": "street",
-     "box_2d": [
-      347,
-      439,
-      922,
-      772
-     ]
-    },
-    {
-     "ref": "V5",
+     "ref": "V2",
      "kind": "vehicle",
      "label": "forklift",
-     "details": "yellow forklift",
+     "details": "yellow",
      "action": "moving",
-     "area": "loading_bay",
+     "area": "indoor",
      "box_2d": [
-      409,
-      412,
-      667,
-      568
+      408,
+      414,
+      669,
+      656
      ]
     },
     {
      "ref": "O1",
      "kind": "object",
-     "label": "cargo box",
-     "details": "large green cargo box",
+     "label": "crate",
+     "details": "green",
      "action": "moving",
-     "area": "loading_bay",
+     "area": "indoor",
      "box_2d": [
-      451,
-      504,
-      693,
-      662
+      450,
+      503,
+      692,
+      656
+     ]
+    },
+    {
+     "ref": "V1",
+     "kind": "vehicle",
+     "label": "flatbed truck",
+     "details": "white cab, grey bed",
+     "action": "parked",
+     "area": "driveway",
+     "box_2d": [
+      350,
+      548,
+      919,
+      808
      ]
     }
    ]
@@ -671,49 +574,49 @@
    "index": 11,
    "t": 13.0,
    "time": "14:00:13",
-   "caption": "The forklift continues moving forward to align with the flatbed truck.",
+   "caption": "The forklift is holding the crate over the truck bed.",
    "visibility": "good",
    "objects": [
     {
-     "ref": "V1",
-     "kind": "vehicle",
-     "label": "flatbed truck",
-     "details": "white and grey flatbed truck",
-     "action": "parked",
-     "area": "street",
-     "box_2d": [
-      347,
-      435,
-      960,
-      779
-     ]
-    },
-    {
-     "ref": "V5",
+     "ref": "V2",
      "kind": "vehicle",
      "label": "forklift",
-     "details": "yellow forklift",
+     "details": "yellow",
      "action": "moving",
-     "area": "loading_bay",
+     "area": "indoor",
      "box_2d": [
-      413,
-      413,
-      684,
-      574
+      414,
+      414,
+      689,
+      667
      ]
     },
     {
      "ref": "O1",
      "kind": "object",
-     "label": "cargo box",
-     "details": "large green cargo box",
+     "label": "crate",
+     "details": "green",
      "action": "moving",
-     "area": "loading_bay",
+     "area": "indoor",
      "box_2d": [
       469,
-      510,
-      729,
-      669
+      508,
+      728,
+      667
+     ]
+    },
+    {
+     "ref": "V1",
+     "kind": "vehicle",
+     "label": "flatbed truck",
+     "details": "white cab, grey bed",
+     "action": "parked",
+     "area": "driveway",
+     "box_2d": [
+      367,
+      548,
+      958,
+      808
      ]
     }
    ]
@@ -722,49 +625,49 @@
    "index": 12,
    "t": 14.5,
    "time": "14:00:14",
-   "caption": "The forklift approaches the rear of the flatbed truck.",
+   "caption": "The forklift is lowering the crate onto the truck bed.",
    "visibility": "good",
    "objects": [
     {
-     "ref": "V1",
-     "kind": "vehicle",
-     "label": "flatbed truck",
-     "details": "white and grey flatbed truck",
-     "action": "parked",
-     "area": "street",
-     "box_2d": [
-      320,
-      431,
-      984,
-      792
-     ]
-    },
-    {
-     "ref": "V5",
+     "ref": "V2",
      "kind": "vehicle",
      "label": "forklift",
-     "details": "yellow forklift",
+     "details": "yellow",
      "action": "moving",
-     "area": "loading_bay",
+     "area": "indoor",
      "box_2d": [
-      393,
-      407,
-      680,
-      575
+      394,
+      408,
+      683,
+      672
      ]
     },
     {
      "ref": "O1",
      "kind": "object",
-     "label": "cargo box",
-     "details": "large green cargo box",
+     "label": "crate",
+     "details": "green",
      "action": "moving",
-     "area": "loading_bay",
+     "area": "indoor",
      "box_2d": [
-      462,
-      507,
+      461,
+      506,
       736,
-      674
+      672
+     ]
+    },
+    {
+     "ref": "V1",
+     "kind": "vehicle",
+     "label": "flatbed truck",
+     "details": "white cab, grey bed",
+     "action": "parked",
+     "area": "driveway",
+     "box_2d": [
+      319,
+      548,
+      983,
+      808
      ]
     }
    ]
@@ -773,49 +676,49 @@
    "index": 13,
    "t": 15.5,
    "time": "14:00:15",
-   "caption": "The forklift is positioned right behind the flatbed truck, preparing to place the cargo.",
+   "caption": "The forklift is continuing to lower the crate onto the truck bed.",
    "visibility": "good",
    "objects": [
     {
-     "ref": "V1",
-     "kind": "vehicle",
-     "label": "flatbed truck",
-     "details": "white and grey flatbed truck",
-     "action": "parked",
-     "area": "street",
-     "box_2d": [
-      291,
-      424,
-      996,
-      799
-     ]
-    },
-    {
-     "ref": "V5",
+     "ref": "V2",
      "kind": "vehicle",
      "label": "forklift",
-     "details": "yellow forklift",
+     "details": "yellow",
      "action": "moving",
-     "area": "loading_bay",
+     "area": "indoor",
      "box_2d": [
-      367,
+      372,
       403,
-      671,
-      574
+      675,
+      675
      ]
     },
     {
      "ref": "O1",
      "kind": "object",
-     "label": "cargo box",
-     "details": "large green cargo box",
+     "label": "crate",
+     "details": "green",
      "action": "moving",
-     "area": "loading_bay",
+     "area": "indoor",
      "box_2d": [
-      436,
+      439,
       503,
-      729,
-      677
+      731,
+      675
+     ]
+    },
+    {
+     "ref": "V1",
+     "kind": "vehicle",
+     "label": "flatbed truck",
+     "details": "white cab, grey bed",
+     "action": "parked",
+     "area": "driveway",
+     "box_2d": [
+      294,
+      548,
+      994,
+      808
      ]
     }
    ]
@@ -824,49 +727,49 @@
    "index": 14,
    "t": 17.0,
    "time": "14:00:17",
-   "caption": "The forklift holds the green cargo box close to the flatbed truck bed.",
+   "caption": "The forklift is almost finished placing the crate on the truck bed.",
    "visibility": "good",
    "objects": [
     {
-     "ref": "V1",
-     "kind": "vehicle",
-     "label": "flatbed truck",
-     "details": "white and grey flatbed truck",
-     "action": "parked",
-     "area": "street",
-     "box_2d": [
-      253,
-      413,
-      996,
-      810
-     ]
-    },
-    {
-     "ref": "V5",
+     "ref": "V2",
      "kind": "vehicle",
      "label": "forklift",
-     "details": "yellow forklift",
+     "details": "yellow",
      "action": "moving",
-     "area": "loading_bay",
+     "area": "indoor",
      "box_2d": [
-      322,
-      377,
-      653,
-      554
+      325,
+      378,
+      650,
+      661
      ]
     },
     {
      "ref": "O1",
      "kind": "object",
-     "label": "cargo box",
-     "details": "large green cargo box",
+     "label": "crate",
+     "details": "green",
      "action": "moving",
-     "area": "loading_bay",
+     "area": "indoor",
      "box_2d": [
-      384,
-      474,
-      696,
-      663
+      386,
+      472,
+      697,
+      661
+     ]
+    },
+    {
+     "ref": "V1",
+     "kind": "vehicle",
+     "label": "flatbed truck",
+     "details": "white cab, grey bed",
+     "action": "parked",
+     "area": "driveway",
+     "box_2d": [
+      253,
+      548,
+      1000,
+      808
      ]
     }
    ]
@@ -875,49 +778,49 @@
    "index": 15,
    "t": 18.0,
    "time": "14:00:18",
-   "caption": "The forklift pauses with the green cargo box near the flatbed truck.",
+   "caption": "The forklift is now retracting its forks from under the crate.",
    "visibility": "good",
    "objects": [
     {
-     "ref": "V1",
-     "kind": "vehicle",
-     "label": "flatbed truck",
-     "details": "white and grey flatbed truck",
-     "action": "parked",
-     "area": "street",
-     "box_2d": [
-      240,
-      407,
-      1000,
-      815
-     ]
-    },
-    {
-     "ref": "V5",
+     "ref": "V2",
      "kind": "vehicle",
      "label": "forklift",
-     "details": "yellow forklift",
+     "details": "yellow",
      "action": "moving",
-     "area": "loading_bay",
+     "area": "indoor",
      "box_2d": [
-      271,
-      332,
-      598,
-      495
+      272,
+      333,
+      564,
+      603
      ]
     },
     {
      "ref": "O1",
      "kind": "object",
-     "label": "cargo box",
-     "details": "large green cargo box",
+     "label": "crate",
+     "details": "green",
      "action": "moving",
-     "area": "loading_bay",
+     "area": "indoor",
      "box_2d": [
       331,
-      410,
-      633,
-      604
+      408,
+      631,
+      603
+     ]
+    },
+    {
+     "ref": "V1",
+     "kind": "vehicle",
+     "label": "flatbed truck",
+     "details": "white cab, grey bed",
+     "action": "parked",
+     "area": "driveway",
+     "box_2d": [
+      239,
+      548,
+      1000,
+      808
      ]
     }
    ]
@@ -925,14 +828,743 @@
  ],
  "dropped": [],
  "frames_missed": 0,
+ "state": {
+  "reading": {
+   "setting": "commercial",
+   "summary": "A forklift is loading a large green crate onto a flatbed truck parked in front of a commercial building.",
+   "frames": [
+    {
+     "index": 0,
+     "caption": "A flatbed truck is parked in front of a commercial building with a forklift nearby.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "V1",
+       "kind": "vehicle",
+       "label": "flatbed truck",
+       "details": "white cab, grey bed",
+       "action": "parked",
+       "area": "driveway",
+       "box_2d": [
+        192,
+        548,
+        548,
+        808
+       ]
+      }
+     ]
+    },
+    {
+     "index": 1,
+     "caption": "A person in a blue shirt is walking near the forklift in the warehouse.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "P1",
+       "kind": "person",
+       "label": "worker",
+       "details": "blue shirt",
+       "action": "walking",
+       "area": "indoor",
+       "box_2d": [
+        106,
+        471,
+        216,
+        497
+       ]
+      },
+      {
+       "ref": "V1",
+       "kind": "vehicle",
+       "label": "flatbed truck",
+       "details": "white cab, grey bed",
+       "action": "parked",
+       "area": "driveway",
+       "box_2d": [
+        192,
+        548,
+        548,
+        808
+       ]
+      }
+     ]
+    },
+    {
+     "index": 2,
+     "caption": "The person in the blue shirt continues walking inside the warehouse.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "P1",
+       "kind": "person",
+       "label": "worker",
+       "details": "blue shirt",
+       "action": "walking",
+       "area": "indoor",
+       "box_2d": [
+        136,
+        438,
+        244,
+        464
+       ]
+      },
+      {
+       "ref": "V1",
+       "kind": "vehicle",
+       "label": "flatbed truck",
+       "details": "white cab, grey bed",
+       "action": "parked",
+       "area": "driveway",
+       "box_2d": [
+        183,
+        548,
+        533,
+        808
+       ]
+      }
+     ]
+    },
+    {
+     "index": 3,
+     "caption": "The person in the blue shirt is now standing near the forklift.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "P1",
+       "kind": "person",
+       "label": "worker",
+       "details": "blue shirt",
+       "action": "standing",
+       "area": "indoor",
+       "box_2d": [
+        125,
+        442,
+        241,
+        464
+       ]
+      },
+      {
+       "ref": "V1",
+       "kind": "vehicle",
+       "label": "flatbed truck",
+       "details": "white cab, grey bed",
+       "action": "parked",
+       "area": "driveway",
+       "box_2d": [
+        183,
+        548,
+        533,
+        808
+       ]
+      }
+     ]
+    },
+    {
+     "index": 4,
+     "caption": "The forklift is now visible inside the warehouse.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "V2",
+       "kind": "vehicle",
+       "label": "forklift",
+       "details": "yellow",
+       "action": "moving",
+       "area": "indoor",
+       "box_2d": [
+        197,
+        366,
+        275,
+        403
+       ]
+      },
+      {
+       "ref": "V1",
+       "kind": "vehicle",
+       "label": "flatbed truck",
+       "details": "white cab, grey bed",
+       "action": "parked",
+       "area": "driveway",
+       "box_2d": [
+        206,
+        548,
+        558,
+        808
+       ]
+      }
+     ]
+    },
+    {
+     "index": 5,
+     "caption": "The forklift is carrying a large green crate out of the warehouse.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "V2",
+       "kind": "vehicle",
+       "label": "forklift",
+       "details": "yellow",
+       "action": "moving",
+       "area": "indoor",
+       "box_2d": [
+        219,
+        366,
+        333,
+        469
+       ]
+      },
+      {
+       "ref": "O1",
+       "kind": "object",
+       "label": "crate",
+       "details": "green",
+       "action": "moving",
+       "area": "indoor",
+       "box_2d": [
+        219,
+        366,
+        333,
+        469
+       ]
+      },
+      {
+       "ref": "V1",
+       "kind": "vehicle",
+       "label": "flatbed truck",
+       "details": "white cab, grey bed",
+       "action": "parked",
+       "area": "driveway",
+       "box_2d": [
+        206,
+        548,
+        558,
+        808
+       ]
+      }
+     ]
+    },
+    {
+     "index": 6,
+     "caption": "The forklift is moving the green crate towards the truck.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "V2",
+       "kind": "vehicle",
+       "label": "forklift",
+       "details": "yellow",
+       "action": "moving",
+       "area": "indoor",
+       "box_2d": [
+        192,
+        361,
+        369,
+        511
+       ]
+      },
+      {
+       "ref": "O1",
+       "kind": "object",
+       "label": "crate",
+       "details": "green",
+       "action": "moving",
+       "area": "indoor",
+       "box_2d": [
+        239,
+        383,
+        369,
+        511
+       ]
+      },
+      {
+       "ref": "V1",
+       "kind": "vehicle",
+       "label": "flatbed truck",
+       "details": "white cab, grey bed",
+       "action": "parked",
+       "area": "driveway",
+       "box_2d": [
+        228,
+        548,
+        608,
+        808
+       ]
+      }
+     ]
+    },
+    {
+     "index": 7,
+     "caption": "The forklift is positioning the green crate near the truck.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "V2",
+       "kind": "vehicle",
+       "label": "forklift",
+       "details": "yellow",
+       "action": "moving",
+       "area": "indoor",
+       "box_2d": [
+        258,
+        383,
+        475,
+        553
+       ]
+      },
+      {
+       "ref": "O1",
+       "kind": "object",
+       "label": "crate",
+       "details": "green",
+       "action": "moving",
+       "area": "indoor",
+       "box_2d": [
+        297,
+        414,
+        442,
+        553
+       ]
+      },
+      {
+       "ref": "V1",
+       "kind": "vehicle",
+       "label": "flatbed truck",
+       "details": "white cab, grey bed",
+       "action": "parked",
+       "area": "driveway",
+       "box_2d": [
+        267,
+        548,
+        697,
+        808
+       ]
+      }
+     ]
+    },
+    {
+     "index": 8,
+     "caption": "The forklift is moving the crate closer to the truck bed.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "V2",
+       "kind": "vehicle",
+       "label": "forklift",
+       "details": "yellow",
+       "action": "moving",
+       "area": "indoor",
+       "box_2d": [
+        306,
+        386,
+        544,
+        583
+       ]
+      },
+      {
+       "ref": "O1",
+       "kind": "object",
+       "label": "crate",
+       "details": "green",
+       "action": "moving",
+       "area": "indoor",
+       "box_2d": [
+        339,
+        436,
+        514,
+        583
+       ]
+      },
+      {
+       "ref": "V1",
+       "kind": "vehicle",
+       "label": "flatbed truck",
+       "details": "white cab, grey bed",
+       "action": "parked",
+       "area": "driveway",
+       "box_2d": [
+        297,
+        548,
+        764,
+        808
+       ]
+      }
+     ]
+    },
+    {
+     "index": 9,
+     "caption": "The forklift is lifting the crate towards the truck bed.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "V2",
+       "kind": "vehicle",
+       "label": "forklift",
+       "details": "yellow",
+       "action": "moving",
+       "area": "indoor",
+       "box_2d": [
+        381,
+        406,
+        644,
+        636
+       ]
+      },
+      {
+       "ref": "O1",
+       "kind": "object",
+       "label": "crate",
+       "details": "green",
+       "action": "moving",
+       "area": "indoor",
+       "box_2d": [
+        414,
+        489,
+        636,
+        636
+       ]
+      },
+      {
+       "ref": "V1",
+       "kind": "vehicle",
+       "label": "flatbed truck",
+       "details": "white cab, grey bed",
+       "action": "parked",
+       "area": "driveway",
+       "box_2d": [
+        333,
+        548,
+        864,
+        808
+       ]
+      }
+     ]
+    },
+    {
+     "index": 10,
+     "caption": "The forklift is aligning the crate with the truck bed.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "V2",
+       "kind": "vehicle",
+       "label": "forklift",
+       "details": "yellow",
+       "action": "moving",
+       "area": "indoor",
+       "box_2d": [
+        408,
+        414,
+        669,
+        656
+       ]
+      },
+      {
+       "ref": "O1",
+       "kind": "object",
+       "label": "crate",
+       "details": "green",
+       "action": "moving",
+       "area": "indoor",
+       "box_2d": [
+        450,
+        503,
+        692,
+        656
+       ]
+      },
+      {
+       "ref": "V1",
+       "kind": "vehicle",
+       "label": "flatbed truck",
+       "details": "white cab, grey bed",
+       "action": "parked",
+       "area": "driveway",
+       "box_2d": [
+        350,
+        548,
+        919,
+        808
+       ]
+      }
+     ]
+    },
+    {
+     "index": 11,
+     "caption": "The forklift is holding the crate over the truck bed.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "V2",
+       "kind": "vehicle",
+       "label": "forklift",
+       "details": "yellow",
+       "action": "moving",
+       "area": "indoor",
+       "box_2d": [
+        414,
+        414,
+        689,
+        667
+       ]
+      },
+      {
+       "ref": "O1",
+       "kind": "object",
+       "label": "crate",
+       "details": "green",
+       "action": "moving",
+       "area": "indoor",
+       "box_2d": [
+        469,
+        508,
+        728,
+        667
+       ]
+      },
+      {
+       "ref": "V1",
+       "kind": "vehicle",
+       "label": "flatbed truck",
+       "details": "white cab, grey bed",
+       "action": "parked",
+       "area": "driveway",
+       "box_2d": [
+        367,
+        548,
+        958,
+        808
+       ]
+      }
+     ]
+    },
+    {
+     "index": 12,
+     "caption": "The forklift is lowering the crate onto the truck bed.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "V2",
+       "kind": "vehicle",
+       "label": "forklift",
+       "details": "yellow",
+       "action": "moving",
+       "area": "indoor",
+       "box_2d": [
+        394,
+        408,
+        683,
+        672
+       ]
+      },
+      {
+       "ref": "O1",
+       "kind": "object",
+       "label": "crate",
+       "details": "green",
+       "action": "moving",
+       "area": "indoor",
+       "box_2d": [
+        461,
+        506,
+        736,
+        672
+       ]
+      },
+      {
+       "ref": "V1",
+       "kind": "vehicle",
+       "label": "flatbed truck",
+       "details": "white cab, grey bed",
+       "action": "parked",
+       "area": "driveway",
+       "box_2d": [
+        319,
+        548,
+        983,
+        808
+       ]
+      }
+     ]
+    },
+    {
+     "index": 13,
+     "caption": "The forklift is continuing to lower the crate onto the truck bed.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "V2",
+       "kind": "vehicle",
+       "label": "forklift",
+       "details": "yellow",
+       "action": "moving",
+       "area": "indoor",
+       "box_2d": [
+        372,
+        403,
+        675,
+        675
+       ]
+      },
+      {
+       "ref": "O1",
+       "kind": "object",
+       "label": "crate",
+       "details": "green",
+       "action": "moving",
+       "area": "indoor",
+       "box_2d": [
+        439,
+        503,
+        731,
+        675
+       ]
+      },
+      {
+       "ref": "V1",
+       "kind": "vehicle",
+       "label": "flatbed truck",
+       "details": "white cab, grey bed",
+       "action": "parked",
+       "area": "driveway",
+       "box_2d": [
+        294,
+        548,
+        994,
+        808
+       ]
+      }
+     ]
+    },
+    {
+     "index": 14,
+     "caption": "The forklift is almost finished placing the crate on the truck bed.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "V2",
+       "kind": "vehicle",
+       "label": "forklift",
+       "details": "yellow",
+       "action": "moving",
+       "area": "indoor",
+       "box_2d": [
+        325,
+        378,
+        650,
+        661
+       ]
+      },
+      {
+       "ref": "O1",
+       "kind": "object",
+       "label": "crate",
+       "details": "green",
+       "action": "moving",
+       "area": "indoor",
+       "box_2d": [
+        386,
+        472,
+        697,
+        661
+       ]
+      },
+      {
+       "ref": "V1",
+       "kind": "vehicle",
+       "label": "flatbed truck",
+       "details": "white cab, grey bed",
+       "action": "parked",
+       "area": "driveway",
+       "box_2d": [
+        253,
+        548,
+        1000,
+        808
+       ]
+      }
+     ]
+    },
+    {
+     "index": 15,
+     "caption": "The forklift is now retracting its forks from under the crate.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "V2",
+       "kind": "vehicle",
+       "label": "forklift",
+       "details": "yellow",
+       "action": "moving",
+       "area": "indoor",
+       "box_2d": [
+        272,
+        333,
+        564,
+        603
+       ]
+      },
+      {
+       "ref": "O1",
+       "kind": "object",
+       "label": "crate",
+       "details": "green",
+       "action": "moving",
+       "area": "indoor",
+       "box_2d": [
+        331,
+        408,
+        631,
+        603
+       ]
+      },
+      {
+       "ref": "V1",
+       "kind": "vehicle",
+       "label": "flatbed truck",
+       "details": "white cab, grey bed",
+       "action": "parked",
+       "area": "driveway",
+       "box_2d": [
+        239,
+        548,
+        1000,
+        808
+       ]
+      }
+     ]
+    }
+   ],
+   "incidents": []
+  },
+  "times": [
+   0.0,
+   1.0,
+   2.5,
+   3.5,
+   5.0,
+   6.0,
+   7.0,
+   8.5,
+   9.5,
+   11.0,
+   12.0,
+   13.0,
+   14.5,
+   15.5,
+   17.0,
+   18.0
+  ]
+ },
  "meta": {
-  "model": "gemini-3.5-flash-lite",
-  "latency_ms": 18132,
-  "cached": false,
+  "model": "gemini-3.1-flash-lite",
+  "latency_ms": 0,
+  "cached": true,
   "keyframes": 16,
+  "batch": 16,
   "duration": 18.5,
   "start_time": "14:00",
-  "in_tokens": 18467,
-  "out_tokens": 4967
+  "analysed_to": 18.0,
+  "in_tokens": null,
+  "out_tokens": null
  }
 }

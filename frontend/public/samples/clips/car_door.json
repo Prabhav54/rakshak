@@ -1,12 +1,12 @@
 {
- "summary": "A person stands outside a car parked on a residential street.",
+ "summary": "A person is standing by a parked car in an urban residential area.",
  "setting": "public_street",
  "level": "CRITICAL",
  "alerts": [
   {
    "type": "forced_entry",
    "severity": "CRITICAL",
-   "message": "Man (wearing a green jacket) tampering with something on the street",
+   "message": "Person (wearing a green jacket) tampering with something on the street",
    "frames": [
     6,
     7,
@@ -20,7 +20,7 @@
     "P1"
    ],
    "source": "rule+model",
-   "reasoning": "The individual is repeatedly interacting with the vehicle's door handle in a suspicious manner.",
+   "reasoning": "An individual is repeatedly handling and pulling on a parked car's door handle in a residential street during quiet hours.",
    "recommendation": "Siren and spotlight, call the police, keep the drone on the person.",
    "confidence": 1.0,
    "id": "U-01",
@@ -33,8 +33,8 @@
   {
    "ref": "P1",
    "kind": "person",
-   "label": "man",
-   "name": "Man (wearing a green jacket)",
+   "label": "person",
+   "name": "Person (wearing a green jacket and blue jeans)",
    "first": 0,
    "last": 15,
    "areas": [
@@ -52,13 +52,13 @@
    "frame": 0,
    "time": "23:30:00",
    "ref": "P1",
-   "text": "Man (wearing a green jacket) spotted at street, 23:30."
+   "text": "Person (wearing a green jacket and blue jeans) spotted at street, 23:30."
   },
   {
    "frame": 6,
    "time": "23:30:08",
    "ref": "P1",
-   "text": "Man (wearing a green jacket) tampering at street, 23:30."
+   "text": "Person (wearing a green jacket and blue jeans) tampering at street, 23:30."
   }
  ],
  "frames": [
@@ -66,21 +66,21 @@
    "index": 0,
    "t": 0.0,
    "time": "23:30:00",
-   "caption": "A person stands beside a car parked near an apartment building.",
+   "caption": "A person in a green jacket is standing next to a car outside an apartment building.",
    "visibility": "good",
    "objects": [
     {
      "ref": "P1",
      "kind": "person",
-     "label": "man",
-     "details": "wearing a green jacket",
+     "label": "person",
+     "details": "wearing a green jacket and blue jeans",
      "action": "standing",
      "area": "street",
      "box_2d": [
-      18,
-      401,
+      21,
+      396,
       1000,
-      919
+      924
      ]
     }
    ]
@@ -89,13 +89,13 @@
    "index": 1,
    "t": 1.5,
    "time": "23:30:01",
-   "caption": "The person in the green jacket continues standing by the car door.",
+   "caption": "The person remains standing near the car door.",
    "visibility": "good",
    "objects": [
     {
      "ref": "P1",
      "kind": "person",
-     "label": "man",
+     "label": "person",
      "details": "wearing a green jacket",
      "action": "standing",
      "area": "street",
@@ -103,7 +103,7 @@
       223,
       335,
       1000,
-      995
+      998
      ]
     }
    ]
@@ -112,13 +112,13 @@
    "index": 2,
    "t": 2.5,
    "time": "23:30:02",
-   "caption": "Close-up of the man standing by the car.",
+   "caption": "The person continues standing beside the vehicle.",
    "visibility": "good",
    "objects": [
     {
      "ref": "P1",
      "kind": "person",
-     "label": "man",
+     "label": "person",
      "details": "wearing a green jacket",
      "action": "standing",
      "area": "street",
@@ -135,21 +135,21 @@
    "index": 3,
    "t": 4.0,
    "time": "23:30:04",
-   "caption": "The man looks around while standing near the vehicle.",
+   "caption": "The person turns their head slightly while standing by the car.",
    "visibility": "good",
    "objects": [
     {
      "ref": "P1",
      "kind": "person",
-     "label": "man",
+     "label": "person",
      "details": "wearing a green jacket",
      "action": "standing",
      "area": "street",
      "box_2d": [
-      36,
-      333,
+      38,
+      334,
       1000,
-      929
+      936
      ]
     }
    ]
@@ -158,21 +158,21 @@
    "index": 4,
    "t": 5.0,
    "time": "23:30:05",
-   "caption": "The man remains next to the car looking down.",
+   "caption": "The person is leaning slightly near the car door.",
    "visibility": "good",
    "objects": [
     {
      "ref": "P1",
      "kind": "person",
-     "label": "man",
+     "label": "person",
      "details": "wearing a green jacket",
      "action": "standing",
      "area": "street",
      "box_2d": [
-      36,
-      276,
+      43,
+      290,
       1000,
-      999
+      1000
      ]
     }
    ]
@@ -181,19 +181,19 @@
    "index": 5,
    "t": 6.5,
    "time": "23:30:06",
-   "caption": "Side view of the man standing by the car door.",
+   "caption": "Close-up view of the person standing beside the vehicle door.",
    "visibility": "good",
    "objects": [
     {
      "ref": "P1",
      "kind": "person",
-     "label": "man",
+     "label": "person",
      "details": "wearing a green jacket",
      "action": "standing",
      "area": "street",
      "box_2d": [
       0,
-      281,
+      277,
       1000,
       1000
      ]
@@ -204,19 +204,19 @@
    "index": 6,
    "t": 8.0,
    "time": "23:30:08",
-   "caption": "Close-up shot focusing on the man's hands near the car door handle.",
+   "caption": "Focus shifts to the person's hands near the car door handle.",
    "visibility": "good",
    "objects": [
     {
      "ref": "P1",
      "kind": "person",
-     "label": "man",
+     "label": "person",
      "details": "wearing a green jacket",
      "action": "tampering",
      "area": "street",
      "box_2d": [
       0,
-      558,
+      563,
       1000,
       1000
      ]
@@ -227,19 +227,19 @@
    "index": 7,
    "t": 9.0,
    "time": "23:30:09",
-   "caption": "The man's hands manipulate the car door handle.",
+   "caption": "The person manipulates the car door handle.",
    "visibility": "good",
    "objects": [
     {
      "ref": "P1",
      "kind": "person",
-     "label": "man",
+     "label": "person",
      "details": "wearing a green jacket",
      "action": "tampering",
      "area": "street",
      "box_2d": [
       0,
-      536,
+      539,
       1000,
       1000
      ]
@@ -250,83 +250,14 @@
    "index": 8,
    "t": 10.5,
    "time": "23:30:10",
-   "caption": "The man continues working on the car door handle.",
+   "caption": "The person continues trying to open the car door.",
    "visibility": "good",
    "objects": [
     {
      "ref": "P1",
      "kind": "person",
-     "label": "man",
-     "details": "wearing a green jacket",
-     "action": "tampering",
-     "area": "street",
-     "box_2d": [
-      0,
-      482,
-      1000,
-      1000
-     ]
-    }
-   ]
-  },
-  {
-   "index": 9,
-   "t": 11.5,
-   "time": "23:30:11",
-   "caption": "Close-up showing the man pulling or tampering with the car door.",
-   "visibility": "good",
-   "objects": [
-    {
-     "ref": "P1",
-     "kind": "person",
-     "label": "man",
-     "details": "wearing a green jacket, blue jeans",
-     "action": "tampering",
-     "area": "street",
-     "box_2d": [
-      0,
-      477,
-      1000,
-      1000
-     ]
-    }
-   ]
-  },
-  {
-   "index": 10,
-   "t": 13.0,
-   "time": "23:30:13",
-   "caption": "The man holds onto the car door handle.",
-   "visibility": "good",
-   "objects": [
-    {
-     "ref": "P1",
-     "kind": "person",
-     "label": "man",
-     "details": "wearing a green jacket, blue jeans",
-     "action": "tampering",
-     "area": "street",
-     "box_2d": [
-      0,
-      478,
-      1000,
-      1000
-     ]
-    }
-   ]
-  },
-  {
-   "index": 11,
-   "t": 14.5,
-   "time": "23:30:14",
-   "caption": "Close-up on the man's hand on the car handle.",
-   "visibility": "good",
-   "objects": [
-    {
-     "ref": "P1",
-     "kind": "person",
-     "label": "man",
-     "details": "wearing a green jacket, blue jeans",
+     "label": "person",
+     "details": "wearing a green jacket and blue jeans",
      "action": "tampering",
      "area": "street",
      "box_2d": [
@@ -339,22 +270,91 @@
    ]
   },
   {
-   "index": 12,
-   "t": 15.5,
-   "time": "23:30:15",
-   "caption": "The man reaches for the car door handle.",
+   "index": 9,
+   "t": 11.5,
+   "time": "23:30:11",
+   "caption": "Close shot of the person's hands on the car door handle.",
    "visibility": "good",
    "objects": [
     {
      "ref": "P1",
      "kind": "person",
-     "label": "man",
-     "details": "wearing a green jacket, blue jeans",
+     "label": "person",
+     "details": "wearing a green jacket and blue jeans",
      "action": "tampering",
      "area": "street",
      "box_2d": [
       0,
-      467,
+      480,
+      1000,
+      1000
+     ]
+    }
+   ]
+  },
+  {
+   "index": 10,
+   "t": 13.0,
+   "time": "23:30:13",
+   "caption": "The person is attempting to open or tamper with the car door.",
+   "visibility": "good",
+   "objects": [
+    {
+     "ref": "P1",
+     "kind": "person",
+     "label": "person",
+     "details": "wearing a green jacket and blue jeans",
+     "action": "tampering",
+     "area": "street",
+     "box_2d": [
+      0,
+      477,
+      1000,
+      1000
+     ]
+    }
+   ]
+  },
+  {
+   "index": 11,
+   "t": 14.5,
+   "time": "23:30:14",
+   "caption": "The person's hands are gripping the vehicle's door handle.",
+   "visibility": "good",
+   "objects": [
+    {
+     "ref": "P1",
+     "kind": "person",
+     "label": "person",
+     "details": "wearing a green jacket and blue jeans",
+     "action": "tampering",
+     "area": "street",
+     "box_2d": [
+      0,
+      487,
+      1000,
+      1000
+     ]
+    }
+   ]
+  },
+  {
+   "index": 12,
+   "t": 15.5,
+   "time": "23:30:15",
+   "caption": "Close-up perspective of the person handling the car door.",
+   "visibility": "good",
+   "objects": [
+    {
+     "ref": "P1",
+     "kind": "person",
+     "label": "person",
+     "details": "wearing a green jacket and blue jeans",
+     "action": "tampering",
+     "area": "street",
+     "box_2d": [
+      0,
+      465,
       1000,
       1000
      ]
@@ -365,19 +365,19 @@
    "index": 13,
    "t": 17.0,
    "time": "23:30:17",
-   "caption": "The man stands upright next to the car.",
+   "caption": "Camera pans back slightly to show the person standing by the vehicle.",
    "visibility": "good",
    "objects": [
     {
      "ref": "P1",
      "kind": "person",
-     "label": "man",
+     "label": "person",
      "details": "wearing a green jacket",
      "action": "standing",
      "area": "street",
      "box_2d": [
       0,
-      310,
+      313,
       1000,
       1000
      ]
@@ -388,19 +388,19 @@
    "index": 14,
    "t": 18.0,
    "time": "23:30:18",
-   "caption": "The man looks toward the street while standing by the vehicle.",
+   "caption": "The person remains next to the parked car.",
    "visibility": "good",
    "objects": [
     {
      "ref": "P1",
      "kind": "person",
-     "label": "man",
+     "label": "person",
      "details": "wearing a green jacket",
      "action": "standing",
      "area": "street",
      "box_2d": [
-      116,
-      290,
+      108,
+      293,
       1000,
       1000
      ]
@@ -411,19 +411,19 @@
    "index": 15,
    "t": 19.5,
    "time": "23:30:19",
-   "caption": "The man turns his head while standing by the car.",
+   "caption": "The person looks around while standing by the vehicle.",
    "visibility": "good",
    "objects": [
     {
      "ref": "P1",
      "kind": "person",
-     "label": "man",
+     "label": "person",
      "details": "wearing a green jacket",
      "action": "standing",
      "area": "street",
      "box_2d": [
       0,
-      362,
+      355,
       1000,
       977
      ]
@@ -433,14 +433,397 @@
  ],
  "dropped": [],
  "frames_missed": 0,
+ "state": {
+  "reading": {
+   "setting": "public_street",
+   "summary": "A person is standing by a parked car in an urban residential area.",
+   "frames": [
+    {
+     "index": 0,
+     "caption": "A person in a green jacket is standing next to a car outside an apartment building.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "P1",
+       "kind": "person",
+       "label": "person",
+       "details": "wearing a green jacket and blue jeans",
+       "action": "standing",
+       "area": "street",
+       "box_2d": [
+        21,
+        396,
+        1000,
+        924
+       ]
+      }
+     ]
+    },
+    {
+     "index": 1,
+     "caption": "The person remains standing near the car door.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "P1",
+       "kind": "person",
+       "label": "person",
+       "details": "wearing a green jacket",
+       "action": "standing",
+       "area": "street",
+       "box_2d": [
+        223,
+        335,
+        1000,
+        998
+       ]
+      }
+     ]
+    },
+    {
+     "index": 2,
+     "caption": "The person continues standing beside the vehicle.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "P1",
+       "kind": "person",
+       "label": "person",
+       "details": "wearing a green jacket",
+       "action": "standing",
+       "area": "street",
+       "box_2d": [
+        0,
+        313,
+        1000,
+        1000
+       ]
+      }
+     ]
+    },
+    {
+     "index": 3,
+     "caption": "The person turns their head slightly while standing by the car.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "P1",
+       "kind": "person",
+       "label": "person",
+       "details": "wearing a green jacket",
+       "action": "standing",
+       "area": "street",
+       "box_2d": [
+        38,
+        334,
+        1000,
+        936
+       ]
+      }
+     ]
+    },
+    {
+     "index": 4,
+     "caption": "The person is leaning slightly near the car door.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "P1",
+       "kind": "person",
+       "label": "person",
+       "details": "wearing a green jacket",
+       "action": "standing",
+       "area": "street",
+       "box_2d": [
+        43,
+        290,
+        1000,
+        1000
+       ]
+      }
+     ]
+    },
+    {
+     "index": 5,
+     "caption": "Close-up view of the person standing beside the vehicle door.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "P1",
+       "kind": "person",
+       "label": "person",
+       "details": "wearing a green jacket",
+       "action": "standing",
+       "area": "street",
+       "box_2d": [
+        0,
+        277,
+        1000,
+        1000
+       ]
+      }
+     ]
+    },
+    {
+     "index": 6,
+     "caption": "Focus shifts to the person's hands near the car door handle.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "P1",
+       "kind": "person",
+       "label": "person",
+       "details": "wearing a green jacket",
+       "action": "tampering",
+       "area": "street",
+       "box_2d": [
+        0,
+        563,
+        1000,
+        1000
+       ]
+      }
+     ]
+    },
+    {
+     "index": 7,
+     "caption": "The person manipulates the car door handle.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "P1",
+       "kind": "person",
+       "label": "person",
+       "details": "wearing a green jacket",
+       "action": "tampering",
+       "area": "street",
+       "box_2d": [
+        0,
+        539,
+        1000,
+        1000
+       ]
+      }
+     ]
+    },
+    {
+     "index": 8,
+     "caption": "The person continues trying to open the car door.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "P1",
+       "kind": "person",
+       "label": "person",
+       "details": "wearing a green jacket and blue jeans",
+       "action": "tampering",
+       "area": "street",
+       "box_2d": [
+        0,
+        485,
+        1000,
+        1000
+       ]
+      }
+     ]
+    },
+    {
+     "index": 9,
+     "caption": "Close shot of the person's hands on the car door handle.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "P1",
+       "kind": "person",
+       "label": "person",
+       "details": "wearing a green jacket and blue jeans",
+       "action": "tampering",
+       "area": "street",
+       "box_2d": [
+        0,
+        480,
+        1000,
+        1000
+       ]
+      }
+     ]
+    },
+    {
+     "index": 10,
+     "caption": "The person is attempting to open or tamper with the car door.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "P1",
+       "kind": "person",
+       "label": "person",
+       "details": "wearing a green jacket and blue jeans",
+       "action": "tampering",
+       "area": "street",
+       "box_2d": [
+        0,
+        477,
+        1000,
+        1000
+       ]
+      }
+     ]
+    },
+    {
+     "index": 11,
+     "caption": "The person's hands are gripping the vehicle's door handle.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "P1",
+       "kind": "person",
+       "label": "person",
+       "details": "wearing a green jacket and blue jeans",
+       "action": "tampering",
+       "area": "street",
+       "box_2d": [
+        0,
+        487,
+        1000,
+        1000
+       ]
+      }
+     ]
+    },
+    {
+     "index": 12,
+     "caption": "Close-up perspective of the person handling the car door.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "P1",
+       "kind": "person",
+       "label": "person",
+       "details": "wearing a green jacket and blue jeans",
+       "action": "tampering",
+       "area": "street",
+       "box_2d": [
+        0,
+        465,
+        1000,
+        1000
+       ]
+      }
+     ]
+    },
+    {
+     "index": 13,
+     "caption": "Camera pans back slightly to show the person standing by the vehicle.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "P1",
+       "kind": "person",
+       "label": "person",
+       "details": "wearing a green jacket",
+       "action": "standing",
+       "area": "street",
+       "box_2d": [
+        0,
+        313,
+        1000,
+        1000
+       ]
+      }
+     ]
+    },
+    {
+     "index": 14,
+     "caption": "The person remains next to the parked car.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "P1",
+       "kind": "person",
+       "label": "person",
+       "details": "wearing a green jacket",
+       "action": "standing",
+       "area": "street",
+       "box_2d": [
+        108,
+        293,
+        1000,
+        1000
+       ]
+      }
+     ]
+    },
+    {
+     "index": 15,
+     "caption": "The person looks around while standing by the vehicle.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "P1",
+       "kind": "person",
+       "label": "person",
+       "details": "wearing a green jacket",
+       "action": "standing",
+       "area": "street",
+       "box_2d": [
+        0,
+        355,
+        1000,
+        977
+       ]
+      }
+     ]
+    }
+   ],
+   "incidents": [
+    {
+     "type": "theft",
+     "severity": "WARNING",
+     "message": "A person is attempting to open a parked vehicle door during quiet hours.",
+     "frames": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "confidence": 0.85,
+     "reasoning": "An individual is repeatedly handling and pulling on a parked car's door handle in a residential street during quiet hours.",
+     "recommendation": "Alert the vehicle owner or local security to check the vehicle and monitor the area."
+    }
+   ]
+  },
+  "times": [
+   0.0,
+   1.5,
+   2.5,
+   4.0,
+   5.0,
+   6.5,
+   8.0,
+   9.0,
+   10.5,
+   11.5,
+   13.0,
+   14.5,
+   15.5,
+   17.0,
+   18.0,
+   19.5
+  ]
+ },
  "meta": {
   "model": "gemini-3.5-flash-lite",
-  "latency_ms": 10027,
-  "cached": false,
+  "latency_ms": 0,
+  "cached": true,
   "keyframes": 16,
+  "batch": 16,
   "duration": 20.0,
   "start_time": "23:30",
-  "in_tokens": 18471,
-  "out_tokens": 2365
+  "analysed_to": 19.5,
+  "in_tokens": null,
+  "out_tokens": null
  }
 }

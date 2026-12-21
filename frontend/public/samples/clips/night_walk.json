@@ -1,6 +1,6 @@
 {
- "summary": "A person walks their dog along a path by a lake at night.",
- "setting": "other",
+ "summary": "A person walks their dog along a lit park path next to a body of water at night.",
+ "setting": "public_street",
  "level": "CLEAR",
  "alerts": [],
  "entities": [
@@ -8,7 +8,7 @@
    "ref": "P1",
    "kind": "person",
    "label": "person",
-   "name": "Person (dark clothing)",
+   "name": "Person (dark jacket)",
    "first": 5,
    "last": 15,
    "areas": [
@@ -40,13 +40,13 @@
    "frame": 5,
    "time": "23:30:05",
    "ref": "P1",
-   "text": "Person (dark clothing) spotted at sidewalk, 23:30."
+   "text": "Person (dark jacket) walking at sidewalk, 23:30."
   },
   {
    "frame": 5,
    "time": "23:30:05",
    "ref": "A1",
-   "text": "Dog (dark fur) spotted at sidewalk, 23:30."
+   "text": "Dog (dark fur) walking at sidewalk, 23:30."
   }
  ],
  "frames": [
@@ -54,61 +54,61 @@
    "index": 0,
    "t": 0.0,
    "time": "23:30:00",
-   "caption": "The scene is a dark, quiet path by a lake at night.",
-   "visibility": "poor",
+   "caption": "The camera view shows a quiet park path beside water at night under street lighting.",
+   "visibility": "good",
    "objects": []
   },
   {
    "index": 1,
    "t": 1.0,
    "time": "23:30:01",
-   "caption": "The scene remains unchanged.",
-   "visibility": "poor",
+   "caption": "The scene remains unchanged as the camera records the dark park path.",
+   "visibility": "good",
    "objects": []
   },
   {
    "index": 2,
    "t": 2.0,
    "time": "23:30:02",
-   "caption": "The scene remains unchanged.",
-   "visibility": "poor",
+   "caption": "No new objects or people are visible on the path.",
+   "visibility": "good",
    "objects": []
   },
   {
    "index": 3,
    "t": 3.0,
    "time": "23:30:03",
-   "caption": "The scene remains unchanged.",
-   "visibility": "poor",
+   "caption": "The view remains stable with lighting reflecting off the water.",
+   "visibility": "good",
    "objects": []
   },
   {
    "index": 4,
    "t": 4.0,
    "time": "23:30:04",
-   "caption": "The scene remains unchanged.",
-   "visibility": "poor",
+   "caption": "The path is still clear and empty.",
+   "visibility": "good",
    "objects": []
   },
   {
    "index": 5,
    "t": 5.0,
    "time": "23:30:05",
-   "caption": "A person and a dog enter the frame from the right.",
-   "visibility": "poor",
+   "caption": "A person and a dog appear on the path walking away from the camera.",
+   "visibility": "good",
    "objects": [
     {
      "ref": "P1",
      "kind": "person",
      "label": "person",
-     "details": "dark clothing",
+     "details": "dark jacket",
      "action": "walking",
      "area": "sidewalk",
      "box_2d": [
-      482,
+      478,
       545,
-      997,
-      645
+      994,
+      650
      ]
     },
     {
@@ -119,10 +119,10 @@
      "action": "walking",
      "area": "sidewalk",
      "box_2d": [
-      745,
-      463,
-      892,
-      565
+      744,
+      461,
+      891,
+      567
      ]
     }
    ]
@@ -132,20 +132,20 @@
    "t": 6.0,
    "time": "23:30:06",
    "caption": "The person and dog continue walking along the path.",
-   "visibility": "poor",
+   "visibility": "good",
    "objects": [
     {
      "ref": "P1",
      "kind": "person",
      "label": "person",
-     "details": "dark clothing",
+     "details": "dark jacket",
      "action": "walking",
      "area": "sidewalk",
      "box_2d": [
-      478,
-      428,
-      945,
-      515
+      473,
+      423,
+      959,
+      517
      ]
     },
     {
@@ -156,9 +156,9 @@
      "action": "walking",
      "area": "sidewalk",
      "box_2d": [
-      670,
-      378,
-      812,
+      668,
+      375,
+      822,
       442
      ]
     }
@@ -168,21 +168,21 @@
    "index": 7,
    "t": 7.0,
    "time": "23:30:07",
-   "caption": "The person and dog continue walking along the path.",
-   "visibility": "poor",
+   "caption": "The person and dog move further down the path.",
+   "visibility": "good",
    "objects": [
     {
      "ref": "P1",
      "kind": "person",
      "label": "person",
-     "details": "dark clothing",
+     "details": "dark jacket",
      "action": "walking",
      "area": "sidewalk",
      "box_2d": [
-      480,
-      358,
-      845,
-      435
+      483,
+      353,
+      856,
+      439
      ]
     },
     {
@@ -193,10 +193,10 @@
      "action": "walking",
      "area": "sidewalk",
      "box_2d": [
-      630,
-      325,
-      745,
-      368
+      629,
+      323,
+      749,
+      367
      ]
     }
    ]
@@ -205,20 +205,20 @@
    "index": 8,
    "t": 7.5,
    "time": "23:30:07",
-   "caption": "The person and dog continue walking along the path.",
-   "visibility": "poor",
+   "caption": "The person continues walking along the water's edge.",
+   "visibility": "good",
    "objects": [
     {
      "ref": "P1",
      "kind": "person",
      "label": "person",
-     "details": "dark clothing",
+     "details": "dark jacket",
      "action": "walking",
      "area": "sidewalk",
      "box_2d": [
-      480,
-      332,
-      835,
+      478,
+      327,
+      832,
       400
      ]
     },
@@ -230,10 +230,10 @@
      "action": "walking",
      "area": "sidewalk",
      "box_2d": [
-      615,
-      310,
-      725,
-      342
+      610,
+      309,
+      727,
+      344
      ]
     }
    ]
@@ -242,21 +242,21 @@
    "index": 9,
    "t": 8.5,
    "time": "23:30:08",
-   "caption": "The person and dog continue walking along the path.",
-   "visibility": "poor",
+   "caption": "The person walks steadily along the path in the distance.",
+   "visibility": "good",
    "objects": [
     {
      "ref": "P1",
      "kind": "person",
      "label": "person",
-     "details": "dark clothing",
+     "details": "dark jacket",
      "action": "walking",
      "area": "sidewalk",
      "box_2d": [
-      470,
-      285,
-      770,
-      348
+      468,
+      283,
+      768,
+      352
      ]
     }
    ]
@@ -265,21 +265,21 @@
    "index": 10,
    "t": 9.5,
    "time": "23:30:09",
-   "caption": "The person continues walking along the path.",
-   "visibility": "poor",
+   "caption": "The person continues moving away from the camera.",
+   "visibility": "good",
    "objects": [
     {
      "ref": "P1",
      "kind": "person",
      "label": "person",
-     "details": "dark clothing",
+     "details": "dark jacket",
      "action": "walking",
      "area": "sidewalk",
      "box_2d": [
-      465,
-      262,
-      720,
-      315
+      463,
+      261,
+      715,
+      319
      ]
     }
    ]
@@ -288,21 +288,21 @@
    "index": 11,
    "t": 10.5,
    "time": "23:30:10",
-   "caption": "The person continues walking along the path.",
-   "visibility": "poor",
+   "caption": "The person is walking forward along the path.",
+   "visibility": "good",
    "objects": [
     {
      "ref": "P1",
      "kind": "person",
      "label": "person",
-     "details": "dark clothing",
+     "details": "dark jacket",
      "action": "walking",
      "area": "sidewalk",
      "box_2d": [
-      468,
-      242,
-      695,
-      292
+      463,
+      241,
+      690,
+      295
      ]
     }
    ]
@@ -311,21 +311,21 @@
    "index": 12,
    "t": 11.5,
    "time": "23:30:11",
-   "caption": "The person continues walking along the path.",
-   "visibility": "poor",
+   "caption": "The pedestrian continues along the path.",
+   "visibility": "good",
    "objects": [
     {
      "ref": "P1",
      "kind": "person",
      "label": "person",
-     "details": "dark clothing",
+     "details": "dark jacket",
      "action": "walking",
      "area": "sidewalk",
      "box_2d": [
-      468,
-      228,
-      680,
-      272
+      463,
+      227,
+      678,
+      275
      ]
     }
    ]
@@ -334,21 +334,21 @@
    "index": 13,
    "t": 12.5,
    "time": "23:30:12",
-   "caption": "The person continues walking along the path.",
-   "visibility": "poor",
+   "caption": "The pedestrian walks further into the distance.",
+   "visibility": "good",
    "objects": [
     {
      "ref": "P1",
      "kind": "person",
      "label": "person",
-     "details": "dark clothing",
+     "details": "dark jacket",
      "action": "walking",
      "area": "sidewalk",
      "box_2d": [
-      465,
-      218,
-      650,
-      260
+      463,
+      216,
+      641,
+      261
      ]
     }
    ]
@@ -357,21 +357,21 @@
    "index": 14,
    "t": 13.5,
    "time": "23:30:13",
-   "caption": "The person continues walking along the path.",
-   "visibility": "poor",
+   "caption": "The person moves further down the path away from view.",
+   "visibility": "good",
    "objects": [
     {
      "ref": "P1",
      "kind": "person",
      "label": "person",
-     "details": "dark clothing",
+     "details": "dark jacket",
      "action": "walking",
      "area": "sidewalk",
      "box_2d": [
-      462,
-      212,
-      635,
-      255
+      459,
+      214,
+      627,
+      256
      ]
     }
    ]
@@ -380,20 +380,20 @@
    "index": 15,
    "t": 14.5,
    "time": "23:30:14",
-   "caption": "The person continues walking along the path.",
-   "visibility": "poor",
+   "caption": "The pedestrian is nearly out of frame in the distance.",
+   "visibility": "good",
    "objects": [
     {
      "ref": "P1",
      "kind": "person",
      "label": "person",
-     "details": "dark clothing",
+     "details": "dark jacket",
      "action": "walking",
      "area": "sidewalk",
      "box_2d": [
-      460,
+      459,
       208,
-      625,
+      622,
       245
      ]
     }
@@ -402,14 +402,360 @@
  ],
  "dropped": [],
  "frames_missed": 0,
+ "state": {
+  "reading": {
+   "setting": "public_street",
+   "summary": "A person walks their dog along a lit park path next to a body of water at night.",
+   "frames": [
+    {
+     "index": 0,
+     "caption": "The camera view shows a quiet park path beside water at night under street lighting.",
+     "visibility": "good",
+     "objects": []
+    },
+    {
+     "index": 1,
+     "caption": "The scene remains unchanged as the camera records the dark park path.",
+     "visibility": "good",
+     "objects": []
+    },
+    {
+     "index": 2,
+     "caption": "No new objects or people are visible on the path.",
+     "visibility": "good",
+     "objects": []
+    },
+    {
+     "index": 3,
+     "caption": "The view remains stable with lighting reflecting off the water.",
+     "visibility": "good",
+     "objects": []
+    },
+    {
+     "index": 4,
+     "caption": "The path is still clear and empty.",
+     "visibility": "good",
+     "objects": []
+    },
+    {
+     "index": 5,
+     "caption": "A person and a dog appear on the path walking away from the camera.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "P1",
+       "kind": "person",
+       "label": "person",
+       "details": "dark jacket",
+       "action": "walking",
+       "area": "sidewalk",
+       "box_2d": [
+        478,
+        545,
+        994,
+        650
+       ]
+      },
+      {
+       "ref": "A1",
+       "kind": "animal",
+       "label": "dog",
+       "details": "dark fur",
+       "action": "walking",
+       "area": "sidewalk",
+       "box_2d": [
+        744,
+        461,
+        891,
+        567
+       ]
+      }
+     ]
+    },
+    {
+     "index": 6,
+     "caption": "The person and dog continue walking along the path.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "P1",
+       "kind": "person",
+       "label": "person",
+       "details": "dark jacket",
+       "action": "walking",
+       "area": "sidewalk",
+       "box_2d": [
+        473,
+        423,
+        959,
+        517
+       ]
+      },
+      {
+       "ref": "A1",
+       "kind": "animal",
+       "label": "dog",
+       "details": "dark fur",
+       "action": "walking",
+       "area": "sidewalk",
+       "box_2d": [
+        668,
+        375,
+        822,
+        442
+       ]
+      }
+     ]
+    },
+    {
+     "index": 7,
+     "caption": "The person and dog move further down the path.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "P1",
+       "kind": "person",
+       "label": "person",
+       "details": "dark jacket",
+       "action": "walking",
+       "area": "sidewalk",
+       "box_2d": [
+        483,
+        353,
+        856,
+        439
+       ]
+      },
+      {
+       "ref": "A1",
+       "kind": "animal",
+       "label": "dog",
+       "details": "dark fur",
+       "action": "walking",
+       "area": "sidewalk",
+       "box_2d": [
+        629,
+        323,
+        749,
+        367
+       ]
+      }
+     ]
+    },
+    {
+     "index": 8,
+     "caption": "The person continues walking along the water's edge.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "P1",
+       "kind": "person",
+       "label": "person",
+       "details": "dark jacket",
+       "action": "walking",
+       "area": "sidewalk",
+       "box_2d": [
+        478,
+        327,
+        832,
+        400
+       ]
+      },
+      {
+       "ref": "A1",
+       "kind": "animal",
+       "label": "dog",
+       "details": "dark fur",
+       "action": "walking",
+       "area": "sidewalk",
+       "box_2d": [
+        610,
+        309,
+        727,
+        344
+       ]
+      }
+     ]
+    },
+    {
+     "index": 9,
+     "caption": "The person walks steadily along the path in the distance.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "P1",
+       "kind": "person",
+       "label": "person",
+       "details": "dark jacket",
+       "action": "walking",
+       "area": "sidewalk",
+       "box_2d": [
+        468,
+        283,
+        768,
+        352
+       ]
+      }
+     ]
+    },
+    {
+     "index": 10,
+     "caption": "The person continues moving away from the camera.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "P1",
+       "kind": "person",
+       "label": "person",
+       "details": "dark jacket",
+       "action": "walking",
+       "area": "sidewalk",
+       "box_2d": [
+        463,
+        261,
+        715,
+        319
+       ]
+      }
+     ]
+    },
+    {
+     "index": 11,
+     "caption": "The person is walking forward along the path.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "P1",
+       "kind": "person",
+       "label": "person",
+       "details": "dark jacket",
+       "action": "walking",
+       "area": "sidewalk",
+       "box_2d": [
+        463,
+        241,
+        690,
+        295
+       ]
+      }
+     ]
+    },
+    {
+     "index": 12,
+     "caption": "The pedestrian continues along the path.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "P1",
+       "kind": "person",
+       "label": "person",
+       "details": "dark jacket",
+       "action": "walking",
+       "area": "sidewalk",
+       "box_2d": [
+        463,
+        227,
+        678,
+        275
+       ]
+      }
+     ]
+    },
+    {
+     "index": 13,
+     "caption": "The pedestrian walks further into the distance.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "P1",
+       "kind": "person",
+       "label": "person",
+       "details": "dark jacket",
+       "action": "walking",
+       "area": "sidewalk",
+       "box_2d": [
+        463,
+        216,
+        641,
+        261
+       ]
+      }
+     ]
+    },
+    {
+     "index": 14,
+     "caption": "The person moves further down the path away from view.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "P1",
+       "kind": "person",
+       "label": "person",
+       "details": "dark jacket",
+       "action": "walking",
+       "area": "sidewalk",
+       "box_2d": [
+        459,
+        214,
+        627,
+        256
+       ]
+      }
+     ]
+    },
+    {
+     "index": 15,
+     "caption": "The pedestrian is nearly out of frame in the distance.",
+     "visibility": "good",
+     "objects": [
+      {
+       "ref": "P1",
+       "kind": "person",
+       "label": "person",
+       "details": "dark jacket",
+       "action": "walking",
+       "area": "sidewalk",
+       "box_2d": [
+        459,
+        208,
+        622,
+        245
+       ]
+      }
+     ]
+    }
+   ],
+   "incidents": []
+  },
+  "times": [
+   0.0,
+   1.0,
+   2.0,
+   3.0,
+   4.0,
+   5.0,
+   6.0,
+   7.0,
+   7.5,
+   8.5,
+   9.5,
+   10.5,
+   11.5,
+   12.5,
+   13.5,
+   14.5
+  ]
+ },
  "meta": {
-  "model": "gemini-3.1-flash-lite",
-  "latency_ms": 14370,
-  "cached": false,
+  "model": "gemini-3.5-flash-lite",
+  "latency_ms": 0,
+  "cached": true,
   "keyframes": 16,
+  "batch": 16,
   "duration": 15.0,
   "start_time": "23:30",
-  "in_tokens": 18468,
-  "out_tokens": 2039
+  "analysed_to": 14.5,
+  "in_tokens": null,
+  "out_tokens": null
  }
 }

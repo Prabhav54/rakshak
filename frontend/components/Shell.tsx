@@ -19,7 +19,6 @@ const NAV_GROUPS: [string, string[][]][] = [
     ["/agent", "Ask the agent"],
     ["/frames", "Frame index"],
     ["/entities", "Memory"],
-    ["/try", "Try it live"],
   ]],
   ["System", [
     ["/rules", "Rules"],
@@ -101,7 +100,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
             <kbd className="mono ml-auto hidden rounded-sm border border-line px-1.5 py-0.5 text-[10px] text-muted md:inline" title="Command palette">Ctrl K</kbd>
             <div
               className="mono flex items-center gap-2 text-[11px] tracking-wider text-muted"
-              title={live ? "API connected: the agent, rule compiler and Try it call Gemini live" : "API not reachable right now: pages show the same precomputed results; the agent offers cached answers. Re-checking every 30 s."}
+              title={live ? "API connected: the agent, the rule compiler and video analysis call Gemini live" : "API not reachable right now: pages show the same precomputed results; the agent offers cached answers. Re-checking every 30 s."}
             >
               <span className={`inline-block h-2 w-2 rounded-full ${live ? "bg-ok" : live === false ? "bg-warn" : "bg-muted-2"}`} aria-hidden />
               {live ? "LIVE" : live === false ? "CACHED DATA" : "CONNECTING"}
