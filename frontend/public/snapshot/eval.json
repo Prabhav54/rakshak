@@ -2276,38 +2276,178 @@
   }
  },
  "pytest": {
-  "passed": 80,
+  "passed": 100,
   "failed": 0,
   "skipped": 3,
-  "duration_s": 4.7,
-  "summary_line": "80 passed, 3 skipped in 2.96s",
+  "duration_s": 11.2,
+  "summary_line": "100 passed, 3 skipped in 7.28s",
   "tests": [
+   {
+    "file": "test_agent_safety",
+    "name": "test_reassuring_answer_is_rewritten_to_lead_with_open_alerts",
+    "status": "passed",
+    "time_s": 0.015,
+    "message": ""
+   },
+   {
+    "file": "test_agent_safety",
+    "name": "test_answer_that_already_leads_with_alerts_is_left_alone",
+    "status": "passed",
+    "time_s": 0.001,
+    "message": ""
+   },
+   {
+    "file": "test_agent_safety",
+    "name": "test_time_window_limits_the_alerts",
+    "status": "passed",
+    "time_s": 0.001,
+    "message": ""
+   },
+   {
+    "file": "test_agent_safety",
+    "name": "test_other_questions_are_not_touched",
+    "status": "passed",
+    "time_s": 0.001,
+    "message": ""
+   },
+   {
+    "file": "test_agent_safety",
+    "name": "test_guard_runs_on_the_model_answer",
+    "status": "passed",
+    "time_s": 0.002,
+    "message": ""
+   },
+   {
+    "file": "test_agent_safety",
+    "name": "test_model_is_told_about_open_alerts_before_answering",
+    "status": "passed",
+    "time_s": 0.001,
+    "message": ""
+   },
+   {
+    "file": "test_clip",
+    "name": "test_fire_is_an_emergency_at_any_hour",
+    "status": "passed",
+    "time_s": 0.007,
+    "message": ""
+   },
+   {
+    "file": "test_clip",
+    "name": "test_person_at_night_warns_and_staying_is_loitering",
+    "status": "passed",
+    "time_s": 0.001,
+    "message": ""
+   },
+   {
+    "file": "test_clip",
+    "name": "test_daytime_walker_and_night_street_stay_quiet",
+    "status": "passed",
+    "time_s": 0.001,
+    "message": ""
+   },
+   {
+    "file": "test_clip",
+    "name": "test_climbing_person_down_and_weapon",
+    "status": "passed",
+    "time_s": 0.001,
+    "message": ""
+   },
+   {
+    "file": "test_clip",
+    "name": "test_model_can_add_but_weak_or_unsupported_incidents_are_dropped",
+    "status": "passed",
+    "time_s": 0.002,
+    "message": ""
+   },
+   {
+    "file": "test_clip",
+    "name": "test_model_cannot_lower_a_rule_alert",
+    "status": "passed",
+    "time_s": 0.001,
+    "message": ""
+   },
+   {
+    "file": "test_clip",
+    "name": "test_log_reads_like_the_brief",
+    "status": "passed",
+    "time_s": 0.001,
+    "message": ""
+   },
+   {
+    "file": "test_clip",
+    "name": "test_several_people_at_night_are_one_alert",
+    "status": "passed",
+    "time_s": 0.001,
+    "message": ""
+   },
+   {
+    "file": "test_clip",
+    "name": "test_model_theft_joins_the_rule_alert_for_the_same_moment",
+    "status": "passed",
+    "time_s": 0.001,
+    "message": ""
+   },
+   {
+    "file": "test_clip",
+    "name": "test_camera_tampering_is_vandalism",
+    "status": "passed",
+    "time_s": 0.001,
+    "message": ""
+   },
+   {
+    "file": "test_clip",
+    "name": "test_same_model_incident_from_two_batches_is_one_alert",
+    "status": "passed",
+    "time_s": 0.001,
+    "message": ""
+   },
+   {
+    "file": "test_clip",
+    "name": "test_streaming_batches_carry_memory",
+    "status": "passed",
+    "time_s": 0.015,
+    "message": ""
+   },
+   {
+    "file": "test_clip",
+    "name": "test_climber_at_night_gets_one_alert_not_two",
+    "status": "passed",
+    "time_s": 0.001,
+    "message": ""
+   },
+   {
+    "file": "test_clip",
+    "name": "test_tampering_that_turns_out_to_be_a_camera_is_one_alert",
+    "status": "passed",
+    "time_s": 0.001,
+    "message": ""
+   },
    {
     "file": "test_memory_and_agent",
     "name": "test_carried_parcel_stays_one_entity",
     "status": "passed",
-    "time_s": 0.697,
+    "time_s": 1.602,
     "message": ""
    },
    {
     "file": "test_memory_and_agent",
     "name": "test_removed_as_soon_as_a_stranger_carries_it",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.002,
     "message": ""
    },
    {
     "file": "test_memory_and_agent",
     "name": "test_one_name_per_entity_in_the_log",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_memory_and_agent",
     "name": "test_no_spotted_line_next_to_an_entry",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
@@ -2321,56 +2461,56 @@
     "file": "test_memory_and_agent",
     "name": "test_objects_question_covers_everything",
     "status": "passed",
-    "time_s": 0.001,
+    "time_s": 0.037,
     "message": ""
    },
    {
     "file": "test_memory_and_agent",
     "name": "test_day_answer_may_cite_the_video_clip",
     "status": "passed",
-    "time_s": 0.001,
+    "time_s": 0.007,
     "message": ""
    },
    {
     "file": "test_memory_and_agent",
     "name": "test_casing_waits_for_the_third_pass",
     "status": "skipped",
-    "time_s": 0.406,
+    "time_s": 0.89,
     "message": "no cached reasoner output"
    },
    {
     "file": "test_memory_and_agent",
     "name": "test_loitering_escalates_one_alert",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_memory_and_agent",
     "name": "test_wind_abort_is_linked_to_the_smoke_emergency",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_memory_and_agent",
     "name": "test_eval_counts_an_escalated_alert_for_both_kinds",
     "status": "passed",
-    "time_s": 0.008,
+    "time_s": 0.03,
     "message": ""
    },
    {
     "file": "test_robustness",
     "name": "test_out_of_order_frames_give_same_alerts",
     "status": "passed",
-    "time_s": 0.78,
+    "time_s": 1.562,
     "message": ""
    },
    {
     "file": "test_robustness",
     "name": "test_missing_gps_does_not_crash",
     "status": "passed",
-    "time_s": 0.111,
+    "time_s": 0.226,
     "message": ""
    },
    {
@@ -2384,7 +2524,7 @@
     "file": "test_robustness",
     "name": "test_burst_of_500_frames_is_fast",
     "status": "passed",
-    "time_s": 0.156,
+    "time_s": 0.378,
     "message": ""
    },
    {
@@ -2398,7 +2538,7 @@
     "file": "test_scenarios",
     "name": "test_alert_raised_at_midnight",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.002,
     "message": ""
    },
    {
@@ -2412,105 +2552,105 @@
     "file": "test_scenarios",
     "name": "test_f150_entered_twice",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_scenarios",
     "name": "test_resident_tesla_logged_not_alerted",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_scenarios",
     "name": "test_animal_does_not_alert",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_scenarios",
     "name": "test_expected_visitor_not_alerted",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_scenarios",
     "name": "test_low_battery_triggers_rth",
     "status": "passed",
-    "time_s": 0.001,
+    "time_s": 0.002,
     "message": ""
    },
    {
     "file": "test_scenarios",
     "name": "test_smoke_raises_emergency",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_scenarios",
     "name": "test_low_visibility_requests_rescan",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_scenarios",
     "name": "test_flight_safety_alerts",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_scenarios",
     "name": "test_package_theft_detected_by_reasoner",
     "status": "skipped",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": "no cached reasoner output"
    },
    {
     "file": "test_scenarios",
     "name": "test_casing_detected_by_reasoner",
     "status": "skipped",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": "no cached reasoner output"
    },
    {
     "file": "test_scenarios",
     "name": "test_resident_package_pickup_is_not_theft",
     "status": "passed",
-    "time_s": 0.256,
+    "time_s": 0.486,
     "message": ""
    },
    {
     "file": "test_scenarios",
     "name": "test_day2_intrusion_and_gate",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_scenarios",
     "name": "test_no_alert_cites_missing_frames",
     "status": "passed",
-    "time_s": 0.001,
+    "time_s": 0.003,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_zone_lookup_points",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_camera_footprint_lands_in_target_zone[main_gate]",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
@@ -2524,84 +2664,84 @@
     "file": "test_units",
     "name": "test_camera_footprint_lands_in_target_zone[driveway]",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_camera_footprint_lands_in_target_zone[garage]",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_camera_footprint_lands_in_target_zone[front_porch]",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_camera_footprint_lands_in_target_zone[front_lawn]",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.002,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_camera_footprint_lands_in_target_zone[dock]",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_camera_footprint_lands_in_target_zone[pool]",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_camera_footprint_lands_in_target_zone[backyard]",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.002,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_camera_footprint_lands_in_target_zone[perimeter_fence_north]",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_camera_footprint_lands_in_target_zone[perimeter_fence_south]",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_camera_footprint_lands_in_target_zone[perimeter_fence_west]",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_camera_footprint_lands_in_target_zone[perimeter_fence_east]",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_no_gps_means_unknown_zone",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
@@ -2615,21 +2755,21 @@
     "file": "test_units",
     "name": "test_time_window_wraps_midnight",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_regex_parses_paraphrased_f150",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_regex_person_walking_to_car_is_a_person",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
@@ -2643,21 +2783,21 @@
     "file": "test_units",
     "name": "test_reid_matches_f150_with_fewer_details",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_reid_rejects_different_colour",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_grey_jacket_is_not_the_resident_in_red_jacket",
     "status": "passed",
-    "time_s": 0.003,
+    "time_s": 0.005,
     "message": ""
    },
    {
@@ -2671,140 +2811,140 @@
     "file": "test_units",
     "name": "test_expected_visitor_only_inside_time_window",
     "status": "passed",
-    "time_s": 0.002,
+    "time_s": 0.004,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_person_at_gate_after_hours_then_loitering",
     "status": "passed",
-    "time_s": 0.018,
+    "time_s": 0.036,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_cooldown_stops_repeat_alerts",
     "status": "passed",
-    "time_s": 0.015,
+    "time_s": 0.026,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_resident_at_night_is_suppressed_not_alerted",
     "status": "passed",
-    "time_s": 0.013,
+    "time_s": 0.027,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_animal_is_suppressed",
     "status": "passed",
-    "time_s": 0.012,
+    "time_s": 0.037,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_intrusion_in_restricted_zone",
     "status": "passed",
-    "time_s": 0.014,
+    "time_s": 0.027,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_gate_open_only_after_hours",
     "status": "passed",
-    "time_s": 0.022,
+    "time_s": 0.043,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_smoke_is_emergency",
     "status": "passed",
-    "time_s": 0.012,
+    "time_s": 0.022,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_flight_rules_are_edge_triggered",
     "status": "passed",
-    "time_s": 0.012,
+    "time_s": 0.016,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_first_sighting_moving_through_gate_counts_as_entry",
     "status": "passed",
-    "time_s": 0.012,
+    "time_s": 0.021,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_scenery_is_not_tracked",
     "status": "passed",
-    "time_s": 0.001,
+    "time_s": 0.018,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_made_up_citations_are_removed",
     "status": "passed",
-    "time_s": 0.001,
+    "time_s": 0.002,
     "message": ""
    },
    {
     "file": "test_units",
     "name": "test_street_passes_merge_back_to_back_laps",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_v4_memory",
     "name": "test_dark_and_black_hoodie_are_the_same_person_at_night",
     "status": "passed",
-    "time_s": 0.004,
+    "time_s": 0.009,
     "message": ""
    },
    {
     "file": "test_v4_memory",
     "name": "test_returning_suspect_joins_the_earlier_incident_at_its_severity",
     "status": "passed",
-    "time_s": 0.019,
+    "time_s": 0.04,
     "message": ""
    },
    {
     "file": "test_v4_memory",
     "name": "test_trying_the_gate_latch_is_attempted_entry",
     "status": "passed",
-    "time_s": 0.013,
+    "time_s": 0.025,
     "message": ""
    },
    {
     "file": "test_v4_memory",
     "name": "test_crowbar_is_attached_to_the_person_and_named_in_the_alert",
     "status": "passed",
-    "time_s": 0.013,
+    "time_s": 0.021,
     "message": ""
    },
    {
     "file": "test_v4_memory",
     "name": "test_crowbar_from_the_frame_text_when_the_model_leaves_it_out",
     "status": "passed",
-    "time_s": 0.013,
+    "time_s": 0.021,
     "message": ""
    },
    {
     "file": "test_video_track",
     "name": "test_iou_basics",
     "status": "passed",
-    "time_s": 0.0,
+    "time_s": 0.001,
     "message": ""
    },
    {
     "file": "test_video_track",
     "name": "test_camera_shift_finds_a_pan",
     "status": "passed",
-    "time_s": 0.051,
+    "time_s": 0.378,
     "message": ""
    },
    {
@@ -2832,21 +2972,21 @@
     "file": "test_video_track",
     "name": "test_bay_logs_follow_the_brief_format",
     "status": "passed",
-    "time_s": 0.002,
+    "time_s": 0.015,
     "message": ""
    },
    {
     "file": "test_video_track",
     "name": "test_bay_alerts_are_the_two_safety_findings",
     "status": "passed",
-    "time_s": 0.002,
+    "time_s": 0.032,
     "message": ""
    },
    {
     "file": "test_video_track",
     "name": "test_bay_has_one_truck_one_forklift",
     "status": "passed",
-    "time_s": 0.001,
+    "time_s": 0.002,
     "message": ""
    },
    {
@@ -2860,7 +3000,7 @@
     "file": "test_video_track",
     "name": "test_ground_speed_ignores_camera_pan",
     "status": "passed",
-    "time_s": 0.026,
+    "time_s": 0.035,
     "message": ""
    }
   ]

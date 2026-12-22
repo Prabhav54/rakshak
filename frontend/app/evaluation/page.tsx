@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { PrecisionRecallChart, TimeToAlertChart } from "@/components/EvalCharts";
 import { Kpi, Loading, PageTitle } from "@/components/ui";
@@ -265,6 +266,31 @@ export default function EvaluationPage() {
         </section>
       )}
 
+      <section className="mt-10">
+        <div className="eyebrow">Uploaded clips, analysed live · 8 short stock clips</div>
+        <p className="mt-2 max-w-3xl text-sm text-text-2">
+          Each clip run through <Link href="/upload" className="text-brand hover:underline">Analyse your video</Link> with the
+          clip playing in real time. &quot;Raised after&quot; is the gap between the event in the clip and the alert on screen. Eight
+          clips is a check, not a statistic; the last two are kept to show where it is weak.
+        </p>
+        <table className="mt-3 w-full text-sm">
+          <thead className="mono text-left text-[11px] tracking-wider text-muted uppercase">
+            <tr className="border-b border-line"><th className="py-2">Clip</th><th>Filmed at</th><th>Expected</th><th>Got</th><th>Raised after</th></tr>
+          </thead>
+          <tbody className="text-text-2">
+            {UPLOAD_RESULTS.map(([clip, time, want, got, after, ok]) => (
+              <tr key={clip} className="border-b border-line/60">
+                <td className="py-2 text-text">{clip}</td>
+                <td className="mono text-xs">{time}</td>
+                <td>{want}</td>
+                <td><span className={`mono mr-2 text-xs ${ok ? "text-ok" : "text-warn"}`}>{ok ? "✓" : "~"}</span>{got}</td>
+                <td className="mono text-xs">{after}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+
       <details className="fold mt-10">
         <summary><span className="eyebrow">Model calls, latency and tokens</span><span className="text-xs text-muted">from the call log, every attempt counted</span></summary>
         <div className="fold-body">
@@ -358,3 +384,15 @@ export default function EvaluationPage() {
     </div>
   );
 }
+
+// Measured on the live upload page (Pexels clips, listed in data/videos/SOURCES.md).
+const UPLOAD_RESULTS: [string, string, string, string, string, boolean][] = [
+  ["Building on fire, from a drone", "14:00", "EMERGENCY", "EMERGENCY: fire and smoke on the roof", "not timed", true],
+  ["Masked person tapes over a camera", "23:30", "CRITICAL", "CRITICAL: covering or damaging a camera", "8.2 s", true],
+  ["Person climbs a fence", "23:30", "CRITICAL", "CRITICAL: climbing at the fence", "4.5 s", true],
+  ["Person tries a car door", "23:30", "CRITICAL", "CRITICAL: tampering on the street", "4.6 s", true],
+  ["Dog walk on a riverside path", "23:30", "nothing", "all clear (public path)", "-", true],
+  ["Forklift loading a truck", "14:00", "nothing", "all clear (daytime work)", "-", true],
+  ["Masked driver, robbery (gun never in view)", "23:30", "unclear", "WARNING only: people at night", "-", false],
+  ["Bike theft in near darkness", "23:30", "CRITICAL", "weak WARNING: frames too dark to read", "-", false],
+];

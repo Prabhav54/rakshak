@@ -177,6 +177,7 @@ export default function HowPage() {
             ["Text perception", "gemini-3.1-flash-lite, then regex", "offline, batched 25 per call"],
             ["Pattern reasoner and daily digest", "shipped days: gemini-3.5-flash-lite (Flash chain 3.8 / 3.6 / 3.5 in earlier runs, see Evaluation)", "during the run: on high-signal events (parcel picked up, repeat street pass, fence probing, tailgating) and once at the end of each patrol"],
             ["Real video frames and summary", "Flash-Lite VLM (6 images per call), Flash summary", "offline"],
+            ["Uploaded video (Analyse your video)", "gemini-3.5-flash-lite, then 3.1-flash-lite and 3.5-flash", "live: keyframes in batches of 2 to 6 while the clip plays, each with memory of the earlier batches"],
             ["Rule drafting (AI-generated component)", "gemini-3.6-flash", "once, reviewed by hand"],
             ["Agent Q&A and rule compiler", "gemini-3.1-flash-lite, then 3.5-flash-lite", "live, rate-limited and cached"],
             ["Meaning search", "gemini-embedding-001 (768-d)", "349 texts embedded once; 1 call per search"],
