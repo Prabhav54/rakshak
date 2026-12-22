@@ -1,68 +1,156 @@
-# RAKSHAK video script (about 4 min 30 s)
+# RAKSHAK video script (about 6 min 45 s)
 
-Record rakshak-agent.vercel.app at 1440 px wide. Open the site once before recording so the badge says LIVE.
-Bold lines are what you say. Plain lines are what you click.
+Record rakshak-agent.vercel.app at 1440 px wide, in your own voice. Open the site once before recording so the
+badge says LIVE, and run the camera sample once so the model is warm.
 
-## 0:00 What it is (20 s) · Mission control
-**"This is RAKSHAK. A drone sits in a dock and flies patrols over a home. Nobody has time to watch hours of
-that footage. RAKSHAK watches it, remembers what it saw, raises alerts with a next step, and answers questions
-with the exact frames as proof."**
+Lines in quotes are what you say. Lines starting with "Do:" are what you click. Words in **bold** are the key
+phrases: say them clearly and slow down a little on them.
 
-## 0:20 How it works (40 s) · How it works page, then back to Mission control
-**"Every frame goes through five steps. Perception turns the text or image into objects. Memory gives each
-person and vehicle a stable ID, so it can count and recognise them. Events come from changes: entered, left,
-came back. Then two brains raise alerts. Fixed rules handle single moments, like a person at the gate at
-midnight. A Gemini reasoner reads the whole day and finds patterns that rules can't see. A model can add alerts,
-but it can never cancel a rule."**
-- Press space to play the day. Click the alert tick near 15:21.
+Speak at a normal pace. If a section runs long, cut the line marked (optional), not the bold words.
 
-## 1:00 An alert rules can't catch (35 s) · Alerts
-- Open the package-theft alert.
+## Key phrases to land
 
-**"A courier leaves a parcel at 14:09. At 15:21 a stranger walks off with it. No single frame looks wrong, so
-no rule fires. The reasoner connects the two frames and alerts 70 seconds after the theft. When I ran the
-reasoner only at the end of each patrol, the same alert took almost ten minutes. Calling it on events costs four
-extra calls a day."**
-- Point at the evidence frames and the recommendation.
+- **remembers the whole day**: context across hours, not frame by frame
+- **two brains**: fixed rules plus a Gemini reasoner
+- **a model can add an alert, but never cancel one**: safety by design
+- **every alert cites its evidence frames**
+- **closed loop**: an alert sends the drone back to check
+- **analysed live, while the video plays**
+- **held-out day, answer key written first, run once, cold**
+- **what failed, and what I changed**
+- **shards by site**
 
-## 1:35 Memory and the index (30 s) · Memory, then Frame index
-**"Memory is what makes counting possible. The blue F150 has two entries today."**
-- Frame index: type `show all truck events`.
+---
 
-**"The brief's own query. One SQLite file, searchable by time, object, zone or meaning."**
+## 0:00 Hook (25 s) · Mission control, day 1
 
-## 2:05 Ask the agent (30 s) · Ask the agent
-- Ask "How many times did the blue F150 enter today?", then "Was the package collected by a resident?"
-- Open the reasoning trace.
+Do: the page is open and the drone is flying on the site map.
 
-**"The agent is a plain tool-calling loop. Every frame it cites is checked against the index, and anything it
-made up is removed before you see the answer."**
+"This is RAKSHAK. A drone sits in a dock and flies patrols over a home. Nobody has time to watch hours of
+that video. RAKSHAK watches it, **remembers the whole day**, raises an alert with a clear next step, and
+answers questions with **the exact frames as proof**."
 
-## 2:35 Analyse your own video, live (35 s) · Analyse your video
-- Click the sample "Someone covers a camera · 23:30", then Analyse. Let the clip play.
+## 0:25 How it works (45 s) · How it works page
 
-**"Any video works here, including one you upload. It plays like the drone's live feed. My browser picks the
-keyframes where the picture changes and sends them in small batches. Each batch is analysed with what the agent
-already knows from the earlier ones, so the same person keeps the same ID. The alert pops up while the clip is
-still playing: a person covering the camera, CRITICAL, with what to do, and how many seconds after the event it
-was raised. Then I can ask 'should I worry?' about this video."**
-- Optional: run "Dog walk at night" to show that ordinary activity stays quiet.
+Do: point along the diagram from left to right.
 
-## 3:10 Real video (30 s) · Real video, warehouse clip
-- Play the clip.
+"Every frame goes through a few simple steps. Perception turns the frame into objects: a blue F150, a person
+in a grey jacket. Memory gives each person and vehicle a stable ID, so it can count them and recognise them
+later. Events come from changes: entered, left, stayed too long, came back.
 
-**"The same pipeline runs on real footage. A local DETR model finds the boxes, a tracker links them, and Gemini
-names each box. A cheap filter decides which frames need the vision model at all. On the second clip, a street
-fly-over, that cut vision calls by 54 percent."**
-- Optional: switch to the "Oak Park fly-over" tab while you say the last line.
+Then **two brains** raise alerts. Fixed rules handle single moments, like a person at the gate at midnight.
+A Gemini reasoner reads the whole day and finds patterns that rules can't see. And one rule I never break:
+**a model can add an alert, but it can never cancel one**."
 
-## 3:40 Honest evaluation (35 s) · Evaluation, Day 3 tab
-**"I built against days one and two, so those scores are optimistic. For day three I wrote the answer key first
-and ran the agent once, cold. It found five of seven alerts. The misses had one cause: messy wording split one
-person into several. I fixed re-ID and memory, and it now finds six of seven, but that is no longer an unseen
-result."**
+## 1:10 An alert that rules can't catch (40 s) · Mission control, then Alerts
 
-## 4:15 Scale and close (15 s) · How it works, scale panel
-**"Each site is its own stream, so it shards by site. Real video costs about two dollars a site a day on paid
-Flash-Lite, and running the detector on the dock would cut that further. I'm Prabhav Khare. Thanks for
-watching."**
+Do: press space to play the day, click the alert tick near 15:21, then open the package-theft alert.
+
+"A courier leaves a parcel at 14:09. At 15:21 a stranger walks off with it. No single frame looks wrong, so no
+rule fires. The reasoner connects the two moments and raises a CRITICAL alert **70 seconds after the theft**.
+Here are the **evidence frames** and the recommended action.
+
+When I first ran the reasoner only at the end of each patrol, the same alert took almost **ten minutes**.
+Calling it when something important happens costs only four extra calls a day."
+
+## 1:50 Closed loop (20 s) · Alerts, the 00:02 main gate alert
+
+Do: open "Attempted entry at main gate, 00:02".
+
+"At midnight someone tries the main gate. RAKSHAK doesn't just send a message. It sends the drone back to
+check. That **closed loop** confirms the person is still there, so the alert stays CRITICAL: call the police,
+keep the drone on the person."
+
+## 2:10 Memory and the index (25 s) · Memory, then Frame index
+
+Do: open the blue F150 card. Then on Frame index type `show all truck events`.
+
+"Because it **remembers the whole day**, it can count. The blue F150 entered **two times**, at 08:13 and
+17:38. And this is the brief's own query, show all truck events. Everything is in one SQLite file, searchable
+by time, object, zone or meaning."
+
+## 2:35 Ask the agent, and a mistake I fixed (40 s) · Ask the agent
+
+Do: ask "How many times did the blue F150 enter today?". Open the reasoning trace.
+
+"The agent is a plain tool-calling loop. You can see every tool it called. **Every frame it cites is checked
+against the index**, and anything it made up is removed before you see it.
+
+While testing, I asked 'should I worry?' and once it said 'no cause for worry', while a CRITICAL alert was
+open. That is the worst possible answer for a security product. So I fixed it in code, not in the prompt. Now
+for a 'should I worry' question, the open alerts always come first."
+
+## 3:15 Analyse your own video, live (60 s) · Analyse your video
+
+Do: click the sample "Someone covers a camera · 23:30", then Analyse. Let it play.
+
+"This is the part an evaluator can test with any clip. You upload a video, or pick a sample, and it plays like
+the drone's live feed. It is **analysed live, while the video plays**.
+
+My browser picks the frames where the picture changes and sends them in small batches. Each batch carries
+what the agent learned from the earlier ones, so the same person keeps the same ID across the clip.
+
+And here it is. The alert pops up while the video is still playing: a person covering the camera, CRITICAL,
+with what to do, and how many seconds after the event it was raised. On the car door clip that was **4.6
+seconds**."
+
+Do: click "Dog walk at night", then Analyse.
+
+"Just as important, normal life stays quiet. A dog walk at night on a public path raises nothing. Too many
+false alarms and people stop listening."
+
+## 4:15 Real drone video (25 s) · Real video, warehouse clip
+
+Do: play the clip and let the alerts appear.
+
+"The full pipeline also runs on real drone footage. A local detector finds the boxes, a tracker links them,
+and Gemini names each one. A cheap filter decides which frames even need the vision model. On the street
+fly-over that cut vision calls by **54 percent**."
+
+## 4:40 What failed, and what I changed (45 s) · Evaluation, ablation table
+
+Do: point at the rows of the ablation table.
+
+"A big part of this project was **what failed, and what I changed**.
+
+Rules alone found 9 of 11 alerts on day one. They missed the parcel theft and a car passing three times. The
+reasoner found both.
+
+I expected the bigger model to win. After I rewrote the prompt, the small Flash-Lite model matched Flash. So
+the prompt mattered more than the model size, and Flash-Lite gives me 500 free calls a day instead of 20.
+
+On real clips I found bugs my tests had missed. One person got two alerts for one incident, and the first
+version only alerted after the clip ended. Each fix now has a test. There are 100 tests, all passing."
+
+## 5:25 Honest evaluation (35 s) · Evaluation, Day 3 tab
+
+Do: switch to the Day 3 tab.
+
+"I built the system while looking at days one and two, so those scores are optimistic. Day three is the real
+test. It's a **held-out day: I wrote the answer key first and ran the agent once, cold**. It found five of seven
+alerts, with one false alarm.
+
+The misses had one cause: messy wording like 'black cap' and 'black hat' split one person into two. I fixed
+memory and it now finds six of seven. But I say clearly that this second number is no longer unseen."
+
+## 6:00 How I used AI (25 s) · How it works, or stay on Evaluation
+
+"I used Claude Code as my coding assistant and Gemini inside the product. I planned first, wrote my rules for
+the AI, like never invent a metric, and reviewed every plan before code was written. Gemini drafted the first
+alert rules; I changed the ones that were unsafe, like high wind, from notify to abort and return home."
+
+## 6:25 Scale and close (20 s) · How it works, Scale panel
+
+"Each site is its own stream and memory, so it **shards by site**. Real video costs about two dollars a site a
+day on paid Flash-Lite, and an uploaded 20 second clip costs about one cent.
+
+I'm Prabhav Khare. Thank you for watching."
+
+---
+
+## Before you record
+
+- Run the camera sample once just before recording. If the live model is busy, the six samples fall back to a
+  saved result, so the demo never breaks.
+- Keep the browser at 100 percent zoom and close other tabs.
+- If you go over 8 minutes, cut "Closed loop" first, then "Real drone video".
