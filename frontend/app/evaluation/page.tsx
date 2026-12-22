@@ -97,7 +97,7 @@ export default function EvaluationPage() {
         <Kpi label="Precision" value={pct(shipped.precision)} />
         <Kpi label="F1" value={shipped.f1.toFixed(2)} />
         <Kpi label="Mean time to alert" value={shipped.mean_time_to_alert_s !== null ? `${shipped.mean_time_to_alert_s}s` : "-"} />
-        <Kpi label="Tests" value={<span className={r.pytest.failed ? "text-critical" : "text-ok"}>{r.pytest.passed}/{r.pytest.passed + r.pytest.failed + r.pytest.skipped}</span>} />
+        <Kpi label={`Tests passed${r.pytest.skipped ? ` · ${r.pytest.skipped} skipped` : ""}`} hint="Skipped tests call the live Gemini API and run only when a key is set." value={<span className={r.pytest.failed ? "text-critical" : "text-ok"}>{r.pytest.passed}/{r.pytest.passed + r.pytest.failed}</span>} />
       </div>
 
       <section className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
